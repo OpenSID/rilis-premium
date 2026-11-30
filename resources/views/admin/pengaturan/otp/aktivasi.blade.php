@@ -8,6 +8,10 @@
                 untuk menerima kode OTP melalui email atau Telegram.</p>
         </div>
 
+        @php
+            // Read by the script block on both branches, not only when OTP is still inactive.
+            $canSubmit = false;
+        @endphp
         @if ($userData->otp_enabled)
             <div class="alert alert-success">
                 <h4><i class="icon fa fa-check"></i> OTP Sudah Aktif</h4>

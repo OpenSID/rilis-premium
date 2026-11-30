@@ -98,7 +98,7 @@
                     <p>
                         <?= $message; ?>
 
-                        Versi <?= config_item('nama_aplikasi') . ' ' . AmbilVersi() ?>.
+                        Versi <?= config('opensid.nama_aplikasi') . ' ' . AmbilVersi() ?>.
 
                         <?php if ($status_code >= 500) : ?>
                             <br>

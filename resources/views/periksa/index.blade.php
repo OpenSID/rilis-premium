@@ -959,7 +959,7 @@
         <footer class="tw-border-t tw-bg-white">
             <div class="tw-flex tw-flex-col tw-gap-1 tw-px-4 tw-py-4 tw-text-xs tw-text-slate-500 sm:tw-flex-row sm:tw-justify-between sm:tw-px-6">
                 <span>Hak cipta &copy; 2016-{{ date('Y') }} <a href="https://opendesa.id" class="tw-text-indigo-600">OpenDesa</a>. Seluruh hak cipta dilindungi.</span>
-                <span><b>{{ config_item('nama_aplikasi') }}</b> v{{ AmbilVersi() }}</span>
+                <span><b>{{ config('opensid.nama_aplikasi') }}</b> v{{ AmbilVersi() }}</span>
             </div>
         </footer>
 

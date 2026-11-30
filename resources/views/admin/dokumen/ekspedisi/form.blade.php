@@ -120,7 +120,7 @@
                     <label class="col-sm-3 control-label" for="tanda_terima"></label>
                     <div class="col-sm-8">
                         <div class="mailbox-attachment-info">
-                            <a href="{{ url('surat_keluar/unduh_berkas_scan/' . $surat_keluar['id']) }}" title=""><i class="fa fa-paperclip"></i>
+                            <a href="{{ route('buku-umum.ekspedisi.unduh_tanda_terima', ['id' => $surat_keluar['id']]) }}" title="Unduh Tanda Terima"><i class="fa fa-paperclip"></i>
                                 {{ $surat_keluar['tanda_terima'] }}
                             </a>
                             <p><label class="control-label"><input type="checkbox" name="gambar_hapus" value="{{ $surat_keluar['tanda_terima'] }}" /> Hapus Berkas Lama</label></p>

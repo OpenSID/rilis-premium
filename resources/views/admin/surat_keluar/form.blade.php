@@ -25,12 +25,10 @@
         <form action="{{ $form_action }}" method="POST" class="form-horizontal" enctype="multipart/form-data" id="validasi">
         @csrf
         <div class="box-body">
-            <input type="hidden" id="nomor_urut_lama" name="nomor_urut_lama" value="{{ $surat_keluar->nomor_urut }}">
-            <input type="hidden" id="url_remote" name="url_remote" value="{{ route('buku-umum.surat_keluar.nomor_surat_duplikat') }}">
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nomor_urut">Nomor Urut</label>
                 <div class="col-sm-8">
-                    <input id="nomor_urut" name="nomor_urut" class="form-control input-sm number required" type="text" placeholder="Nomor Urut" value="{{ $surat_keluar['nomor_urut'] }}"></input>
+                    <input id="nomor_urut" name="nomor_urut" class="form-control input-sm number required" type="text" placeholder="Nomor Urut" value="{{ $surat_keluar['nomor_urut'] }}" data-url-duplikat="{{ route('buku-umum.surat_keluar.nomor_surat_duplikat') }}" data-id="{{ $surat_keluar->id }}"></input>
                 </div>
             </div>
             @if (null !== $surat_keluar['berkas_scan'] && $surat_keluar['berkas_scan'] != '.')

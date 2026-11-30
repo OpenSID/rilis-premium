@@ -4,7 +4,8 @@
         ->take(5);
 @endphp
 
-@if ($lvGaleri->isNotEmpty())
+{{-- Bagian disembunyikan bila menu galeri belum aktif: halaman album akan berakhir di "menu belum aktif". --}}
+@if ($lvGaleri->isNotEmpty() && isset($lvLinkMenuAktif()['galeri']))
     <section class="lv-wrap lv-section" style="padding-bottom: 48px" aria-labelledby="lv-galeri-judul">
         <div class="lv-head">
             <h2 class="lv-h2" id="lv-galeri-judul">Galeri Kegiatan</h2>

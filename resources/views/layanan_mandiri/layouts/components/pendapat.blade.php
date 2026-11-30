@@ -22,7 +22,10 @@
                     </form>
                 @endforeach
                 <button type="button" class="btn btn-danger" data-dismiss="modal">Batalkan</button>
-                <a href="{{ site_url('layanan-mandiri/keluar') }} " class="btn btn-success">Lain Kali</a>
+                {{-- Logout hanya lewat POST + CSRF agar tidak bisa dipicu dengan membuka URL. --}}
+                <form action="{{ site_url('layanan-mandiri/keluar') }}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-success">Lain Kali</button>
+                </form>
             </div>
         </div>
     </div>

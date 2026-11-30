@@ -14,14 +14,14 @@
                                     <label for="file" class="control-label">File Program Bantuan</label>
                                     <div class="input-group input-group-sm">
                                         <input type="text" class="form-control" id="file_path" name="userfile" placeholder="Pilih file Excel..." required readonly>
-                                        <input type="file" class="hidden" id="file" name="userfile" accept=".xls,.xlsx,.xlsm">
+                                        <input type="file" class="hidden" id="file" name="userfile" accept=".xlsx,.xlsm">
                                         <span class="input-group-btn">
                                             <button type="button" class="btn btn-info btn-flat" id="file_browser">
                                                 <i class="fa fa-search"></i> Browse
                                             </button>
                                         </span>
                                     </div>
-                                    <p class="help-block text-muted small">Format file yang didukung: .xls, .xlsx, .xlsm</p>
+                                    <p class="help-block text-muted small">Format file yang didukung: .xlsx, .xlsm</p>
                                 </div>
                             </div>
 

@@ -63,49 +63,31 @@ $(document).ready(function() {
 		});
 	}
 
-	// Untuk form surat masuk/keluar memeriksa nomor urut secara remote/ajax
-	$("#validasi.nomor-urut").validate({
-		errorElement: "label",
-		errorClass: "error",
-		highlight:function (element){
-			$(element).closest(".form-group").addClass("has-error");
-		},
-		unhighlight:function (element){
-			$(element).closest(".form-group").removeClass("has-error");
-		},
-		errorPlacement: function (error, element) {
-			if (element.parent('.input-group').length) {
-				error.insertAfter(element.parent());
-			} else if (element.hasClass('select2')) {
-				error.insertAfter(element.next('span'));
-			} else {
-				error.insertAfter(element);
-			}
-		},
-		// https://www.bladephp.co/jquery-validation-remote-codeigniter
-		rules: {
-			nomor_urut: {
-				required: true,
-				remote: {
-					url: $('#url_remote').val(),
-					type: "post",
-					data:{
-						nomor_urut_lama: function() {
-							return $('#nomor_urut_lama').val()
-						}
-					}
+	// Form surat masuk/keluar: cek duplikat nomor urut secara remote/ajax.
+	// jQuery Validate hanya menerima satu .validate() per form (sudah dipanggil di atas
+	// untuk #validasi), jadi aturan ditambahkan lewat .rules("add") pada input
+	// yang memiliki atribut data-url-duplikat.
+	let $nomorUrut = $("#validasi #nomor_urut[data-url-duplikat]");
+	if ($nomorUrut.length) {
+		$nomorUrut.rules("add", {
+			remote: {
+				url: $nomorUrut.data("url-duplikat"),
+				type: "post",
+				data: {
+					_token: () => $("#validasi input[name='_token']").val(),
+					tanggal_surat: () => $("#validasi input[name='tanggal_surat']").val(),
+					id: () => $nomorUrut.data("id") || ""
 				}
-			}
-		},
-		messages: {
-			nomor_urut: {
-				remote: "Nomor urut itu sudah digunakan",
 			},
-		},
-		success: function() {
-			csrf_semua_form();
-		}
-	});
+			messages: {
+				remote: "Nomor urut itu sudah digunakan"
+			}
+		});
+		// Tanggal surat menentukan tahun penomoran, periksa ulang saat tanggal berubah
+		$("#validasi input[name='tanggal_surat']").on("change", function() {
+			$nomorUrut.valid();
+		});
+	}
 
 	$("#validasi-proses").validate({
 		ignore: ".ignore",

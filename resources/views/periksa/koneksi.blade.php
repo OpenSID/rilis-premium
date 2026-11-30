@@ -46,7 +46,7 @@
             <hr>
             <p>Atasi dengan melakukan langkah sebagai berikut:</p>
             <ol style="text-align: justify">
-                <li>Pastikan telah membuat database untuk <?= config_item('nama_aplikasi') ?>.</li>
+                <li>Pastikan telah membuat database untuk <?= config('opensid.nama_aplikasi') ?>.</li>
                 <li>Buka file <b>{{ LOKASI_CONFIG_DESA . 'database.php' }}</b> menggunakan editor.</li>
                 <li>Perbaiki dengan memastikan setiap baris terisi nilai sesuai dengan database di (1).</li>
                 <ul>

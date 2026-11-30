@@ -120,7 +120,7 @@
                         </button>
                     </form>
                 @else
-                    <a href="{{ config_item('website') . '/tema-pro-opensid' }}" class="btn btn-social btn-warning btn-sm" target="_blank"><i class="fa fa-info"></i>Hubungi</a>
+                    <a href="{{ config('opensid.website') . '/tema-pro-opensid' }}" class="btn btn-social btn-warning btn-sm" target="_blank"><i class="fa fa-info"></i>Hubungi</a>
                 @endif
             @else
                 @php
@@ -150,7 +150,7 @@
                          #1371 + client-nya selesai, tautan ini memakai
                          jalur kontak generik yang sama seperti instalasi
                          mandiri. --}}
-                    <a href="{{ config_item('website') . '/tema-pro-opensid' }}" class="btn btn-social btn-warning btn-sm" target="_blank" title="Pesan Tema Ini"><i class="fa fa-info"></i>Hubungi</a>
+                    <a href="{{ config('opensid.website') . '/tema-pro-opensid' }}" class="btn btn-social btn-warning btn-sm" target="_blank" title="Pesan Tema Ini"><i class="fa fa-info"></i>Hubungi</a>
                 @endif
                 @if ($sistem != 1 && ! empty($versi_terbaru) && ! empty($url) && can('u') && $themeOrder?->firstWhere('nama', $nama_bursa ?? $nama))
                     <form action="{{ route('theme.unduh') }}" method="POST" style="display:inline;">

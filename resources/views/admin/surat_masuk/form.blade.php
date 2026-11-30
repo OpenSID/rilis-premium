@@ -25,12 +25,10 @@
         <form action="{{ $form_action }}" method="POST" class="form-horizontal" enctype="multipart/form-data" id="validasi">
         @csrf
         <div class="box-body">
-            <input type="hidden" id="nomor_urut_lama" name="nomor_urut_lama" value="{{ $surat_masuk->nomor_urut }}">
-            <input type="hidden" id="url_remote" name="url_remote" value="{{ route('buku-umum.surat_masuk.nomor_surat_duplikat') }}">
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nomor_urut">Nomor Urut</label>
                 <div class="col-sm-8">
-                    <input id="nomor_urut" name="nomor_urut" class="form-control input-sm number required" type="text" placeholder="Nomor Urut" value="{{ $surat_masuk['nomor_urut'] }}"></input>
+                    <input id="nomor_urut" name="nomor_urut" class="form-control input-sm number required" type="text" placeholder="Nomor Urut" value="{{ $surat_masuk['nomor_urut'] }}" data-url-duplikat="{{ route('buku-umum.surat_masuk.nomor_surat_duplikat') }}" data-id="{{ $surat_masuk->id }}"></input>
                 </div>
             </div>
             <div class="form-group">
@@ -232,10 +230,32 @@
         }
     }
 
+    // Submit manual melewati validasi jQuery, jadi cek duplikat nomor urut dilakukan di sini
     function submit_form() {
-        if (validateForm()) {
-            document.getElementById('validasi').submit();
+        if (!validateForm()) {
+            return;
         }
+
+        const $nomorUrut = $('#nomor_urut');
+
+        $.post($nomorUrut.data('url-duplikat'), {
+            _token: $('#validasi input[name="_token"]').val(),
+            nomor_urut: $nomorUrut.val(),
+            tanggal_surat: $('#validasi input[name="tanggal_surat"]').val(),
+            id: $nomorUrut.data('id') || '',
+        }).done(function (hasil) {
+            if (String(hasil).trim() === 'false') {
+                $('#validasi').validate().showErrors({ nomor_urut: 'Nomor urut itu sudah digunakan' });
+                scrollToError();
+
+                return;
+            }
+
+            document.getElementById('validasi').submit();
+        }).fail(function () {
+            // Cek gagal (mis. jaringan): server tetap memvalidasi saat disimpan
+            document.getElementById('validasi').submit();
+        });
     }
 </script>
 @endpush

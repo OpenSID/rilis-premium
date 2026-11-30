@@ -36,7 +36,20 @@
         ];
     };
     $lvTampilApb = $lvApbTahun !== [];
-    $lvTampilKinerja = $on('tampil_kinerja');
+    // Kartu kinerja (IDM, SDGs, stunting) hanya tampil bila menu halamannya terdaftar dan aktif, agar tautan
+    // "rincian" tidak berakhir di "belum tersedia". IDM dan Kesehatan terdaftar dengan parameter
+    // (status-idm/{tahun}, data-kesehatan/stunting) dan controller mencocokkan link lengkap itu, jadi tautannya
+    // memakai link menu yang terdaftar (IDM: tahun terbaru).
+    $lvAktif = $lvLinkMenuAktif();
+    $lvLinkAwalan = static function (string $awalan) use ($lvAktif) {
+        $cocok = collect(array_keys($lvAktif))->filter(static fn ($k) => str_starts_with($k, $awalan))->sortDesc()->first();
+
+        return $cocok ? site_url($cocok) : null;
+    };
+    $lvUrlIdm = $lvLinkAwalan('status-idm/');
+    $lvUrlSdgs = isset($lvAktif['status-sdgs']) ? site_url('status-sdgs') : null;
+    $lvUrlKesehatan = $lvLinkAwalan('data-kesehatan/');
+    $lvTampilKinerja = $on('tampil_kinerja') && ($lvUrlIdm || $lvUrlSdgs || $lvUrlKesehatan);
 @endphp
 
 @if ($lvTampilApb || $lvTampilKinerja)
@@ -82,19 +95,24 @@
 
             @if ($lvTampilKinerja)
                 <div class="lv-transp__side">
+                    @if ($lvUrlIdm)
                     <div class="lv-card" data-lv-lazy="idm" data-lv-url="{{ route('api.idm', date('Y')) }}" data-lv-url-alt="{{ route('api.idm', date('Y') - 1) }}" hidden style="display: flex; align-items: center; gap: 22px">
                         <div class="lv-ring" data-lv-ring><span data-lv-field="skor">–</span></div>
                         <div style="display: flex; flex-direction: column; gap: 4px">
                             <span class="lv-meta">Indeks {{ $sebutanDesa }} Membangun <span data-lv-field="tahun"></span></span>
                             <span class="lv-big" style="color: var(--c1-700)" data-lv-field="status">–</span>
-                            <a href="{{ site_url('status-idm') }}" style="font-size: 14px; font-weight: 700">Rincian IDM →</a>
+                            <a href="{{ $lvUrlIdm }}" style="font-size: 14px; font-weight: 700">Rincian IDM →</a>
                         </div>
                     </div>
+                    @endif
+                    @if ($lvUrlSdgs)
                     <div class="lv-card" data-lv-lazy="sdgs" data-lv-url="{{ route('api.sdgs') }}" hidden style="display: flex; flex-direction: column; gap: 14px">
                         <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="lv-meta">Skor SDGs {{ $sebutanDesa }}</span><span class="lv-big" data-lv-field="skor">–</span></div>
                         <div class="lv-sdgs" data-lv-field="bar"></div>
-                        <a href="{{ site_url('status-sdgs') }}" style="font-size: 14px; font-weight: 700">18 tujuan SDGs {{ $sebutanDesa }} →</a>
+                        <a href="{{ $lvUrlSdgs }}" style="font-size: 14px; font-weight: 700">18 tujuan SDGs {{ $sebutanDesa }} →</a>
                     </div>
+                    @endif
+                    @if ($lvUrlKesehatan)
                     <div class="lv-card" data-lv-lazy="stunting" data-lv-url="{{ route('api.stunting') }}" hidden style="display: flex; flex-direction: column; gap: 14px">
                         <span class="lv-meta">Kesehatan · Pemantauan Stunting</span>
                         <div class="lv-stats3">
@@ -102,8 +120,9 @@
                             <div><span class="lv-big" style="color: var(--warn)" data-lv-field="stunting">–</span><span class="lv-meta" style="display: block">Stunting</span></div>
                             <div><span class="lv-big" data-lv-field="posyandu">–</span><span class="lv-meta" style="display: block">Posyandu</span></div>
                         </div>
-                        <a href="{{ site_url('data-kesehatan') }}" style="font-size: 14px; font-weight: 700">Data kesehatan →</a>
+                        <a href="{{ $lvUrlKesehatan }}" style="font-size: 14px; font-weight: 700">Data kesehatan →</a>
                     </div>
+                    @endif
                 </div>
             @endif
         </div>

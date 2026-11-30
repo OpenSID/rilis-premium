@@ -29,6 +29,39 @@ Rilis versi 2611.1.0 ini berisi tentang melanjutkan  refaktor laravel 13 dan per
 14. [#12206](https://github.com/OpenSID/OpenSID/issues/12206) Perbaikan lupa PIN Layanan Mandiri via Telegram selalu gagal dengan pesan "Via wajib diisi."
 15. [#7768](https://github.com/OpenSID/premium/issues/7768) Perbaiki aset bawaan assets/ dan salin simbol bawaan yang gagal sejak path pindah ke public/.
 16. [#12216](https://github.com/OpenSID/OpenSID/issues/12216) Perbaikan data pemohon non-warga kosong di halaman Periksa Surat, padahal data sudah tersimpan.
+17. [#7854](https://github.com/OpenSID/premium/issues/7854) Perbaikan login admin HTTP 500 pada instalasi tanpa modul Anjungan.
+18. [#12205](https://github.com/OpenSID/OpenSID/issues/12205) Perbaikan breadcrumb Laporan APBDes salah dan opsi tahun tidak terurut.
+19. [#12211](https://github.com/OpenSID/OpenSID/issues/12211) Perbaikan tampilan versi tema di informasi tema di menu tema tidak sesuai dengan versi asli.
+20. [#12202](https://github.com/OpenSID/OpenSID/issues/12202) Perbaikan tautan cetak surat PDF di Arsip Layanan Mandiri mengarah ke login admin untuk surat Konsep.
+21. [#12218](https://github.com/OpenSID/OpenSID/issues/12218) Perbaikan login layanan mandiri menampilkan error 500 ketika pin pengguna masih menggunakan enkripsi md5.
+22. [#12221](https://github.com/OpenSID/OpenSID/issues/12221) Perbaikan pencarian grup kontak menghasilkan HTTP 500.
+23. [#12222](https://github.com/OpenSID/OpenSID/issues/12222) Perbaikan tautan tanda terima pada form Ubah Ekspedisi membuka halaman 404.
+24. [#12219](https://github.com/OpenSID/OpenSID/issues/12219) Perbaikan dropdown Tahun APBDes di Pengaturan Keuangan menampilkan tiap tahun berulang.
+25. [#12223](https://github.com/OpenSID/OpenSID/issues/12223) Perbaikan halaman Pengguna error 500 saat login OTP dan OTP pengguna aktif.
+26. [#12224](https://github.com/OpenSID/OpenSID/issues/12224) Perbaikan eror salin surat dinas dengan nama yang sudah ada yang menghasilkan HTTP 500.
+27. [#12225](https://github.com/OpenSID/OpenSID/issues/12225) Perbaikan impor Suplemen dan RTM error 500 saat berkas XLS diunggah.
+28. [#12226](https://github.com/OpenSID/OpenSID/issues/12226) Perbaikan mengurutkan status pendaftar Layanan Mandiri menghasilkan HTTP 500.
+29. [#12246](https://github.com/OpenSID/OpenSID/issues/12246) Perbaikan error missing tahun parameter  api.idm route saat membuka halaman Status IDM tanpa tahun.
+30. [#12230](https://github.com/OpenSID/OpenSID/issues/12230) Perbaikan typo "Data Data Suplemen" di /suplemen.
+31. [#12233](https://github.com/OpenSID/OpenSID/issues/12233) Perbaikan iconegrigi pengaturan pembangunan hilang (modal Pengaturan Pembangunan tidak bisa dibuka).
+32. [#12238](https://github.com/OpenSID/OpenSID/issues/12238) Perbaikan toggle mata di Ganti PIN membuka semua field PIN sekaligus.
+33. [#12232](https://github.com/OpenSID/OpenSID/issues/12232) Perbaikan surat konsep terhapus setelah klik Tinjau PDF.
+34. [#12240](https://github.com/OpenSID/OpenSID/issues/12240) Perbaikan lampiran F-2.01 dan F-2.01-A Surat Keterangan Kelahiran: jenis kelamin anak tidak tercentang.
+35. [#12234](https://github.com/OpenSID/OpenSID/issues/12234) Perbaikan nama pengguna tidak tampil di header admin, hanya avatar.
+36. [#12239](https://github.com/OpenSID/OpenSID/issues/12239) Perbaikan validasi form surat Layanan Mandiri yang ter-bypass sehingga isian wajib kosong tetap terkirim.
+37. [#12241](https://github.com/OpenSID/OpenSID/issues/12241) Perbaikan nomor urut duplikat yang lolos tersimpan di Surat Masuk dan Surat Keluar.
+38. [#12242](https://github.com/OpenSID/OpenSID/issues/12242) Perbaikan filter Posyandu tidak diterapkan pada total rumah tangga 1.000 HPK di Scorecard.
+39. [#12244](https://github.com/OpenSID/OpenSID/issues/12244) Perbaikan rincian Akta Kematian kelompok umur 50–54 memuat penduduk yang meninggal pada usia 47.
+40. [#12235](https://github.com/OpenSID/OpenSID/issues/12235) Perbaikan hapus kepala keluarga menghapus seluruh KK tanpa peringatan.
+41. [#12237](https://github.com/OpenSID/OpenSID/issues/12237) Perbaikan logout Layanan Mandiri via GET tanpa konfirmasi.
+42. [#12236](https://github.com/OpenSID/OpenSID/issues/12236) Perbaikan ubah Hubungan Dalam Keluarga menimpa Status Perkawinan serta menghapus akta dan tanggal perkawinan.
+43. [#12231](https://github.com/OpenSID/OpenSID/issues/12231) Perbaikan typo nama bidang dan sub bidang template APBDes di keuangan manual.
+44. [#7834](https://github.com/OpenSID/premium/issues/7834) Perbaikan tabel keuangan lama (keuangan_manual_rinci, keuangan_manual_rinci_tpl, keuangan_ta_rab_rinci) tertinggal di DB hasil update, tidak ada di instalasi baru.
+45. [#12245](https://github.com/OpenSID/OpenSID/issues/12245) Perbaikan statistik akta kelahiran menghitung tanda strip sebagai nomor akta.
+46. [#84](https://github.com/OpenSID/tema-lestari/issues/84) Perbaikan tampilan menu lapak pada Tema Lestari.
+47. [#12217](https://github.com/OpenSID/OpenSID/issues/12217) Perbaikan tautan donasi dan forum yang mati serta informasi lisensi di panel Informasi admin.
+48. [#85](https://github.com/OpenSID/tema-lestari/issues/85) Perbaikan tautan Tema Lestari ke halaman yang menunya belum terdaftar.
+
 
 
 
@@ -38,8 +71,9 @@ Rilis versi 2611.1.0 ini berisi tentang melanjutkan  refaktor laravel 13 dan per
 1. [#7663](https://github.com/OpenSID/premium/issues/7663)  Optimasi unit test menghindari muat ulang schema.sql pada test migrasi yang menjalankan DDL.
 2. [#7829](https://github.com/OpenSID/premium/issues/7829) Update tema Lestari pada opensid premium.
 3. [#12163](https://github.com/OpenSID/OpenSID/issues/12163) Sinkronisasi tema bawaan cukup 3 perintah, tanpa baseline.
-4. [#7781](https://github.com/OpenSID/premium/issues/7781) Perbaiki peringatan token pelanggan kosong atau tidak valid.
-
+4. [#12209](https://github.com/OpenSID/OpenSID/issues/12209) Batasi pilihan tahun IDM hanya 2021–2024 karena tahun 2025 ke atas memakai Indeks Desa.
+5. [#7781](https://github.com/OpenSID/premium/issues/7781) Perbaiki peringatan token pelanggan kosong atau tidak valid.
+6. [#7916](https://github.com/OpenSID/premium/issues/7916) Setup AI agent bersama (AGENTS.md dan .claude/) untuk Claude Code dan opencode.
 
 
 

@@ -115,7 +115,7 @@
             </select>
             <select id="status_idm" class="form-control input-sm jenis_link required" name="{{ $linkTipe == 10 ? 'link' : '' }}" style="@if ($linkTipe != 10) display:none; @endif">
                 <option value="">Pilih Tahun</option>
-                @foreach (tahun(2020) as $thn)
+                @foreach (\App\Models\SettingAplikasi::tahunIdm() as $thn)
                     <option value="status-idm/{{ $thn }}" @selected($link == "status-idm/{$thn}")>{{ $thn }}</option>
                 @endforeach
             </select>

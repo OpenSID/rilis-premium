@@ -6,6 +6,7 @@
             <div class="box-header with-border bg-green">
                 <h4 class="box-title">Surat</h4>
             </div>
+            @include('layanan_mandiri.layouts.components.notifikasi')
             <div class="box-body box-line">
                 <h4><b>PERMOHONAN SURAT</b></h4>
                 <input type="hidden" id="id_permohonan" name="id_permohonan" value="{{ $permohonan['id'] }}" />

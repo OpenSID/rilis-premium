@@ -130,13 +130,13 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Data Pendidikan anggota keluarga saat ini di {{ config_item('nama_aplikasi') }}
+                                    <td>Data Pendidikan anggota keluarga saat ini di {{ config('opensid.nama_aplikasi') }}
                                     </td>
                                     <td><span class="pendidikan_saat_ini"></span></td>
                                 </tr>
                                 <tr>
                                     <td>Data Pendidikan KK anggota keluarga saat ini di
-                                        {{ config_item('nama_aplikasi') }}</td>
+                                        {{ config('opensid.nama_aplikasi') }}</td>
                                     <td><span class="pendidikan_kk_saat_ini"></span></td>
                                 </tr>
                                 <tr id="tr_4_412">
@@ -201,7 +201,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Data Pekerjaan anggota keluarga saat ini di {{ config_item('nama_aplikasi') }}
+                                    <td>Data Pekerjaan anggota keluarga saat ini di {{ config('opensid.nama_aplikasi') }}
                                     </td>
                                     <td><span class="pekerjaan_saat_ini"></span></td>
                                 </tr>
@@ -280,7 +280,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Data Pekerjaan anggota keluarga saat ini di {{ config_item('nama_aplikasi') }}
+                                    <td>Data Pekerjaan anggota keluarga saat ini di {{ config('opensid.nama_aplikasi') }}
                                     </td>
                                     <td><span class="pekerjaan_saat_ini"></span></td>
                                 </tr>

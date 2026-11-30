@@ -325,7 +325,7 @@
                                 @if (empty($list_setting?->firstWhere('key', 'tte_api')?->value) || $list_setting?->firstWhere('key', 'tte_api')?->value == base_url())
                                     <div class="alert alert-warning alert-dismissible">
                                         <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
-                                        Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config_item('nama_aplikasi') }} dan Hanya berlaku untuk Surat yang Menggunakan TinyMCE
+                                        Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config('opensid.nama_aplikasi') }} dan Hanya berlaku untuk Surat yang Menggunakan TinyMCE
                                     </div>
                                 @endif
                                 <object data='{{ ci_route('keluar.unduh.tinymce') }}/${id}/true' style="width: 100%;min-height: 400px;" type="application/pdf"></object>

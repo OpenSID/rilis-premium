@@ -9,7 +9,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="active">Laporan Penduduk</li>
+    <li class="active">{{ $judul }}</li>
 @endsection
 
 @section('content')

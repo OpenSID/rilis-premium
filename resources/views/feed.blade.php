@@ -15,7 +15,7 @@
             {{ ucwords(setting('sebutan_desa') . ' ' . $data_config['nama_desa'] . ' ' . setting('sebutan_kecamatan_singkat') . ' ' . $data_config['nama_kecamatan'] . ' ' . setting('sebutan_kabupaten_singkat') . ' ' . $data_config['nama_kabupaten'] . ' Prov. ' . $data_config['nama_propinsi']) }}.
         </description>
         <dc:language>id</dc:language>
-        <dc:rights>Copyright 2016-{{ date('Y') . ' ' . config_item('nama_lembaga') . ' - ' . config_item('nama_aplikasi') . ' ' . setting('current_version') }}</dc:rights>
+        <dc:rights>Copyright 2016-{{ date('Y') . ' ' . config('opensid.nama_lembaga') . ' - ' . config('opensid.nama_aplikasi') . ' ' . setting('current_version') }}</dc:rights>
         @foreach ($feeds as $key)
             <item>
                 <title>{{ htmlspecialchars($key->judul) }}</title>

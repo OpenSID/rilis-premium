@@ -3,7 +3,7 @@
         'name' => 'opendesa/opensid',
         'pretty_version' => 'dev-rilis-dev',
         'version' => 'dev-rilis-dev',
-        'reference' => '2220ea1f5bdb39f4b0170ed7deffacd62fd0783e',
+        'reference' => 'bb77d21ff779bfd7f487f7fb1bb2e721bd6bf936',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -808,7 +808,7 @@
         'opendesa/opensid' => array(
             'pretty_version' => 'dev-rilis-dev',
             'version' => 'dev-rilis-dev',
-            'reference' => '2220ea1f5bdb39f4b0170ed7deffacd62fd0783e',
+            'reference' => 'bb77d21ff779bfd7f487f7fb1bb2e721bd6bf936',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

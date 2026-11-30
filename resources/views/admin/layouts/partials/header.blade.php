@@ -103,17 +103,22 @@
                     </ul>
                 </li>
 
+                @php
+                    $nama_pengguna = $auth instanceof \App\Models\User
+                        ? $auth->namaTampil()
+                        : (trim((string) ($auth->nama ?? '')) ?: (string) ($auth->username ?? ''));
+                @endphp
                 <li class="dropdown user user-menu">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                         <img src="{{ AmbilFoto($auth->foto) }}" class="user-image" alt="User Image" />
-                        <span class="hidden-xs">{{ $auth->nama }}</span>
+                        <span class="hidden-xs">{{ $nama_pengguna }}</span>
                     </a>
                     <ul class="dropdown-menu">
                         <li class="user-header">
                             <img src="{{ AmbilFoto($auth->foto) }}" class="img-circle" alt="User Image" />
                             <p>
                                 <small>Anda Masuk Sebagai</small>
-                                {{ $auth->nama }}
+                                {{ $nama_pengguna }}
                             </p>
                         </li>
                         <li class="user-footer">
@@ -125,6 +130,7 @@
                             </div>
                         </li>
                     </ul>
+                </li>
                 <li>
                     <a href="#" data-toggle="control-sidebar" title="Informasi"><i class="fa fa-question-circle fa-lg"></i></a>
                 </li>

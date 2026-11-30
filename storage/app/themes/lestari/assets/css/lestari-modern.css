@@ -652,6 +652,9 @@
 }
 /* Halaman /lapak: kartu putih (latar halaman abu-abu), isi lama diredupkan saat pindah halaman/filter */
 .lv2 [data-lv-lapak] { scroll-margin-top: 120px; }
+/* auto-fill (bukan auto-fit milik .lv-grid-4): kolom kosong tetap ada, sehingga satu atau dua produk
+   tidak melebar memenuhi lebar halaman beserta fotonya */
+.lv2 .lv-lapak__grid, .lv2 .lv-grid[data-lv-lazy="lapak"] { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .lv2 .lv-lapak__grid { transition: opacity .2s; }
 .lv2 .lv-lapak__grid.is-memuat { opacity: .5; pointer-events: none; }
 .lv2 .lv-lapak__grid .lv-product { background: #fff; border: 1px solid var(--line); animation: lv-muncul .45s cubic-bezier(.2, .7, .2, 1) both; }
@@ -659,6 +662,7 @@
 /* HP: dua kolom dengan kartu ringkas (pola katalog/marketplace), tombol WhatsApp cukup "Hubungi" */
 @media (max-width: 600px) {
   .lv2 .lv-lapak__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .lv2 .lv-lapak__grid .lv-product:only-child { grid-column: 1 / -1; }
   .lv2 .lv-lapak__grid .lv-product__img { aspect-ratio: 1 / 1; }
   .lv2 .lv-lapak__grid .lv-product__body { padding: 10px 12px 12px; }
   .lv2 .lv-lapak__grid .lv-product__nama { font-size: 14px; }

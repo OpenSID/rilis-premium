@@ -1,3 +1,17 @@
+@php
+	// Mode klasik tidak memuat beranda/kerangka, jadi daftar menu aktif dibaca langsung dari menu_tema().
+	// Kartu hanya tampil bila menu halamannya terdaftar dan aktif (kunci sama dengan hak_akses_menu() di inti).
+	$lvAktif = [];
+	$lvRata = static function ($items) use (&$lvRata, &$lvAktif) {
+		foreach ($items as $m) {
+			if (filled($m['link'] ?? null)) {
+				$lvAktif[$m['link']] = true;
+			}
+			$lvRata($m['childrens'] ?? []);
+		}
+	};
+	$lvRata(menu_tema() ?? []);
+@endphp
 	
 <div class="section-module jelajah">
 <div class="margin-page">
@@ -13,6 +27,7 @@
 		</div>
 		<div class="jelajah-right mt-20">
 			<div class="row">
+				@if (isset($lvAktif['lapak']))
 				<div class="col-lg-6 col-sm-6 col-xs-6">
 					<div class="hover-effect">
 					<a href="{{ site_url('lapak') }}">
@@ -23,9 +38,11 @@
 					</a>
 					</div>
 				</div>
+				@endif
+				@if (isset($lvAktif['dpt']))
 				<div class="col-lg-6 col-sm-6 col-xs-6">
 					<div class="hover-effect">
-					<a href="{{ site_url('first/dpt') }}">
+					<a href="{{ site_url('data-dpt') }}">
 					<div class="jelajah-box jelajah2 align-center box-shadow">
 						<img src="{{ theme_asset('images/dpt.png') }}"/>
 						<h3>Cek DPT Online</h3>
@@ -33,6 +50,8 @@
 					</a>
 					</div>
 				</div>
+				@endif
+				@if (isset($lvAktif['peraturan-desa']))
 				<div class="col-lg-6 col-sm-6 col-xs-6">
 					<div class="hover-effect">
 					<a href="{{ site_url('peraturan-desa') }}">
@@ -43,6 +62,8 @@
 					</a>
 					</div>
 				</div>
+				@endif
+				@if (isset($lvAktif['informasi_publik']))
 				<div class="col-lg-6 col-sm-6 col-xs-6">
 					<div class="hover-effect">
 					<a href="{{ site_url('informasi-publik') }}">
@@ -53,6 +74,7 @@
 					</a>
 					</div>
 				</div>
+				@endif
 			</div>
 		</div>
 	</div>

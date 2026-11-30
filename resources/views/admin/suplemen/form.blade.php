@@ -2,13 +2,13 @@
 
 @section('title')
     <h1>
-        Data {{ $module_name }}
+        {{ $module_name }}
         <small>{{ $action }} Data</small>
     </h1>
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen') }}">Data {{ $module_name }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen') }}">{{ $module_name }}</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
