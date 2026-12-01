@@ -156,7 +156,7 @@
                     },
                     {
                         data: 'status_label',
-                        name: 'status',
+                        name: 'aktif',
                         searchable: false,
                         orderable: true,
                         class: 'padat'

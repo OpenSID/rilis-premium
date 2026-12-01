@@ -9,16 +9,17 @@
             <div class="row">
                 <div class="col-md-3"></div>
                 <div class="col-md-6 col-sm-6 col-xs-12">
+                    @php $gagal = $data = session('notif'); @endphp
+                    {{-- Notif sukses berisi form POST logout; harus di luar form#validasi (form bersarang dibuang browser). --}}
+                    @includeWhen($data['status'] == 1, 'layanan_mandiri.layouts.components.notif', $data)
+
                     <form action="{{ $form_action }}" method="POST" id="validasi">
                         <div class="box-body">
-                            @php $gagal = $data = session('notif'); @endphp
                             @if ($data['status'] == -1)
                                 <div class="callout callout-danger">
                                     {!! $gagal['pesan'] !!}
                                 </div>
                             @endif
-
-                            @includeWhen($data['status'] == 1, 'layanan_mandiri.layouts.components.notif', $data)
 
                             <div class="form-group">
                                 <label for="pin_lama">PIN Lama</label>
@@ -114,14 +115,16 @@
         });
 
         function show(elem) {
-            if ($(elem).hasClass('fa-eye')) {
-                $(".pin").attr('type', 'password');
-                $(".fa-eye").addClass('fa-eye-slash');
-                $(".fa-eye").removeClass('fa-eye');
+            // Toggle per-field: hanya input dalam .input-group yang sama dengan ikon yang diklik.
+            const $ikon = $(elem);
+            const $input = $ikon.closest('.input-group').find('input.pin');
+
+            if ($ikon.hasClass('fa-eye')) {
+                $input.attr('type', 'password');
+                $ikon.removeClass('fa-eye').addClass('fa-eye-slash');
             } else {
-                $(".pin").attr('type', 'text');
-                $(".fa-eye-slash").addClass('fa-eye');
-                $(".fa-eye-slash").removeClass('fa-eye-slash');
+                $input.attr('type', 'text');
+                $ikon.removeClass('fa-eye-slash').addClass('fa-eye');
             }
         }
     </script>

@@ -78,7 +78,7 @@
                 @endif
 
                 @if ($mandiri)
-                    <button type="submit" class="btn btn-social btn-success btn-sm pull-right" style="margin-right: 5px;" onClick="this.form.submit(); this.disabled=true; this.innerHTML='<i class=\'fa fa-spinner fa-spin\'></i> Mengirim...';">
+                    <button type="submit" id="kirim-surat" class="btn btn-social btn-success btn-sm pull-right" style="margin-right: 5px;">
                         <i class="fa fa-send"></i> Kirim
                     </button>
                 @else
@@ -110,6 +110,21 @@
 
             // Di form surat ubah isian admin menjadi disabled
             $("#periksa-permohonan .readonly-periksa").attr('disabled', true);
+
+            // Tombol Kirim memakai submit biasa supaya validasi (jQuery Validation dan cek syarat)
+            // berjalan. Tombol baru dinonaktifkan bila submit tidak dibatalkan oleh validasi.
+            $('#validasi').on('submit', function(e) {
+                var tombol = $('#kirim-surat');
+                if (!tombol.length) {
+                    return;
+                }
+                setTimeout(function() {
+                    if (e.isDefaultPrevented()) {
+                        return;
+                    }
+                    tombol.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengirim...');
+                }, 0);
+            });
 
             if ($('#isian_form').val()) {
                 setTimeout(function() {

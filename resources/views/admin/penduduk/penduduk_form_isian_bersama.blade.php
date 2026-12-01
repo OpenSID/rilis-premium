@@ -1463,12 +1463,16 @@
 
                 orang_tua();
 
-                if (selected == 2 || selected == 3) {
-                    $("#status_perkawinan").val("2").change();
-                } else if (selected == 4 || selected == 6) {
-                    $("#status_perkawinan").val("1").change();
-                } else {
-                    $("#status_perkawinan").val("").change();
+                // Only suggest a default; never overwrite a marital status that is already set,
+                // because switching to Belum Kawin also wipes the marriage certificate fields.
+                if ($("#status_perkawinan").val()) {
+                    return;
+                }
+
+                if (selected == '{{ \App\Enums\SHDKEnum::SUAMI }}' || selected == '{{ \App\Enums\SHDKEnum::ISTRI }}') {
+                    $("#status_perkawinan").val('{{ \App\Enums\StatusKawinEnum::KAWIN }}').change();
+                } else if (selected == '{{ \App\Enums\SHDKEnum::ANAK }}' || selected == '{{ \App\Enums\SHDKEnum::CUCU }}') {
+                    $("#status_perkawinan").val('{{ \App\Enums\StatusKawinEnum::BELUMKAWIN }}').change();
                 }
             });
 

@@ -33,6 +33,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "mike42/escpos-php": "^3.0",
+        "nwidart/laravel-modules": "^13.2",
         "opensid/laravel-filemanager": "^1.1",
         "opensid/router": "^2403",
         "openspout/openspout": "^4.25",
@@ -89,6 +90,7 @@
             "Modules\\": "Modules/"
         },
         "exclude-from-classmap": [
+            "tests/Fixtures/",
             "Modules/*/Http/Controllers",
             "tests/Feature/Perbaiki/",
             "tests/Unit/Perbaiki/"
@@ -114,12 +116,15 @@
         "allow-plugins": {
             "ergebnis/composer-normalize": true,
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "wikimedia/composer-merge-plugin": false
         }
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "nwidart/laravel-modules"
+            ]
         },
         "composer-normalize": {
             "indent-size": 4,
@@ -185,28 +190,15 @@
         "rector": [
             "rector process --ansi"
         ],
-        "tema:list": [
-            "git -c \"alias.tema-list=!bash bin/tema/subtree.sh list\" tema-list"
-        ],
-        "tema:status": [
-            "git -c \"alias.tema-status=!bash bin/tema/subtree.sh status\" tema-status"
-        ],
-        "tema:add": [
-            "git -c \"alias.tema-add=!bash bin/tema/subtree.sh add\" tema-add"
-        ],
-        "tema:baseline": [
-            "git -c \"alias.tema-baseline=!bash bin/tema/subtree.sh baseline\" tema-baseline"
+        "tema:cek": [
+            "git -c \"alias.tema-cek=!bash bin/tema/subtree.sh cek\" tema-cek"
         ],
         "tema:pull": [
+            "@putenv COMPOSER_PROCESS_TIMEOUT=0",
             "git -c \"alias.tema-pull=!bash bin/tema/subtree.sh pull\" tema-pull"
         ],
-        "tema:sync-in": [
-            "git -c \"alias.tema-sync-in=!bash bin/tema/subtree.sh sync-in\" tema-sync-in"
-        ],
-        "tema:sync-out": [
-            "git -c \"alias.tema-sync-out=!bash bin/tema/subtree.sh sync-out\" tema-sync-out"
-        ],
         "tema:push": [
+            "@putenv COMPOSER_PROCESS_TIMEOUT=0",
             "git -c \"alias.tema-push=!bash bin/tema/subtree.sh push\" tema-push"
         ]
     }

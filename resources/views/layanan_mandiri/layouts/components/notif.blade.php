@@ -22,7 +22,14 @@
                 <p>{!! $pesan !!}</p>
             </div>
             <div class="modal-footer">
-                <a href="{!! $aksi !!}" class="btn btn-social btn-{{ $tipe }} btn-sm"><i class="fa fa-check"></i> OK</a>
+                @if (($metode ?? 'get') === 'post')
+                    {{-- Aksi yang mengubah state (mis. logout) dikirim POST; token CSRF disisipkan anti-csrf.js. --}}
+                    <form action="{{ $aksi }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-social btn-{{ $tipe }} btn-sm"><i class="fa fa-check"></i> OK</button>
+                    </form>
+                @else
+                    <a href="{!! $aksi !!}" class="btn btn-social btn-{{ $tipe }} btn-sm"><i class="fa fa-check"></i> OK</a>
+                @endif
             </div>
         </div>
     </div>

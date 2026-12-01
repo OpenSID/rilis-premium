@@ -352,9 +352,9 @@
             <td>2.</td>
             <td colspan="12">Jenis kelamin</td>
             <td class="kanan">:</td>
-            <?= checklist($individu['sex'], 'Laki-laki'); ?>
+            <?= checklist($individu['sex_id'], 1); ?>
             <td colspan="6">1. Laki-laki </td>
-            <?= checklist($individu['sex'], 'Perempuan'); ?>
+            <?= checklist($individu['sex_id'], 2); ?>
             <td colspan="7">2. Perempuan</td>
         </tr>
         <tr>

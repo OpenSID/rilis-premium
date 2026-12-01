@@ -3,7 +3,7 @@
                                                 <div class="col-md-12">
                                                     <div class="box-header with-border">
                                                         <h3 class="box-title"><strong>Migrasi Database Ke
-                                                                {{ config_item('nama_aplikasi') }}
+                                                                {{ config('app.name') }}
                                                                 {{ AmbilVersi() }}</strong></h3>
                                                     </div>
                                                     <div class="box-body">
@@ -12,7 +12,7 @@
                                                                 <form action="{{ $form_action }}" method="post" enctype="multipart/form-data" id="excell" class="form-horizontal">
                                                                     <p>Proses ini untuk mengubah database SID ke
                                                                         struktur database
-                                                                        {{ config_item('nama_aplikasi') }}
+                                                                        {{ config('app.name') }}
                                                                         {{ AmbilVersi() }}.</p>
                                                                     <p class="text-muted text-red well well-sm no-shadow" style="margin-top: 10px;">
                                                                         <small>
@@ -28,7 +28,7 @@
                                                                         <ul>
                                                                             <li> <a href="https://github.com/OpenSID/OpenSID/issues">https://github.com/OpenSID/OpenSID/issues</a>
                                                                             </li>
-                                                                            <li> <a href="{{ config_item('fb_opendesa') }}">{{ config_item('fb_opendesa') }}</a>
+                                                                            <li> <a href="{{ config('opensid.fb_opendesa') }}">{{ config('opensid.fb_opendesa') }}</a>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -92,7 +92,6 @@
                                                             if (result.isConfirmed) {
                                                                 let f = new FormData
                                                                 let _redirect = false
-                                                                f.append("sidcsrf", getCsrfToken())
 
                                                                 Swal.fire({
                                                                     title: "Proses migrasi database, mohon ditunggu ",

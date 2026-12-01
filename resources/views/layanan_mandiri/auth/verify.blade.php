@@ -18,11 +18,10 @@
             </div>
         </div>
     </form>
-    <form action="">
+    {{-- Logout hanya lewat POST + CSRF agar tidak bisa dipicu dengan membuka URL. --}}
+    <form action="{{ ci_route('layanan-mandiri/keluar') }}" method="POST">
         <div class="form-group">
-            <a href="{{ ci_route('layanan-mandiri/keluar') }}">
-                <button type="button" class="btn btn-block bg-green"><b>Logout</b></button>
-            </a>
+            <button type="submit" class="btn btn-block bg-green"><b>Logout</b></button>
         </div>
     </form>
 @endsection

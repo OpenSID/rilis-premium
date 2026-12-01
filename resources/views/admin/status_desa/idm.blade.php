@@ -41,10 +41,10 @@
     <div class="box box-info">
         <div class="box-header with-border">
             {!! form_open(ci_route('status_desa'), 'class="form-inline" id="mainform" name="mainform"') !!}
-            <label for="tahun">IDM Tahun </label>
+            <label for="tahun">Tahun </label>
             <select class="form-control input-sm" name="tahun" onchange="$('#mainform').submit()">
                 <option value="" disabled>Pilih Tahun</option>
-                @foreach (tahun(\App\Models\SettingAplikasi::TAHUN_IDM_MIN) as $thn)
+                @foreach ([...\App\Services\IndeksDesaService::daftarTahun(), ...\App\Models\SettingAplikasi::tahunIdm()] as $thn)
                     <option value="{{ $thn }}" @selected($tahun === $thn)>{{ $thn }}</option>
                 @endforeach
             </select>

@@ -339,7 +339,8 @@
             "value": "tahun",
             "label": "tahun",
             "orderBy": "tahun",
-            "orderDir": "desc"
+            "orderDir": "desc",
+            "distinct": true
         },
         "attribute": "{\"multiple\":false}",
         "kategori": "Keuangan"

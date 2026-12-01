@@ -5,15 +5,16 @@
                 <div class="box-header with-border">
                     <h4 class="box-title">
                         <a data-toggle="collapse" data-parent="#accordion" href="#collapse1">Aplikasi
-                            <?= config_item('nama_aplikasi') ?></a>
+                            <?= config('opensid.nama_aplikasi') ?></a>
                     </h4>
                 </div>
                 <div id="collapse1" class="panel-collapse collapse in">
                     <div class="box-body">
-                        <p align="justify"><?= config_item('nama_aplikasi') ?> adalah aplikasi Sistem Informasi Desa
-                            (SID) yang dikembangkan sejak Mei 2016. <?= config_item('nama_aplikasi') ?> dirancang dan
-                            dikelola supaya terbuka dan dapat dikembangkan bersama-sama oleh komunitas peduli SID.
-                            Informasi lebih lanjut dapat dilihat di <a href="<?= config_item('github') ?>"><?= config_item('github') ?></a>.</p>
+                        <p align="justify"><?= config('opensid.nama_aplikasi') ?> adalah aplikasi Sistem Informasi Desa
+                            (SID) yang dikembangkan sejak Mei 2016. <?= config('opensid.nama_aplikasi') ?> Premium
+                            dikembangkan dan dikelola oleh Perkumpulan Desa Digital Terbuka
+                            (<?= config('opensid.nama_lembaga') ?>) dan tersedia bagi desa dengan skema berlangganan.
+                            Informasi lebih lanjut dapat dilihat di <a href="<?= config('opensid.website') ?>" target="_blank"><?= config('opensid.website') ?></a>.</p>
                     </div>
                 </div>
             </div>
@@ -132,7 +133,7 @@
                             <li align="justify">Bentuk tim kerja bersama pemerintah desa</li>
                             <li align="justify">Diskusikan basis data apa saja yang diperlukan untuk warga</li>
                             <li align="justify">Himpun data kependudukan warga dari Kartu Keluarga (KK)</li>
-                            <li align="justify">Dapatkan aplikasi SID di <a href="<?= config_item('github') ?>/releases"><?= config_item('github') ?>/releases</a>
+                            <li align="justify">Berlangganan aplikasi SID melalui <a href="<?= config('opensid.produk') ?>" target="_blank">Website Resmi <?= config('opensid.nama_aplikasi') ?></a>
                             </li>
                             <li align="justify">Pasang aplikasi SID di komputer desa</li>
                             <li align="justify">Masukkan data penduduk ke SID</li>
@@ -152,19 +153,18 @@
                 </div>
                 <div id="collapse5" class="panel-collapse collapse">
                     <div class="box-body">
-                        <p align="justify">Aplikasi Sistem Informasi Desa (SID) dibangun dan dikembangkan pada awalnya
-                            oleh COMBINE Resource Institution sejak tahun 2009. Sistem ini dikelola dengan merujuk pada
-                            lisensi GNU General Public License Version 3.</p>
-                        <p align="justify">Dengan lisensi GPL v3, semua ubahan <?= config_item('nama_aplikasi') ?> juga
-                            berlisensi GPL v3, yaitu
-                            bersifat sumber terbuka.
-                        <p align="justify">
-                        <p align="justify"><?= config_item('nama_aplikasi') ?> dikembangkan sejak Mei 2016, dan bebas
-                            untuk dimanfaatkan dan
-                            dikembangkan oleh semua desa.</p>
-                        <p align="justify">Sejak Januari 2019, <?= config_item('nama_aplikasi') ?> dikelola oleh
-                            Perkumpulan Desa Digital Terbuka
-                            (OpenDesa). OpenDesa adalah pemegang hak cipta utama <?= config_item('nama_aplikasi') ?>.
+                        <p align="justify"><?= config('opensid.nama_aplikasi') ?> Premium adalah perangkat lunak komersial
+                            berlisensi proprietary yang dikembangkan dan dikelola oleh Perkumpulan Desa Digital Terbuka
+                            (<?= config('opensid.nama_lembaga') ?>) selaku pemegang hak cipta.</p>
+                        <p align="justify"><?= config('opensid.nama_aplikasi') ?> Premium bukan perangkat lunak sumber
+                            terbuka dan tidak berlisensi GPL v3. Penggunaannya tunduk pada:</p>
+                        <ul>
+                            <li><a href="#" data-toggle="modal" data-target="#modal-lisensi">Lisensi Komersial</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#modal-eula">Perjanjian Lisensi Pengguna Akhir (EULA)</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#modal-ketentuan">Ketentuan Layanan &amp; Langganan</a></li>
+                        </ul>
+                        <p align="justify">Aplikasi Sistem Informasi Desa (SID) pada awalnya dibangun dan dikembangkan oleh
+                            COMBINE Resource Institution sejak tahun 2009.</p>
                     </div>
                 </div>
             </div>
@@ -177,27 +177,22 @@
                 <div id="collapse6" class="panel-collapse collapse">
                     <div class="box-body">
                         <ol>
-                            <li align="justify">Panduan <?= config_item('nama_aplikasi') ?>:</li>
+                            <li align="justify">Panduan <?= config('opensid.nama_aplikasi') ?>:</li>
                             <a href="https://panduan.opendesa.id" target="_blank">https://panduan.opendesa.id </a>
-                            <li align="justify">Website Resmi OpenDesa, pengelola <?= config_item('nama_aplikasi') ?>:
+                            <li align="justify">Website Resmi OpenDesa, pengelola <?= config('opensid.nama_aplikasi') ?>:
                             </li>
-                            <a href="<?= config_item('website') ?>" target="_blank"><?= config_item('website') ?> </a>
-                            <li align="justify">Website Resmi <?= config_item('nama_aplikasi') ?>: </li>
-                            <a href="<?= config_item('website') ?>/opensid" target="_blank">Website Resmi
-                                <?= config_item('nama_aplikasi') ?></a>
+                            <a href="<?= config('opensid.website') ?>" target="_blank"><?= config('opensid.website') ?> </a>
+                            <li align="justify">Website Resmi <?= config('opensid.nama_aplikasi') ?>, informasi dan cara berlangganan: </li>
+                            <a href="<?= config('opensid.produk') ?>" target="_blank"><?= config('opensid.produk') ?></a>
                             <li align="justify">Grup Facebook, tempat mendapatkan bantuan dan berbagi pengalaman: </li>
-                            <a href="<?= config_item('fb_opendesa') ?>" target="_blank">Forum Komunitas OpenDesa</a>
-                            <li align="justify">Tempat mengunduh rilis <?= config_item('nama_aplikasi') ?>:</li>
-                            <a href="<?= config_item('github') ?>/releases" target="_blank"><?= config_item('github') ?>/releases</a>
+                            <a href="<?= config('opensid.fb_opendesa') ?>" target="_blank">Forum Komunitas OpenDesa</a>
                             <li align="justify">Channel Youtube Komunitas OpenDesa: </li>
-                            <a href="<?= config_item('youtube') ?>" target="_blank">Kumpulan video OpenDesa, termasuk tutorial OpenSID</a>
-                            <li align="justify">Forum OpenDesa:</li>
-                            <a href="<?= config_item('forum') ?> " target="_blank"><?= config_item('forum') ?> </a>
+                            <a href="<?= config('opensid.youtube') ?>" target="_blank">Kumpulan video OpenDesa, termasuk tutorial OpenSID</a>
                             <li align="justify">Tempat mendaftarkan masalah dan usulan fitur:</li>
-                            <a href="<?= config_item('github') ?>/issues" target="_blank" sclass="text-green"><?= config_item('github') ?>/issues</a>
-                            <li align="justify">Forum diskusi teknis pengembangan <?= config_item('nama_aplikasi') ?>:
+                            <a href="<?= config('opensid.github') ?>/issues" target="_blank" sclass="text-green"><?= config('opensid.github') ?>/issues</a>
+                            <li align="justify">Forum diskusi teknis pengembangan <?= config('opensid.nama_aplikasi') ?>:
                             </li>
-                            <a href="<?= config_item('tg_kontributor') ?>" target="_blank">Kontributor Teknis OpenDesa</a>
+                            <a href="<?= config('opensid.tg_kontributor') ?>" target="_blank">Kontributor Teknis OpenDesa</a>
                         </ol>
                     </div>
                 </div>
@@ -205,48 +200,46 @@
             <div class="panel box box-default">
                 <div class="box-header with-border">
                     <h4 class="box-title">
-                        <a data-toggle="collapse" data-parent="#accordion" href="#donasi">Donasi</a>
+                        <a data-toggle="collapse" data-parent="#accordion" href="#donasi">Dukung Pengembangan</a>
                     </h4>
                 </div>
                 <div id="donasi" class="panel-collapse collapse">
                     <div class="box-body">
-                        <h4><?= config_item('nama_aplikasi') ?> SELALU GRATIS</h4>
-                        <div>
-                            <p align="justify"><?= config_item('nama_aplikasi') ?> selalu gratis dan bebas digunakan
-                                dan dikembangkan desa. <?= config_item('nama_aplikasi') ?>
-                                berlisensi GNU General Public License Version 3, yaitu Open Source, di mana scriptnya
-                                selalu bebas diperoleh dan disesuaikan desa.</p>
-                        </div>
-                        <h4><?= config_item('nama_aplikasi') ?> DIKEMBANGKAN KOMUNITAS</h4>
-                        <div>
-                            <p align="justify"><?= config_item('nama_aplikasi') ?> dikembangkan oleh komunitas relawan
-                                yang peduli dan meluangkan
-                                waktu dan keahlian mereka secara sukarela untuk terus mengembangkan
-                                <?= config_item('nama_aplikasi') ?>.</p>
-                            <p align="justify">Selain menyumbangkan waktu mereka, ada kalanya relawan
-                                <?= config_item('nama_aplikasi') ?> juga
-                                mengeluarkan dana pribadi untuk mendukung kegiatan <?= config_item('nama_aplikasi') ?>.
-                            </p>
-                        </div>
-                        <h4>OpenSID MEMERLUKAN BANTUAN</h4>
-                        <div>
-                            <p align="justify">Untuk terus berkembang, <?= config_item('nama_aplikasi') ?> memerlukan
-                                bantuan komunitas SID,
-                                termasuk donasi. Semua donasi bersifat sukarela dan sama sekali tidak ada keharusan.
-                            </p>
-                            <p align="justify">Donasi Anda akan memungkinkan <?= config_item('nama_aplikasi') ?>
-                                dikembangkan terus secara
-                                berkesinambungan, supaya bisa terus disempurnakan dan bisa dimanfaatkan oleh sebanyak
-                                mungkin desa di seluruh Nusantara. </p>
-                            <p align="justify">
-                                Cara mengirimkan donasi dan informasi lebih lanjut ada di:
-                            </p>
-                            <a href="<?= config_item('website') ?>/donasi" class="btn btn-social btn-primary btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Donasi Pengembangan <?= config_item('nama_aplikasi') ?>"><i
-                                    class="fa fa-heart"></i> Donasi Pengembangan <?= config_item('nama_aplikasi') ?></a>
-                        </div>
+                        <p align="justify">Pengembangan <?= config('opensid.nama_aplikasi') ?> Premium dibiayai dari
+                            langganan desa pengguna. Dana tersebut dipakai untuk pengembangan aktif, pembaruan rutin,
+                            perbaikan keamanan dan dukungan teknis, supaya <?= config('opensid.nama_aplikasi') ?> bisa terus
+                            disempurnakan dan dimanfaatkan oleh sebanyak mungkin desa di seluruh Nusantara.</p>
+                        <p align="justify">Penjelasan tentang skema dana berputar yang dipakai untuk mengembangkan
+                            <?= config('opensid.nama_aplikasi') ?> ada di:</p>
+                        <a href="<?= config('opensid.donasi') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-primary btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Mengembangkan <?= config('opensid.nama_aplikasi') ?> Menggunakan Dana Berputar"><i
+                                class="fa fa-heart"></i> Dana Berputar <?= config('opensid.nama_aplikasi') ?></a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </aside>
+
+{{-- The modals sit outside the aside because its z-index would place them behind the Bootstrap backdrop. --}}
+@foreach ([
+    'modal-lisensi'   => ['judul' => 'Lisensi Komersial', 'isi' => '<pre style="white-space: pre-wrap;">' . e(file_get_contents(base_path('LICENSE'))) . '</pre>'],
+    'modal-eula'      => ['judul' => 'Perjanjian Lisensi Pengguna Akhir (EULA)', 'isi' => parsedown('EULA.md')],
+    'modal-ketentuan' => ['judul' => 'Ketentuan Layanan & Langganan', 'isi' => parsedown('TERMS.md')],
+] as $id => $dokumen)
+    <div class="modal fade" id="{{ $id }}" tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-judul">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="{{ $id }}-judul">{{ $dokumen['judul'] }}</h4>
+                </div>
+                <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                    {!! $dokumen['isi'] !!}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-social btn-danger btn-sm" data-dismiss="modal"><i class="fa fa-sign-out"></i> Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+@endforeach

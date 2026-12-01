@@ -4,11 +4,11 @@
             <div class="callout callout-success update">
                 <h4><i class="fa fa-bullhorn"></i>&nbsp;&nbsp;Pembaruan Tersedia!</h4>
                 <p align="justify">
-                    {{ config_item('nama_aplikasi') }} <code>{{ $rilis['latest_version'] }}</code> telah tersedia.
+                    {{ config('opensid.nama_aplikasi') }} <code>{{ $rilis['latest_version'] }}</code> telah tersedia.
                     Periksa catatan rilis untuk melihat daftar perubahan di versi ini. Sangat dianjurkan untuk melakukan
                     pembaruan ke versi terkini, karena setiap rilis berisi perbaikan termasuk peningkatan keamanan data
                     sejak versi yang Anda gunakan saat ini <code>{{ $rilis['current_version'] }}</code>. Petunjuk
-                    melakukan pembaruan dapat dilihat di <a href="https://github.com/{{ config_item('nama_aplikasi') }}/{{ config_item('nama_aplikasi') }}/wiki/Panduan-Update-{{ config_item('nama_aplikasi') }}" target="_blank">sini</a>.
+                    melakukan pembaruan dapat dilihat di <a href="https://github.com/{{ config('opensid.nama_aplikasi') }}/{{ config('opensid.nama_aplikasi') }}/wiki/Panduan-Update-{{ config('opensid.nama_aplikasi') }}" target="_blank">sini</a>.
                 </p>
                 <button class="btn btn-social btn-info btn-sm" data-toggle="modal" data-target="#modal-catatan-rilis">
                     <i class="fa fa-book"></i> Catatan Rilis
@@ -25,7 +25,7 @@
                                 <span aria-hidden="true">&times;</span>
                             </button>
                             <h4 class="modal-title"><i class="fa fa-book"></i>&nbsp;&nbsp;Catatan Rilis
-                                {{ config_item('nama_aplikasi') }} <small class="label label-success">{{ $rilis['latest_version'] }}</small></h4>
+                                {{ config('opensid.nama_aplikasi') }} <small class="label label-success">{{ $rilis['latest_version'] }}</small></h4>
                         </div>
                         <div class="modal-body rilis">
                             {!! nl2br($rilis['release_body']) !!}

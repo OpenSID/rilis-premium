@@ -66,7 +66,7 @@
                                 <ul class="menu">
                                     @forelse ($notif_list as $notifikasi)
                                         <li style="padding: 8px 10px; border-bottom: 1px solid #f4f4f4; @if($notifikasi->unread()) background-color: #f0f8ff; @endif; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;" data-notif-id="{{ $notifikasi->id }}">
-                                            <a href="{{ url("notifikasi/show/{$notifikasi->id}") }}" style="padding: 0; display: block; flex: 1; min-width: 0;">
+                                            <a href="{{ route('notifikasi.show', $notifikasi->id) }}" style="padding: 0; display: block; flex: 1; min-width: 0;">
                                                 <div style="font-size: 12px;">
                                                     @if (!empty($notifikasi->data['icon']))
                                                         <i class="fa {{ $notifikasi->data['icon'] }}" style="margin-right: 5px; color: {{ $notifikasi->data['color'] ?? '#666' }};"></i>
@@ -103,28 +103,34 @@
                     </ul>
                 </li>
 
+                @php
+                    $nama_pengguna = $auth instanceof \App\Models\User
+                        ? $auth->namaTampil()
+                        : (trim((string) ($auth->nama ?? '')) ?: (string) ($auth->username ?? ''));
+                @endphp
                 <li class="dropdown user user-menu">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                         <img src="{{ AmbilFoto($auth->foto) }}" class="user-image" alt="User Image" />
-                        <span class="hidden-xs">{{ $auth->nama }}</span>
+                        <span class="hidden-xs">{{ $nama_pengguna }}</span>
                     </a>
                     <ul class="dropdown-menu">
                         <li class="user-header">
                             <img src="{{ AmbilFoto($auth->foto) }}" class="img-circle" alt="User Image" />
                             <p>
                                 <small>Anda Masuk Sebagai</small>
-                                {{ $auth->nama }}
+                                {{ $nama_pengguna }}
                             </p>
                         </li>
                         <li class="user-footer">
                             <div class="pull-left">
-                                <a href="<?= url('pengguna') ?>" class="btn bg-maroon btn-sm">Profil</a>
+                                <a href="{{ url('pengguna') }}" class="btn bg-maroon btn-sm">Profil</a>
                             </div>
                             <div class="pull-right">
                                 <a href="{{ url('siteman/logout') }}" class="btn bg-maroon btn-sm">Keluar</a>
                             </div>
                         </li>
                     </ul>
+                </li>
                 <li>
                     <a href="#" data-toggle="control-sidebar" title="Informasi"><i class="fa fa-question-circle fa-lg"></i></a>
                 </li>
@@ -160,6 +166,9 @@ $(document).ready(function() {
             url: `{{ url("notifikasi/mark-as-read") }}/${notifId}`,
             method: 'POST',
             dataType: 'json',
+            data: {
+                _token: '{{ csrf_token() }}'
+            },
             success: function(response) {
                 // Remove background color to indicate read
                 $item.css('background-color', 'transparent');

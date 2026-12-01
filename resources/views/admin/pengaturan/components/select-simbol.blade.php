@@ -10,7 +10,7 @@
     }
     @endphp
     @foreach ($referensiData as $index => $val)
-        <option value="{{ $index }}" @selected(base_url(LOKASI_SIMBOL_LOKASI . $index) == ($value['default'] ?? '') || (string) $index === (string) ($value['default'] ?? ''))>{{ $val }}</option>
+        <option value="{{ $index }}" @selected((string) $index === basename((string) ($value['default'] ?? '')))>{{ $val }}</option>
     @endforeach
 </select>
 {{-- prettier-ignore-end --}}

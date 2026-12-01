@@ -11,7 +11,7 @@
                 <div class="alert alert-warning alert-dismissible">
                     <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
                     Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di
-                    {{ config_item('nama_aplikasi') }} dan hanya berlaku
+                    {{ config('opensid.nama_aplikasi') }} dan hanya berlaku
                     untuk surat yang menggunakan TinyMCE
                 </div>
             @endif <label>Aktifkan Modul TTE</label>

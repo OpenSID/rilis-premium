@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen.rincian', $suplemen->id) }}">Data {{ $module_name }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen.rincian', $suplemen->id) }}">{{ $module_name }}</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 

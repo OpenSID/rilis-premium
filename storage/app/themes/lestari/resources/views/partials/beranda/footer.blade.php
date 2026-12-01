@@ -1,5 +1,7 @@
 @php
     $lvJamFooter = collect($jam_kerja ?? []);
+    // Tautan hanya tampil bila menu halamannya terdaftar dan aktif (kunci sama dengan hak_akses_menu() di inti).
+    $lvAktif = $lvLinkMenuAktif();
 @endphp
 
 <footer class="lv-footer">
@@ -14,10 +16,18 @@
             </div>
             <div class="lv-footer__col">
                 <b>Tautan</b>
-                <a href="{{ site_url('pemerintah') }}">Pemerintah {{ $sebutanDesa }}</a>
-                <a href="{{ site_url('informasi-publik') }}">Informasi Publik</a>
-                <a href="{{ site_url('peraturan-desa') }}">Produk Hukum</a>
-                <a href="{{ site_url('pengaduan') }}">Pengaduan</a>
+                @if (isset($lvAktif['pemerintah']))
+                    <a href="{{ site_url('pemerintah') }}">Pemerintah {{ $sebutanDesa }}</a>
+                @endif
+                @if (isset($lvAktif['informasi_publik']))
+                    <a href="{{ site_url('informasi-publik') }}">Informasi Publik</a>
+                @endif
+                @if (isset($lvAktif['peraturan-desa']))
+                    <a href="{{ site_url('peraturan-desa') }}">Produk Hukum</a>
+                @endif
+                @if (isset($lvAktif['pengaduan']))
+                    <a href="{{ site_url('pengaduan') }}">Pengaduan</a>
+                @endif
                 <a href="{{ site_url('sitemap') }}">Peta Situs</a>
             </div>
             @if ($lvJamFooter->isNotEmpty())

@@ -1,5 +1,8 @@
 .gitignore merge=ours
 
+# Catatan sinkron tema (bin/tema/sinkron/<tema>): daftar SHA, gabung dua sisi tanpa konflik
+/bin/tema/sinkron/* merge=union
+
 # Autodetect file teks
 * text=auto
 
@@ -70,4 +73,10 @@
 /Modules/Anjungan  export-ignore
 /Modules/BukuTamu  export-ignore
 /Modules/DTSEN     export-ignore
+
+# Konfigurasi AI agent: dipakai untuk pengembangan, tidak ikut paket rilis
+/AGENTS.md         export-ignore
+/CLAUDE.md         export-ignore
+/opencode.json     export-ignore
+/.claude           export-ignore
 
