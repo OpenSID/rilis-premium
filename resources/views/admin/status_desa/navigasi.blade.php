@@ -4,7 +4,7 @@
             <div class="info-box bg-blue radius">
                 <span class="info-box-icon"><i class="fa fa-bar-chart-o fa-nav"></i></span>
                 <div class="info-box-content">
-                    <span class="info-box-number" style="font-size: 18px;padding-top: 30px;padding-bottom: 25px;">I D M</span>
+                    <span class="info-box-number" style="font-size: 18px;padding-top: 30px;padding-bottom: 25px;">IDM / INDEKS DESA</span>
                 </div>
             </div>
         </div>

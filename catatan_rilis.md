@@ -1,4 +1,13 @@
-Rilis versi 2611.1.0 ini berisi tentang melanjutkan  refaktor laravel 13 dan perbaikan lainnya yang diminta oleh komunitas SID.
+Rilis versi 2612.0.0 ini berisi tentang penambahan fitur indeks desa publik dan perbaikan lainnya yang diminta oleh komunitas SID.
+
+
+
+### FITUR
+
+
+1. [#7842](https://github.com/OpenSID/premium/issues/7842) Penambahan halaman detail produk hukum desa pada tema Lestari dan feed produk hukum untuk Portal JDIHN.
+2. [#8653](https://github.com/OpenSID/OpenSID/issues/8653) Penambahan fitur indeks desa publik.
+3. [#7843](https://github.com/OpenSID/premium/issues/7843) Penambahan halaman JDIH Kabupaten pada tema Lestari berisi tautan ke portal JDIH kabupaten dan daftar dokumen kabupaten dari berkas JSON berformat JDIHN.
 
 
 
@@ -61,6 +70,9 @@ Rilis versi 2611.1.0 ini berisi tentang melanjutkan  refaktor laravel 13 dan per
 46. [#84](https://github.com/OpenSID/tema-lestari/issues/84) Perbaikan tampilan menu lapak pada Tema Lestari.
 47. [#12217](https://github.com/OpenSID/OpenSID/issues/12217) Perbaikan tautan donasi dan forum yang mati serta informasi lisensi di panel Informasi admin.
 48. [#85](https://github.com/OpenSID/tema-lestari/issues/85) Perbaikan tautan Tema Lestari ke halaman yang menunya belum terdaftar.
+49. [#7931](https://github.com/OpenSID/premium/issues/7931) Perbaikan unggah berkas selalu gagal "Anda tidak memilih berkas untuk diunggah" pada 7 form admin hasil refaktor Laravel.
+50. [#7932](https://github.com/OpenSID/premium/issues/7932) Perbaikan tambah Pengurus (Pemerintah Desa) tetap menyimpan data pamong walaupun unggah foto gagal.
+
 
 
 

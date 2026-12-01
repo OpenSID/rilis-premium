@@ -2,6 +2,7 @@
 @include('theme::commons.asset_sweetalert')
 
 @section('content')
+    @php($lvModern = theme_config('tampilan_beranda', 'modern') === 'modern')
     @include('theme::partials.header')
     <div class="contentpage">
 		<div class="margin-page">
@@ -9,6 +10,25 @@
 				<h1>Produk Hukum</h1>
 			</div>
 			<div class="box-body mt-20">
+				@if ($lvModern)
+				<div class="lv-filter" role="group" aria-label="Saring produk hukum">
+					<div class="lv-filter__field">
+						<label for="list_tahun">Tahun</label>
+						<select class="form-control input-sm" id="list_tahun" name="tahun">
+							<option selected value="">Semua</option>
+						</select>
+					</div>
+					<div class="lv-filter__field">
+						<label for="list_kategori">Kategori</label>
+						<select class="form-control input-sm" id="list_kategori" name="kategori">
+							<option selected value="">Semua</option>
+						</select>
+					</div>
+					<button type="button" class="btn btn-default btn-sm lv-filter__reset" id="reset-filter" disabled>
+						<i class="fa fa-undo" aria-hidden="true"></i> Reset
+					</button>
+				</div>
+				@else
 				<div class="default-width mb-20">
 				<div class="small-width">
 					<div class="row">
@@ -27,8 +47,8 @@
 					</div>
 				</div>
 				</div>
-				
-				<div class="table-responsive">
+				@endif
+				<div @class(['table-responsive' => ! $lvModern])>
 					<table class="table table-striped table-bordered" id="tabelData">
 						<thead>
 							<tr>
@@ -51,8 +71,12 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
+            // Rute detail ada di inti OpenSID; tanpa rute itu judul tetap berupa teks biasa.
+            var detailBase = @json(\Illuminate\Support\Facades\Route::has('web.peraturan.detail') ? url('peraturan-desa') : null);
+            var escapeHtml = function(teks) { return $('<div>').text(teks).html(); };
+
             var apiTahun = '{{ route('api.tahun-produk-hukum') }}';
-            $.get(apiTahun, function(data) {
+            var reqTahun = $.get(apiTahun, function(data) {
                 var dataTahun = data.data;
                 var selectTahun = $('#list_tahun');
                 dataTahun.forEach(function(item) {
@@ -61,7 +85,7 @@
             });
 
             var apiKategori = '{{ route('api.kategori-produk-hukum') }}';
-            $.get(apiKategori, function(data) {
+            var reqKategori = $.get(apiKategori, function(data) {
                 var dataKategori = data.data;
                 var selectKategori = $('#list_kategori');
                 dataKategori.forEach(function(item) {
@@ -69,7 +93,15 @@
                 });
             });
 
-            var tabelData = $('#tabelData').DataTable({
+            // Mode modern: filter, Reset, jumlah baris, dan pencarian dalam satu bilah; hanya tabel yang bisa digeser di HP.
+            // Filter dipindah ke bilah itu begitu DataTables selesai menyusun tampilannya.
+            var lvModern = @json($lvModern);
+            if (lvModern) {
+                $('#tabelData').on('preInit.dt', function() { $('.lv-bilah__filter').append($('.lv-filter')); });
+            }
+
+            // Kunci `dom` hanya boleh ada di mode modern: bernilai undefined pun membuat DataTables 1.13 gagal menyusun diri.
+            var tabelData = $('#tabelData').DataTable($.extend({
                 // ?cari= dari pencarian menyeluruh langsung menyaring tabel
                 search: { search: (new URLSearchParams(location.search).get('cari') || '').slice(0, 50) },
                 processing: true,
@@ -122,7 +154,20 @@
                     {
                         data: 'nama',
                         name: 'nama',
-                        render: (data, type, row) => row.attributes.nama
+                        render: function(data, type, row) {
+                            if (!detailBase || type !== 'display') {
+                                return row.attributes.nama;
+                            }
+
+                            var filter = new URLSearchParams();
+                            if ($('#list_tahun').val()) { filter.set('tahun', $('#list_tahun').val()); }
+                            if ($('#list_kategori').val()) { filter.set('kategori', $('#list_kategori').val()); }
+                            var cari = (typeof tabelData !== 'undefined' && tabelData) ? tabelData.search() : '';
+                            if (cari) { filter.set('cari', cari.slice(0, 50)); }
+                            var query = filter.toString();
+
+                            return '<a href="' + detailBase + '/' + encodeURIComponent(row.id) + (query ? '?' + query : '') + '">' + escapeHtml(row.attributes.nama) + '</a>';
+                        }
                     },
                     {
                         data: 'kategori',
@@ -160,6 +205,45 @@
                         cell.innerHTML = api.page.info().start + i + 1;
                     });
                 }
+            }, lvModern ? { dom: "<'lv-bilah'<'lv-bilah__filter'><'lv-bilah__kontrol'lf>><'table-responsive'rt><'row'<'col-sm-5'i><'col-sm-7'p>>" } : {}));
+
+            // Isi awal Tahun dan Kategori dari alamat (mis. saat kembali dari halaman detail).
+            $.when(reqTahun, reqKategori).always(function() {
+                var awal = new URLSearchParams(location.search);
+                var terpasang = false;
+                ['tahun', 'kategori'].forEach(function(nama) {
+                    var nilai = awal.get(nama);
+                    var pilihan = $('#list_' + nama);
+                    if (nilai && /^\d+$/.test(nilai) && pilihan.find('option[value="' + nilai + '"]').length) {
+                        pilihan.val(nilai);
+                        terpasang = true;
+                    }
+                });
+                if (terpasang) {
+                    tabelData.ajax.reload();
+                }
+            });
+
+            // Reset menyala hanya bila ada yang perlu dikembalikan: filter, pencarian, atau urutan
+            var perbaruiReset = function() {
+                var tombol = $('#reset-filter');
+                if (!tombol.length) { return; }
+                var berubah = !!$('#list_tahun').val() || !!$('#list_kategori').val() || !!tabelData.search() ||
+                    JSON.stringify(tabelData.order()) !== JSON.stringify([[3, 'desc']]);
+                tombol.prop('disabled', !berubah);
+            };
+            tabelData.on('draw', perbaruiReset);
+            // anti-csrf.js core menyalakan kembali tombol yang tadi diklik setelah $.ajax selesai; tetapkan ulang sesudahnya
+            $(document).ajaxComplete(function() { setTimeout(perbaruiReset, 0); });
+
+            $('#reset-filter').on('click', function() {
+                // anti-csrf.js core menonaktifkan tombol yang sedang fokus selama $.ajax dan menyalakannya lagi sesudahnya.
+                // Fokus dipindah ke filter pertama lebih dulu agar Reset tidak ikut ditimpa dan pengguna keyboard tidak
+                // kehilangan tempat saat Reset menjadi nonaktif.
+                $('#list_tahun').trigger('focus');
+                $('#list_tahun, #list_kategori').val('');
+                tabelData.search('').order([3, 'desc']).draw();
+                perbaruiReset();
             });
 
             $(document).on('change', '#list_tahun, #list_kategori', function() {

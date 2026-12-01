@@ -1277,6 +1277,70 @@
   .lv2.lv-peta__info { border-radius: 0 0 14px 14px; padding: 20px; }
 }
 
+/* ---------- Tabel DataTables: filter sejajar, keadaan memuat dan kosong, tautan, status ---------- */
+/* Filter di atas tabel (Tahun, Kategori, Jenis): kotak pilihan tepat di bawah labelnya yang rata tengah */
+.lv-shell ~ .contentpage .small-width .align-center select.form-control { display: block; margin-left: auto; margin-right: auto; }
+/* Filter tabel: satu baris, label kecil rata kiri di atas kotaknya, Reset di sebelahnya (nonaktif bila tidak ada filter aktif) */
+.lv-shell ~ .contentpage .lv-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 12px; }
+.lv-shell ~ .contentpage .lv-filter__field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lv-shell ~ .contentpage .lv-filter__field label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-filter__field select.form-control { margin: 0; }
+.lv-shell ~ .contentpage .lv-filter__reset { min-height: 40px; padding: 0 14px; }
+.lv-shell ~ .contentpage .lv-filter__reset:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 560px) {
+  .lv-shell ~ .contentpage .lv-filter__field { flex: 1 1 calc(50% - 8px); }
+  .lv-shell ~ .contentpage .lv-filter__field select.form-control { width: 100% !important; }
+  .lv-shell ~ .contentpage .lv-filter__reset { flex: 1 1 100%; }
+}
+/* Bilah kontrol tabel: filter, Reset, jumlah baris, dan pencarian dalam satu baris; hanya tabelnya yang bisa digeser */
+.lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 12px; }
+.lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah__filter, .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah__kontrol { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; min-width: 0; }
+.lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah__filter .lv-filter { margin: 0; }
+.lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah .dataTables_length, .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah .dataTables_filter { padding: 0; }
+.lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah .dataTables_length label, .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah .dataTables_filter label { margin: 0; }
+.lv-shell ~ .contentpage .dataTables_wrapper .table-responsive { position: relative; }
+@media (max-width: 760px) {
+  .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah, .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah__kontrol { flex-direction: column; align-items: stretch; }
+  .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah__filter { width: 100%; }
+  .lv-shell ~ .contentpage .dataTables_wrapper .lv-bilah__filter .lv-filter { width: 100%; }
+}
+/* Memuat: penanda kecil di tengah tabel dengan spinner, bukan kotak lebar tetap */
+.lv-shell ~ .contentpage .dataTables_wrapper .dataTables_processing { width: fit-content; max-width: calc(100% - 24px); margin: 0; padding: 10px 18px; text-align: center; transform: translate(-50%, -50%); background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); z-index: 5; }
+.lv-shell ~ .contentpage .dataTables_wrapper .dataTables_processing::before { content: ""; display: inline-block; vertical-align: -3px; margin-right: 10px; width: 16px; height: 16px; border: 2px solid var(--c1-100); border-top-color: var(--c1); border-radius: 50%; animation: lv-putar .8s linear infinite; }
+@keyframes lv-putar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lv-shell ~ .contentpage .dataTables_wrapper .dataTables_processing::before { animation: none; } }
+/* Kosong: pesan di tengah dengan ruang lega */
+.lv-shell ~ .contentpage table.dataTable > tbody > tr > td.dataTables_empty { padding: 32px 12px !important; text-align: center; color: var(--muted); white-space: normal; }
+/* Tautan di dalam tabel: terlihat bisa diklik dan fokusnya jelas */
+.lv-shell ~ .contentpage .table a:not(.btn) { color: var(--c1-700); text-decoration: none; }
+.lv-shell ~ .contentpage .table a:not(.btn):hover { text-decoration: underline; }
+.lv-shell ~ .contentpage .table a:focus-visible, .lv-shell ~ .contentpage .dataTables_wrapper .paginate_button:focus-visible { outline: 3px solid var(--c1-100); outline-offset: 2px; }
+/* Status berlaku atau tidak (sama dengan .lv-status di kerangka, yang hanya berlaku di dalam .lv2) */
+.lv-shell ~ .contentpage .lv-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.lv-shell ~ .contentpage .lv-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.lv-shell ~ .contentpage .lv-status--ok { color: var(--ok); }
+.lv-shell ~ .contentpage .lv-status--off { color: var(--danger); }
+/* Teks khusus pembaca layar di isi halaman */
+.lv-shell ~ .contentpage .lv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- JDIH: dokumen kabupaten dan rincian produk hukum ---------- */
+/* Judul dokumen terlipat agar tabel tidak melebar; kolom lain tetap satu baris */
+.lv-shell ~ .contentpage .lv-tabel-dokumen .table > tbody > tr > td:nth-child(2) { white-space: normal; min-width: 260px; overflow-wrap: break-word; line-height: 1.5; }
+/* Teks pengantar dan daftar tautan: jarak baris lega dan lebar baca nyaman (bawaan tema 1,2 terlalu rapat untuk paragraf) */
+.lv-shell ~ .contentpage .lv-pengantar { max-width: 75ch; margin-left: auto; margin-right: auto; line-height: 1.6; text-align: center; }
+.lv-shell ~ .contentpage .lv-tautan-terkait { line-height: 1.6; }
+.lv-shell ~ .contentpage .lv-aksi-tengah { text-align: center; }
+/* Nama tempat tidak boleh terpotong di antara dua baris */
+.lv-shell ~ .contentpage .lv-tak-putus { white-space: nowrap; }
+@media (max-width: 560px) { .lv-shell ~ .contentpage .lv-pengantar { text-align: left; } }
+.lv-shell ~ .contentpage .lv-tautan-terkait li + li { margin-top: 4px; }
+/* Rincian produk hukum: nilai panjang terlipat; deretan tombol aksi */
+.lv-shell ~ .contentpage .lv-tabel-isian .table > tbody > tr > td { white-space: normal; overflow-wrap: anywhere; }
+/* Kolom label tidak dipatah di tengah kata pada layar kecil; kolom nilai tetap boleh terlipat */
+.lv-shell ~ .contentpage .lv-tabel-isian .table > tbody > tr > td:first-child { min-width: 120px; word-break: normal; overflow-wrap: normal; }
+.lv-shell ~ .contentpage .lv-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-shell ~ .contentpage .lv-catatan { margin-left: 8px; }
+
 /* ---------- Responsif ---------- */
 @media (max-width: 1100px) {
   .lv2 .lv-nav { display: none; }

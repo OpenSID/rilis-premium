@@ -115,8 +115,11 @@
             </select>
             <select id="status_idm" class="form-control input-sm jenis_link required" name="{{ $linkTipe == 10 ? 'link' : '' }}" style="@if ($linkTipe != 10) display:none; @endif">
                 <option value="">Pilih Tahun</option>
+                @foreach (\App\Services\IndeksDesaService::daftarTahun() as $thn)
+                    <option value="indeks-desa/{{ $thn }}" @selected($link == "indeks-desa/{$thn}" || $link == "status-idm/{$thn}")>{{ $thn }} (Indeks Desa)</option>
+                @endforeach
                 @foreach (\App\Models\SettingAplikasi::tahunIdm() as $thn)
-                    <option value="status-idm/{{ $thn }}" @selected($link == "status-idm/{$thn}")>{{ $thn }}</option>
+                    <option value="status-idm/{{ $thn }}" @selected($link == "status-idm/{$thn}")>{{ $thn }} (IDM)</option>
                 @endforeach
             </select>
             <span id="eksternal" class="jenis_link" style="@if (!in_array($linkTipe, [88, 99])) display:none; @endif">

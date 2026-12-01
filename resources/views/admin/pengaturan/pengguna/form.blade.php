@@ -29,7 +29,7 @@
                         <br />
                         @endif
                         <div class="input-group input-group-sm">
-                            <input type="text" class="form-control file-path" readonly name="foto">
+                            <input type="text" class="form-control file-path" readonly name="foto_path">
                             <input type="file" class="hidden file-input" name="foto" accept=".gif,.jpg,.jpeg,.png">
                             <span class="input-group-btn">
                                 <button type="button" class="btn btn-info btn-flat file-browser"><i class="fa fa-search"></i></button>

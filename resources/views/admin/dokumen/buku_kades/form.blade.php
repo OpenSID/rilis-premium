@@ -58,7 +58,7 @@
                     <label class="control-label col-sm-4" for="upload">Unggah Dokumen</label>
                     <div class="col-sm-6">
                         <div class="input-group input-group-sm">
-                            <input type="text" class="form-control {{ ($dokumen['tipe'] ?? null) == 2 || ($dokumen['tipe'] ?? null) ? 'opsional' : 'required' }}" id="file_path" name="satuan">
+                            <input type="text" class="form-control {{ ($dokumen['tipe'] ?? null) == 2 || ($dokumen['tipe'] ?? null) ? 'opsional' : 'required' }}" id="file_path" name="satuan_path">
                             <input id="file" type="file" class="hidden" name="satuan" accept=".jpg,.jpeg,.png,.pdf" />
                             <span class="input-group-btn">
                                 <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i>

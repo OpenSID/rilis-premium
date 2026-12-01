@@ -11,7 +11,7 @@
                 <div class="form-group">
                     <label for="file" class="control-label">File Impor : </label>
                     <div class="input-group input-group-sm">
-                        <input type="text" class="form-control" id="file_path" name="userfile" required>
+                        <input type="text" class="form-control" id="file_path" name="userfile_path" required>
                         <input type="file" class="hidden" id="file" name="userfile" accept="application/json">
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-info btn-flat" id="file_browser"><i class="fa fa-search"></i> Browse</button>

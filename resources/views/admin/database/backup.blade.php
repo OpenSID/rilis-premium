@@ -145,7 +145,7 @@
                                                                         <label for="file" class="col-md-2 col-lg-3 control-label">Pilih File .sql, .gz, atau .sql.gz:</label>
                                                                         <div class="col-sm-12 col-md-5 col-lg-5">
                                                                             <div class="input-group input-group-sm">
-                                                                                <input type="text" class="form-control" id="file_path" name="userfile">
+                                                                                <input type="text" class="form-control" id="file_path" name="userfile_path">
                                                                                 <input type="file" class="hidden" id="file" name="userfile" data-submit="restore" accept=".sql,.gz,.sql.gz">
                                                                                 <span class="input-group-btn">
                                                                                     <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i> Browse</button>
@@ -199,7 +199,7 @@
                                                                         <label for="file" class="col-md-2 col-lg-3 control-label">Pilih File .sid:</label>
                                                                         <div class="col-sm-12 col-md-5 col-lg-5">
                                                                             <div class="input-group input-group-sm">
-                                                                                <input type="text" class="form-control" id="file_path" name="userfile">
+                                                                                <input type="text" class="form-control" id="file_path" name="userfile_path">
                                                                                 <input type="file" class="hidden" id="file" name="userfile" data-submit="restore" accept=".sid">
                                                                                 <span class="input-group-btn">
                                                                                     <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i> Browse</button>
