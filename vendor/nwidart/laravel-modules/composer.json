@@ -25,13 +25,17 @@
         "wikimedia/composer-merge-plugin": "^2.1"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.0",
+        "phpunit/phpunit": "^12.0|^13.0",
         "mockery/mockery": "^1.6",
         "orchestra/testbench": "^11.0",
         "laravel/framework": "^13.0",
         "laravel/pint": "^1.16",
         "spatie/phpunit-snapshot-assertions": "^5.0",
-        "larastan/larastan": "^3.9.3"
+        "larastan/larastan": "^3.9.3",
+        "nwidart/laravel-actuator": "^1.5"
+    },
+    "suggest": {
+        "nwidart/laravel-actuator": "Report module health on the actuator health endpoint and list the modules on a modules endpoint (^1.1)."
     },
     "autoload": {
         "psr-4": {

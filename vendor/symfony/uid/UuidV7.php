@@ -22,7 +22,7 @@ use Symfony\Component\Uid\Exception\InvalidArgumentException;
  *
  * @author Nicolas Grekas <p@tchwork.com>
  */
-class UuidV7 extends Uuid implements TimeBasedUidInterface
+class UuidV7 extends Uuid implements TimeOrderedUidInterface
 {
     protected const TYPE = 7;
 
@@ -45,7 +45,14 @@ class UuidV7 extends Uuid implements TimeBasedUidInterface
     public function getDateTime(): \DateTimeImmutable
     {
         $time = substr($this->uid, 0, 8).substr($this->uid, 9, 4);
-        $time = \PHP_INT_SIZE >= 8 ? (string) hexdec($time) : BinaryUtil::toBase(hex2bin($time), BinaryUtil::BASE10);
+
+        if (\PHP_INT_SIZE >= 8) {
+            $time = hexdec($time);
+
+            return \DateTimeImmutable::createFromTimestamp(intdiv($time, 1000))->setMicrosecond($time % 1000 * 1000 + (hexdec(substr($this->uid, 14, 4)) >> 2 & 0x3FF) % 1000);
+        }
+
+        $time = BinaryUtil::toBase(hex2bin($time), BinaryUtil::BASE10);
 
         if (4 > \strlen($time)) {
             $time = '000'.$time;
@@ -55,12 +62,44 @@ class UuidV7 extends Uuid implements TimeBasedUidInterface
         return \DateTimeImmutable::createFromFormat('U.u', substr_replace($time, '.', -6, 0));
     }
 
+    /**
+     * Returns the lowest and highest UUIDs sharing the millisecond, for range comparisons.
+     *
+     * Every UUIDv7 created during the given millisecond sorts between the two bounds:
+     *
+     *     [$min, $max] = UuidV7::createBoundaries($time);
+     *     // WHERE uuid BETWEEN :min AND :max
+     *
+     * @return array{static, static}
+     */
+    public static function createBoundaries(?\DateTimeInterface $time = null): array
+    {
+        if (null === $time) {
+            $time = microtime(false);
+            $time = substr($time, 11).substr($time, 2, 3);
+        } elseif (0 > $time = $time->format('Uv')) {
+            throw new InvalidArgumentException('The timestamp must be positive.');
+        }
+
+        $time = \PHP_INT_SIZE >= 8 ? \sprintf('%012x', $time) : str_pad(bin2hex(BinaryUtil::fromBase($time, BinaryUtil::BASE10)), 12, '0', \STR_PAD_LEFT);
+        $time = substr_replace($time, '-', 8, 0);
+
+        return [static::fromString($time.'-7000-8000-000000000000'), static::fromString($time.'-7fff-bfff-ffffffffffff')];
+    }
+
     public static function generate(?\DateTimeInterface $time = null): string
     {
         if (null === $mtime = $time) {
-            $time = microtime(false);
-            $subMs = (int) substr($time, 5, 3);
-            $time = substr($time, 11).substr($time, 2, 3);
+            if (\PHP_INT_SIZE >= 8) {
+                // microtime(true) is faster than microtime(false), and precise enough to give the exact microsecond
+                $time = (int) (microtime(true) * 1000000 + .5);
+                $subMs = $time % 1000;
+                $time = (string) intdiv($time, 1000);
+            } else {
+                $time = microtime(false);
+                $subMs = (int) substr($time, 5, 3);
+                $time = substr($time, 11).substr($time, 2, 3);
+            }
         } elseif (0 > $time = $time->format('Uu')) {
             throw new InvalidArgumentException('The timestamp must be positive.');
         } else {

@@ -36,6 +36,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
      */
     private \SplObjectStorage $controllers;
     private array $sessionUsages = [];
+    private ?Request $request = null;
 
     public function __construct(
         private ?RequestStack $requestStack = null,
@@ -130,7 +131,8 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
 
         $this->data['content'] = $content;
 
-        $this->data['curlCommand'] = $this->computeCurlCommand($request, $content);
+        // the cURL command is computed by lateCollect()
+        $this->request = $request;
 
         foreach ($this->data as $key => $value) {
             if (!\is_array($value)) {
@@ -176,6 +178,12 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
 
     public function lateCollect(): void
     {
+        if (null !== $this->request) {
+            $this->data['curlCommand'] = $this->computeCurlCommand($this->request);
+            $this->data['curlCommandBody'] = $this->data['content'] && \in_array($this->request->getMethod(), [Request::METHOD_POST, Request::METHOD_PUT, Request::METHOD_PATCH, Request::METHOD_DELETE], true);
+            $this->request = null;
+        }
+
         $this->data = $this->cloneVar($this->data);
     }
 
@@ -184,6 +192,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
         parent::reset();
         $this->controllers = new \SplObjectStorage();
         $this->sessionUsages = [];
+        $this->request = null;
     }
 
     public function getMethod(): string
@@ -498,7 +507,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
         return \is_string($controller) ? $controller : 'n/a';
     }
 
-    private function computeCurlCommand(Request $request, ?string $content): string
+    private function computeCurlCommand(Request $request): string
     {
         $command = ['curl', '--compressed'];
 
@@ -528,16 +537,18 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
             )));
         }
 
-        if ($content && \in_array($method, [Request::METHOD_POST, Request::METHOD_PUT, Request::METHOD_PATCH, Request::METHOD_DELETE], true)) {
-            $command[] = '--data-raw '.$this->escapeArgument($content);
-        }
-
         return implode(" \\\n  ", $command);
     }
 
     public function getCurlCommand(): string
     {
-        return $this->data['curlCommand'] ?? '';
+        $command = $this->data['curlCommand'] ?? '';
+
+        if ($this->data['curlCommandBody'] ?? false) {
+            $command .= " \\\n  --data-raw ".$this->escapeArgument($this->data['content']);
+        }
+
+        return $command;
     }
 
     /**

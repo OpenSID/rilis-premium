@@ -9,9 +9,9 @@ use Illuminate\Contracts\Console\PromptsForMissingInput;
 use Illuminate\Support\Collection;
 use Laravel\Prompts\Exceptions\NonInteractiveValidationException;
 use Nwidart\Modules\Contracts\ConfirmableCommand;
-use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 use Nwidart\Modules\Module;
 use Nwidart\Modules\Traits\InteractsWithModuleRepository;
+use Nwidart\Modules\Traits\ValidatesModuleArgument;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -24,6 +24,7 @@ abstract class BaseCommand extends Command implements PromptsForMissingInput
     use ConfirmableTrait;
     use InteractsWithModuleRepository;
     use Prohibitable;
+    use ValidatesModuleArgument;
 
     public const ALL = 'All';
 
@@ -100,7 +101,9 @@ abstract class BaseCommand extends Command implements PromptsForMissingInput
             return Command::FAILURE;
         }
 
-        $this->validateModules();
+        if (! $this->validateModules()) {
+            return Command::FAILURE;
+        }
 
         if (! $this->canProceed()) {
             return Command::FAILURE;
@@ -109,34 +112,6 @@ abstract class BaseCommand extends Command implements PromptsForMissingInput
         $this->executeModules();
 
         return $this->hasFailures() ? Command::FAILURE : Command::SUCCESS;
-    }
-
-    /**
-     * Check that a module or --all was given. Without interaction there is no prompt,
-     * so an empty module argument would otherwise silently do nothing.
-     */
-    protected function hasModulesToRun(): bool
-    {
-        if ($this->option(strtolower(self::ALL)) || ! empty($this->argument('module'))) {
-            return true;
-        }
-
-        $this->components->error('No module given. Pass a module name or --all.');
-
-        return false;
-    }
-
-    /**
-     * Check that every given module exists before any action runs, so a misspelled
-     * name does not fail halfway, after the modules before it were processed.
-     *
-     * @throws ModuleNotFoundException
-     */
-    protected function validateModules(): void
-    {
-        foreach ((array) $this->argument('module') as $module) {
-            $this->getModuleModel($module);
-        }
     }
 
     /**
@@ -253,8 +228,12 @@ abstract class BaseCommand extends Command implements PromptsForMissingInput
     }
 
     /**
-     * Get the names of the modules that "all" stands for. Commands with a --direction
-     * option get the enabled modules sorted by priority in that direction.
+     * Get the names of the modules that --all and the "All" choice of the prompt stand for.
+     *
+     * The database commands get the enabled modules ordered by priority: a command with a
+     * --direction option orders them in that direction, and module:migrate-refresh, which has
+     * none, overrides this method. Every other command gets every module, enabled or disabled.
+     * A module given by name runs whatever its status.
      *
      * @return array<int, string>
      */
@@ -267,7 +246,17 @@ abstract class BaseCommand extends Command implements PromptsForMissingInput
         $direction = $input->getOption('direction')
             ?? $this->getDefinition()->getOption('direction')->getDefault();
 
-        return array_keys($this->moduleRepository()->getOrdered((string) $direction));
+        return $this->getEnabledModuleNames((string) $direction);
+    }
+
+    /**
+     * Get the names of the enabled modules, ordered by priority in the given direction.
+     *
+     * @return array<int, string>
+     */
+    protected function getEnabledModuleNames(string $direction = 'asc'): array
+    {
+        return array_keys($this->moduleRepository()->getOrdered($direction));
     }
 
     /**

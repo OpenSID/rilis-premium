@@ -37,7 +37,27 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
      */
     public function __construct(UriInterface|Stringable|string $uri = '')
     {
-        $this->uri = $uri instanceof UriInterface ? $uri : LeagueUri::new((string) $uri);
+        $this->uri = $uri instanceof UriInterface ? $uri : LeagueUri::new(static::normalizeAuthorityBackslashes((string) $uri));
+    }
+
+    /**
+     * Convert backslashes delimiting the URI authority into forward slashes, as browsers do.
+     */
+    protected static function normalizeAuthorityBackslashes(string $uri): string
+    {
+        if (! str_contains($uri, '\\')) {
+            return $uri;
+        }
+
+        return preg_replace_callback(
+            '/^((?:https?|wss?|ftp):)([\/\\\\]+)([^\/\\\\?#]*)(\\\\?)/i',
+            fn ($matches) => $matches[1]
+                .(str_contains($matches[2], '\\') ? '//' : $matches[2])
+                .$matches[3]
+                .($matches[4] === '' ? '' : '/'),
+            $uri,
+            1,
+        );
     }
 
     /**
@@ -164,6 +184,18 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
     public function port(): ?int
     {
         return $this->uri->getPort();
+    }
+
+    /**
+     * Get the URI's origin.
+     *
+     * Opaque origins, such as those of relative or "mailto:" URIs, are returned as null.
+     */
+    public function origin(): ?string
+    {
+        $uri = $this->uri instanceof LeagueUri ? $this->uri : LeagueUri::new($this->value());
+
+        return $uri->getOrigin();
     }
 
     /**

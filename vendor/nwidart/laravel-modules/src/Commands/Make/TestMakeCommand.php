@@ -24,11 +24,11 @@ class TestMakeCommand extends GeneratorCommand
     {
         if ($this->option('feature')) {
             return config('modules.paths.generator.test-feature.namespace')
-                ?? config('modules.paths.generator.test-feature.path', 'tests/Feature');
+                ?? $this->strip_app_folder(config('modules.paths.generator.test-feature.path', 'tests/Feature'));
         }
 
         return config('modules.paths.generator.test-unit.namespace')
-            ?? config('modules.paths.generator.test-unit.path', 'tests/Unit');
+            ?? $this->strip_app_folder(config('modules.paths.generator.test-unit.path', 'tests/Unit'));
     }
 
     /**
@@ -40,7 +40,7 @@ class TestMakeCommand extends GeneratorCommand
     protected function getArguments()
     {
         return [
-            ['name', InputArgument::REQUIRED, 'The name of the form request class.'],
+            ['name', InputArgument::REQUIRED, 'The name of the test class.'],
             ['module', InputArgument::OPTIONAL, 'The name of module will be used.'],
         ];
     }

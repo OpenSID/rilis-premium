@@ -1,6 +1,21 @@
 CHANGELOG
 =========
 
+8.2
+---
+
+ * Resolve env vars at compile time in bundle options used to build the container
+ * Add the `cache.translation.providers` cache pool, which the Phrase provider uses instead of `cache.app`
+ * Add `CacheWarmer\TranslationsCacheWarmer`, `Command\TranslationDebugCommand`, `Command\TranslationExtractCommand`, `DependencyInjection\TranslationLintCommandPass`, `DependencyInjection\TranslationUpdateCommandPass` and `DependencyInjection\Translator`, which `FrameworkBundle` used to provide
+ * Add `TranslationBundle`, which provides the `translation` configuration and the services previously provided by `FrameworkBundle` under `framework.translator`
+ * Preserve the XLIFF `<source>` element when loading and dumping a file, instead of overwriting it with the message key
+ * Add a locale-aware `Plural-Forms` header to the output of `PoFileDumper`
+ * Add `translation:update-xliff-sources` command to fill the `<source>` tags of XLIFF files with the default locale's translations
+ * Add support for ternary, null-coalescing and `match` expressions, interpolated strings, variables and values returned by methods when extracting translation messages from PHP files
+ * Add argument `$skipValidationDirs` to `XliffFileLoader` to load the XLIFF files of these directories without validating them against the schema
+ * Add `HtmlTranslator` to translate messages whose tags are replaced by HTML elements while everything else is escaped
+ * Add `getGlobalParameters()` to `LoggingTranslator` and `PseudoLocalizationTranslator`
+
 8.1
 ---
 

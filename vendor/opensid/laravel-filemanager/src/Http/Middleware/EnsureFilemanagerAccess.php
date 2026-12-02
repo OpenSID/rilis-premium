@@ -6,6 +6,8 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Session;
+use OpenSID\LaravelFilemanager\Support\FilemanagerConfig;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureFilemanagerAccess
@@ -19,9 +21,15 @@ class EnsureFilemanagerAccess
         // the whole disk to guests. The filemanager is never a public
         // surface — require a logged-in user regardless of middleware
         // config.
-        abort_if(Auth::guest(), 401);
+        $guard = Auth::guard(config('filemanager.guard'));
+        abort_if($guard->guest(), 401);
 
-        abort_unless(Gate::allows('filemanager.access'), 403);
+        app(FilemanagerConfig::class)->warnIfExposesApplicationRoot();
+
+        // The module slug stamped by filemanager_authorize() must reach the
+        // gate, otherwise a configured permissions.access level is never
+        // evaluated for the module that opened the dialog.
+        abort_unless(Gate::forUser($guard->user())->allows('filemanager.access', Session::get('filemanager.context')), 403);
 
         return $next($request);
     }

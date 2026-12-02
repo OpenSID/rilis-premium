@@ -2,14 +2,11 @@
 
 > Converts a string into a slug.
 
-[![Build Status](https://img.shields.io/travis/cocur/slugify.svg?style=flat)](https://travis-ci.org/cocur/slugify)
-[![Windows Build status](https://ci.appveyor.com/api/projects/status/9yv498ff61byp742?svg=true)](https://ci.appveyor.com/project/florianeckerstorfer/slugify)
-[![Scrutinizer Quality Score](https://img.shields.io/scrutinizer/g/cocur/slugify.svg?style=flat)](https://scrutinizer-ci.com/g/cocur/slugify/)
-[![Code Coverage](https://scrutinizer-ci.com/g/cocur/slugify/badges/coverage.png?b=master&style=flat-square)](https://scrutinizer-ci.com/g/cocur/slugify/?branch=master)
-
 [![Latest Release](https://img.shields.io/packagist/v/cocur/slugify.svg)](https://packagist.org/packages/cocur/slugify)
 [![MIT License](https://img.shields.io/packagist/l/cocur/slugify.svg)](http://opensource.org/licenses/MIT)
 [![Total Downloads](https://img.shields.io/packagist/dt/cocur/slugify.svg)](https://packagist.org/packages/cocur/slugify)
+
+[![PHPUnit](https://github.com/cocur/slugify/actions/workflows/unit.yml/badge.svg?branch=main)](https://github.com/cocur/slugify/actions/workflows/unit.yml)
 
 Developed by [Florian Eckerstorfer](https://florian.ec) in Vienna, Europe with the help of
 [many great contributors](https://github.com/cocur/slugify/graphs/contributors).
@@ -20,8 +17,8 @@ Developed by [Florian Eckerstorfer](https://florian.ec) in Vienna, Europe with t
 -   Provides custom replacements for Arabic, Austrian, Azerbaijani, Brazilian Portuguese, Bulgarian, Burmese, Chinese, Croatian, Czech, Esperanto, Estonian, Finnish, French, Georgian, German, Greek, Hindi, Hungarian, Italian, Latvian, Lithuanian, Macedonian, Norwegian, Polish, Romanian, Russian, Serbian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese and Yiddish special characters. Instead of removing these characters, Slugify approximates them (e.g., `ae` replaces `ä`).
 -   No external dependencies.
 -   PSR-4 compatible.
--   Compatible with PHP 8.0 - 8.5.
--   Integrations for [Symfony (3, 4 and 5)](http://symfony.com), [Laravel](http://laravel.com), [Twig (2 and 3)](http://twig.sensiolabs.org), [Zend Framework 2](http://framework.zend.com/), [Nette Framework](http://nette.org/), [Latte](http://latte.nette.org/) and [Plum](https://github.com/plumphp/plum).
+-   Compatible with PHP 8.0 - 8.6.
+-   Integrations for [Symfony (3, 4 and 5)](http://symfony.com), [Laravel](http://laravel.com), [Twig (2 and 3)](https://twig.symfony.com/), [Zend Framework 2](http://framework.zend.com/), [Nette Framework](http://nette.org/), [Latte](http://latte.nette.org/) and [Plum](https://github.com/plumphp/plum).
 
 ## Installation
 
@@ -291,7 +288,7 @@ Slugify extension using a closure:
 ```
 
 You can find more information about registering extensions in the
-[Twig documentation](http://twig.sensiolabs.org/doc/advanced.html#creating-an-extension).
+[Twig documentation](https://twig.symfony.com/doc/3.x/advanced.html#creating-an-extension).
 
 ### Mustache.php
 
@@ -520,6 +517,15 @@ $slugify = $container->get(Slugify\SlugifyInterface::class);
 ```
 
 ## Change Log
+
+### Version 4.8.0 (18 November 2026)
+
+-   [#344](https://github.com/cocur/slugify/pull/344) Replace abandoned `localheinz/composer-normalize` with `ergebnis/composer-normalize` (by [shakaran](https://github.com/shakaran))
+-   [#351](https://github.com/cocur/slugify/pull/351) Add acute vowel rules for Czech (by [Gabrieljr42](https://github.com/Gabrieljr42))
+-   [#352](https://github.com/cocur/slugify/pull/352) Add PHP 8.6 support (by [mitelg](https://github.com/mitelg))
+-   [#355](https://github.com/cocur/slugify/pull/355) Trim complete separator sequences instead of individual characters (by [MelnixDev](https://github.com/MelnixDev))
+-   [#356](https://github.com/cocur/slugify/pull/356) Fix dead Twig links in README (by [farisbasha](https://github.com/farisbasha))
+-   [#357](https://github.com/cocur/slugify/pull/357) Replace dead CI badges with GitHub Actions, run tests with code coverage in CI, test lowest dependencies with `--prefer-lowest`
 
 ### Version 4.7.0 (27 November 2025)
 

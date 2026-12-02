@@ -36,11 +36,22 @@ class ThumbnailGenerator
         $source = Storage::disk($sourceDisk);
         $extension = pathinfo($sourcePath, PATHINFO_EXTENSION) ?: 'jpg';
 
-        $tmpIn = tempnam(sys_get_temp_dir(), 'rfmIn').'.'.$extension;
-        $tmpOut = tempnam(sys_get_temp_dir(), 'rfmOut').'.'.$extension;
+        $tmpIn = null;
+        $tmpOut = null;
 
         try {
-            file_put_contents($tmpIn, $source->get($sourcePath));
+            $tmpIn = $this->tempFile('rfmIn', $extension);
+            $tmpOut = $this->tempFile('rfmOut', $extension);
+
+            $this->streamToLocal($source->readStream($sourcePath), $tmpIn);
+
+            // Image-bomb guard: a few-MB PNG can declare tens of thousands
+            // of pixels per side; GD would then die with a fatal
+            // out-of-memory error that the catch below can't intercept.
+            // Only the header is read here, never the bitmap.
+            if ((new FileContentValidator)->exceedsPixelLimit($tmpIn)) {
+                return false;
+            }
 
             // Pin the driver (default: GD). spatie/image otherwise auto-
             // selects Imagick whenever ext-imagick is present, and running
@@ -54,9 +65,16 @@ class ThumbnailGenerator
                 ->fit(Fit::Crop, $width, $height)
                 ->save($tmpOut);
 
-            Storage::disk($thumbDisk)->put($thumbPath, file_get_contents($tmpOut));
+            $out = fopen($tmpOut, 'rb');
+            try {
+                $written = Storage::disk($thumbDisk)->writeStream($thumbPath, $out);
+            } finally {
+                if (is_resource($out)) {
+                    fclose($out);
+                }
+            }
 
-            return true;
+            return $written !== false;
         } catch (\Throwable) {
             // Never let a thumbnail failure take down the file operation
             // that triggered it (upload/rename/etc already succeeded by
@@ -65,9 +83,62 @@ class ThumbnailGenerator
             // on malformed or exotic raster files too.
             return false;
         } finally {
-            @unlink($tmpIn);
-            @unlink($tmpOut);
+            foreach ([$tmpIn, $tmpOut] as $tmp) {
+                if ($tmp !== null && is_file($tmp)) {
+                    @unlink($tmp);
+                }
+            }
         }
+    }
+
+    /**
+     * @param  resource|null  $stream
+     */
+    protected function streamToLocal($stream, string $localPath): void
+    {
+        if (! is_resource($stream)) {
+            throw new \RuntimeException('Unable to read source image.');
+        }
+
+        $target = fopen($localPath, 'wb');
+
+        try {
+            stream_copy_to_stream($stream, $target);
+        } finally {
+            fclose($target);
+            fclose($stream);
+        }
+    }
+
+    /**
+     * tempnam() already creates its (extension-less) file on disk, so
+     * appending an extension to its return value — as this class used to —
+     * left that original file behind on every call. Rename it instead: one
+     * file, carrying the extension spatie/image needs to pick the output
+     * encoder, and the only path make() has to clean up.
+     */
+    protected function tempFile(string $prefix, string $extension): string
+    {
+        $base = tempnam($this->tempDirectory(), $prefix);
+
+        if ($base === false) {
+            throw new \RuntimeException('Unable to create a temporary file.');
+        }
+
+        $path = $base.'.'.$extension;
+
+        if (! @rename($base, $path)) {
+            @unlink($base);
+
+            throw new \RuntimeException('Unable to create a temporary file.');
+        }
+
+        return $path;
+    }
+
+    protected function tempDirectory(): string
+    {
+        return sys_get_temp_dir();
     }
 
     public function isImage(string $path): bool

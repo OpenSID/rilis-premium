@@ -13,6 +13,7 @@ namespace Symfony\Component\HttpKernel;
 
 use Symfony\Component\DependencyInjection\Dumper\Preloader;
 use Symfony\Component\DependencyInjection\Kernel\AbstractKernel;
+use Symfony\Component\DependencyInjection\Kernel\BundleInterface as BaseBundleInterface;
 use Symfony\Component\DependencyInjection\Kernel\KernelTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -45,15 +46,15 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
     private bool $resetServices = false;
     private bool $handlingHttpCache = false;
 
-    public const VERSION = '8.1.10';
-    public const VERSION_ID = 80110;
+    public const VERSION = '8.2.0';
+    public const VERSION_ID = 80200;
     public const MAJOR_VERSION = 8;
-    public const MINOR_VERSION = 1;
-    public const RELEASE_VERSION = 10;
+    public const MINOR_VERSION = 2;
+    public const RELEASE_VERSION = 0;
     public const EXTRA_VERSION = '';
 
-    public const END_OF_MAINTENANCE = '01/2027';
-    public const END_OF_LIFE = '01/2027';
+    public const END_OF_MAINTENANCE = '07/2027';
+    public const END_OF_LIFE = '07/2027';
 
     public function __clone()
     {
@@ -83,7 +84,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
             $this->preBoot();
         }
 
-        foreach ($this->getBundles() as $bundle) {
+        foreach ($this->bundles as $bundle) {
             $bundle->setContainer($this->container);
             $bundle->boot();
         }
@@ -165,11 +166,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
 
     public function getBundle(string $name): BundleInterface
     {
-        if (!isset($this->bundles[$name])) {
-            throw new \InvalidArgumentException(\sprintf('Bundle "%s" does not exist or it is not enabled. Maybe you forgot to add it in the "registerBundles()" method of your "%s.php" file?', $name, get_debug_type($this)));
-        }
-
-        return $this->bundles[$name];
+        return parent::getBundle($name);
     }
 
     public function getCacheDir(): string
@@ -242,7 +239,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
             'kernel.charset' => $this->getCharset(),
         ];
 
-        foreach ($this->bundles as $name => $bundle) {
+        foreach ($this->getBundles() as $name => $bundle) {
             if ($bundle instanceof BundleAdapter) {
                 $parameters['kernel.bundles'][$name] = $bundle->getInnerBundle()::class;
             }
@@ -250,6 +247,16 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
         }
 
         return $parameters;
+    }
+
+    /**
+     * @param class-string<BaseBundleInterface> $class
+     */
+    protected function instantiateBundle(string $class): BundleInterface
+    {
+        $bundle = new $class();
+
+        return $bundle instanceof BundleInterface ? $bundle : new BundleAdapter($bundle);
     }
 
     private function preBoot(): void

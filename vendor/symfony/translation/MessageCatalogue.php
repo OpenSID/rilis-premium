@@ -103,19 +103,7 @@ class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterf
 
     public function get(string $id, string $domain = 'messages'): string
     {
-        if (isset($this->messages[$domain.self::INTL_DOMAIN_SUFFIX][$id])) {
-            return $this->messages[$domain.self::INTL_DOMAIN_SUFFIX][$id];
-        }
-
-        if (isset($this->messages[$domain][$id])) {
-            return $this->messages[$domain][$id];
-        }
-
-        if (null !== $this->fallbackCatalogue) {
-            return $this->fallbackCatalogue->get($id, $domain);
-        }
-
-        return $id;
+        return $this->messages[$domain.self::INTL_DOMAIN_SUFFIX][$id] ?? $this->messages[$domain][$id] ?? $this->fallbackCatalogue?->get($id, $domain) ?? $id;
     }
 
     public function replace(array $messages, string $domain = 'messages'): void
@@ -258,12 +246,12 @@ class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterf
 
     public function getCatalogueMetadata(string $key = '', string $domain = 'messages'): mixed
     {
-        if (!$domain) {
+        if ('' === $domain) {
             return $this->catalogueMetadata;
         }
 
         if (isset($this->catalogueMetadata[$domain])) {
-            if (!$key) {
+            if ('' === $key) {
                 return $this->catalogueMetadata[$domain];
             }
 
@@ -282,9 +270,9 @@ class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterf
 
     public function deleteCatalogueMetadata(string $key = '', string $domain = 'messages'): void
     {
-        if (!$domain) {
+        if ('' === $domain) {
             $this->catalogueMetadata = [];
-        } elseif (!$key) {
+        } elseif ('' === $key) {
             unset($this->catalogueMetadata[$domain]);
         } else {
             unset($this->catalogueMetadata[$domain][$key]);
