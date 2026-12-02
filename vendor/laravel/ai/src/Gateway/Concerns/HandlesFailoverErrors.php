@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Laravel\Ai\Exceptions\InsufficientCreditsException;
+use Laravel\Ai\Exceptions\InvalidApiKeyException;
 use Laravel\Ai\Exceptions\ProviderConnectionException;
 use Laravel\Ai\Exceptions\ProviderOverloadedException;
 use Laravel\Ai\Exceptions\RateLimitedException;
@@ -38,14 +39,20 @@ trait HandlesFailoverErrors
             if ($requestException->response !== null) {
                 $status = $requestException->response->status();
 
-                if ($status === 429) {
-                    throw RateLimitedException::forProvider(
+                if ($this->isInvalidApiKey($requestException)) {
+                    throw new InvalidApiKeyException(
+                        $providerName, $requestException->response, $requestException->truncateExceptionsAt
+                    );
+                }
+
+                if ($this->isInsufficientCredits($requestException)) {
+                    throw InsufficientCreditsException::forProvider(
                         $providerName, $requestException->getCode(), $requestException
                     );
                 }
 
-                if ($status === 402) {
-                    throw InsufficientCreditsException::forProvider(
+                if ($status === 429) {
+                    throw RateLimitedException::forProvider(
                         $providerName, $requestException->getCode(), $requestException
                     );
                 }
@@ -56,8 +63,10 @@ trait HandlesFailoverErrors
                     );
                 }
 
-                if ($patterns = $this->insufficientCreditPatterns()) {
-                    $message = strtolower($requestException->response->json('error.message', ''));
+                $message = $requestException->response->json('error.message');
+
+                if (is_string($message) && $patterns = $this->insufficientCreditPatterns()) {
+                    $message = strtolower($message);
 
                     foreach ($patterns as $pattern) {
                         if (str_contains($message, (string) $pattern)) {
@@ -82,6 +91,10 @@ trait HandlesFailoverErrors
             return null;
         }
 
+        if ($this->isInsufficientCredits($exception)) {
+            return null;
+        }
+
         $status = $exception->response->status();
 
         if ($status !== 429 && ! in_array($status, $this->overloadedStatusCodes())) {
@@ -91,6 +104,35 @@ trait HandlesFailoverErrors
         $retryAfter = $exception->response->header('Retry-After');
 
         return ctype_digit($retryAfter) && (int) $retryAfter <= 10 ? (int) $retryAfter : null;
+    }
+
+    /**
+     * Determine if the provider rejected the request for a missing or invalid API key.
+     */
+    protected function isInvalidApiKey(RequestException $exception): bool
+    {
+        return $exception->response?->status() === 401;
+    }
+
+    /**
+     * Determine if the response is a 402, or a 429 insufficient credits or quota error rather than a rate limit.
+     */
+    protected function isInsufficientCredits(RequestException $exception): bool
+    {
+        $status = $exception->response?->status();
+
+        if ($status === 402) {
+            return true;
+        }
+
+        if ($status !== 429) {
+            return false;
+        }
+
+        $codes = $this->insufficientCreditCodes();
+
+        return in_array($exception->response->json('error.code'), $codes, true)
+            || in_array($exception->response->json('error.type'), $codes, true);
     }
 
     /**
@@ -111,5 +153,22 @@ trait HandlesFailoverErrors
     protected function insufficientCreditPatterns(): array
     {
         return [];
+    }
+
+    /**
+     * The error codes or types that indicate insufficient credits or quota on a 429 response.
+     *
+     * @return list<string>
+     */
+    protected function insufficientCreditCodes(): array
+    {
+        // OpenAI sends these with a 429 status, and may still use "insufficient_quota" as the error type.
+        return [
+            'insufficient_quota',
+            'credit_balance_exhausted',
+            'organization_spend_limit_exceeded',
+            'project_spend_limit_exceeded',
+            'organization_usage_limit_exceeded',
+        ];
     }
 }

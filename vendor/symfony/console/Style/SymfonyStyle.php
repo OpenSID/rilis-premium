@@ -302,6 +302,15 @@ class SymfonyStyle extends OutputStyle
     }
 
     /**
+     * @return InputFile[] The files provided by the user, e.g. by dragging and dropping several
+     *                     files at once or by pasting space-separated paths
+     */
+    public function askFiles(string $question): array
+    {
+        return $this->askQuestion(new FileQuestion($question, multiple: true));
+    }
+
+    /**
      * @param string|null $format
      */
     public function progressStart(int $max = 0 /* , ?string $format = null */): void
@@ -548,7 +557,7 @@ class SymfonyStyle extends OutputStyle
                 : str_repeat(' ', $paddingLength);
 
             if ($style) {
-                $line = \sprintf('<%s>%s</>', $style, $line);
+                $line = \sprintf('<%s>%s</>', $style, OutputFormatter::escapeTrailingBackslash($line));
             }
         }
 
@@ -594,7 +603,7 @@ class SymfonyStyle extends OutputStyle
         foreach ($lines as $line) {
             $lineContentWidth = Helper::width(Helper::removeDecoration($this->getFormatter(), $line));
             $padded = $line.str_repeat(' ', max($contentWidth - $lineContentWidth, 0));
-            $result[] = $style ? \sprintf('<%s> │ </>%s<%1$s> │</>', $style, $padded) : ' │ '.$padded.' │';
+            $result[] = $style ? \sprintf('<%s> │ </>%s<%1$s> │</>', $style, OutputFormatter::escapeTrailingBackslash($padded)) : ' │ '.$padded.' │';
         }
 
         $borderDashes = str_repeat('─', max(0, $this->lineLength - 3));

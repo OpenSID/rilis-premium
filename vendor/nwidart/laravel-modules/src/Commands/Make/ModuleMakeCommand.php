@@ -10,13 +10,16 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use Nwidart\Modules\Contracts\ActivatorInterface;
 use Nwidart\Modules\Generators\ModuleGenerator;
+use Nwidart\Modules\Support\GeneratorRun;
 use Nwidart\Modules\Traits\InteractsWithModuleRepository;
+use Nwidart\Modules\Traits\PlansGeneratorRun;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
 class ModuleMakeCommand extends Command implements PromptsForMissingInput
 {
     use InteractsWithModuleRepository;
+    use PlansGeneratorRun;
 
     /**
      * The console command name.
@@ -33,6 +36,16 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
     protected $description = 'Create a new module.';
 
     /**
+     * Create a new command instance, with the --dry-run and --json options of every generator.
+     */
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->addGeneratorRunOptions();
+    }
+
+    /**
      * Execute the console command.
      */
     public function handle(): int
@@ -44,7 +57,7 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
         foreach ($names as $name) {
             // ModuleGenerator::getName() studly-cases the name; it becomes the folder and the namespace.
             if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', Str::studly($name)) !== 1) {
-                $this->components->error("The module name [{$name}] is not valid. Use letters, digits, \"-\", \"_\" or spaces, starting with a letter.");
+                $this->reportError("The module name [{$name}] is not valid. Use letters, digits, \"-\", \"_\" or spaces, starting with a letter.");
                 $success = false;
 
                 continue;
@@ -77,6 +90,11 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
             return E_ERROR;
         }
 
+        // A dry run created nothing to discover.
+        if (GeneratorRun::current()?->isDryRun()) {
+            return $success ? 0 : E_ERROR;
+        }
+
         // to discover new service providers
         $result = Process::path(base_path())
             ->command('composer dump-autoload')
@@ -88,11 +106,13 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
             // Composer ends an error with the command synopsis ("dump-autoload [-o|--optimize] ..."): drop it.
             $output = trim((string) preg_replace('/\n\s*dump-autoload \[[^\n]*$/', '', $output));
 
-            $this->components->error('composer dump-autoload failed.');
+            $this->reportError('composer dump-autoload failed.');
 
             if ($output !== '') {
                 $this->line($output);
                 $this->newLine();
+
+                GeneratorRun::current()?->addError($output);
             }
 
             $this->components->info('Fix the module (for example its composer.json), then run [composer dump-autoload].');
@@ -130,7 +150,7 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
         return [
             ['plain', 'p', InputOption::VALUE_NONE, 'Generate a plain module (without some resources).'],
             ['api', null, InputOption::VALUE_NONE, 'Generate an api module.'],
-            ['web', null, InputOption::VALUE_NONE, 'Generate a web module.'],
+            ['web', null, InputOption::VALUE_NONE, 'Generate a web module (default).'],
             ['inertia', null, InputOption::VALUE_NONE, 'Generate an Inertia module (Inertia controller + JS pages, no Blade views).'],
             ['disabled', 'd', InputOption::VALUE_NONE, 'Do not enable the module at creation.'],
             ['force', null, InputOption::VALUE_NONE, 'Force the operation to run when the module already exists.'],
@@ -141,24 +161,23 @@ class ModuleMakeCommand extends Command implements PromptsForMissingInput
     }
 
     /**
-     * Get module type .
+     * Get the module type from the --web, --plain and --api options.
      *
-     * @return string
+     * --web wins over the others. --plain and --api together give a web module.
+     * With no type option, the module is a web module.
      */
-    private function getModuleType()
+    private function getModuleType(): string
     {
-        $isPlain = $this->option('plain');
-        $isApi = $this->option('api');
+        $isWeb = (bool) $this->option('web');
+        $isPlain = (bool) $this->option('plain');
+        $isApi = (bool) $this->option('api');
 
-        if ($isPlain && $isApi) {
-            return 'web';
-        }
-        if ($isPlain) {
-            return 'plain';
-        } elseif ($isApi) {
-            return 'api';
-        } else {
-            return 'web';
-        }
+        return match (true) {
+            $isWeb => 'web',
+            $isPlain && $isApi => 'web',
+            $isPlain => 'plain',
+            $isApi => 'api',
+            default => 'web',
+        };
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Nwidart\Modules\Commands\Database;
 
+use Illuminate\Console\Prohibitable;
 use Nwidart\Modules\Commands\BaseCommand;
 use Nwidart\Modules\Contracts\ConfirmableCommand;
 use Nwidart\Modules\Migrations\Migrator;
@@ -9,6 +10,9 @@ use Symfony\Component\Console\Input\InputOption;
 
 class MigrateRollbackCommand extends BaseCommand implements ConfirmableCommand
 {
+    // Its own prohibition flag: BaseCommand's flag is shared by all its subclasses.
+    use Prohibitable;
+
     /**
      * The console command name.
      *
@@ -102,7 +106,6 @@ class MigrateRollbackCommand extends BaseCommand implements ConfirmableCommand
         return [
             ['direction', 'd', InputOption::VALUE_OPTIONAL, 'The direction of ordering.', 'desc'],
             ['database', null, InputOption::VALUE_OPTIONAL, 'The database connection to use.'],
-            ['force', null, InputOption::VALUE_NONE, 'Force the operation to run when in production.'],
             ['pretend', null, InputOption::VALUE_NONE, 'Dump the SQL queries that would be run.'],
             ['subpath', null, InputOption::VALUE_OPTIONAL, 'A migrations subdirectory, file, or glob pattern, relative to the module migrations directory'],
         ];

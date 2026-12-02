@@ -5,7 +5,11 @@
     $videoExts = array_flip(config('filemanager.extensions.video', []));
     $audioExts = array_flip(config('filemanager.extensions.audio', []));
     $iconTheme = config('filemanager.icon_theme', 'ico');
-    $thumbsDisk = $filesManager->thumbsDisk();
+    // One listing of the thumbs folder instead of exists() per image (N+1
+    // round-trips on S3/FTP/SFTP).
+    $thumbIndex = $filesManager->thumbnailIndex($subdir);
+    $fmConfig = app(\OpenSID\LaravelFilemanager\Support\FilemanagerConfig::class);
+    $textEditingEnabled = (bool) config('filemanager.text_editing_enabled');
     $baseFolder = trim((string) config('filemanager.base_folder', ''), '/');
     $isAtBaseFolder = $subdir === '' || $subdir === $baseFolder;
     $parentDir = \Illuminate\Support\Str::beforeLast($subdir, '/') === $subdir ? $baseFolder : \Illuminate\Support\Str::beforeLast($subdir, '/');
@@ -90,7 +94,7 @@
             $isImage = isset($imageExts[$entry['extension']]);
             $isPdf = $entry['extension'] === 'pdf';
             $fileUrl = $filesManager->url($entry['path']);
-            $thumbUrl = $isImage && $thumbsDisk->exists($entry['path']) ? $filesManager->thumbUrl($entry['path']) : null;
+            $thumbUrl = $isImage && isset($thumbIndex[$entry['path']]) ? $filesManager->thumbUrl($entry['path']) : null;
             $iconFile = isset($knownIconExts[$entry['extension']]) ? $entry['extension'] . '.jpg' : 'default.jpg';
             $iconUrl = filemanager_asset('img/' . $iconTheme . '/' . $iconFile);
             $imageSrc = $thumbUrl ?: $iconUrl;
@@ -143,20 +147,19 @@
                 <div class="file-size">{{ $filesManager->humanFileSize($entry['size']) }}</div>
                 <div class='file-extension'>{{ $entry['extension'] }}</div>
                 <figcaption>
-                    <form action="{{ route('filemanager.download') }}" method="post" class="download-form">
-                        @csrf
-                        <input type="hidden" name="path" value="{{ $subdir }}">
-                        <input type="hidden" class="name_download" name="name" value="{{ $entry['name'] }}">
-                        <a title="{{ __('filemanager::filemanager.Download') }}" class="tip-right" href="javascript:void('')" onclick="jQuery(this).closest('form').submit();"><i class="icon-download"></i></a>
+                    {{-- Bukan <form> + @csrf per berkas: .submit() pada div ini ditangkap handler di dialog.blade.php yang mengirim satu #download-form-shared. --}}
+                    <div class="download-form">
+                        <input type="hidden" class="name_download" value="{{ $entry['name'] }}">
+                        <a title="{{ __('filemanager::filemanager.Download') }}" class="tip-right" href="javascript:void('')" onclick="jQuery(this).closest('.download-form').submit();"><i class="icon-download"></i></a>
 
                         @if ($isImage)
                             <a class="tip-right preview" title="{{ __('filemanager::filemanager.Preview') }}" data-featherlight="image" href="{{ $fileUrl }}"><i class="icon-eye-open"></i></a>
                             @if ($canUpload && ! in_array($entry['extension'], ['svg', 'ico'], true))
                                 <a class="tip-right crop-file-btn" title="{{ __('filemanager::filemanager.Crop') }}" href="javascript:void(0)" data-url="{{ $fileUrl }}" data-path="{{ $entry['path'] }}" data-name="{{ $entry['name'] }}" style="display:inline-block; vertical-align:middle; cursor:pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none; vertical-align:-1px;"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg></a>
                             @endif
-                        @elseif ($isPdf)
+                        @elseif ($isPdf && config('filemanager.pdf_inline_preview', false))
                             <a class="tip-right preview" title="{{ __('filemanager::filemanager.Preview') }}" data-featherlight="iframe" data-featherlight-iframe-width="100%" data-featherlight-iframe-height="100%" href="{{ $fileUrl }}"><i class="icon-eye-open"></i></a>
-                        @elseif (config('filemanager.text_editing_enabled') && app(\OpenSID\LaravelFilemanager\Support\FilemanagerConfig::class)->isEditableTextExtension($entry['extension']))
+                        @elseif ($textEditingEnabled && $fmConfig->isEditableTextExtension($entry['extension']))
                             <a class="tip-right file-preview-btn" title="{{ __('filemanager::filemanager.Preview') }}" data-url="{{ route('filemanager.ajax', ['action' => 'get_file', 'sub_action' => 'preview', 'preview_mode' => 'text', 'file' => $entry['path']]) }}" href="javascript:void('');"><i class="icon-eye-open"></i></a>
                         @else
                             <a class="preview disabled"><i class="icon-eye-open icon-white"></i></a>
@@ -168,7 +171,7 @@
                         @if ($canDelete)
                             <a href="javascript:void('')" class="tip-left erase-button delete-file" title="{{ __('filemanager::filemanager.Erase') }}" data-confirm="{{ __('filemanager::filemanager.Confirm_del') }}"><i class="icon-trash"></i></a>
                         @endif
-                    </form>
+                    </div>
                 </figcaption>
             </figure>
         </li>

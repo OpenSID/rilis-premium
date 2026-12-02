@@ -38,7 +38,7 @@ composer require nwidart/laravel-modules
 The service provider and alias are registered automatically. To publish the config file (optional):
 
 ```bash
-php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider"
+php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider" --tag=config
 ```
 
 ### Autoloading
@@ -80,7 +80,7 @@ If the plugin is set to `false`, modules are not autoloaded. After changing `com
 composer dump-autoload
 ```
 
-> Since v11.0, the `"Modules\\": "modules/"` autoload entry is no longer needed. Remove it from your `composer.json` if present.
+> Since v11.0, the `"Modules\\": "Modules/"` autoload entry is no longer needed. Remove it from your `composer.json` if present.
 
 ## Quick start
 
@@ -104,7 +104,11 @@ Older Laravel versions use the matching major: 5.4 uses ^1.0, 5.5 uses ^2.0, thr
 
 ## Documentation
 
-Full documentation: [https://laravelmodules.com/docs](https://laravelmodules.com/docs).
+Full documentation: [https://nwidart.github.io/laravel-modules/](https://nwidart.github.io/laravel-modules/).
+
+- [Installation](https://nwidart.github.io/laravel-modules/start-here/installation/)
+- [Your first module](https://nwidart.github.io/laravel-modules/start-here/first-module/)
+- [Artisan commands](https://nwidart.github.io/laravel-modules/reference/commands/)
 
 ## Credits
 

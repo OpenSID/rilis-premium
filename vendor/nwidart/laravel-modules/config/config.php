@@ -323,7 +323,8 @@ return [
     |
     | You can define new types of activators here, file, database, etc. The only
     | required parameter is 'class'.
-    | The file activator will store the activation status in storage/installed_modules
+    | The file activator stores the activation status in the JSON file set by
+    | 'statuses-file' (default: modules_statuses.json in the application root).
     */
     'activators' => [
         'file' => [
@@ -348,4 +349,33 @@ return [
     'inertia' => [
         'frontend' => 'vue',
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Actuator
+    |--------------------------------------------------------------------------
+    |
+    | When nwidart/laravel-actuator is installed, the package registers the
+    | "modules" health indicator, and the indicators each module lists in the
+    | $healthIndicators property of its service provider, as
+    | "module:{module}:{name}". Set "enabled" to false to register none.
+    |
+    */
+    'actuator' => [
+        'enabled' => true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Skip broken modules
+    |--------------------------------------------------------------------------
+    |
+    | By default a module whose module.json is not valid JSON, or that lists a
+    | provider class that does not exist, stops the application while it
+    | boots. Set this to true to boot without that module instead: its
+    | providers, aliases and files are not loaded, an error is logged, and the
+    | module is reported by "module:list" and the "modules" health indicator.
+    |
+    */
+    'skip_broken_modules' => false,
 ];

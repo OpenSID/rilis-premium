@@ -34,11 +34,12 @@
         "symfony/polyfill-ctype": "^1.8"
     },
     "require-dev": {
-        "symfony/console": "^7.4|^8.0",
+        "opis/json-schema": "^2.6",
+        "symfony/console": "^8.2",
         "yaml/yaml-test-suite": "*"
     },
     "conflict": {
-        "symfony/console": "<7.4"
+        "symfony/console": "<8.2"
     },
     "autoload": {
         "psr-4": { "Symfony\\Component\\Yaml\\": "" },

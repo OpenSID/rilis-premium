@@ -1,9 +1,13 @@
+import { mount } from 'svelte'
 import { createInertiaApp } from '@inertiajs/svelte'
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
 
 const el = document.getElementById('app')
+// Inertia v3 reads the page data only from the <script data-page="app" type="application/json"> tag
+// that @inertia renders. Skip pages rendered without it, such as plain Blade pages loading this file.
+const hasPageData = document.querySelector('script[data-page="app"][type="application/json"]')
 
-if (el && el.dataset.page) {
+if (el && hasPageData) {
     createInertiaApp({
         resolve: (name) => {
             const appPages = import.meta.glob('./Pages/**/*.svelte')
@@ -19,7 +23,7 @@ if (el && el.dataset.page) {
             return resolvePageComponent(`./Pages/${name}.svelte`, appPages)
         },
         setup({ el, App, props }) {
-            new App({ target: el, props })
+            mount(App, { target: el, props })
         },
         progress: {
             color: '#4B5563',

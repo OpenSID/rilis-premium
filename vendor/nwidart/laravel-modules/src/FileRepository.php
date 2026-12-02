@@ -13,9 +13,12 @@ use Laravel\Lumen\Application;
 use Nwidart\Modules\Constants\ModuleEvent;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Exceptions\InvalidAssetPath;
+use Nwidart\Modules\Exceptions\InvalidJsonException;
 use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 use Nwidart\Modules\Process\Installer;
 use Nwidart\Modules\Process\Updater;
+use Nwidart\Modules\Support\BrokenModules;
+use Nwidart\Modules\Support\GeneratorRun;
 use Symfony\Component\Process\Process;
 
 abstract class FileRepository implements Countable, RepositoryInterface
@@ -23,8 +26,9 @@ abstract class FileRepository implements Countable, RepositoryInterface
     use Macroable;
 
     /**
-     * Application instance (Laravel or Lumen). The constructor accepts any Container for
+     * Application instance. The constructor accepts any Container for
      * backwards compatibility, but the repository calls application methods on it.
+     * The Lumen application type is kept for the deprecated Lumen support, which will be removed in v14.
      *
      * @var (Container&\Illuminate\Contracts\Foundation\Application)|(Container&Application)
      */
@@ -44,6 +48,9 @@ abstract class FileRepository implements Countable, RepositoryInterface
 
     /**
      * Stub path
+     *
+     * @deprecated The package does not read this value: generators read their stubs from
+     *             Stub::setBasePath(), set from the modules.stubs.path config. Will be removed in v14.
      */
     protected ?string $stubPath = null;
 
@@ -204,15 +211,66 @@ abstract class FileRepository implements Countable, RepositoryInterface
 
             foreach ($manifests as $manifest) {
                 // Overlapping scan paths can list the same file twice: read it once.
-                $jsons[$manifest] ??= Json::make($manifest, $this->getFiles());
+                if (! array_key_exists($manifest, $jsons)) {
+                    $jsons[$manifest] = $this->readModuleJson($manifest);
+                }
 
-                $files[] = ['path' => $manifest, 'json' => $jsons[$manifest]];
+                // A broken module.json is skipped when 'skip_broken_modules' is true.
+                if ($jsons[$manifest] !== null) {
+                    $files[] = ['path' => $manifest, 'json' => $jsons[$manifest]];
+                }
             }
         }
 
         $this->scannedPaths = $paths;
 
         return $this->moduleJsonFiles = $files;
+    }
+
+    /**
+     * Decode a module.json file.
+     *
+     * When 'skip_broken_modules' is true, a file that is not valid JSON is recorded in the
+     * BrokenModules store and null is returned. Otherwise the exception is thrown.
+     *
+     * @throws InvalidJsonException
+     */
+    private function readModuleJson(string $manifest): ?Json
+    {
+        try {
+            return Json::make($manifest, $this->getFiles());
+        } catch (InvalidJsonException $exception) {
+            if (! $this->config('skip_broken_modules', false)) {
+                throw $exception;
+            }
+
+            $this->app->make(BrokenModules::class)->recordInvalidJson($manifest, $exception);
+
+            return null;
+        }
+    }
+
+    /**
+     * Get the modules skipped because they are broken, with the reason for each.
+     *
+     * Filled only when the 'skip_broken_modules' config is true. An enabled module with a
+     * provider class that does not exist is listed under its name. A module whose module.json
+     * is not valid JSON has no readable name: it is listed under its folder name, or under its
+     * directory relative to the application base path when a scanned module or another broken
+     * module already has that name. The application runs without these modules, so the list
+     * keeps every module skipped since the application started.
+     *
+     * @return array<string, string> The reason, keyed by module name or label.
+     */
+    public function getBrokenModules(): array
+    {
+        $brokenModules = $this->app->make(BrokenModules::class);
+
+        if ($brokenModules->isEmpty()) {
+            return [];
+        }
+
+        return $brokenModules->all(array_map(fn (Module $module) => $module->getName(), array_values($this->all())));
     }
 
     /**
@@ -368,6 +426,10 @@ abstract class FileRepository implements Countable, RepositoryInterface
     #[\Override]
     public function find(string $name): ?Module
     {
+        if (($planned = $this->findPlanned($name)) !== null) {
+            return $planned;
+        }
+
         $module = $this->findScanned($name);
 
         // The scan is kept per instance. On a miss, scan again if the scan paths changed
@@ -379,6 +441,19 @@ abstract class FileRepository implements Countable, RepositoryInterface
         }
 
         return $module;
+    }
+
+    /**
+     * Find a module that a module:make dry run creates, but did not write to disk.
+     *
+     * The generators module:make calls look their module up by name; in a dry run
+     * Support\GeneratorRun holds its name and path instead of the disk.
+     */
+    private function findPlanned(string $name): ?Module
+    {
+        $planned = GeneratorRun::current()?->plannedModule($name);
+
+        return $planned === null ? null : $this->createModule($this->app, $planned[0], $planned[1]);
     }
 
     /**
@@ -495,13 +570,20 @@ abstract class FileRepository implements Countable, RepositoryInterface
     /**
      * Forget the module used for cli session.
      *
+     * Fires the unused event on the module that was used. An empty file or the name of a
+     * module that no longer exists fires no event.
+     *
      * @return void
      */
     public function forgetUsed()
     {
-        if ($this->getFiles()->exists($this->getUsedStoragePath())) {
-            $this->getFiles()->delete($this->getUsedStoragePath());
-        }
+        $path = $this->getUsedStoragePath();
+
+        $module = $this->find($this->getFiles()->get($path));
+
+        $this->getFiles()->delete($path);
+
+        $module?->fireEvent(ModuleEvent::UNUSED);
     }
 
     /**
@@ -511,7 +593,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
      */
     public function getUsedNow(): string
     {
-        return $this->findOrFail($this->getFiles()->get($this->getUsedStoragePath()));
+        return $this->findOrFail($this->getFiles()->get($this->getUsedStoragePath()))->getStudlyName();
     }
 
     /**
@@ -541,7 +623,7 @@ abstract class FileRepository implements Countable, RepositoryInterface
         if (Str::contains($asset, ':') === false) {
             throw InvalidAssetPath::missingModuleName($asset);
         }
-        [$name, $url] = explode(':', $asset);
+        [$name, $url] = explode(':', $asset, 2);
 
         $baseUrl = str_replace(public_path().DIRECTORY_SEPARATOR, '', $this->getAssetsPath());
 
@@ -631,6 +713,9 @@ abstract class FileRepository implements Countable, RepositoryInterface
 
     /**
      * Get stub path.
+     *
+     * @deprecated The package does not read this value: generators read their stubs from
+     *             Stub::getBasePath(), set from the modules.stubs.path config. Will be removed in v14.
      */
     public function getStubPath(): ?string
     {
@@ -647,6 +732,10 @@ abstract class FileRepository implements Countable, RepositoryInterface
 
     /**
      * Set stub path.
+     *
+     * @deprecated The package does not read this value, so it does not change the stubs the
+     *             generators use. Use Stub::setBasePath() or the modules.stubs.path config.
+     *             Will be removed in v14.
      */
     public function setStubPath(string $stubPath): self
     {

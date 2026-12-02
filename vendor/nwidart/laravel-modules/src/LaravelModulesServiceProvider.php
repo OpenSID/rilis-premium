@@ -3,14 +3,20 @@
 namespace Nwidart\Modules;
 
 use Composer\InstalledVersions;
+use Illuminate\Console\Scheduling\Event;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Translation\Translator as TranslatorContract;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Console\AboutCommand;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Translation\Translator;
+use Illuminate\View\Compilers\BladeCompiler;
+use Nwidart\Actuator\Actuator;
+use Nwidart\Modules\Actuator\HealthIndicators;
+use Nwidart\Modules\Actuator\ModulesEndpoint;
+use Nwidart\Modules\Actuator\ModulesHealthIndicator;
+use Nwidart\Modules\Actuator\ScheduledTaskModules;
 use Nwidart\Modules\Contracts\ActivatorInterface;
 use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Exceptions\InvalidActivatorClass;
@@ -28,14 +34,17 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
     #[\Override]
     public function boot()
     {
-        $this->registerNamespaces();
+        if ($this->app->runningInConsole()) {
+            $this->registerNamespaces();
 
-        AboutCommand::add('Laravel-Modules', [
-            'Version' => fn () => InstalledVersions::getPrettyVersion('nwidart/laravel-modules'),
-        ]);
+            AboutCommand::add('Laravel-Modules', [
+                'Version' => fn () => InstalledVersions::getPrettyVersion('nwidart/laravel-modules'),
+            ]);
+        }
 
-        // Create @module() blade directive.
-        Blade::if('module', fn (string $name) => module($name));
+        $this->callAfterResolving('blade.compiler', fn (BladeCompiler $blade) => $blade->if('module', fn (string $name) => module($name)));
+
+        HealthIndicators::register($this->app, ['modules' => ModulesHealthIndicator::class]);
     }
 
     /**
@@ -46,6 +55,8 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
     #[\Override]
     public function register()
     {
+        $this->mergeConfigFrom(__DIR__.'/../config/config.php', 'modules');
+
         $this->registerServices();
         $this->setupStubPath();
         $this->registerProviders();
@@ -53,8 +64,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         $this->registerMigrations();
         $this->registerTranslations();
         $this->registerEventDiscovery();
-
-        $this->mergeConfigFrom(__DIR__.'/../config/config.php', 'modules');
+        $this->registerActuatorEndpoint();
 
         $this->registerModules();
     }
@@ -111,6 +121,7 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
             return new $class($app);
         });
         $this->app->alias(RepositoryInterface::class, 'modules');
+        $this->registerBrokenModules();
 
         $this->app->singleton(
             ModuleManifest::class,
@@ -150,10 +161,32 @@ class LaravelModulesServiceProvider extends ModulesServiceProvider
         ListenerClassNameGuesser::register();
     }
 
+    /**
+     * Register the "modules" endpoint of nwidart/laravel-actuator, when a version with custom endpoints is installed.
+     * With a version that tags scheduled tasks, also add the "module" tag to the tasks of each module.
+     *
+     * The actuator keeps its endpoints per application and rejects a duplicate id, so a second
+     * register() on the same application (a forced re-register) must not add the endpoint again.
+     */
+    protected function registerActuatorEndpoint(): void
+    {
+        if (! class_exists(Actuator::class) || $this->app->getProviders(self::class) !== []) {
+            return;
+        }
+
+        Actuator::endpoint('modules', ModulesEndpoint::class);
+
+        // Reflection, not method_exists(): static analysis sees one installed actuator version
+        // and would call the check always true or always false.
+        if ((new \ReflectionClass(Actuator::class))->hasMethod('tagScheduledTasksUsing')) {
+            $this->app->singletonIf(ScheduledTaskModules::class);
+            Actuator::tagScheduledTasksUsing(fn (Event $event): array => $this->app->make(ScheduledTaskModules::class)->tags($event));
+        }
+    }
+
     protected function registerTranslations(): void
     {
-        // Runs before the package config is merged, so the fallback must match the package default.
-        if (! $this->app->make(ConfigRepository::class)->get('modules.auto-discover.translations', false)) {
+        if (! $this->app->make(ConfigRepository::class)->get('modules.auto-discover.translations')) {
             return;
         }
         $this->callAfterResolving('translator', function (TranslatorContract $translator) {

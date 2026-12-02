@@ -10,6 +10,7 @@ use Illuminate\Console\View\Components\TwoColumnDetail;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\ConnectionResolverInterface as Resolver;
 use Illuminate\Database\Events\MigrationEnded;
+use Illuminate\Database\Events\MigrationFailed;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationSkipped;
 use Illuminate\Database\Events\MigrationsStarted;
@@ -21,6 +22,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use ReflectionClass;
 use Symfony\Component\Console\Output\OutputInterface;
+use Throwable;
 
 class Migrator
 {
@@ -440,16 +442,26 @@ class Migrator
             if (method_exists($migration, $method)) {
                 $this->fireMigrationEvent(new MigrationStarted($migration, $method, $name));
 
+                $startedAt = microtime(true);
+
                 $this->runMethod($connection, $migration, $method);
 
-                $this->fireMigrationEvent(new MigrationEnded($migration, $method, $name));
+                $duration = round((microtime(true) - $startedAt) * 1000, 2);
+
+                $this->fireMigrationEvent(new MigrationEnded($migration, $method, $name, $duration));
             }
         };
 
-        $this->getSchemaGrammar($connection)->supportsSchemaTransactions()
-            && $migration->withinTransaction
-                ? $connection->transaction($callback)
-                : $callback();
+        try {
+            $this->getSchemaGrammar($connection)->supportsSchemaTransactions()
+                && $migration->withinTransaction
+                    ? $connection->transaction($callback)
+                    : $callback();
+        } catch (Throwable $e) {
+            $this->fireMigrationEvent(new MigrationFailed($migration, $method, $name, $e));
+
+            throw $e;
+        }
     }
 
     /**

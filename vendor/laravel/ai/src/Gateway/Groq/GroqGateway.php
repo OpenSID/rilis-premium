@@ -111,7 +111,7 @@ class GroqGateway implements StepTextGateway, TranscriptionGateway
     ): TranscriptionResponse {
         if ($diarize) {
             throw new LogicException(
-                'Groq does not support diarized transcription. Use the OpenAI, ElevenLabs, Mistral, or Gemini provider for diarization.'
+                'Groq does not support diarized transcription. Use the ElevenLabs, Mistral, or Gemini provider for diarization.'
             );
         }
 
@@ -128,7 +128,7 @@ class GroqGateway implements StepTextGateway, TranscriptionGateway
 
         $data = $response->json();
 
-        return new TranscriptionResponse(
+        return (new TranscriptionResponse(
             $data['text'] ?? '',
             collect($data['segments'] ?? [])->map(fn (array $segment): TranscriptionSegment => new TranscriptionSegment(
                 $segment['text'] ?? '',
@@ -138,6 +138,6 @@ class GroqGateway implements StepTextGateway, TranscriptionGateway
             )),
             new TranscriptionUsage(audioSeconds: $data['duration'] ?? null),
             new Meta($provider->name(), $model),
-        );
+        ))->withRawResponse($response);
     }
 }

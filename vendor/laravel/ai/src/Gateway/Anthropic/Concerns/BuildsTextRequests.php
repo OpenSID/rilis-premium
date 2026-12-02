@@ -7,6 +7,7 @@ use InvalidArgumentException;
 use Laravel\Ai\Attributes\CacheInstructions;
 use Laravel\Ai\Attributes\CacheToolDefinitions;
 use Laravel\Ai\Gateway\Anthropic\AnthropicSchemaSanitizer;
+use Laravel\Ai\Gateway\StepContext;
 use Laravel\Ai\Gateway\TextGenerationOptions;
 use Laravel\Ai\ObjectSchema;
 use Laravel\Ai\Providers\Provider;
@@ -52,7 +53,7 @@ trait BuildsTextRequests
 
             if (filled($mappedTools)) {
                 $body['tools'] = $mappedTools;
-                $body['tool_choice'] = ['type' => 'auto'];
+                $body['tool_choice'] = $this->resolveToolChoice(null, $tools, $providerOptions, $options?->toolChoice);
             }
         } else {
             if (filled($schema)) {
@@ -80,6 +81,38 @@ trait BuildsTextRequests
     }
 
     /**
+     * Run the step in the code execution container the previous step used.
+     */
+    protected function withContainer(array $body, StepContext $stepContext): array
+    {
+        if (blank($stepContext->continuationToken)) {
+            return $body;
+        }
+
+        if (is_array($body['container'] ?? null)) {
+            $body['container']['id'] ??= $stepContext->continuationToken;
+        } else {
+            $body['container'] ??= $stepContext->continuationToken;
+        }
+
+        return $body;
+    }
+
+    /**
+     * Stream each function tool's input as Claude writes it, rather than once each parameter is complete.
+     */
+    protected function withEagerInputStreaming(array $body): array
+    {
+        foreach ($body['tools'] ?? [] as $index => $tool) {
+            if (! isset($tool['type'])) {
+                $body['tools'][$index]['eager_input_streaming'] = true;
+            }
+        }
+
+        return $body;
+    }
+
+    /**
      * Stamp the requested cache breakpoints onto the final request body.
      */
     protected function applyPromptCacheBreakpoints(array $body, ?TextGenerationOptions $options): array
@@ -97,7 +130,9 @@ trait BuildsTextRequests
         }
 
         if (isset($body['tools']) && $options?->cacheToolDefinitions instanceof CacheToolDefinitions) {
-            $body['tools'][array_key_last($body['tools'])]['cache_control'] = $this->cacheControl($options->cacheToolDefinitions->ttl);
+            $index = array_key_last(array_filter($body['tools'], fn (array $tool): bool => ! ($tool['defer_loading'] ?? false)));
+
+            $body['tools'][$index]['cache_control'] = $this->cacheControl($options->cacheToolDefinitions->ttl);
         }
 
         return $body;

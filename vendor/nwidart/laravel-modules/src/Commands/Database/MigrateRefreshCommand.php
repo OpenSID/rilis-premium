@@ -2,13 +2,18 @@
 
 namespace Nwidart\Modules\Commands\Database;
 
+use Illuminate\Console\Prohibitable;
 use Illuminate\Console\View\TaskResult;
 use Nwidart\Modules\Commands\BaseCommand;
 use Nwidart\Modules\Contracts\ConfirmableCommand;
+use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 
 class MigrateRefreshCommand extends BaseCommand implements ConfirmableCommand
 {
+    // Its own prohibition flag: BaseCommand's flag is shared by all its subclasses.
+    use Prohibitable;
+
     /**
      * The console command name.
      *
@@ -58,6 +63,19 @@ class MigrateRefreshCommand extends BaseCommand implements ConfirmableCommand
     }
 
     /**
+     * Refresh the enabled modules ordered by priority, like the other database commands.
+     * Each module is reset and migrated before the next one, so the order is ascending,
+     * as for module:migrate.
+     *
+     * @return array<int, string>
+     */
+    #[\Override]
+    protected function getModuleNames(InputInterface $input): array
+    {
+        return $this->getEnabledModuleNames('asc');
+    }
+
+    /**
      * Get the console command options.
      */
     #[\Override]
@@ -65,7 +83,6 @@ class MigrateRefreshCommand extends BaseCommand implements ConfirmableCommand
     {
         return [
             ['database', null, InputOption::VALUE_OPTIONAL, 'The database connection to use.'],
-            ['force', null, InputOption::VALUE_NONE, 'Force the operation to run when in production.'],
             ['seed', null, InputOption::VALUE_NONE, 'Indicates if the seed task should be re-run.'],
         ];
     }

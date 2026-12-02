@@ -4,6 +4,7 @@ namespace Nwidart\Modules\Generators;
 
 use Illuminate\Filesystem\Filesystem;
 use Nwidart\Modules\Exceptions\FileAlreadyExistException;
+use Nwidart\Modules\Support\GeneratorRun;
 
 class FileGenerator extends Generator
 {
@@ -25,7 +26,7 @@ class FileGenerator extends Generator
     /**
      * Overwrite File
      */
-    private bool $overwriteFile;
+    private bool $overwriteFile = false;
 
     /**
      * The constructor.
@@ -109,20 +110,58 @@ class FileGenerator extends Generator
     /**
      * Generate the file.
      *
-     * @return int|bool The result of Filesystem::put().
+     * Every file a generator command writes goes through here. During a generator run
+     * (Support\GeneratorRun) the file is recorded: in a dry run only recorded, in a real
+     * run recorded with its result once the write is done.
+     *
+     * @return int|bool The result of Filesystem::put(); true in a dry run.
      *
      * @throws FileAlreadyExistException
      */
     public function generate()
     {
         $path = $this->getPath();
-        if (! $this->filesystem->exists($path)) {
-            return $this->filesystem->put($path, $this->getContents());
+        $run = GeneratorRun::current();
+        $existsOnDisk = $this->filesystem->exists($path);
+        $exists = $run?->existsWhenWritten($path, $existsOnDisk) ?? $existsOnDisk;
+        $existedBefore = $run?->existedBefore($path, $existsOnDisk) ?? $existsOnDisk;
+
+        if ($exists && $this->overwriteFile !== true) {
+            $run?->recordFile($path, $existedBefore, GeneratorRun::KEEP, GeneratorRun::EXISTS);
+
+            throw new FileAlreadyExistException('File already exists!');
         }
-        if ($this->overwriteFile === true) {
+
+        $action = $exists ? GeneratorRun::REPLACE : GeneratorRun::CREATE;
+
+        if ($run === null) {
             return $this->filesystem->put($path, $this->getContents());
         }
 
-        throw new FileAlreadyExistException('File already exists!');
+        if ($run->isDryRun()) {
+            $run->recordFile($path, $existedBefore, $action);
+
+            return true;
+        }
+
+        try {
+            $written = $this->filesystem->put($path, $this->getContents());
+        } catch (\Throwable $e) {
+            // The command reports the exception; the entry must not claim the file was written.
+            $run->recordFile($path, $existedBefore, $action, GeneratorRun::FAILED);
+
+            throw $e;
+        }
+
+        if ($written === false) {
+            $run->recordFile($path, $existedBefore, $action, GeneratorRun::FAILED);
+            $run->addError("Could not write file {$path}.");
+
+            return false;
+        }
+
+        $run->recordFile($path, $existedBefore, $action, $exists ? GeneratorRun::REPLACED : GeneratorRun::CREATED);
+
+        return $written;
     }
 }

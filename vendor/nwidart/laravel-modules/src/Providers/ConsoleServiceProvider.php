@@ -39,15 +39,19 @@ class ConsoleServiceProvider extends ServiceProvider
             Commands\Actions\InstallCommand::class,
             Commands\Actions\ListCommand::class,
             Commands\Actions\ListCommands::class,
+            Commands\Actions\ListGeneratorsCommand::class,
             Commands\Actions\ModelPruneCommand::class,
             Commands\Actions\ModelShowCommand::class,
             Commands\Actions\ModuleDeleteCommand::class,
+            Commands\Actions\ModuleTestCommand::class,
+            Commands\Actions\SurfaceCommand::class,
             Commands\Actions\UnUseCommand::class,
             Commands\Actions\UpdateCommand::class,
             Commands\Actions\UseCommand::class,
 
             // Database Commands
             Commands\Database\MigrateCommand::class,
+            Commands\Database\MigrateFreshCommand::class,
             Commands\Database\MigrateRefreshCommand::class,
             Commands\Database\MigrateResetCommand::class,
             Commands\Database\MigrateRollbackCommand::class,
@@ -70,6 +74,7 @@ class ConsoleServiceProvider extends ServiceProvider
             Commands\Make\ExceptionMakeCommand::class,
             Commands\Make\FactoryMakeCommand::class,
             Commands\Make\InterfaceMakeCommand::class,
+            Commands\Make\HealthIndicatorMakeCommand::class,
             Commands\Make\HelperMakeCommand::class,
             Commands\Make\InertiaComponentMakeCommand::class,
             Commands\Make\InertiaPageMakeCommand::class,
@@ -110,8 +115,6 @@ class ConsoleServiceProvider extends ServiceProvider
             Commands\LaravelModulesV6Migrator::class,
             Commands\SetupCommand::class,
             Commands\UpdatePhpunitCoverage::class,
-
-            Commands\Database\MigrateFreshCommand::class,
         ]);
     }
 }

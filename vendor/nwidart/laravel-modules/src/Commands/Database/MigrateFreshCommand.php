@@ -2,6 +2,7 @@
 
 namespace Nwidart\Modules\Commands\Database;
 
+use Illuminate\Console\Prohibitable;
 use Illuminate\Console\View\TaskResult;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Support\Collection;
@@ -11,6 +12,9 @@ use Symfony\Component\Console\Input\InputOption;
 
 class MigrateFreshCommand extends BaseCommand implements ConfirmableCommand
 {
+    // Its own prohibition flag: BaseCommand's flag is shared by all its subclasses.
+    use Prohibitable;
+
     /**
      * The console command name.
      *
@@ -61,7 +65,9 @@ class MigrateFreshCommand extends BaseCommand implements ConfirmableCommand
         }
 
         // an unknown module must fail before the database is wiped
-        $this->validateModules();
+        if (! $this->validateModules()) {
+            return self::FAILURE;
+        }
 
         // confirm before anything destructive runs, the nested calls below are forced
         if (! $this->canProceed()) {
@@ -143,7 +149,6 @@ class MigrateFreshCommand extends BaseCommand implements ConfirmableCommand
         return [
             ['direction', 'd', InputOption::VALUE_OPTIONAL, 'The direction of ordering.', 'asc'],
             ['database', null, InputOption::VALUE_OPTIONAL, 'The database connection to use.'],
-            ['force', null, InputOption::VALUE_NONE, 'Force the operation to run when in production.'],
             ['seed', null, InputOption::VALUE_NONE, 'Indicates if the seed task should be re-run.'],
             ['pretend', null, InputOption::VALUE_NONE, 'Not supported: the command refuses to run, as it would still drop all tables.'],
             ['drop-views', null, InputOption::VALUE_NONE, 'Drop all tables and views'],

@@ -13,18 +13,27 @@ namespace Symfony\Component\Yaml\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\CI\GithubActionReporter;
+use Symfony\Component\Console\CI\GitlabCiReporter;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Completion\CompletionInput;
 use Symfony\Component\Console\Completion\CompletionSuggestions;
 use Symfony\Component\Console\Exception\InvalidArgumentException;
+use Symfony\Component\Console\Exception\LogicException;
 use Symfony\Component\Console\Exception\RuntimeException;
+use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Yaml\Exception\ParseException;
+use Symfony\Component\Yaml\Exception\RuntimeException as YamlRuntimeException;
 use Symfony\Component\Yaml\Parser;
+use Symfony\Component\Yaml\Schema\FileHeaderSchemaResolver;
+use Symfony\Component\Yaml\Schema\FileUri;
+use Symfony\Component\Yaml\Schema\SchemaResolverInterface;
+use Symfony\Component\Yaml\Schema\SchemaValidator;
+use Symfony\Component\Yaml\Schema\SchemaValidatorInterface;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -41,45 +50,92 @@ class LintCommand extends Command
     private bool $displayCorrectFiles;
     private ?\Closure $directoryIteratorProvider;
     private ?\Closure $isReadableProvider;
+    private ?string $schema = null;
+    private bool $checkSchema = false;
+    private bool $requireSchema = false;
+    private SchemaResolverInterface $schemaResolver;
+    private SchemaValidatorInterface $schemaValidator;
+    private string $baseDir;
 
-    public function __construct(?string $name = null, ?callable $directoryIteratorProvider = null, ?callable $isReadableProvider = null)
+    /**
+     * @param SchemaResolverInterface|null  $schemaResolver  Resolves the schema of the files that do not force one
+     * @param SchemaValidatorInterface|null $schemaValidator The validator that checks the content against its JSON Schema
+     * @param string|null                   $baseDir         The directory schema paths are displayed relative to
+     */
+    public function __construct(?string $name = null, ?callable $directoryIteratorProvider = null, ?callable $isReadableProvider = null, ?SchemaResolverInterface $schemaResolver = null, ?SchemaValidatorInterface $schemaValidator = null, ?string $baseDir = null)
     {
-        parent::__construct($name);
-
         $this->directoryIteratorProvider = null === $directoryIteratorProvider ? null : $directoryIteratorProvider(...);
         $this->isReadableProvider = null === $isReadableProvider ? null : $isReadableProvider(...);
+        $this->schemaResolver = $schemaResolver ?? new FileHeaderSchemaResolver();
+        $this->schemaValidator = $schemaValidator ?? new SchemaValidator();
+        $this->baseDir = $baseDir ?? (getcwd() ?: '');
+
+        // configure() reads the validator to set the default of the --check-schema option
+        parent::__construct($name);
     }
 
     protected function configure(): void
     {
+        $schemaHelp = $this->schemaValidator->isSupported()
+            ? <<<'EOF'
+                The content of each file is also validated against its JSON Schema, if it has
+                one and the schema is a local file. A schema can be declared inside the file
+                itself with a header, resolved relative to the file location:
+                EOF
+            : <<<'EOF'
+                Install the "opis/json-schema" package to also validate the content of each
+                file against its JSON Schema, if it has one and the schema is a local file. A
+                schema can be declared inside the file itself with a header, resolved relative
+                to the file location:
+                EOF;
+
         $this
             ->addArgument('filename', InputArgument::IS_ARRAY, 'A file, a directory or "-" for reading from STDIN')
             ->addOption('format', null, InputOption::VALUE_REQUIRED, \sprintf('The output format ("%s")', implode('", "', $this->getAvailableFormatOptions())))
             ->addOption('exclude', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Path(s) to exclude')
             ->addOption('parse-tags', null, InputOption::VALUE_NEGATABLE, 'Parse custom tags', null)
+            ->addOption('check-schema', null, InputOption::VALUE_NEGATABLE, 'Validate the content against its JSON Schema', $this->schemaValidator->isSupported())
+            ->addOption('schema', null, InputOption::VALUE_REQUIRED, 'The JSON Schema file to validate all files against')
             ->setHelp(<<<EOF
                 The <info>%command.name%</info> command lints a YAML file and outputs to STDOUT
                 the first encountered syntax error.
 
                 You can validates YAML contents passed from STDIN:
 
-                  <info>cat filename | php %command.full_name% -</info>
+                  <info>cat filename | %command.invocation% -</info>
 
                 You can also validate the syntax of a file:
 
-                  <info>php %command.full_name% filename</info>
+                  <info>%command.invocation% filename</info>
 
                 Or of a whole directory:
 
-                  <info>php %command.full_name% dirname</info>
+                  <info>%command.invocation% dirname</info>
 
                 The <info>--format</info> option specifies the format of the command output:
 
-                  <info>php %command.full_name% dirname --format=json</info>
+                  <info>%command.invocation% dirname --format=json</info>
 
                 You can also exclude one or more specific files:
 
-                  <info>php %command.full_name% dirname --exclude="dirname/foo.yaml" --exclude="dirname/bar.yaml"</info>
+                  <info>%command.invocation% dirname --exclude="dirname/foo.yaml" --exclude="dirname/bar.yaml"</info>
+
+                {$schemaHelp}
+
+                  <info># yaml-language-server: \$schema=schema.json</info>
+                  <info># \$schema: schema.json</info>
+
+                Use <info>none</info> as the location to skip this validation for the file.
+
+                The <info>--check-schema</info> option makes this validation mandatory: it fails
+                when a schema cannot be loaded.
+                The <info>--no-check-schema</info> option only checks the syntax:
+
+                  <info>%command.invocation% dirname --no-check-schema</info>
+
+                The <info>--schema</info> option validates all files against the given schema file:
+
+                  <info>%command.invocation% filename --schema=schema.json</info>
 
                 EOF
             )
@@ -93,6 +149,19 @@ class LintCommand extends Command
         $excludes = $input->getOption('exclude');
         $this->format = $input->getOption('format');
         $flags = $input->getOption('parse-tags');
+
+        $this->checkSchema = (bool) $input->getOption('check-schema');
+        $this->schema = $input->getOption('schema');
+        // Unlike the default, an explicit --check-schema or --schema fails when the validation cannot run
+        $this->requireSchema = null !== $this->schema || ($this->checkSchema && $input->hasParameterOption('--check-schema', true));
+
+        if ($this->requireSchema && !$this->schemaValidator->isSupported()) {
+            throw new LogicException('Validating against a JSON Schema requires the "opis/json-schema" package. Try running "composer require opis/json-schema".');
+        }
+
+        if (null !== $this->schema && !$this->checkSchema) {
+            throw new InvalidArgumentException('The "--schema" option cannot be used with "--no-check-schema".');
+        }
 
         if (null === $this->format) {
             // Autodetect format according to CI environment
@@ -138,14 +207,88 @@ class LintCommand extends Command
         });
 
         try {
-            $this->getParser()->parse($content, Yaml::PARSE_CONSTANT | $flags);
+            // Mappings are parsed as objects for the schema, so that an empty one is not mistaken for an empty sequence.
+            $data = $this->getParser()->parse($content, Yaml::PARSE_CONSTANT | $flags | ($this->checkSchema ? Yaml::PARSE_OBJECT_FOR_MAP : 0));
         } catch (ParseException $e) {
             return ['file' => $file, 'line' => $e->getParsedLine(), 'valid' => false, 'message' => $e->getMessage()];
         } finally {
             restore_error_handler();
         }
 
-        return ['file' => $file, 'valid' => true];
+        if (!$this->checkSchema) {
+            return ['file' => $file, 'valid' => true];
+        }
+
+        $schema = $this->schema ?? $this->schemaResolver->resolve($content, $file);
+        // A document without content, such as a file with only comments, has nothing to validate.
+        // A document can opt out with "$schema: none", unless the --schema option forces a schema for all files.
+        if (!$schema || null === $data || (null === $this->schema && SchemaResolverInterface::NONE === $schema)) {
+            return ['file' => $file, 'valid' => true, 'schema' => null];
+        }
+
+        // Unless the validation is required, a schema that is not a local file is skipped, for example a generated one that does not exist yet.
+        if (!$this->requireSchema && !self::isLocalFile($schema)) {
+            return ['file' => $file, 'valid' => true, 'schema' => null, 'unavailableSchema' => $schema];
+        }
+
+        try {
+            $errors = $this->schemaValidator->validate($data, $schema, $content);
+        } catch (YamlRuntimeException $e) {
+            // An unresolvable or invalid schema fails this file only, not the whole run.
+            return ['file' => $file, 'line' => 0, 'valid' => false, 'message' => $e->getMessage(), 'schema' => $schema];
+        }
+
+        if ($errors) {
+            return [
+                'file' => $file,
+                'line' => $errors[0]['line'],
+                'valid' => false,
+                'message' => implode(\PHP_EOL, array_column($errors, 'message')),
+                'schema' => $schema,
+            ];
+        }
+
+        return ['file' => $file, 'valid' => true, 'schema' => $schema];
+    }
+
+    /**
+     * Tells whether the schema location, a path or a URI as described by SchemaResolverInterface::resolve(), is a local file.
+     */
+    private static function isLocalFile(string $schema): bool
+    {
+        if (str_starts_with($schema, 'http://') || str_starts_with($schema, 'https://')) {
+            return false;
+        }
+
+        if (str_starts_with($schema, 'file:') && null === $schema = FileUri::toPath($schema)) {
+            return false;
+        }
+
+        // Unlike is_file(), realpath() does not go through stream wrappers, which warn on an unknown scheme and connect on ftp://.
+        return !str_contains($schema, "\0") && false !== ($path = realpath($schema)) && is_file($path);
+    }
+
+    private function schemaComment(array $info): string
+    {
+        if (!$this->displayCorrectFiles || !\array_key_exists('schema', $info)) {
+            return '';
+        }
+
+        return match (true) {
+            null !== $info['schema'] => \sprintf(' (validated against %s)', OutputFormatter::escape($this->relativizeSchema($info['schema']))),
+            isset($info['unavailableSchema']) => \sprintf(' (schema %s not available)', OutputFormatter::escape($this->relativizeSchema($info['unavailableSchema']))),
+            default => ' (no schema)',
+        };
+    }
+
+    /**
+     * Displays the schema path relative to the base directory when possible.
+     */
+    private function relativizeSchema(string $schema): string
+    {
+        $baseDir = str_replace('\\', '/', $this->baseDir);
+
+        return $baseDir && str_starts_with(str_replace('\\', '/', $schema), $baseDir.'/') ? substr($schema, \strlen($baseDir) + 1) : $schema;
     }
 
     private function display(SymfonyStyle $io, array $files): int
@@ -154,8 +297,31 @@ class LintCommand extends Command
             'txt' => $this->displayTxt($io, $files),
             'json' => $this->displayJson($io, $files),
             'github' => $this->displayTxt($io, $files, true),
+            'gitlab' => class_exists(GitlabCiReporter::class)
+                ? $this->displayGitlab($io, $files)
+                : throw new InvalidArgumentException('The "gitlab" format requires symfony/console 8.2 or higher.'),
             default => throw new InvalidArgumentException(\sprintf('Supported formats are "%s".', implode('", "', $this->getAvailableFormatOptions()))),
         };
+    }
+
+    private function displayGitlab(SymfonyStyle $io, array $filesInfo): int
+    {
+        $reporter = new GitlabCiReporter($io, 'yaml-lint');
+        $erroredFiles = 0;
+
+        foreach ($filesInfo as $info) {
+            if ($info['valid']) {
+                continue;
+            }
+
+            ++$erroredFiles;
+
+            $reporter->error($info['message'], $info['file'] ?? 'php://stdin', $info['line']);
+        }
+
+        $reporter->write();
+
+        return min($erroredFiles, 1);
     }
 
     private function displayTxt(SymfonyStyle $io, array $filesInfo, bool $errorAsGithubAnnotations = false): int
@@ -170,11 +336,11 @@ class LintCommand extends Command
 
         foreach ($filesInfo as $info) {
             if ($info['valid'] && $this->displayCorrectFiles) {
-                $io->comment('<info>OK</info>'.($info['file'] ? \sprintf(' in %s', $info['file']) : ''));
+                $io->comment('<info>OK</info>'.($info['file'] ? \sprintf(' in %s', OutputFormatter::escape($info['file'])) : '').$this->schemaComment($info));
             } elseif (!$info['valid']) {
                 ++$erroredFiles;
-                $io->text('<error> ERROR </error>'.($info['file'] ? \sprintf(' in %s', $info['file']) : ''));
-                $io->text(\sprintf('<error> >> %s</error>', $info['message']));
+                $io->text('<error> ERROR </error>'.($info['file'] ? \sprintf(' in %s', OutputFormatter::escape($info['file'])) : '').$this->schemaComment($info));
+                $io->text(\sprintf('<error> >> %s</error>', OutputFormatter::escape($info['message'])));
 
                 if (str_contains($info['message'], 'PARSE_CUSTOM_TAGS')) {
                     $suggestTagOption = true;
@@ -187,7 +353,7 @@ class LintCommand extends Command
         }
 
         if (0 === $erroredFiles) {
-            $io->success(\sprintf('All %d YAML files contain valid syntax.', $countFiles));
+            $io->success(\sprintf('All %d YAML files contain valid syntax%s.', $countFiles, array_filter(array_column($filesInfo, 'schema')) ? ' and conform to the schema' : ''));
         } else {
             $io->warning(\sprintf('%d YAML files have valid syntax and %d contain errors.%s', $countFiles - $erroredFiles, $erroredFiles, $suggestTagOption ? ' Use the --parse-tags option if you want parse custom tags.' : ''));
         }
@@ -201,6 +367,7 @@ class LintCommand extends Command
 
         array_walk($filesInfo, static function (&$v) use (&$errors) {
             $v['file'] = (string) $v['file'];
+            unset($v['unavailableSchema']);
             if (!$v['valid']) {
                 ++$errors;
             }
@@ -210,7 +377,7 @@ class LintCommand extends Command
             }
         });
 
-        $io->writeln(json_encode($filesInfo, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES));
+        $io->writeln(json_encode($filesInfo, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_INVALID_UTF8_SUBSTITUTE), OutputInterface::OUTPUT_RAW);
 
         return min($errors, 1);
     }
@@ -266,12 +433,20 @@ class LintCommand extends Command
     {
         if ($input->mustSuggestOptionValuesFor('format')) {
             $suggestions->suggestValues($this->getAvailableFormatOptions());
+        } elseif (($input->mustSuggestArgumentValuesFor('filename') || $input->mustSuggestOptionValuesFor('exclude') || $input->mustSuggestOptionValuesFor('schema')) && method_exists($suggestions, 'suggestPaths')) {
+            $suggestions->suggestPaths();
         }
     }
 
     /** @return string[] */
     private function getAvailableFormatOptions(): array
     {
-        return ['txt', 'json', 'github'];
+        $formats = ['txt', 'json', 'github'];
+
+        if (class_exists(GitlabCiReporter::class)) {
+            $formats[] = 'gitlab';
+        }
+
+        return $formats;
     }
 }

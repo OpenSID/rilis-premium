@@ -10,10 +10,11 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
 use Nwidart\Modules\Constants\ModuleEvent;
 use Nwidart\Modules\Contracts\ActivatorInterface;
+use Nwidart\Modules\Contracts\RepositoryInterface;
 use Nwidart\Modules\Exceptions\ModuleNotFoundException;
 use Nwidart\Modules\FileRepository;
-use Nwidart\Modules\Module;
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
+use Nwidart\Modules\Support\GeneratorRun;
 use Nwidart\Modules\Support\ReplacementKeyCommand;
 use Nwidart\Modules\Support\Stub;
 use Nwidart\Modules\Traits\PathNamespace;
@@ -25,8 +26,10 @@ class ModuleGenerator extends Generator
     /**
      * Generator keys whose paths hold PSR-4 classes under the module namespace.
      *
-     * These are the entries in the "app/" and "app/Http/" sections of config/config.php.
-     * The module composer.json maps the module namespace to paths.app_folder, so these
+     * These are the entries in the "app/" and "app/Http/" sections of config/config.php,
+     * plus "health", which has no entry there: the health indicator generator writes to
+     * {app_folder}Health unless the application configures a path, and only a configured
+     * path is checked (keys without a path are skipped). The module composer.json maps the module namespace to paths.app_folder, so these
      * paths must sit inside it. With an empty app folder, each path must match its
      * namespace instead. The other generator paths (config, database, lang, resources,
      * routes, tests) are not checked: they hold no classes, or have their own PSR-4
@@ -45,6 +48,7 @@ class ModuleGenerator extends Generator
         'event',
         'enums',
         'exceptions',
+        'health',
         'jobs',
         'job-middleware',
         'helpers',
@@ -302,15 +306,19 @@ class ModuleGenerator extends Generator
     }
 
     /**
-     * Get the module instance.
+     * Get the module repository the module is created in.
+     *
+     * This is the repository, not a Module: the module does not exist yet while its stubs render.
      */
-    public function getModule(): Module
+    public function getModule(): ?RepositoryInterface
     {
         return $this->module;
     }
 
     /**
-     * Set the module instance.
+     * Set the module repository the module is created in.
+     *
+     * @param  RepositoryInterface|null  $module  module:make passes the bound 'modules' repository.
      */
     public function setModule(mixed $module): self
     {
@@ -383,8 +391,10 @@ class ModuleGenerator extends Generator
 
         $exists = $this->module->has($name);
 
-        if ($exists && ! $this->force) {
-            $this->component->error("Module [{$name}] already exists!");
+        // A module.json the repository could not read (an invalid one skipped with 'skip_broken_modules',
+        // or one with another name) still marks the folder as a module: never write over it without --force.
+        if (! $this->force && ($exists || $this->filesystem->exists($this->module->getModulePath($name).'module.json'))) {
+            $this->reportError("Module [{$name}] already exists!");
 
             return E_ERROR;
         }
@@ -395,11 +405,36 @@ class ModuleGenerator extends Generator
             return E_ERROR;
         }
 
-        if ($exists) {
+        $run = GeneratorRun::current();
+        $dryRun = $run?->isDryRun() === true;
+
+        if ($run !== null && $dryRun) {
+            // Nothing is deleted or written. The run records the module, so the generators
+            // called below find it by name before it is on disk.
+            $path = $this->module->getModulePath($name);
+
+            if ($exists) {
+                $run->recordDeletedFolder($path);
+            }
+
+            $run->planModule($name, $path);
+        } elseif ($exists) {
+            if ($run !== null) {
+                $path = $this->module->getModulePath($name);
+
+                // Listed before the delete: the files written again into it existed before the run.
+                $run->recordDeletedFolder($path, array_map(
+                    fn (\SplFileInfo $file) => $file->getPathname(),
+                    $this->filesystem->allFiles($path, true),
+                ));
+            }
+
             $this->module->delete($name);
         }
 
-        Event::dispatch(sprintf('modules.%s.%s', strtolower($name), ModuleEvent::CREATING));
+        if (! $dryRun) {
+            Event::dispatch(sprintf('modules.%s.%s', strtolower($name), ModuleEvent::CREATING));
+        }
 
         $this->component->info("Creating module: [$name]");
 
@@ -416,6 +451,10 @@ class ModuleGenerator extends Generator
         if ($this->type === 'plain') {
             $this->cleanModuleJsonFile();
             $this->module->resetModules();
+        }
+
+        if ($dryRun) {
+            return 0;
         }
 
         $this->activator->setActiveByName($name, $this->isActive);
@@ -469,13 +508,12 @@ class ModuleGenerator extends Generator
 
         $namespace = $this->getModuleNamespaceReplacement().'\\'.$this->getStudlyNameReplacement().'\\';
 
-        $this->component->error(sprintf(
+        $this->reportError(sprintf(
             'Generator paths must be inside paths.app_folder [%s], because the module composer.json maps %s to it. Move these paths under %s/ in config/modules.php:',
             $appFolderConfig,
             $namespace,
             $appFolder,
-        ));
-        $this->component->bulletList($outside);
+        ), $outside);
 
         return false;
     }
@@ -503,11 +541,10 @@ class ModuleGenerator extends Generator
 
         $namespace = $this->getModuleNamespaceReplacement().'\\'.$this->getStudlyNameReplacement().'\\';
 
-        $this->component->error(sprintf(
+        $this->reportError(sprintf(
             'Generator paths must match their namespaces, because paths.app_folder is empty and the module composer.json maps %s to the module root. In config/modules.php, drop the app/ prefix and use StudlyCase folders for these paths (for example app/Providers to Providers):',
             $namespace,
-        ));
-        $this->component->bulletList($mismatched);
+        ), $mismatched);
 
         return false;
     }
@@ -565,7 +602,10 @@ class ModuleGenerator extends Generator
 
             $path = $this->module->getModulePath($this->getName()).'/'.$folder->getPath();
 
-            $this->filesystem->ensureDirectoryExists($path, 0755, true);
+            if (! $this->isDryRun()) {
+                $this->filesystem->ensureDirectoryExists($path, 0755, true);
+            }
+
             if (config('modules.stubs.gitkeep')) {
                 $this->generateGitKeep($path);
             }
@@ -579,7 +619,7 @@ class ModuleGenerator extends Generator
      */
     public function generateGitKeep(string $path)
     {
-        $this->filesystem->put($path.'/.gitkeep', '');
+        $this->writeFile($path.'/.gitkeep', '');
     }
 
     /**
@@ -596,11 +636,7 @@ class ModuleGenerator extends Generator
             $contents = $this->renderedStubs[$stub] ?? $this->getStubContents($stub);
 
             $this->component->task("Generating file {$path}", function () use ($contents, $path) {
-                if (! $this->filesystem->isDirectory($dir = dirname($path))) {
-                    $this->filesystem->makeDirectory($dir, 0775, true);
-                }
-
-                $this->filesystem->put($path, $contents);
+                $this->writeFile($path, $contents);
             });
         }
     }
@@ -753,7 +789,7 @@ class ModuleGenerator extends Generator
             $contents = $this->getStubContents($stub);
 
             if ($this->rendersJson($stub) && ! json_validate($contents)) {
-                $this->component?->error(sprintf(
+                $this->reportError(sprintf(
                     'Stub [%s] renders invalid JSON for [%s]: %s. Values returned by a %s are inserted as-is, so in JSON stubs they must be JSON-escaped. Module [%s] was not %s.',
                     $stub,
                     ltrim($file, '/'),
@@ -793,14 +829,13 @@ class ModuleGenerator extends Generator
         $replacements = $this->module->config('stubs.replacements');
 
         // Temporarily check if the replacements are defined; remove in the next major version.
-        if (! isset($replacements['composer']['APP_FOLDER_NAME'])) {
-            $replacements['composer'][] = 'APP_FOLDER_NAME';
-        }
-        if (! isset($replacements['routes/web']['PLURAL_LOWER_NAME'])) {
-            $replacements['routes/web'][] = 'PLURAL_LOWER_NAME';
-        }
-        if (! isset($replacements['routes/api']['PLURAL_LOWER_NAME'])) {
-            $replacements['routes/api'][] = 'PLURAL_LOWER_NAME';
+        // A key is listed by name, or mapped to a ReplacementKeyCommand class.
+        foreach (['composer' => 'APP_FOLDER_NAME', 'routes/web' => 'PLURAL_LOWER_NAME', 'routes/api' => 'PLURAL_LOWER_NAME'] as $section => $key) {
+            $keys = (array) ($replacements[$section] ?? []);
+
+            if (! in_array($key, $keys, true) && ! array_key_exists($key, $keys)) {
+                $replacements[$section][] = $key;
+            }
         }
 
         if (! isset($replacements[$stub])) {
@@ -865,6 +900,45 @@ class ModuleGenerator extends Generator
     }
 
     /**
+     * Write a file, creating its folder. In a dry run the file is only recorded.
+     *
+     * Every file module:make writes goes through FileGenerator, like the files of the
+     * other generators. Existing files are overwritten, as module:make always did.
+     */
+    protected function writeFile(string $path, string $contents): void
+    {
+        if (! $this->isDryRun() && ! $this->filesystem->isDirectory($dir = dirname($path))) {
+            $this->filesystem->makeDirectory($dir, 0775, true);
+        }
+
+        (new FileGenerator($path, $contents, $this->filesystem))->withFileOverwrite(true)->generate();
+    }
+
+    /**
+     * Whether the active generator run is a dry run.
+     */
+    protected function isDryRun(): bool
+    {
+        return GeneratorRun::current()?->isDryRun() === true;
+    }
+
+    /**
+     * Print an error, with an optional list below it, and record it in the active generator run.
+     *
+     * @param  list<string>  $items
+     */
+    protected function reportError(string $message, array $items = []): void
+    {
+        $this->component?->error($message);
+
+        if ($items !== []) {
+            $this->component?->bulletList($items);
+        }
+
+        GeneratorRun::current()?->addError($items === [] ? $message : $message.' '.implode(', ', $items));
+    }
+
+    /**
      * Write a console warning, when a console component is available.
      */
     protected function writeWarning(string $message): void
@@ -883,11 +957,7 @@ class ModuleGenerator extends Generator
         $contents = $this->renderedStubs['json'] ?? $this->getStubContents('json');
 
         $this->component->task("Generating file $path", function () use ($contents, $path) {
-            if (! $this->filesystem->isDirectory($dir = dirname($path))) {
-                $this->filesystem->makeDirectory($dir, 0775, true);
-            }
-
-            $this->filesystem->put($path, $contents);
+            $this->writeFile($path, $contents);
         });
     }
 
@@ -927,7 +997,10 @@ class ModuleGenerator extends Generator
     {
         $path = $this->module->getModulePath($this->getName()).'module.json';
 
-        $content = $this->filesystem->get($path);
+        // A dry run wrote no module.json: read what it would have written.
+        $content = $this->isDryRun()
+            ? ($this->renderedStubs['json'] ?? $this->getStubContents('json'))
+            : $this->filesystem->get($path);
         $json = json_decode($content);
 
         if (! $json instanceof \stdClass) {
@@ -950,7 +1023,7 @@ class ModuleGenerator extends Generator
 
         $encoded = json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
-        $this->filesystem->put($path, $encoded.(str_ends_with($content, "\n") ? "\n" : ''));
+        $this->writeFile($path, $encoded.(str_ends_with($content, "\n") ? "\n" : ''));
     }
 
     /**
