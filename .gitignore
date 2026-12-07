@@ -21,7 +21,9 @@ desa/*
 log-*.php
 **/.DS_Store
 sftp-config.json
-.php-cs-fixer.cache
+# Sisa php-cs-fixer (sudah diganti Laravel Pint) dari branch atau tag lama
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
 # /.htaccess root DILACAK Git: forwarder ke public/ agar instalasi lama yang
 # memperbarui lewat `git pull` tetap hidup tanpa aksi manual (premium#7083).
 # public/.htaccess juga DILACAK Git mengikuti pola Laravel standar.
@@ -171,6 +173,9 @@ tests/e2e/.env
 /CLAUDE.local.md
 /opencode.local.json
 /.claude/settings.local.json
+# Cache Python dari hook dan skrip skill agent
+__pycache__/
+*.pyc
 !public/favicon.ico
 !public/assets/files/logo/favicon.ico
 !Modules/BukuTamu/Views/assets/images/favicon.ico

@@ -3,7 +3,7 @@
         'name' => 'opendesa/opensid',
         'pretty_version' => 'dev-bug-fix',
         'version' => 'dev-bug-fix',
-        'reference' => 'f981e3e00d250a3111b814b8e3b25d5a94a2e3f9',
+        'reference' => '449d68b8ec2441298bb568f7e4dbbe7271d41869',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -808,7 +808,7 @@
         'opendesa/opensid' => array(
             'pretty_version' => 'dev-bug-fix',
             'version' => 'dev-bug-fix',
-            'reference' => 'f981e3e00d250a3111b814b8e3b25d5a94a2e3f9',
+            'reference' => '449d68b8ec2441298bb568f7e4dbbe7271d41869',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

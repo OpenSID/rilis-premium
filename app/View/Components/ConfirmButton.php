@@ -55,8 +55,7 @@ class ConfirmButton extends Component
         public string $target = 'confirm-status',
         public string $confirmMessage = '',
         public string $method = ''
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

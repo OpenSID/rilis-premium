@@ -65,8 +65,7 @@ class BtnButton extends Component
         public bool $confirm = false,
         public string $confirmTarget = '',
         public string $onclick = '',
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

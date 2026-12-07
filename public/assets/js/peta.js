@@ -26,6 +26,33 @@ function tryParseJson(str) {
 }
 
 /**
+ * Check that a lat/lng pair can be plotted.
+ *
+ * Coordinates are stored as free-text columns, so older rows can hold an
+ * empty longitude or a comma decimal. turf.point() throws on such values,
+ * and that exception stops every layer that has not been drawn yet.
+ *
+ * @param {*} lat
+ * @param {*} lng
+ * @returns {boolean}
+ */
+function isValidLatLng(lat, lng) {
+  if (lat === null || lng === null || String(lat).trim() === "" || String(lng).trim() === "") {
+    return false;
+  }
+
+  var latitude = Number(lat);
+  var longitude = Number(lng);
+
+  return (
+    isFinite(latitude) &&
+    isFinite(longitude) &&
+    Math.abs(latitude) <= 90 &&
+    Math.abs(longitude) <= 180
+  );
+}
+
+/**
  * Normalizes polygon coordinates to ensure `[lng, lat]` order and closed rings.
  * 
  * @param {Array} polygonCoords - The raw polygon coordinates array.
@@ -126,7 +153,7 @@ function set_marker(marker, daftar_path, judul, nama_wil, favico_desa) {
   var daftar = JSON.parse(daftar_path);
   for (var x = 0; x < daftar.length; x++) {
     if (daftar[x].path) {
-      daftar[x].path = JSON.parse(daftar[x].path);
+      daftar[x].path = tryParseJson(daftar[x].path);
       var marker_style = setAreaStyle(daftar[x], false);
 
       if (!renderPolygons(daftar[x].path, marker, { content: daftar[x][nama_wil], style: marker_style }, judul)) {
@@ -153,7 +180,7 @@ function set_marker_multi(marker, daftar_path, judul, nama_wil, favico_desa) {
   var daftar = JSON.parse(daftar_path);
   for (var x = 0; x < daftar.length; x++) {
     if (daftar[x].path) {
-      daftar[x].path = JSON.parse(daftar[x].path);
+      daftar[x].path = tryParseJson(daftar[x].path);
       var marker_style = setAreaStyle(daftar[x], false);
 
       if (!renderPolygons(daftar[x].path, marker, { content: daftar[x][nama_wil], style: marker_style }, judul)) {
@@ -177,13 +204,13 @@ function set_marker_multi(marker, daftar_path, judul, nama_wil, favico_desa) {
  * @param {string} favico_desa - Path to the village's custom map icon.
  */
 function set_marker_desa(marker_desa, desa, judul, favico_desa) {
-  var desa_path = JSON.parse(desa["path"]);
+  var desa_path = tryParseJson(desa["path"]);
   var polygon_style = setAreaStyle(desa, false);
 
   if (isValidMultiPolygonPath(desa_path) || isValidPolygonPath(desa_path)) {
     const point_style = stylePointLogo(favico_desa);
-    if (desa.lng && desa.lat) {
-      marker_desa.push(turf.point([desa.lng, desa.lat], { content: desa, style: L.icon(point_style) }));
+    if (isValidLatLng(desa.lat, desa.lng)) {
+      marker_desa.push(turf.point([Number(desa.lng), Number(desa.lat)], { content: desa, style: L.icon(point_style) }));
     }
 
     renderPolygons(desa_path, marker_desa, { content: desa, style: polygon_style }, judul);
@@ -222,9 +249,9 @@ function set_marker_desa_content(
   content = $(contents).html();
 
   var point_style = stylePointLogo(favico_desa);
-  if (desa["lng"]) {
+  if (isValidLatLng(desa["lat"], desa["lng"])) {
     marker_desa.push(
-      turf.point([desa["lng"], desa["lat"]], {
+      turf.point([Number(desa["lng"]), Number(desa["lat"])], {
         name: "kantor_desa",
         content: labelKantorDesa(label_kantor),
         style: L.icon(point_style),
@@ -265,7 +292,7 @@ function set_marker_persil_content(
   for (var x = 0; x < daftar.length; x++) {
     if (daftar[x].path) {
       var data = daftar[x];
-      daftar[x].path = JSON.parse(daftar[x].path);
+      daftar[x].path = tryParseJson(daftar[x].path);
 
       content = `
         <div class="persil">
@@ -325,7 +352,7 @@ function set_marker_content(
   var daftar = JSON.parse(daftar_path);
   for (var x = 0; x < daftar.length; x++) {
     if (daftar[x].path) {
-      daftar[x].path = JSON.parse(daftar[x].path);
+      daftar[x].path = tryParseJson(daftar[x].path);
       content = $(contents + x).html();
       var marker_style = setAreaStyle(daftar[x], false);
 
@@ -347,7 +374,7 @@ function set_marker_multi_content(
   var daftar = JSON.parse(daftar_path);
   for (var x = 0; x < daftar.length; x++) {
     if (daftar[x].path) {
-      daftar[x].path = JSON.parse(daftar[x].path);
+      daftar[x].path = tryParseJson(daftar[x].path);
       content = $(contents + x).html();
       var marker_style = setAreaStyle(daftar[x], false);
 
@@ -1706,22 +1733,45 @@ function set_marker_area(marker, daftar_path, foto_area) {
   }
 }
 
+/**
+ * Convert a stored line path of [lat, lng] pairs into turf [lng, lat] positions.
+ *
+ * Points that cannot be plotted are dropped. A line needs at least two
+ * positions, otherwise turf.lineString() throws and stops the whole map.
+ *
+ * @param {*} path - Parsed path from the garis table.
+ * @returns {Array|null} Positions for turf.lineString(), or null if unusable.
+ */
+function garisCoordinates(path) {
+  if (!Array.isArray(path)) {
+    return null;
+  }
+
+  var coords = path
+    .filter(function (pt) {
+      return Array.isArray(pt) && isValidLatLng(pt[0], pt[1]);
+    })
+    .map(function (pt) {
+      return [Number(pt[1]), Number(pt[0])];
+    });
+
+  return coords.length >= 2 ? coords : null;
+}
+
 function set_marker_garis(marker, daftar_path, foto_garis) {
   var daftar = daftar_path == "null" ? new Array() : JSON.parse(daftar_path);
   var jml = daftar.length;
   var coords;
-  var lengthOfCoords;
   var lokasi_gambar = foto_garis;
 
   for (var x = 0; x < jml; x++) {
     if (daftar[x].path) {
-      daftar[x].path = JSON.parse(daftar[x].path);
-      coords = daftar[x].path;
-      lengthOfCoords = coords.length;
-      for (i = 0; i < lengthOfCoords; i++) {
-        holdLon = coords[i][0];
-        coords[i][0] = coords[i][1];
-        coords[i][1] = holdLon;
+      daftar[x].path = tryParseJson(daftar[x].path);
+      coords = garisCoordinates(daftar[x].path);
+
+      if (!coords) {
+        error_message += message(daftar[x].nama || null);
+        continue;
       }
 
       var garis_style = {
@@ -1756,11 +1806,11 @@ function set_marker_lokasi(marker, daftar_path, path_icon, foto_lokasi) {
   };
 
   for (var x = 0; x < jml; x++) {
-    if (daftar[x].lat) {
+    if (isValidLatLng(daftar[x].lat, daftar[x].lng)) {
       point_style.iconUrl = path_foto + daftar[x].simbol;
 
       marker.push(
-        turf.point([daftar[x].lng, daftar[x].lat], {
+        turf.point([Number(daftar[x].lng), Number(daftar[x].lat)], {
           content: popUpContent(daftar[x], lokasi_gambar),
           style: L.icon(point_style),
         })
@@ -1783,7 +1833,7 @@ function set_marker_lokasi_pembangunan(
   var lokasi_gambar = foto_lokasi;
 
   for (var x = 0; x < jml; x++) {
-    if (daftar[x].lat) {
+    if (isValidLatLng(daftar[x].lat, daftar[x].lng)) {
       if (daftar[x].foto) {
         foto =
           '<img src="' +
@@ -1792,72 +1842,52 @@ function set_marker_lokasi_pembangunan(
           '" style=" width:300px;height:240px;border-radius:1px;-moz-border-radius:3px;-webkit-border-radius:1px;"/>';
       } else foto = "";
 
-      content_lokasi =
-        '<div id="content">' +
-        '<h4><b style="color:red"><center>Kegiatan Pembangunan</center></b></h4>' +
-        '<div id="bodyContent">' +
-        foto +
-        "</div>" +
-        "<table>" +
-        "<tr>" +
-        '<td width="100px">Nama Kegiatan</td>' +
-        '<td width="10px">:</td>' +
-        '<td><b style="color:red">' +
-        daftar[x].judul +
-        "</b></td>" +
-        "</tr>" +
-        "<tr>" +
-        '<td width="100px">Lokasi</td>' +
-        '<td width="10px">:</td>' +
-        "<td>" +
-        daftar[x].alamat +
-        "</td>" +
-        "</tr>" +
-        "<tr>" +
-        '<td width="100px">Sumber Dana</td>' +
-        '<td width="10px">:</td>' +
-        "<td>" +
-        daftar[x].sumber_dana +
-        "</td>" +
-        "</tr>" +
-        "<tr>" +
-        '<td width="100px">Anggaran</td>' +
-        '<td width="10px">:</td>' +
-        '<td class="rupiah">Rp. ' +
-        formatRupiah(daftar[x].anggaran) +
-        "</td>" +
-        "</tr>" +
-        "<tr>" +
-        '<td width="100px">Volume</td>' +
-        '<td width="10px">:</td>' +
-        "<td>" +
-        daftar[x].volume +
-        "</td>" +
-        "</tr>" +
-        "<tr>" +
-        '<td width="100px">Pelaksana</td>' +
-        '<td width="10px">:</td>' +
-        "<td>" +
-        daftar[x].pelaksana_kegiatan +
-        "</td>" +
-        "</tr>" +
-        "<tr>" +
-        '<td width="100px">Tahun Anggaran</td>' +
-        '<td width="10px">:</td>' +
-        "<td>" +
-        daftar[x].tahun_anggaran +
-        "</td>" +
-        "</tr>" +
-        "</table>" +
-        '<center><a href="' +
-        link_progress +
-        "/" +
-        daftar[x].slug +
-        '" target="_blank" class="btn btn-flat bg-red btn-sm"><i class="fa fa-info"></i> Selengkapnya</a>' +
-        "</div>";
+      content_lokasi = `
+        <div id="content">
+          <h4><b style="color:red"><center>Kegiatan Pembangunan</center></b></h4>
+          <div id="bodyContent">${foto}</div>
+          <table>
+            <tr>
+              <td width="100px">Nama Kegiatan</td>
+              <td width="10px">:</td>
+              <td><b style="color:red">${daftar[x].judul}</b></td>
+            </tr>
+            <tr>
+              <td width="100px">Lokasi</td>
+              <td width="10px">:</td>
+              <td>${daftar[x].alamat}</td>
+            </tr>
+            <tr>
+              <td width="100px">Sumber Dana</td>
+              <td width="10px">:</td>
+              <td>${daftar[x].sumber_dana}</td>
+            </tr>
+            <tr>
+              <td width="100px">Anggaran</td>
+              <td width="10px">:</td>
+              <td class="rupiah">Rp. ${formatRupiah(daftar[x].anggaran)}</td>
+            </tr>
+            <tr>
+              <td width="100px">Volume</td>
+              <td width="10px">:</td>
+              <td>${daftar[x].volume}</td>
+            </tr>
+            <tr>
+              <td width="100px">Pelaksana</td>
+              <td width="10px">:</td>
+              <td>${daftar[x].pelaksana_kegiatan}</td>
+            </tr>
+            <tr>
+              <td width="100px">Tahun Anggaran</td>
+              <td width="10px">:</td>
+              <td>${daftar[x].tahun_anggaran}</td>
+            </tr>
+          </table>
+          <center><a href="${link_progress}/${daftar[x].slug}" target="_blank" class="btn btn-flat bg-red btn-sm"><i class="fa fa-info"></i> Selengkapnya</a>
+        </div>`;
 
       marker.push(
-        turf.point([daftar[x].lng, daftar[x].lat], {
+        turf.point([Number(daftar[x].lng), Number(daftar[x].lat)], {
           content: content_lokasi,
           style: L.icon({ iconSize: [16, 16], iconUrl: path_icon }),
         })

@@ -52,8 +52,7 @@ class ImporButton extends Component
         public string $judul = '',
         public string $modalTarget = '#impor',
         public bool $modal = false
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

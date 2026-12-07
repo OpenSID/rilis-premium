@@ -40,39 +40,39 @@ declare(strict_types=1);
 return [
     'created' => [
         'success' => 'Berhasil menambah data',
-        'error'   => 'Gagal menambah data',
+        'error' => 'Gagal menambah data',
     ],
     'updated' => [
         'success' => 'Berhasil mengubah data',
-        'error'   => 'Gagal mengubah data',
+        'error' => 'Gagal mengubah data',
     ],
     'deleted' => [
         'success' => 'Berhasil menghapus data',
-        'error'   => 'Gagal menghapus data',
+        'error' => 'Gagal menghapus data',
     ],
     'status' => [
         'success' => 'Berhasil mengubah status data',
-        'error'   => 'Gagal mengubah status data',
+        'error' => 'Gagal mengubah status data',
     ],
 
     'vaksin_covid' => [
         'file_impor_tidak_sesuai' => '-> File impor tidak sesuai',
-        'impor_gagal'             => 'Terjadi kesalahan impor data Penerima Vaksin',
+        'impor_gagal' => 'Terjadi kesalahan impor data Penerima Vaksin',
     ],
 
     'keuangan_manual' => [
         'template' => [
             'success' => 'Berhasil menyalin data',
-            'error'   => 'Tidal berhasil menyalin data',
+            'error' => 'Tidal berhasil menyalin data',
         ],
         'impor' => [
             'success' => 'Data berhasil diimpor',
         ],
-        'format_berkas'      => 'File harus dalam format .zip, .csv atau .pdf',
-        'tanpa_data'         => 'File tidak berisi data keuangan yang dapat diimpor',
-        'pdf_bukan_laporan'  => 'Berkas PDF bukan Laporan Realisasi Pelaksanaan APBDes cetakan Siskeudes',
+        'format_berkas' => 'File harus dalam format .zip, .csv atau .pdf',
+        'tanpa_data' => 'File tidak berisi data keuangan yang dapat diimpor',
+        'pdf_bukan_laporan' => 'Berkas PDF bukan Laporan Realisasi Pelaksanaan APBDes cetakan Siskeudes',
         'template_tidak_ada' => 'Template keuangan tahun :tahun tidak ditemukan, tambahkan template terlebih dahulu.',
-        'zip_berbahaya'      => 'File tidak valid atau berbahaya ditemukan dalam arsip ZIP.',
+        'zip_berbahaya' => 'File tidak valid atau berbahaya ditemukan dalam arsip ZIP.',
     ],
 
     'keuangan_laporan' => [
@@ -81,24 +81,24 @@ return [
 
     'surat_keluar' => [
         'nama_berkas_panjang' => 'Nama berkas yang coba Anda unggah terlalu panjang, batas maksimal yang diijinkan adalah :batas karakter',
-        'gagal_hapus_berkas'  => 'Gagal menghapus berkas lama',
-        'ekspedisi_berhasil'  => 'Berhasil Memasukkan ke Buku Ekspedisi',
-        'ekspedisi_gagal'     => 'Gagal Memasukkan ke Buku Ekspedisi',
+        'gagal_hapus_berkas' => 'Gagal menghapus berkas lama',
+        'ekspedisi_berhasil' => 'Berhasil Memasukkan ke Buku Ekspedisi',
+        'ekspedisi_gagal' => 'Gagal Memasukkan ke Buku Ekspedisi',
     ],
 
     'berkas' => [
-        'tidak_valid'     => 'Nama berkas tidak valid',
+        'tidak_valid' => 'Nama berkas tidak valid',
         'tidak_ditemukan' => 'Berkas tidak ditemukan',
     ],
 
     'theme' => [
-        'unduh_gagal'   => 'Gagal mengunduh tema',
-        'hapus_aktif'   => 'Tema yang aktif tidak dapat dihapus',
-        'hapus_sistem'  => 'Tema sistem tidak dapat dihapus',
+        'unduh_gagal' => 'Gagal mengunduh tema',
+        'hapus_aktif' => 'Tema yang aktif tidak dapat dihapus',
+        'hapus_sistem' => 'Tema sistem tidak dapat dihapus',
         'config_sistem' => 'Tidak dapat menambahkan config pada tema sistem',
-        'salin_config'  => [
+        'salin_config' => [
             'success' => 'Berhasil Salin Config',
-            'error'   => 'Gagal Salin Config',
+            'error' => 'Gagal Salin Config',
         ],
         'pindai' => [
             'success' => 'Berhasil Memindai Tema',
@@ -112,23 +112,23 @@ return [
     // Lainnya
     'impor' => [
         'success' => 'Berhasil mengimpor data',
-        'error'   => 'Gagal mengimpor data',
+        'error' => 'Gagal mengimpor data',
     ],
 
-    'mode_demo'              => 'Fitur ini tidak tersedia dalam mode demo.',
+    'mode_demo' => 'Fitur ini tidak tersedia dalam mode demo.',
     'berkas_tidak_ditemukan' => 'Berkas tidak ditemukan',
 
     'ekspor_kosong' => 'Tidak ada data yang ditemukan untuk diekspor.',
 
     'berkas' => [
-        'tidak_valid'     => 'Nama berkas tidak valid',
+        'tidak_valid' => 'Nama berkas tidak valid',
         'tidak_ditemukan' => 'Berkas tidak ditemukan',
     ],
 
     'ekspedisi' => [
-        'dikeluarkan'         => 'Data berhasil dikeluarkan dari Buku Ekspedisi',
-        'gagal_hapus_berkas'  => 'Gagal menghapus berkas lama',
-        'gagal_simpan'        => 'Gagal memperbarui data di database',
+        'dikeluarkan' => 'Data berhasil dikeluarkan dari Buku Ekspedisi',
+        'gagal_hapus_berkas' => 'Gagal menghapus berkas lama',
+        'gagal_simpan' => 'Gagal memperbarui data di database',
         'nama_berkas_panjang' => 'Nama berkas yang coba Anda unggah terlalu panjang, batas maksimal yang diijinkan adalah :batas karakter',
     ],
 ];

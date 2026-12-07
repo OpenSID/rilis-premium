@@ -50,8 +50,7 @@ class StatusDasarButton extends Component
     public function __construct(
         public string $url,
         public string $judul = 'Ubah Status Dasar'
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

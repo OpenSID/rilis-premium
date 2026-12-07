@@ -14,6 +14,11 @@
 @section('content')
     @include('admin.layouts.components.notifikasi')
 
+    @php
+        $tipeDokumen = (int) old('tipe', $dokumen?->tipe ?? 1);
+        $statusDokumen = (int) old('status', $dokumen?->status ?? 1);
+    @endphp
+
     <div class="box box-info">
         {!! form_open_multipart($form_action, 'class="form-horizontal" id="validasi"') !!}
 
@@ -32,7 +37,7 @@
                 <label class="control-label col-sm-4" for="nama">Judul Dokumen</label>
                 <div class="col-sm-6">
                     <input name="nama" class="form-control input-sm required" type="text" maxlength="200"
-                        value="{{ $dokumen['nama'] ?? '' }}">
+                        value="{{ old('nama', $dokumen?->nama) }}">
                 </div>
             </div>
             
@@ -40,13 +45,13 @@
                 <label class="control-label col-sm-4" for="nama">Tipe Dokumen</label>
                 <div class="col-sm-6">
                     <select name="tipe" id="tipe" class="form-control input-sm required">
-                        <option value="1" @selected($dokumen['tipe'] == 1)>File</option>
-                        <option value="2" @selected($dokumen['tipe'] == 2)>URL</option>
+                        <option value="1" @selected($tipeDokumen === 1)>File</option>
+                        <option value="2" @selected($tipeDokumen === 2)>URL</option>
                     </select>
                 </div>
             </div>
-            <div id="d-unggahn" style="display: {{ $dokumen['tipe'] == 2 ? 'none' : '' }};">
-                @if ($dokumen['satuan'])
+            <div id="d-unggahn" style="display: {{ $tipeDokumen === 2 ? 'none' : '' }};">
+                @if ($dokumen?->satuan)
                     <div class="form-group">
                         <label class="col-sm-4 control-label">Dokumen</label>
                         <div class="col-sm-4">
@@ -59,7 +64,7 @@
                     <label class="control-label col-sm-4" for="upload">Unggah Dokumen</label>
                     <div class="col-sm-6">
                         <div class="input-group input-group-sm">
-                            <input type="text" class="form-control {{ $dokumen['tipe'] == 2 || $dokumen['tipe'] ? '' : 'required' }}" id="file_path" name="satuan">
+                            <input type="text" class="form-control {{ $dokumen || $tipeDokumen === 2 ? '' : 'required' }}" id="file_path" name="satuan">
                             <input id="file" type="file" class="hidden" name="satuan" accept=".jpg,.jpeg,.png,.pdf" />
                             <span class="input-group-btn">
                                 <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i>
@@ -72,24 +77,24 @@
                     </div>
                 </div>
             </div>
-            <div id="d-url" class="form-group" style="display: {{ $dokumen['tipe'] == 2 ? '' : 'none' }};">
+            <div id="d-url" class="form-group" style="display: {{ $tipeDokumen === 2 ? '' : 'none' }};">
                 <label class="control-label col-sm-4" for="nama">Link/URL Dokumen</label>
                 <div class="col-sm-6">
-                    <input id="url" name="url" class="form-control input-sm {{ $dokumen['tipe'] == 2 ? 'required' : '' }}" type="text" value="{{ $dokumen['url'] }}"></input>
+                    <input id="url" name="url" class="form-control input-sm {{ $tipeDokumen === 2 ? 'required' : '' }}" type="text" value="{{ old('url', $dokumen?->url) }}"></input>
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-sm-4" for="keterangan">Keterangan</label>
                 <div class="col-sm-6">
                     <textarea name="keterangan" class="form-control input-sm" maxlength="300"
-                        placeholder="Keterangan" rows="3" style="resize:none;">{{ $dokumen['keterangan'] ?? '' }}</textarea>
+                        placeholder="Keterangan" rows="3" style="resize:none;">{{ old('keterangan', $dokumen?->keterangan) }}</textarea>
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-sm-4" for="tahun">Tahun</label>
                 <div class="col-sm-6">
                     <input name="tahun" maxlength="4" class="form-control input-sm number required" type="text"
-                        placeholder="Contoh: 2024" value="{{ $dokumen['tahun'] ?? date('Y') }}">
+                        placeholder="Contoh: 2024" value="{{ old('tahun', $dokumen?->tahun ?? date('Y')) }}">
                 </div>
             </div>
             <div class="form-group">
@@ -100,7 +105,7 @@
                             <i class="fa fa-calendar"></i>
                         </div>
                         <input type="text" name="published_at"
-                            value="{{ !empty($dokumen['published_at']) ? tgl_indo_out($dokumen['published_at']) : date('d-m-Y') }}"
+                            value="{{ old('published_at', !empty($dokumen?->published_at) ? tgl_indo_out($dokumen->published_at) : date('d-m-Y')) }}"
                             class="form-control input-sm datepicker required"
                             placeholder="Masukan Tanggal Terbit"
                             style="border-radius: 0 5px 5px 0">
@@ -110,11 +115,11 @@
             <div class="form-group">
                 <label class="col-sm-4 control-label" for="status">Status Terbit</label>
                 <div class="btn-group col-sm-6" data-toggle="buttons">
-                    <label class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 @active(($dokumen['status'] ?? 1) == 1)">
-                        <input type="radio" name="status" value="1" @checked(($dokumen['status'] ?? 1) == 1)> Ya
+                    <label class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 @active($statusDokumen === 1)">
+                        <input type="radio" name="status" value="1" @checked($statusDokumen === 1)> Ya
                     </label>
-                    <label class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 @active(($dokumen['status'] ?? 1) == 0)">
-                        <input type="radio" name="status" value="0" @checked(($dokumen['status'] ?? 1) == 0)> Tidak
+                    <label class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 @active($statusDokumen === 0)">
+                        <input type="radio" name="status" value="0" @checked($statusDokumen === 0)> Tidak
                     </label>
                 </div>
             </div>

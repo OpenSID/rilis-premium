@@ -52,8 +52,7 @@ class UnduhButton extends Component
         public bool $modal = false,
         public string $modalTarget = '#modalBox',
         public string $judul = 'Unduh'
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

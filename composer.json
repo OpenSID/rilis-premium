@@ -63,7 +63,6 @@
         "barryvdh/laravel-ide-helper": "^3.7",
         "ergebnis/composer-normalize": "^2.42",
         "fakerphp/faker": "^1.23",
-        "friendsofphp/php-cs-fixer": "^3.49",
         "fruitcake/laravel-debugbar": "^4.3",
         "larastan/larastan": "^3.0",
         "laravel/pail": "^1.2.5",
@@ -185,7 +184,7 @@
             "npm run prettier-blade"
         ],
         "fixer": [
-            "php-cs-fixer fix --allow-risky=yes"
+            "pint"
         ],
         "rector": [
             "rector process --ansi"

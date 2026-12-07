@@ -43,9 +43,9 @@ declare(strict_types=1);
  * CI3 and Laravel pages.
  */
 return [
-    'no_file_selected'   => 'Anda tidak memilih berkas untuk diunggah.',
+    'no_file_selected' => 'Anda tidak memilih berkas untuk diunggah.',
     'file_exceeds_limit' => 'Berkas yang diunggah melebihi ukuran maksimum yang diperbolehkan dalam berkas konfigurasi PHP Anda.',
-    'invalid_filetype'   => 'Jenis berkas yang Anda unggah tidak diperbolehkan.',
-    'invalid_filesize'   => 'Berkas yang Anda coba untuk unggah lebih besar dari ukuran yang diizinkan.',
-    'dangerous_file'     => 'Jenis berkas yang Anda unggah berbahaya.',
+    'invalid_filetype' => 'Jenis berkas yang Anda unggah tidak diperbolehkan.',
+    'invalid_filesize' => 'Berkas yang Anda coba untuk unggah lebih besar dari ukuran yang diizinkan.',
+    'dangerous_file' => 'Jenis berkas yang Anda unggah berbahaya.',
 ];

@@ -238,14 +238,14 @@
                     {
                         data: 'nik',
                         name: 'nik',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {
                         data: 'nama',
                         name: 'nama',
                         class: 'no-wrap',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {

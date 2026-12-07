@@ -39,7 +39,7 @@
                 >
                     <tr>
                         <td class="header" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; padding: 25px 0; text-align: center;">
-                            <a href="{{ site_url() }}"
+                            <a href="{{ url('/') }}"
                                 style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3d4852; font-size: 19px; font-weight: bold; text-decoration: none; display: inline-block;"
                             >
                                 <img src="{{ gambar_desa(setting('logo')) }}" class="logo"
@@ -94,7 +94,7 @@
                                                                 >
                                                                     <tr>
                                                                         <td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                                                            <a href="{{ site_url("pengguna/verifikasi/{$hash}?signature={$signature}&expires={$expire}") }}" class="button button-primary" target="_blank" rel="noopener"
+                                                                            <a href="{{ url("pengguna/verifikasi/{$hash}?signature={$signature}&expires={$expire}") }}" class="button button-primary" target="_blank" rel="noopener"
                                                                                 style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -webkit-text-size-adjust: none; border-radius: 4px; color: #fff; display: inline-block; overflow: hidden; text-decoration: none; background-color: #2d3748; border-bottom: 8px solid #2d3748; border-left: 18px solid #2d3748; border-right: 18px solid #2d3748; border-top: 8px solid #2d3748;"
                                                                             >Verifikasi Alamat Email</a>
                                                                         </td>
@@ -120,9 +120,9 @@
                                                         Jika Anda kesulitan mengklik tombol "Verifikasi Alamat Email", salin dan tempel URL di bawah ini
                                                         ke browser web Anda: <span class="break-all"
                                                             style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; word-break: break-all;"
-                                                        ><a href="{{ site_url("verify-email/{$hash}?signature={$signature}&expires={$expire}") }}"
+                                                        ><a href="{{ url("pengguna/verifikasi/{$hash}?signature={$signature}&expires={$expire}") }}"
                                                                 style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3869d4;"
-                                                            >{{ site_url("pengguna/verifikasi/{$hash}?signature={$signature}&expires={$expire}") }}</a></span></p>
+                                                            >{{ url("pengguna/verifikasi/{$hash}?signature={$signature}&expires={$expire}") }}</a></span></p>
                                                 </td>
                                             </tr>
                                         </table>

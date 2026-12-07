@@ -17,4 +17,4 @@
  | jadi tidak pernah dilayani dan tidak berefek apa pun.
  */
 
-require __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'index.php';
+require __DIR__.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'index.php';

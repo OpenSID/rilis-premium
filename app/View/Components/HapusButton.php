@@ -59,8 +59,7 @@ class HapusButton extends Component
         public string $onclick = '',
         public string $attribut = '',
         public string $method = '',
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

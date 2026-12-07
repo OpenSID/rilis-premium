@@ -52,8 +52,7 @@ class CetakButton extends Component
         public bool $modal = false,
         public string $modalTarget = '#modalBox',
         public string $judul = 'Cetak'
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.
