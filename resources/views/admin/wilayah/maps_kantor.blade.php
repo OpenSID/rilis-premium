@@ -45,7 +45,7 @@
                 @if (can('u') && class_exists(\Modules\BatasWilayah\Services\BatasWilayahService::class))
                     <a
                         href="#"
-                        data-href="{{ ci_route('identitas_desa.generate_boundary', 'kantor') }}"
+                        data-href="{{ url('identitas_desa/generate_boundary/kantor') }}"
                         data-method="POST"
                         class="btn btn-social bg-olive btn-sm"
                         title="Ambil koordinat kantor dari server pantau"

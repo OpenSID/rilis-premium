@@ -50,20 +50,25 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            {!! form_open(ci_route('status_desa'), 'class="form-inline" id="mainform" name="mainform"') !!}
-            <label for="tahun">Tahun </label>
-            <select class="form-control input-sm" name="tahun" onchange="$('#mainform').submit()">
-                <option value="" disabled>Pilih Tahun</option>
-                @foreach ([...\App\Services\IndeksDesaService::daftarTahun(), ...\App\Models\SettingAplikasi::tahunIdm()] as $thn)
-                    <option value="{{ $thn }}" @selected($tahun === $thn)>{{ $thn }}</option>
-                @endforeach
-            </select>
-            @if (can('u'))
-                <a class="btn btn-social btn-success btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Perbarui" href="#" onclick="submitPostRequest('{{ ci_route('status_desa.perbarui_idm', $tahun) }}', 'POST'); return false;"><i class="fa fa-refresh"></i>Perbarui</a>
-                @if (empty($galat))
-                    <a class="btn btn-social btn-info btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Simpan" href="#" onclick="submitPostRequest('{{ ci_route('status_desa.simpan', $tahun) }}', 'POST'); return false;"><i class="fa fa-check-circle"></i>Simpan</a>
+            <form action="{{ route('status_desa.index_post') }}" method="POST" class="form-inline" id="mainform" name="mainform">
+                @csrf
+                <label for="tahun">Tahun </label>
+                <select class="form-control input-sm" name="tahun" onchange="$('#mainform').submit()">
+                    <option value="" disabled>Pilih Tahun</option>
+                    @foreach ([...\App\Services\IndeksDesaService::daftarTahun(), ...\App\Models\SettingAplikasi::tahunIdm()] as $thn)
+                        <option value="{{ $thn }}" @selected($tahun === $thn)>{{ $thn }}</option>
+                    @endforeach
+                </select>
+                @if (can('u'))
+                    <a class="btn btn-social btn-success btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Perbarui" href="#" onclick="submitPostRequest('{{ route('status_desa.perbarui_idm', $tahun) }}', 'POST'); return false;"><i
+                            class="fa fa-refresh"
+                        ></i>Perbarui</a>
+                    @if (empty($galat))
+                        <a class="btn btn-social btn-info btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Simpan" href="#" onclick="submitPostRequest('{{ route('status_desa.simpan', $tahun) }}', 'POST'); return false;"><i
+                                class="fa fa-check-circle"
+                            ></i>Simpan</a>
+                    @endif
                 @endif
-            @endif
             </form>
         </div>
         <div class="box-body">

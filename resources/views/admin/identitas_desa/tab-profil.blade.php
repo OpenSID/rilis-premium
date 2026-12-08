@@ -1,6 +1,6 @@
 <div class="tab-pane" id="profil">
     <div class="box-header with-border">
-        @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('identitas_desa'), 'label' => 'Data Identitas ' . ucwords(setting('sebutan_desa'))])
+        @include('admin.layouts.components.tombol_kembali', ['url' => route('identitas_desa.index'), 'label' => 'Data Identitas ' . ucwords(setting('sebutan_desa'))])
     </div>
     <div class="box-body">
         <h5 class="text-bold">EKOLOGI</h5>
@@ -105,27 +105,27 @@
         </div>
         @php
             $struktur_adat_path = LOKASI_DOKUMEN . ($profil_desa['struktur_adat'] ?? '');
-            $struktur_adat_file = FCPATH . $struktur_adat_path;
+            $struktur_adat_file = base_path($struktur_adat_path);
 
             $dokumen_regulasi_path = LOKASI_DOKUMEN . ($profil_desa['dokumen_regulasi_penetapan_kampung_adat'] ?? '');
-            $dokumen_regulasi_file = FCPATH . $dokumen_regulasi_path;
+            $dokumen_regulasi_file = base_path($dokumen_regulasi_path);
         @endphp
         <div class="form-group">
             <label class="col-sm-3 control-label">Struktur Adat</label>
             <div class="col-sm-8">
                 @if (!empty($profil_desa['struktur_adat']) && file_exists($struktur_adat_file))
-                    <img class="attachment-img img-responsive img-circle" src="{{ base_url($struktur_adat_path) }}" alt="Foto">
+                    <img class="attachment-img img-responsive img-circle" src="{{ url($struktur_adat_path) }}" alt="Foto">
                     <br><br>
                 @endif
                 <div class="input-group input-group-sm">
-                    <input type="text" class="form-control" id="file_path_struktur" name="struktur_adat">
+                    <input type="text" class="form-control" id="file_path_struktur" name="struktur_adat_path">
                     <input id="file_struktur" type="file" class="hidden" name="struktur_adat" accept=".jpg,.jpeg,.png,.webp" />
                     <span class="input-group-btn">
                         <button type="button" class="btn btn-info browse-file" data-target="file_struktur"><i class="fa fa-search"></i> Browse</button>
                     </span>
                 </div>
 
-                @if ($profil_desa['struktur_adat'] && file_exists($struktur_adat_file))
+                @if (!empty($profil_desa['struktur_adat']) && file_exists($struktur_adat_file))
                 <code>(Kosongkan jika tidak ingin mengubah dokumen)</code>
                 @endif
             </div>
@@ -152,18 +152,18 @@
                 @if (!empty($profil_desa['dokumen_regulasi_penetapan_kampung_adat']) && file_exists($dokumen_regulasi_file))
                     <i class="fa fa-file-pdf-o pop-up-pdf" aria-hidden="true" style="font-size: 60px;"
                     data-title="Berkas {{ $profil_desa['dokumen_regulasi_penetapan_kampung_adat'] }}"
-                    data-url="{{ base_url($dokumen_regulasi_path) }}"></i>
+                    data-url="{{ url($dokumen_regulasi_path) }}"></i>
                     <br><br>
                 @endif
                 <div class="input-group input-group-sm">
-                    <input type="text" class="form-control" id="file_path_dokumen" name="dokumen_regulasi_penetapan_kampung_adat">
+                    <input type="text" class="form-control" id="file_path_dokumen" name="dokumen_regulasi_penetapan_kampung_adat_path">
                     <input id="file_dokumen" type="file" class="hidden" name="dokumen_regulasi_penetapan_kampung_adat" accept=".pdf" />
                     <span class="input-group-btn">
                         <button type="button" class="btn btn-info browse-file" data-target="file_dokumen"><i class="fa fa-search"></i> Browse</button>
                     </span>
                 </div>
 
-                @if ($profil_desa['dokumen_regulasi_penetapan_kampung_adat'] && file_exists($dokumen_regulasi_file))
+                @if (!empty($profil_desa['dokumen_regulasi_penetapan_kampung_adat']) && file_exists($dokumen_regulasi_file))
                 <code>(Kosongkan jika tidak ingin mengubah dokumen)</code>
                 @endif
             </div>

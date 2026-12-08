@@ -87,11 +87,11 @@
     <div class="box box-info">
         @if (can('u'))
             <div class="box-header with-border">
-                <a class="btn btn-social btn-success btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Perbarui" {!! !cek_koneksi_internet() ? 'disabled title="Perangkat tidak terhubung dengan jaringan"' : 'id="perbarui"' !!}><i class="fa fa-refresh"></i>Perbarui {{ $header }}</a>
+                <a class="btn btn-social btn-success btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Perbarui" {!! !cek_koneksi_internet() ? 'disabled title="Perangkat tidak terhubung dengan jaringan"' : 'id="perbarui"' !!}><i class="fa fa-refresh"></i>Perbarui {{ $header ?? '' }}</a>
             </div>
         @endif
         <div class="box-body">
-            @if ($sdgs->error_msg)
+            @if ($sdgs->error_msg ?? null)
                 <div class="alert alert-danger">
                     {!! $sdgs->error_msg !!}
                 </div>
@@ -131,14 +131,9 @@
     @push('scripts')
         <script type="text/javascript">
             $(document).ready(function() {
-                const server_pantau = "{{ config_item('server_pantau') }}";
-                const token_pantau = "{{ config_item('token_pantau') }}";
-                const kode_desa = "{{ $kode_desa }}";
-                const kode_desa_bps = "{{ $kode_desa_bps }}";
-
                 $('#perbarui').click(function(event) {
                     event.preventDefault;
-                    submitPostRequest('{{ ci_route('status_desa.perbarui_sdgs') }}', 'POST');
+                    submitPostRequest('{{ route('status_desa.perbarui_sdgs') }}', 'POST');
                 });
             });
         </script>

@@ -54,8 +54,8 @@
                                     <div class="col-sm-7">
                                         <input
                                             maxlength="10"
-                                            pattern="^[0-9]{1,3}%?$"
-                                            title="Hanya boleh angka dan simbol % (contoh: 50%)"
+                                            pattern="^(100|[0-9]{1,2})%?$"
+                                            title="Hanya boleh angka 0 sampai 100 dan simbol % (contoh: 50%)"
                                             class="form-control input-sm required"
                                             name="persentase"
                                             id="persentase"

@@ -136,12 +136,12 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfooot>
+                        <tfoot>
                             <tr>
                                 <th colspan="14" style="text-align:right">Total:</th>
                                 <th colspan="3">{{ number_format($total, 0, '.', '.') }}</th>
                             </tr>
-                        </tfooot>
+                        </tfoot>
                     </table>
                 </td>
             </tr>

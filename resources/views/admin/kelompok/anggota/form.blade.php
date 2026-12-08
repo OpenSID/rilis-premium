@@ -177,7 +177,7 @@
                         <label class="col-sm-4 control-label" for="no_anggota">Nomor Anggota <span class="text-red">*</span></label>
                         <div class="col-sm-8">
                             <input id="no_anggota" class="form-control input-sm" type="text" placeholder="Nomor Anggota" name="no_anggota" value="{{ old('no_anggota', $pend['no_anggota'] ?? '') }}">
-                            <p><code>*Pastikan nomor anggota belum pernah dipakai.</code></p>
+                            <p><code>*Pastikan nomor anggota belum pernah dipakai. Nomor berupa angka dimulai dari 1.</code></p>
                         </div>
                     </div>
                     <div class="form-group">

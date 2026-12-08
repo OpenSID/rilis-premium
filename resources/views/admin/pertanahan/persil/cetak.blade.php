@@ -42,7 +42,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td class="textx">{{ $item->nomor . ' : ' . $item->nomor_urut_bidang }}</td>
-                                <td>{{ $item->refKelas->kode }}</td>
+                                <td>{{ $item->kelas_tanah }}</td>
                                 <td>{{ $item->luas_persil }}</td>
                                 <td>{{ $item->wilayah ? $item->wilayah->alamat : $item->lokasi }}</td>
                                 <td>{{ $item->cdesa?->nomor }}</td>

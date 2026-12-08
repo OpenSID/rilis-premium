@@ -17,12 +17,12 @@
     <div class="box box-info">
         <div class="box-header with-border">
             @if (can('u'))
-                @include('admin.layouts.components.buttons.tambah', ['url' => "wilayah/form_{$level}/{$parent}"])
+                @include('admin.layouts.components.buttons.tambah', ['url' => route("wilayah.form_{$level}", array_filter([$parent]))])
             @endif
             @if ($level == 'dusun')
-                @include('admin.layouts.components.tombol_cetak_unduh', ['cetak' => 'wilayah/dialog/cetak', 'unduh' => 'wilayah/dialog/unduh'])
+                @include('admin.layouts.components.tombol_cetak_unduh', ['cetak' => route('wilayah.dialog', 'cetak'), 'unduh' => route('wilayah.dialog', 'unduh')])
             @else
-                @include('admin.layouts.components.tombol_cetak_unduh', ['target' => true, 'cetak' => "wilayah/cetak_{$level}/{$parent}", 'unduh' => "wilayah/unduh_{$level}/{$parent}"])
+                @include('admin.layouts.components.tombol_cetak_unduh', ['target' => true, 'cetak' => route("wilayah.cetak_{$level}", $parent), 'unduh' => route("wilayah.unduh_{$level}", $parent)])
             @endif
 
             @if ($parent)
@@ -35,7 +35,8 @@
             </div>
         @endif
         <div class="box-body">
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form action="" method="POST" id="mainform" name="mainform">
+                @csrf
             <div class="table-responsive">
                 <table class="table table-bordered table-hover" id="tabeldata">
                     <thead>
@@ -90,7 +91,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('wilayah.datatables') }}?parent={{ $parent }}&level={{ $level }}",
+                    url: "{{ route('wilayah.datatables') }}?parent={{ $parent }}&level={{ $level }}",
                     method: 'POST',
                     data: function(req) {}
                 },
@@ -204,7 +205,7 @@
                         $.ajax({
                             type: "POST",
                             dataType: "json",
-                            url: '{{ ci_route('wilayah.tukar') }}',
+                            url: '{{ route('wilayah.tukar') }}',
                             data: {
                                 data: order,
                             },
@@ -253,7 +254,7 @@
                 TableData.column(0).visible(false);
             }
             // harus diletakkan didalam blok ini, jika tidak maka object TableData tidak dikenal
-            @include('admin.layouts.components.draggable', ['urlDraggable' => ci_route('wilayah.tukar')])
+            @include('admin.layouts.components.draggable', ['urlDraggable' => route('wilayah.tukar')])
         });
     </script>
 @endpush

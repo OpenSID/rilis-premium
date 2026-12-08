@@ -139,7 +139,9 @@
             </div>
         </div>
         <hr class="batas">
-        {!! form_open(null, 'id="mainform" name="mainform"') !!}
+        <form id="mainform" name="mainform" method="POST">
+        @csrf
+        @method('DELETE')
         <div class="table-responsive">
             <table class="table table-bordered table-hover" id="tabeldata">
                 <thead>
@@ -180,7 +182,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('pengurus.datatables') }}",
+                    url: "{{ route('buku-umum.pengurus.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status = $('#status').val();
@@ -316,7 +318,7 @@
             }
 
             // harus diletakkan didalam blok ini, jika tidak maka object TableData tidak dikenal
-            @include('admin.layouts.components.draggable', ['urlDraggable' => ci_route('pengurus.tukar')])
+            @include('admin.layouts.components.draggable', ['urlDraggable' => route('buku-umum.pengurus.tukar')])
         });
     </script>
 @endpush

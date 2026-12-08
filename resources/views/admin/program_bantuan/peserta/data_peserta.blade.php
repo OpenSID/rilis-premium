@@ -6,7 +6,7 @@
 
 @section('breadcrumb')
     <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
-    <li><a href="{{ site_url("program_bantuan/detail/{$detail['id']}") }}"> Rincian Program Bantuan</a></li>
+    <li><a href="{{ site_url("peserta_bantuan/detail/{$detail['id']}") }}"> Rincian Program Bantuan</a></li>
     <li class="active">Data Peserta Program Bantuan</li>
 @endsection
 

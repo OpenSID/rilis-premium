@@ -22,9 +22,6 @@
                             <a href="{{ url('pelanggan') }}" title="{{ $langganan['pesan'] ?? 'Layanan Hosting telah berakhir' }}">
                                 <i class="fa {{ $langganan['ikon'] ?? 'fa-exclamation-triangle' }} fa-sm" style="color: {{ $langganan['warna'] ?? 'red' }}"></i>&nbsp;
                                 <span class="badge" id="b_langganan"></span>
-                                @if ($is_mobile)
-                                    <span>Status Langganan</span>
-                                @endif
                             </a>
                         </li>
                     @else
@@ -33,9 +30,6 @@
                                 <i class="fa {{ $langganan['ikon'] ?? 'fa-battery-full' }} fa-sm" title="Status Langganan {{ $langganan['masa'] ?? '-' }} hari" style="color: {{ $langganan['warna'] ?? 'inherit' }}"></i>&nbsp;
                                 @if (($langganan['status'] ?? 1) > 2)
                                     <span class="badge" id="b_langganan"></span>
-                                @endif
-                                @if ($is_mobile)
-                                    <span>Status Langganan</span>
                                 @endif
                             </a>
                         </li>

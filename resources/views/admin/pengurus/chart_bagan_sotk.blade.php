@@ -99,7 +99,7 @@
         var strukturSotk = [];
 
         function loadSotk() {
-            const apiPemerintah = '{{ route('api.pemerintah') }}';
+            const apiPemerintah = '{{ url('internal_api/pemerintah') }}';
             const $sotkList = $('#sotk-list');
             $sotkList.html('<p class="text-center">Memuat...</p>');
 

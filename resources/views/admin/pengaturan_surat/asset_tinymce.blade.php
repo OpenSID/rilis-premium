@@ -2,7 +2,7 @@
     $fonts = '';
     $cssFont = '';
     foreach (glob(LOKASI_FONT_DESA . '*.ttf') as $font) {
-        $url = site_url($font);
+        $url = url($font);
         $nameFont = ucfirst(pathinfo($font, PATHINFO_FILENAME));
 
         $fonts .= $nameFont . '=' . pathinfo($font, PATHINFO_FILENAME) . '; ';
@@ -98,7 +98,7 @@ src: url($url) format('truetype');
                 height: "{{ $height ?? 700 }}",
                 plugins: plugins_tambahan,
                 toolbar1: "fullscreen | removeformat | bold italic underline subscript superscript | bullist numlist outdent indent lineheight | alignleft aligncenter alignright alignjustify | blocks fontfamily fontsizeinput",
-                toolbar2: "responsivefilemanager | salintemplate | kodeisian " + (!pratinjau ? " | insertpagebreak" : ""),
+                toolbar2: "responsivefilemanager | salintemplate | kodeisian " + (!pratinjau ? " | insertpagebreak" : "") + " | code",
                 image_advtab: true,
                 external_plugins: {
                     "filemanager": "{{ filemanager_asset('plugin.min.js') }}"
@@ -235,7 +235,7 @@ src: url($url) format('truetype');
                 height: "{{ $height ?? 700 }}",
                 plugins: plugins_tambahan,
                 toolbar1: "fullscreen | removeformat | bold italic underline subscript superscript | bullist numlist outdent indent lineheight | alignleft aligncenter alignright alignjustify | blocks fontfamily fontsizeinput",
-                toolbar2: "responsivefilemanager | salintemplate | kodeisian " + (!pratinjau ? " | insertpagebreak" : ""),
+                toolbar2: "responsivefilemanager | salintemplate | kodeisian " + (!pratinjau ? " | insertpagebreak" : "") + " | code",
                 image_advtab: true,
                 external_plugins: {
                     "filemanager": "{{ filemanager_asset('plugin.min.js') }}"

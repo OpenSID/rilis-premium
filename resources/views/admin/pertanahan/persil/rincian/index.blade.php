@@ -43,7 +43,7 @@
                                     <tr>
                                         <th>Kelas Tanah</td>
                                         <td>:</td>
-                                        <td>{{ $persil->refKelas->kode . ' - ' . $persil->refKelas->ndesc }}</td>
+                                        <td>{{ $persil->refKelas ? $persil->refKelas->kode . ' - ' . $persil->refKelas->ndesc : '-' }}</td>
                                     </tr>
                                     <tr>
                                         <th>Alamat</td>

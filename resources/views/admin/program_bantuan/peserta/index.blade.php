@@ -146,7 +146,7 @@
                     @endif {
                         data: 'peserta_info',
                         name: 'peserta_info',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {

@@ -9,7 +9,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('pengurus') }}"> Pengurus</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('buku-umum.pengurus.index') }}"> Pengurus</a></li>
     <li class="active">Daftar Jabatan Pengurus</li>
 @endsection
 
@@ -26,7 +26,9 @@
                     <x-hapus-button confirmDelete="true" selectData="true" :url="'pengurus/jabatandelete'" method="DELETE" />
                 </div>
                 <div class="box-body">
-                    {!! form_open(null, 'id="mainform" name="mainform"') !!}
+                    <form id="mainform" name="mainform" method="POST">
+                    @csrf
+                    @method('DELETE')
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover" id="tabeldata">
                             <thead>
@@ -55,7 +57,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('pengurus.jabatan.datatables') }}",
+                    url: "{{ route('buku-umum.pengurus.jabatan.datatables') }}",
                     method: 'POST',
                 },
                 columns: [{
