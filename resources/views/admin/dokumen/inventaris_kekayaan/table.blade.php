@@ -129,7 +129,7 @@
                     },
                     {
                         data: 'nama_barang',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {

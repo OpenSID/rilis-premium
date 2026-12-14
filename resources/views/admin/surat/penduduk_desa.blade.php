@@ -8,12 +8,12 @@
                 <select
                     autofocus
                     name="{{ $kategori }}[nik]"
-                    class="form-control input-sm isi-penduduk-desa nama-kategori-{{ $kategori }} {{ $kategori == 'individu' || $surat->form_isian->{$kategori}->sumber_wajib ? 'required' : '' }} select2-nik-ajax"
+                    class="form-control input-sm isi-penduduk-desa nama-kategori-{{ $kategori }} {{ $kategori == 'individu' || ($surat->form_isian->{$kategori}->sumber_wajib ?? false) ? 'required' : '' }} select2-nik-ajax"
                     data-old_{{ $kategori }}_nik="{{ old("id_pend_{$kategori}") }}"
                     data-surat="{{ $surat->id }}"
-                    data-hubungan="{{ $surat->form_isian->$kategori->hubungan }}"
+                    data-hubungan="{{ $surat->form_isian->{$kategori}->hubungan ?? '' }}"
                     data-kategori="{{ $kategori }}"
-                    data-url="{{ site_url('surat/list_penduduk_ajax') }}"
+                    data-url="{{ route('surat.list_penduduk_ajax') }}"
                     data-sumber_penduduk_berulang="{{ $surat->sumber_penduduk_berulang ?? setting('sumber_penduduk_berulang_surat') }}"
                     data-placeholder="-- Cari NIK / Tag ID Card / Nama Penduduk --"
                     onchange="loadDataPenduduk(this);"
@@ -34,12 +34,12 @@
                     <select
                         autofocus
                         name="{{ $kategori }}[nik]"
-                        class="form-control input-sm isi-penduduk-desa nama-kategori-{{ $kategori }} {{ $kategori == 'individu' || $surat->form_isian->{$kategori}->sumber_wajib ? 'required' : '' }} select2-nik-ajax"
+                        class="form-control input-sm isi-penduduk-desa nama-kategori-{{ $kategori }} {{ $kategori == 'individu' || ($surat->form_isian->{$kategori}->sumber_wajib ?? false) ? 'required' : '' }} select2-nik-ajax"
                         data-old_{{ $kategori }}_nik="{{ old("id_pend_{$kategori}") }}"
                         data-surat="{{ $surat->id }}"
-                        data-hubungan="{{ $surat->form_isian->$kategori->hubungan }}"
+                        data-hubungan="{{ $surat->form_isian->{$kategori}->hubungan ?? '' }}"
                         data-kategori="{{ $kategori }}"
-                        data-url="{{ site_url('surat/list_penduduk_ajax') }}"
+                        data-url="{{ route('surat.list_penduduk_ajax') }}"
                         data-sumber_penduduk_berulang="{{ $surat->sumber_penduduk_berulang ?? setting('sumber_penduduk_berulang_surat') }}"
                         data-placeholder="-- Cari NIK / Tag ID Card / Nama Penduduk --"
                         onchange="loadDataPenduduk(this);"
@@ -114,7 +114,7 @@
                 $(`#ubah-biodata-${kategori}`).prop('disabled', false);
                 dataPendudukElement.html('<div class="text-center"><i class="fa fa-spinner fa-spin"></i> Mohon tunggu...</div>');
 
-                $.get('{{ ci_route('datasuratpenduduk.index') }}', {
+                $.get('{{ route('datasuratpenduduk.index') }}', {
                     id_surat: suratId,
                     id_penduduk: selectedValue,
                     kategori: kategori

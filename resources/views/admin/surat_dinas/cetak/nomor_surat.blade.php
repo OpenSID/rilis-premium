@@ -7,7 +7,7 @@
             {{ $surat_terakhir['ket_nomor'] }}<strong>{{ $surat_terakhir['no_surat'] }}</strong> (tgl:
             {{ $surat_terakhir['tanggal'] }})</p>
     </div>
-    @if (!empty(setting('format_nomor_surat')))
+    @if (!empty(setting('format_nomor_surat_dinas')))
         <div class="col-sm-4">
             <p class="help-block"><em>Format nomor surat: </em><span id="format_nomor">{{ $format_nomor_surat }}</span></p>
         </div>
@@ -22,9 +22,10 @@
                 var url = $('#url_surat').val();
                 $.ajax({
                     type: "POST",
-                    url: "{{ ci_route('surat_dinas_cetak.format_nomor_surat') }}",
+                    url: "{{ route('surat_dinas_cetak.format_nomor_surat') }}",
                     dataType: 'json',
                     data: {
+                        _token: '{{ csrf_token() }}',
                         nomor: nomor,
                         url: url
                     },

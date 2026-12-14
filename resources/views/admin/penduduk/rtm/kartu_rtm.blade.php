@@ -7,8 +7,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('rtm') }}">Daftar Rumah Tangga</a></li>
-    <li><a href="{{ ci_route('rtm.anggota', $id_kk) }}"> Daftar Anggota Rumah Tangga</a></li>
+    <li><a href="{{ route('rtm.index') }}">Daftar Rumah Tangga</a></li>
+    <li><a href="{{ route('rtm.anggota', $id_kk) }}"> Daftar Anggota Rumah Tangga</a></li>
     <li class="active">Kartu Rumah Tangga</li>
 @endsection
 
@@ -28,13 +28,13 @@
                     <div class="form-group">
                         <label class="col-sm-3 control-label">ALAMAT</label>
                         <div class="col-sm-8">
-                            <p class="text-muted">: {{ strtoupper($kepala_kk['keluarga']['wilayah']['dusun']) }}</p>
+                            <p class="text-muted">: {{ strtoupper(($kepala_kk['keluarga']['wilayah']['dusun'] ?? '')) }}</p>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="col-sm-3 control-label">RT/RW</label>
                         <div class="col-sm-9">
-                            <p class="text-muted">: {{ $kepala_kk['keluarga']['wilayah']['rt'] }} / {{ $kepala_kk['keluarga']['wilayah']['rw'] }}</p>
+                            <p class="text-muted">: {{ ($kepala_kk['keluarga']['wilayah']['rt'] ?? '') }} / {{ ($kepala_kk['keluarga']['wilayah']['rw'] ?? '') }}</p>
                         </div>
                     </div>
                     <div class="form-group">

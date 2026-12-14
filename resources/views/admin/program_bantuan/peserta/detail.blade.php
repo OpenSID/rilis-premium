@@ -9,7 +9,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
     <li class="active">Profil Penerima Manfaat Program</li>
 @endsection
 
@@ -39,14 +39,14 @@
                                     <td width="20%">Nama Penerima</td>
                                     <td width="1">:</td>
                                     <td>
-                                        {{ strtoupper($profil['nama']) }}
+                                        {{ strtoupper($profil['nama'] ?? '') }}
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>Keterangan</td>
                                     <td>:</td>
                                     <td>
-                                        {{ $profil['ndesc'] }}
+                                        {!! nl2br(e($profil['ndesc'] ?? '')) !!}
                                     </td>
                                 </tr>
                             </tbody>
@@ -83,11 +83,11 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('peserta_bantuan.datatable_peserta') }}",
+                    url: "{{ route('peserta_bantuan.datatable_peserta') }}",
                     method: 'POST',
                     data: function(req) {
-                        req.cat = {{ $cat }},
-                            req.id = '{{ $id }}'
+                        req.cat = {{ (int) $cat }},
+                            req.id = @json($id)
                     }
                 },
                 columns: [{

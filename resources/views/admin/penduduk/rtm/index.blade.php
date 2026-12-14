@@ -17,7 +17,7 @@
         <div class="box-header with-border">
             <x-tambah-button :url="'rtm/form'" modal="true" />
             <x-hapus-button confirmDelete="true" selectData="true" :url="'rtm/delete'" method="DELETE" />
-            <x-impor-button modal="true" :url="'suplemen/impor'" />
+            <x-impor-button modal="true" :url="'#'" />
             @php
                 $listCetakUnduh = [
                     [
@@ -50,7 +50,7 @@
                     <select id="status" class="form-control input-sm select2">
                         <option value="">Pilih Status</option>
                         @foreach ($status as $key => $item)
-                            <option @selected($key == App\Enums\StatusEnum::YA) value="{{ $key }}">{{ $item }}</option>
+                            <option @selected($key === $defaultStatus) value="{{ $key }}">{{ $item }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -65,12 +65,13 @@
                 @include('admin.layouts.components.wilayah')
             </div>
             <hr class="batas">
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+            @csrf
             @if ($judul_statistik)
                 <h5 id="judul-statistik" class="box-title text-center"><b>{{ $judul_statistik }}</b></h5>
             @endif
             <div class="table-responsive">
-                <table class="table table-bordered table-hover" id="tabeldata">
+                <table class="table table-bordered table-hover" id="tabeldata" data-statistikfilter="{{ json_encode($statistikFilter ?? []) }}">
                     <thead>
                         <tr>
                             <th nowrap><input type="checkbox" id="checkall"></th>
@@ -112,7 +113,7 @@
         function show_confirm(el) {
             $('#versi')
                 .replaceWith("{{ \App\Enums\Dtks\DtksEnum::VERSION_LIST[\App\Enums\Dtks\DtksEnum::VERSION_CODE] }}")
-            $('#rtm_clear').attr('href', "{{ ci_route('rtm') }}");
+            $('#rtm_clear').attr('href', "{{ route('rtm.index') }}");
             $('#tujuan').data('url', $(el).data('url'))
         }
         $(document).on('click', '#tujuan', function(e) {
@@ -130,7 +131,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('rtm.datatables') }}",
+                    url: "{{ route('rtm.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status = $('#status').val();
@@ -138,12 +139,7 @@
                         req.dusun = $('#dusun').val();
                         req.rw = $('#rw').val();
                         req.rt = $('#rt').val();
-                        if (filterColumn['tipe'] == 'bdt') {
-                            req.bdt = filterColumn['status'];
-                        }
-                        if (filterColumn['tipe'] == 'dtsen') {
-                            req.dtsen = filterColumn['status'];
-                        }
+                        req.statistikfilter = $('#tabeldata').data('statistikfilter');
                     }
                 },
                 columns: [{

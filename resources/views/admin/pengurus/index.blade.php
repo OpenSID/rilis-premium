@@ -253,7 +253,7 @@
                     {
                         data: 'jabatan.nama',
                         name: 'jabatan.nama',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {

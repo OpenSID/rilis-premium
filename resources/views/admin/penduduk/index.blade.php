@@ -170,7 +170,7 @@
             @php
                 $listImporEkspor = [];
                 
-                if (ci_auth()->id_grup == $akses) {
+                if (auth('admin')->user()->id_grup == $akses) {
                     $listImporEkspor[] = [
                         'url' => 'penduduk/impor',
                         'judul' => 'Impor Penduduk',
@@ -258,12 +258,13 @@
                 @include('admin.layouts.components.wilayah')
             </div>
             <hr class="batas">
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+                @csrf
             @if ($judul_statistik)
                 <h5 id="judul-statistik" class="box-title text-center"><b>{{ $judul_statistik }}</b></h5>
             @endif
             <div class="table-responsive">
-                <table class="table table-bordered table-hover" id="tabeldata" data-advancesearch='{!! json_encode($advanceSearch) !!}' data-statistikfilter='{!! json_encode($statistikFilter) !!}'>
+                <table class="table table-bordered table-hover" id="tabeldata" data-advancesearch='@json($advanceSearch)' data-statistikfilter='@json($statistikFilter)'>
                     <thead>
                         <tr>
                             <th nowrap><input type="checkbox" id="checkall"></th>
@@ -321,13 +322,13 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            let filterColumn = {!! json_encode($filterColumn) !!}
+            let filterColumn = @json($filterColumn);
             var TableData = $('#tabeldata').DataTable({
                 responsive: true,
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('penduduk.datatables') }}",
+                    url: "{{ route('penduduk.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status_penduduk = $('#status_penduduk').val();
@@ -373,7 +374,7 @@
                         data: 'nik',
                         name: 'nik',
                         render: function(item, data, row) {
-                            return `<a href='{{ ci_route('penduduk.detail') }}/${row.id}'>${item}</a>`
+                            return `<a href='{{ url('penduduk/detail') }}/${row.id}'>${item}</a>`
                         },
                         searchable: true,
                         orderable: true,
@@ -398,7 +399,7 @@
                         data: 'keluarga.no_kk',
                         name: 'keluarga.no_kk',
                         render: function(item, data, row) {
-                            return !item ? '' : `<a href='{{ ci_route('keluarga.kartu_keluarga') }}/${row.id_kk}'>${item}</a>`
+                            return !item ? '' : `<a href='{{ url('keluarga/kartu_keluarga') }}/${row.id_kk}'>${item}</a>`
                         },
                         searchable: true,
                         orderable: true,

@@ -6,7 +6,7 @@
 @endsection
 
 @section('breadcrumb')
-<li><a href="{{ ci_route('penduduk') }}">Data {{ $module_name }}</a></li>
+<li><a href="{{ route('penduduk.index') }}">Data {{ $module_name }}</a></li>
 <li class="active">Biodata {{ $module_name }}</li>
 @endsection
 
@@ -390,12 +390,12 @@
                                         <tr>
                                             <td>Dusun</td>
                                             <td>:</td>
-                                            <td>{{ strtoupper($penduduk->wilayah->dusun) }}</td>
+                                            <td>{{ strtoupper($penduduk->wilayah?->dusun) }}</td>
                                         </tr>
                                         <tr>
                                             <td>RT/ RW</td>
                                             <td>:</td>
-                                            <td>{{ strtoupper($penduduk->wilayah->rt) }} / {{ $penduduk->wilayah->rw }}</td>
+                                            <td>{{ strtoupper($penduduk->wilayah?->rt) }} / {{ $penduduk->wilayah?->rw }}</td>
                                         </tr>
                                         <tr>
                                             <td>Nomor Telepon</td>
@@ -540,7 +540,7 @@
                                                             <td>{{ fTampilTgl($item->bantuanPenduduk->sdate,
                                                                 $item->bantuanPenduduk->edate) }}</td>
                                                             <td><a
-                                                                    href="{{ ci_route('peserta_bantuan.data_peserta', [$item->id, $item->program_id]) }}">{{
+                                                                    href="{{ url("peserta_bantuan/data_peserta/{$item->id}/{$item->program_id}") }}">{{
                                                                     $item->bantuanPenduduk->nama }}</a></td>
                                                             <td>{{ $item->bantuanPenduduk->ndesc }}</td>
                                                             <td class="padat">
@@ -575,10 +575,10 @@
                                                         <tr>
                                                             <td class="padat">{{ $key + 1 }}</td>
                                                             <td class="aksi">
-                                                                <a href="{{ ci_route("penduduk.unduh_berkas.{$item->id}") }}" class="btn
+                                                                <a href="{{ url("penduduk/unduh_berkas/{$item->id}") }}" class="btn
                                                                     bg-purple btn-sm" title="Unduh Dokumen"><i
                                                                         class="fa fa-download"></i></a>
-                                                                <a href="{{ ci_route("penduduk.unduh_berkas.{$item->id}.1") }}"
+                                                                <a href="{{ url("penduduk/unduh_berkas/{$item->id}/1") }}"
                                                                     class="btn bg-info btn-sm" title="Lihat Dokumen" target="_blank"><i
                                                                         class="fa fa-eye"></i></a>
                                                             </td>

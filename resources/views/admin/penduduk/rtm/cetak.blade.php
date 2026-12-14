@@ -32,14 +32,14 @@
             <tr>
                 <td class="text-center" width="2">{{ $key + 1 }}</td>
                 <td>{{ $data->no_kk }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->nama) }}</td>
-                <td>{{ $privasi_nik ? sensor_nik_kk($data->kepalaKeluarga->nik) : $data->kepalaKeluarga->nik }}</td>
+                <td>{{ strtoupper((string) $data->kepalaKeluarga?->nama) }}</td>
+                <td>{{ ($privasi_nik ?? false) ? sensor_nik_kk($data->kepalaKeluarga?->nik) : $data->kepalaKeluarga?->nik }}</td>
                 <td class="padat">{{ $data->jumlah_kk }}</td>
                 <td class="padat">{{ $data->anggota_count }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->alamat_wilayah) }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->keluarga->wilayah->dusun) }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->keluarga->wilayah->rw) }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->keluarga->wilayah->rt) }}</td>
+                <td>{{ strtoupper((string) $data->kepalaKeluarga?->alamat_wilayah) }}</td>
+                <td>{{ strtoupper((string) $data->kepalaKeluarga?->keluarga?->wilayah?->dusun) }}</td>
+                <td>{{ strtoupper((string) $data->kepalaKeluarga?->keluarga?->wilayah?->rw) }}</td>
+                <td>{{ strtoupper((string) $data->kepalaKeluarga?->keluarga?->wilayah?->rt) }}</td>
                 <td>{{ tgl_indo($data->tgl_daftar) }}</td>
             </tr>
         @endforeach

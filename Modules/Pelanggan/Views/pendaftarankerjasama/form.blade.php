@@ -162,7 +162,7 @@
                             <code>(format .pdf)</code></label>
                         <div class="col-sm-8">
                             <div class="input-group input-group-sm">
-                                <input type="text" class="form-control" id="file_path" name="permohonan">
+                                <input type="text" class="form-control" id="file_path" name="permohonan_path">
                                 <input id="file" type="file" class="hidden" accept=".pdf" name="permohonan">
                                 <span class="input-group-btn">
                                     <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i> Pilih</button>

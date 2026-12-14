@@ -1,7 +1,7 @@
 @php
     $lvKehadiran = setting('tampilkan_kehadiran') && $on('tampil_kehadiran');
-    $lvTeksHadir = $cfg('teks_hadir', 'Ada di kantor');
-    $lvTeksTidak = $cfg('teks_tidak_hadir', 'Tidak di kantor');
+    $lvTeksHadir = $cfg('teks_hadir', 'Hadir');
+    $lvTeksTidak = $cfg('teks_tidak_hadir', 'Tidak Hadir');
     $lvSosialPamong = ['facebook', 'instagram', 'youtube', 'twitter', 'tiktok', 'whatsapp'];
 @endphp
 

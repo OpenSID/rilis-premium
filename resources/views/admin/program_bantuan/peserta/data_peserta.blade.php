@@ -5,8 +5,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
-    <li><a href="{{ site_url("peserta_bantuan/detail/{$detail['id']}") }}"> Rincian Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('peserta_bantuan.detail', $detail['id']) }}"> Rincian Program Bantuan</a></li>
     <li class="active">Data Peserta Program Bantuan</li>
 @endsection
 
@@ -98,9 +98,9 @@
                                     <td>Bantuan {{ $individu['judul'] }} Yang Sedang Diterima</td>
                                     <td> : </td>
                                     <td>
-                                        @foreach ($individu['program']['programkerja'] as $item)
+                                        @foreach ($individu['program']['programkerja'] ?? [] as $item)
                                             @if ($item->status == '1')
-                                                {!! anchor("peserta_bantuan/detail/{$item->id}", '<span class="label label-success">' . $item->nama . '</span>&nbsp;', 'target="_blank"') !!}
+                                                <a href="{{ route('peserta_bantuan.detail', $item->id) }}" target="_blank"><span class="label label-success">{{ $item->nama }}</span>&nbsp;</a>
                                             @endif
                                         @endforeach
                                     </td>
@@ -137,7 +137,7 @@
                             <tr>
                                 <td>Jenis Kelamin</td>
                                 <td> : </td>
-                                <td>{{ $individu['sex'] }}</td>
+                                <td>{{ $individu['sex'] ?? '' }}</td>
                             </tr>
                             <tr>
                                 <td>Alamat</td>

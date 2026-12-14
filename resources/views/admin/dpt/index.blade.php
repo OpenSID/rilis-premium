@@ -18,18 +18,39 @@
         <div class="box-header with-border">
             <div class="col-sm-8 col-lg-9">
                 <div class="row">
+                    @php
+                        $btnDefault = [
+                            'url' => null,
+                            'modal' => false,
+                            'buttonOnly' => false,
+                            'confirm' => false,
+                            'formAction' => false,
+                            'slug' => false,
+                            'file' => false,
+                            'disabled' => false,
+                            'tooltip' => null,
+                            'blank' => false,
+                            'onclick' => null,
+                            'attribut' => null,
+                            'withJudul' => null,
+                            'dataHref' => null,
+                            'dataBody' => null,
+                        ];
+                    @endphp
                     @include('admin.layouts.components.buttons.btn', [
-                        'url' => 'pemilihan',
+                        ...$btnDefault,
+                        'url' => route('pemilihan.index'),
+                        'slug' => true,
                         'judul' => 'Daftar Pemilihan',
                         'icon' => 'fa fa-list',
-                        'type' => 'btn-success'
+                        'type' => 'btn-success',
                     ])
                     @include('admin.layouts.components.tombol_cetak_unduh', [
-                        'cetak' => "dpt/ajax_cetak/cetak",
-                        'unduh' => "dpt/ajax_cetak/unduh"
+                        'cetak' => route('dpt.ajax_cetak', ['aksi' => 'cetak']),
+                        'unduh' => route('dpt.ajax_cetak', ['aksi' => 'unduh']),
                     ])
                     @include('admin.layouts.components.buttons.btn', [
-                        'judul' => 'Daftar Pemilihan',
+                        ...$btnDefault,
                         'icon' => 'fa fa-search',
                         'type' => 'btn-primary',
                         'modalTarget' => 'modal-search-form',
@@ -109,7 +130,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('dpt.datatables') }}",
+                    url: "{{ route('dpt.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.tgl_pemilihan = $('input[name=tgl_pemilihan]').val()
@@ -140,7 +161,7 @@
                         searchable: true,
                         orderable: true,
                         render: function(data, type, row) {
-                            return `<a href="{{ ci_route('penduduk.detail') }}/${row.id}" id="test" name="${row.id}">${row.nik}</a>`
+                            return `<a href="{{ url('penduduk/detail') }}/${row.id}" id="test" name="${row.id}">${row.nik}</a>`
                         },
                     },
                     {
@@ -162,7 +183,7 @@
                         orderable: true,
                         defaultContent: '',
                         render: function(data, type, row) {
-                            return row.id_kk ? `<a href="{{ ci_route('keluarga.kartu_keluarga') }}/${row.id_kk}" >${row.keluarga.no_kk}</a>` : ``
+                            return row.id_kk ? `<a href="{{ url('keluarga/kartu_keluarga') }}/${row.id_kk}" >${row.keluarga.no_kk}</a>` : ``
                         },
                     },
                     {

@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">Cetak Surat Dinas</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_dinas_cetak.index') }}">Cetak Surat Dinas</a></li>
 @endsection
 
 @section('content')
@@ -20,7 +20,7 @@
             <select id="cetak-surat" name="cetak_surat" class="form-control input-sm" data-placeholder="--- Cari Judul Surat Yang Akan Dicetak ---"></select>
         </div>
 
-        {!! form_open($formAction, 'id="validasi"') !!}
+        <form id="validasi" method="POST" onsubmit="return false;">
         <div class="box-body">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover tabel-daftar" id="tabeldata">
@@ -45,7 +45,7 @@
         $(document).ready(function() {
             $('#cetak-surat').select2({
                 ajax: {
-                    url: '{{ ci_route('surat_dinas_cetak.apidaftarsurat') }}',
+                    url: '{{ route('surat_dinas_cetak.apidaftarsurat') }}',
                     dataType: 'json',
                     data: function(params) {
                         return {
@@ -66,12 +66,12 @@
             });
 
             $('#cetak-surat').change(function(e) {
-                window.location = '{{ ci_route('surat_dinas_cetak.form') }}/' + this.value;
+                window.location = '{{ route('surat_dinas_cetak.form') }}/' + this.value;
             });
 
             var TableData = $('#tabeldata').DataTable({
                 ajax: {
-                    url: "{{ ci_route('surat_dinas_cetak.datatables') }}",
+                    url: "{{ route('surat_dinas_cetak.datatables') }}",
                     method: 'POST',
                 },
                 columns: [{

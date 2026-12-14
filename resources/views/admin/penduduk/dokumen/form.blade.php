@@ -1,4 +1,5 @@
 <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data">
+    @csrf
     <div class="modal-body">
         <div class="form-group">
             <label for="nama">Nama Dokumen</label>
@@ -17,7 +18,7 @@
         <div class="form-group">
             <label for="file">Pilih File:</label>
             <div class="input-group input-group-sm">
-                <input type="text" class="form-control" id="file_path" name="satuan">
+                <input type="text" class="form-control" id="file_path" name="satuan_path">
                 <input type="file" class="hidden {{ $dokumen['id'] ? '' : 'required' }}" id="file" name="satuan" accept=".jpg,.jpeg,.png,.pdf" />
                 <span class="input-group-btn">
                     <button type="button" class="btn btn-info " id="file_browser"><i class="fa fa-search"></i> Browse</button>
@@ -28,7 +29,7 @@
         <div class="form-group" id="dok_warga">
             <div class="input-group input-group-sm">
                 <label>
-                    <input type="checkbox" name="dok_warga" value="1" data="{!! json_encode($dokumen) !!}" {{ jecho($dokumen['dok_warga'], 1, 'checked') }}>
+                    <input type="checkbox" name="dok_warga" value="1" data="{{ json_encode($dokumen) }}" {{ jecho($dokumen['dok_warga'], 1, 'checked') }}>
                     Boleh diubah oleh warga melalui Layanan Mandiri
                 </label>
             </div>

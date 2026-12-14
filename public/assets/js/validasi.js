@@ -52,6 +52,7 @@ $(document).ready(function() {
 				url: $("#url_remote").val(),
 				type: "POST",
 				data: {
+					_token: () => $("#validasi input[name='_token']").val(),
 					url: () => $("#url_surat").val()
 				}
 			},

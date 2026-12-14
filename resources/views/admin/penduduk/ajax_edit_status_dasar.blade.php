@@ -1,8 +1,9 @@
 @include('admin.layouts.components.form_modal_validasi')
 @php
-    $sekarang = $log_status_dasar['tgl_peristiwa'] != '' ? $log_status_dasar['tgl_peristiwa'] : date('d-m-Y');
+    $sekarang = ($log_status_dasar['tgl_peristiwa'] ?? '') != '' ? $log_status_dasar['tgl_peristiwa'] : date('d-m-Y');
 @endphp
 <form action="{{ $form_action }}" method="post" id="validasi" class="tgl_lapor_peristiwa" enctype="multipart/form-data">
+    @csrf
     <div class='modal-body'>
         <div class="alert alert-warning alert-dismissible">
             <h4><i class="icon fa fa-warning"></i> Catatan!</h4>
@@ -151,8 +152,9 @@
         `);
 
         $.ajax({
-            url: '{{ ci_route("penduduk.ajax_anggota_keluarga") }}/' + idPenduduk,
+            url: '{{ route('penduduk.ajax_anggota_keluarga', $nik->id) }}',
             method: 'POST',
+            data: { _token: '{{ csrf_token() }}' },
             dataType: 'json',
             success: function (response) {
                 anggotaSudahDimuat = true;

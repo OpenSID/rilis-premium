@@ -9,7 +9,7 @@
                             @if ($foto[$i])
                                 <div class="item {{ jecho($i, 0, 'active') }}">
                                     <div class="image-container">
-                                        <img src="{{ is_file(LOKASI_PRODUK . $foto[$i]) ? to_base64(LOKASI_PRODUK . $foto[$i]) : to_base64('assets/images/404-image-not-found.jpg') }}" alt="Foto {{ $i + 1 }}">
+                                        <img class="img-responsive" src="{{ is_file(LOKASI_PRODUK . $foto[$i]) ? to_base64(LOKASI_PRODUK . $foto[$i]) : to_base64('assets/images/404-image-not-found.jpg') }}" alt="Foto {{ $i + 1 }}">
                                     </div>
                                     <div class="carousel-caption">
                                         Foto {{ $i == 0 ? 'Utama' : 'Tambahan' }}
@@ -51,7 +51,7 @@
                 <label class="control-label" for="harga">Harga Produk</label>
                 <div class="input-group">
                     <span class="input-group-addon input-sm">Rp.</span>
-                    <input name="harga" class="form-control input-sm" type="text" style="text-align:right;" value="{{ str_replace('Rp.', '', rupiah($main->harga)) }}" disabled />
+                    <input name="harga" class="form-control input-sm" type="text" style="text-align:right;" value="{{ number_format((int) $main->harga, 0, ',', '.') }}" disabled />
                 </div>
             </div>
         </div>
@@ -72,7 +72,7 @@
                 @else
                     <div class="input-group">
                         <span class="input-group-addon input-sm">Rp.</span>
-                        <input name="potongan" class="form-control input-sm" type="text" style="text-align:right;" value="{{ str_replace('Rp.', '', rupiah($main->potongan)) }}" disabled />
+                        <input name="potongan" class="form-control input-sm" type="text" style="text-align:right;" value="{{ number_format((int) $main->potongan, 0, ',', '.') }}" disabled />
                     </div>
                 @endif
             </div>

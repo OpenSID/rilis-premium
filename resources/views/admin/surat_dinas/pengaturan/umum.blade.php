@@ -22,11 +22,11 @@
             <div class="col-sm-7">
                 <div class="input-group">
                     <span class="input-group-addon input-sm">Surat</span>
-                    <input type="text" class="form-control input-sm nama_terbatas required" id="nama" name="nama" placeholder="Nama Layanan" value="{{ $suratDinas->nama }}" />
+                    <input type="text" class="form-control input-sm nama_terbatas required" id="nama" name="nama" placeholder="Nama Layanan" value="{{ old('nama', $suratDinas->nama) }}" />
                 </div>
             </div>
         </div>
-        @if (strpos($form_action, 'insert') !== false && is_null($suratDinas->template))
+        @if (str_contains((string) ($form_action ?? ''), 'insert') && is_null($suratDinas->template))
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nama">Pemohon Surat</label>
                 <div class="col-sm-3">
@@ -43,12 +43,12 @@
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-sm-2">
-                        <input type="number" class="form-control input-sm" id="masa_berlaku" name="masa_berlaku" onchange="masaBerlaku()" value="{{ $suratDinas->masa_berlaku ?? 0 }}">
+                        <input type="number" class="form-control input-sm" id="masa_berlaku" name="masa_berlaku" onchange="masaBerlaku()" value="{{ old('masa_berlaku', $suratDinas->masa_berlaku ?? 0) }}">
                     </div>
                     <div class="col-sm-3">
                         <select class="form-control input-sm" id="satuan_masa_berlaku" name="satuan_masa_berlaku">
                             @foreach ($masaBerlaku as $kode_masa => $judul_masa)
-                                <option value="{{ $kode_masa }}" @selected($suratDinas->satuan_masa_berlaku === $kode_masa)>{{ $judul_masa }}
+                                <option value="{{ $kode_masa }}" @selected(old('satuan_masa_berlaku', $suratDinas->satuan_masa_berlaku) === $kode_masa)>{{ $judul_masa }}
                                 </option>
                             @endforeach
                         </select>
@@ -171,7 +171,7 @@
             </div>
             <div id="manual_nomor_surat" style="display: none;">
                 <div class="col-sm-7 col-sm-offset-3">
-                    <input type="text" maxlength="35" oninput="this.value=this.value.slice(0,35)" class="form-control input-sm" name="format_nomor" placeholder="[nomor_surat, 3]/PK-TBT/[bulan_romawi]/[tahun]" value="{{ $format_nomor }}">
+                    <input type="text" maxlength="35" oninput="this.value=this.value.slice(0,35)" class="form-control input-sm" name="format_nomor" placeholder="[nomor_surat, 3]/PK-TBT/[bulan_romawi]/[tahun]" value="{{ old('format_nomor', $format_nomor) }}">
                     <label class="text-muted text-red">Isi dengan jumlah karakter maksimal 35.</label>
                 </div>
             </div>
@@ -183,7 +183,7 @@
             <div class="col-sm-7">
                 <select class="form-control input-sm select2" name="lampiran[]" multiple="multiple" data-placeholder="Pilih Lampiran">
                     @foreach ($daftar_lampiran as $value)
-                        <option value="{{ $value }}" @selected(in_array($value, explode(',', $suratDinas->lampiran)))>{{ $value }}
+                        <option value="{{ $value }}" @selected(in_array($value, explode(',', (string) $suratDinas->lampiran)))>{{ $value }}
                         </option>
                     @endforeach
                 </select>
@@ -436,7 +436,7 @@
             serverSide: true,
             bPaginate: false,
             ajax: {
-                url: "{{ ci_route('surat_dinas.syaratSuratDatatables', $suratDinas->id) }}",
+                url: "{{ route('surat_dinas.syaratSuratDatatables', $suratDinas->id) }}",
                 method: 'POST',
             },
             drawCallback: function(settings) {

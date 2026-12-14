@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-<li><a href="{{ ci_route('rtm') }}">Data {{ $module_name }}</a></li>
+<li><a href="{{ route('rtm.index') }}">Data {{ $module_name }}</a></li>
 <li class="active">Data Anggota {{ $module_name }}</li>
 @endsection
 
@@ -16,7 +16,7 @@
 @include('admin.layouts.components.notifikasi')
 <div class="box box-info">
     <div class="box-header with-border">
-        @if ((string) $kepala_kk['status_dasar'] === '1')
+        @if ((string) ($kepala_kk['status_dasar'] ?? '') === '1')
         <x-tambah-button :url="'rtm/ajax_add_anggota/' . $kk" modal="true" />
         @endif
         <x-hapus-button confirmDelete="true" selectData="true" :url="'rtm/delete_all_anggota/' . $kk" />
@@ -37,12 +37,12 @@
                     <tr>
                         <td>Kepala Rumah Tangga</td>
                         <td>:</td>
-                        <td>{{ $kepala_kk['nama'] }}</td>
+                        <td>{{ $kepala_kk['nama'] ?? '-' }}</td>
                     </tr>
                     <tr>
                         <td>Alamat</td>
                         <td>:</td>
-                        <td>{{ $kepala_kk['alamat_wilayah'] }}</td>
+                        <td>{{ $kepala_kk['alamat_wilayah'] ?? '-' }}</td>
                     </tr>
                     <tr>
                         <td>Jumlah KK</td>
@@ -62,7 +62,7 @@
                     <tr>
                         <td>
                             @if ($program['programkerja'])
-                            {!! anchor("peserta_bantuan/peserta/3/{$kepala_kk['no_kk']}", 'Program Bantuan', 'target="_blank"') !!}
+                            <a href="{{ url("peserta_bantuan/peserta/3/{$kepala_kk['no_kk']}") }}" target="_blank">Program Bantuan</a>
                             @else
                             Program Bantuan
                             @endif
@@ -72,7 +72,7 @@
                             @if ($program['programkerja'])
                             @foreach ($program['programkerja'] as $item)
                             @php $status = $item['bantuan']['status_masa_aktif']; @endphp
-                            {!! anchor("peserta_bantuan/data_peserta/{$item['id']}/{$item['program_id']}", '<span class="label ' . ($status === 'Aktif' ? 'label-success' : 'label-danger') . '" title="' . $status . '">' . e($item['bantuan']['nama']) . '</span>&nbsp;', 'target="_blank"') !!}
+                            <a href="{{ url("peserta_bantuan/data_peserta/{$item['id']}/{$item['program_id']}") }}" target="_blank"><span class="label {{ $status === 'Aktif' ? 'label-success' : 'label-danger' }}" title="{{ $status }}">{{ $item['bantuan']['nama'] }}</span>&nbsp;</a>
                             @endforeach
                             @else
                             -
@@ -87,18 +87,15 @@
     <hr style="margin:0;">
     <div class="box-body">
         <h5><b>Daftar Anggota</b></h5>
-        {!! form_open(null, 'id="mainform" name="mainform"') !!}
+        <form id="mainform" name="mainform" method="POST">
+            @csrf
         <div class="table-responsive">
             <table class="table table-bordered table-hover tabel-daftar" id="tabeldata">
                 <thead class="bg-gray disabled color-palette">
                     <tr>
-                        @if (can('h'))
                         <th><input type="checkbox" id="checkall" /></th>
-                        @endif
                         <th>No</th>
-                        @if (can('u'))
                         <th>Aksi</th>
-                        @endif
                         <th>NIK</th>
                         <th>Nomor KK</th>
                         <th width="25%">Nama</th>
@@ -123,7 +120,7 @@
             processing: true,
             serverSide: true,
             ajax: {
-                url: "{{ ci_route('rtm.datatables_anggota', $kk) }}",
+                url: "{{ route('rtm.datatables_anggota', $kk) }}",
                 method: 'POST',
             },
             order: [[8, 'desc']],
@@ -171,7 +168,7 @@
         });
 
         if (hapus == 0) {
-            TableData.column(0).visible(false);
+            table.column(0).visible(false);
         }
 
         $('#checkall').on('click', function() {

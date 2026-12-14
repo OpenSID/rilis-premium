@@ -26,14 +26,14 @@
                 <option
                     value="{{ $data->pamong_id }}"
                     data-jenis="{{ $data->jenis }}"
-                    data-jabatan="{{ trim($data->jabatan->nama) }}"
+                    data-jabatan="{{ trim((string) $data->jabatan?->nama) }}"
                     data-nip="{{ $data->pamong_nip }}"
                     data-niap="{{ $data->pamong_niap }}"
                     data-ttd="{{ $data->pamong_ttd }}"
                     data-ub="{{ $data->pamong_ub }}"
                 >
                     {{ $data->pamong_nip ? 'NIP : ' . ($data->pamong_nip ?? '-') . ' | ' : setting('sebutan_nip_desa') . ' : ' . ($data->pamong_niap ?? '-') . ' | ' }}
-                    {{ $data->pamong_nama . ' | ' . $data->jabatan->nama }}
+                    {{ $data->pamong_nama . ' | ' . $data->jabatan?->nama }}
                 </option>
             @endforeach
         </select>

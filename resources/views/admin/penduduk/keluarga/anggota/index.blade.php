@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('keluarga') }}">Data Anggota {{ $module_name }}</a></li>
+    <li><a href="{{ route('keluarga.index') }}">Data Anggota {{ $module_name }}</a></li>
     <li class="active">Data Anggota {{ $module_name }}</li>
 @endsection
 
@@ -70,23 +70,27 @@
                         <tr>
                             <td>Kepala Keluarga</td>
                             <td>:</td>
-                            <td>{{ $kepala_kk['nama'] }}</td>
+                            <td>{{ $kepala_kk?->nama }}</td>
                         </tr>
                         <tr>
                             <td>Alamat</td>
                             <td>:</td>
-                            <td>{{ $kepala_kk['alamat_wilayah'] }}</td>
+                            <td>{{ $kepala_kk?->alamat_wilayah }}</td>
                         </tr>
                         <tr>
                             <td>
-                                {!! $program['programkerja'] ? anchor("peserta_bantuan/peserta/2/{$no_kk}", 'Program Bantuan', 'target="_blank"') : 'Program Bantuan' !!}
+                                @if ($program['programkerja'])
+                                    <a href="{{ url("peserta_bantuan/peserta/2/{$no_kk}") }}" target="_blank">Program Bantuan</a>
+                                @else
+                                    Program Bantuan
+                                @endif
                             </td>
                             <td>:</td>
                             <td>
                                 @if ($program['programkerja'])
                                     @foreach ($program['programkerja'] as $item)
                                         @php $status = $item['bantuan']['status_masa_aktif']; @endphp
-                                        {!! anchor("peserta_bantuan/detail_clear/{$item['program_id']}", '<span class="label ' . ($status === 'Aktif' ? 'label-success' : 'label-danger') . '" title="' . $status . '">' . e($item['bantuan']['nama']) . '</span>&nbsp;', 'target="_blank"') !!}
+                                        <a href="{{ url("peserta_bantuan/detail_clear/{$item['program_id']}") }}" target="_blank"><span class="label {{ $status === 'Aktif' ? 'label-success' : 'label-danger' }}" title="{{ $status }}">{{ $item['bantuan']['nama'] }}</span>&nbsp;</a>
                                     @endforeach
                                 @else
                                     -
@@ -123,20 +127,20 @@
                                         @if (can('u'))
                                             <td class="aksi">
                                                 @if (can('b', 'penduduk'))
-                                                    <x-btn-button url="{{ ci_route('penduduk.detail', $data['id']) }}" type="btn-primary" icon="fa fa-user" judul="Lihat Detail Biodata Penduduk" buttonOnly="true" />
+                                                    <x-btn-button url="{{ route('penduduk.detail', $data['id']) }}" type="btn-primary" icon="fa fa-user" judul="Lihat Detail Biodata Penduduk" buttonOnly="true" />
                                                 @endif
                                                 @if (can('u', 'penduduk'))
-                                                    <x-btn-button url="{{ ci_route('penduduk.form', $data['id']) }}" type="bg-orange" icon="fa fa-edit" judul="Ubah Biodata Penduduk" buttonOnly="true" />
+                                                    <x-btn-button url="{{ route('penduduk.form', $data['id']) }}" type="bg-orange" icon="fa fa-edit" judul="Ubah Biodata Penduduk" buttonOnly="true" />
                                                 @endif
                                                 @if (can('b', 'penduduk'))
-                                                    <x-btn-button url="{{ ci_route('penduduk.dokumen', $data['id']) }}" type="btn-success" icon="fa fa-upload" judul="Manajemen Dokumen" buttonOnly="true" />
+                                                    <x-btn-button url="{{ route('penduduk.dokumen', $data['id']) }}" type="btn-success" icon="fa fa-upload" judul="Manajemen Dokumen" buttonOnly="true" />
                                                 @endif
                                                 @if (can('u', 'penduduk') && data_lengkap())
-                                                    <x-status-dasar-button url="{{ ci_route('penduduk.edit_status_dasar', [$data['id'], 'keluarga-anggota', $kk]) }}" />
+                                                    <x-status-dasar-button url="{{ route('penduduk.edit_status_dasar', [$data['id'], 'keluarga-anggota', $kk]) }}" />
                                                 @endif
                                                 @if ($data['bisaPecahKK'])
                                                     <x-confirm-button 
-                                                        url="{{ ci_route('keluarga.delete_anggota.' . $kk, $data['id']) }}" 
+                                                        url="{{ route('keluarga.delete_anggota', [$kk, $data['id']]) }}" 
                                                         type="bg-purple" 
                                                         icon="fa fa-cut" 
                                                         judul="Pecah KK (Mengeluarkan Penduduk dari Data Keluarga)"
@@ -146,7 +150,7 @@
                                                     />
                                                 @else
                                                     <x-confirm-button 
-                                                        url="{{ ci_route('keluarga.delete_anggota.' . $kk, $data['id']) }}" 
+                                                        url="{{ route('keluarga.delete_anggota', [$kk, $data['id']]) }}" 
                                                         type="bg-purple" 
                                                         icon="fa fa-cut" 
                                                         judul="Pecah KK"
@@ -158,14 +162,14 @@
                                                     />
                                                 @endif
                                                 @if ($data['bisaGabungKK'])
-                                                    <x-btn-button :url="ci_route('keluarga.ajax_gabung_kk', [$kk, $data['id']])" type="bg-yellow" icon="fa fa-plus-square" judul="Buat KK Baru" modal="true" buttonOnly="true" modalTarget="modalBox"  />
+                                                    <x-btn-button :url="route('keluarga.ajax_gabung_kk', [$kk, $data['id']])" type="bg-yellow" icon="fa fa-plus-square" judul="Buat KK Baru" modal="true" buttonOnly="true" modalTarget="modalBox"  />
                                                 @endif
-                                                @if ($kepala_kk['status_dasar'] == 1 && $data['kk_level'] != 1)
-                                                    <x-edit-hubungan-button url="{{ ci_route('keluarga.edit_anggota.' . $kk, $data['id']) }}" />
+                                                @if ($kepala_kk?->status_dasar == 1 && $data['kk_level'] != 1)
+                                                    <x-edit-hubungan-button url="{{ route('keluarga.edit_anggota', [$kk, $data['id']]) }}" />
                                                 @endif
                                                 @if ($data['kk_level'] != 1)
                                                     <x-confirm-button 
-                                                        url="{{ ci_route('keluarga.keluarkan_anggota.' . $kk, $data['id']) }}" 
+                                                        url="{{ route('keluarga.keluarkan_anggota', [$kk, $data['id']]) }}" 
                                                         type="bg-maroon" 
                                                         icon="fa fa-times" 
                                                         judul="Bukan anggota keluarga ini"

@@ -2,7 +2,7 @@
 @include('admin.layouts.components.asset_validasi')
 
 @php
-    $title = ucfirst($ci->controller);
+    $title = ucfirst($controller);
 @endphp
 
 @section('title')
@@ -13,7 +13,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url($ci->controller) }}">Data {{ $title }}</a></li>
+    <li><a href="{{ url($controller) }}">Data {{ $title }}</a></li>
     <li class="active">{{ $module_name }} {{ $action }} Data</li>
 @endsection
 
@@ -21,14 +21,15 @@
     @include('admin.layouts.components.notifikasi')
     <div class="row">
         <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal">
+            @csrf
             <div class="col-md-3">
                 <div class="box box-primary">
                     <div class="box-body box-profile preview-img">
-                        <img class="penduduk img-responsive" src="{{ gambar_desa($kelompok['logo']) }}" alt="Logo">
+                        <img class="penduduk img-responsive" src="{{ gambar_desa($kelompok?->logo) }}" alt="Logo">
                         <br />
                         <p class="text-muted text-center text-red">(Kosongkan, jika logo tidak berubah)</p>
                         <div class="input-group input-group-sm text-center">
-                            <input type="text" class="form-control hidden" id="file_path" name="logo">
+                            <input type="text" class="form-control hidden" id="file_path" name="logo_path">
                             <input type="file" class="hidden file-input" id="file" name="logo" accept=".gif,.jpg,.jpeg,.png,.webp">
                             <span class="input-group-btn">
                                 <button type="button" class="btn btn-info btn-block btn-mb-5 rounded" id="file_browser"><i class="fa fa-upload"></i> Unggah</button>
@@ -41,7 +42,7 @@
                 <div class="box box-primary">
                     <div class="box-header with-border">
                         <x-kembali-button 
-                            :url="$ci->controller"
+                            :url="$controller"
                             :judul="'Kembali Ke Daftar ' . $title"
                         />
                     </div>
@@ -55,7 +56,7 @@
                                     type="text"
                                     placeholder="Nama {{ $title }}"
                                     name="nama"
-                                    value="{{ $kelompok['nama'] }}"
+                                    value="{{ old('nama', $kelompok?->nama) }}"
                                     maxlength="50"
                                 >
                             </div>
@@ -69,7 +70,7 @@
                                     type="text"
                                     placeholder="Kode {{ $title }}"
                                     name="kode"
-                                    value="{{ $kelompok['kode'] }}"
+                                    value="{{ old('kode', $kelompok?->kode) }}"
                                     maxlength="16"
                                 >
                                 <p><code>*Pastikan kode belum pernah dipakai di data lembaga / di data kelompok.</code></p>
@@ -84,7 +85,7 @@
                                     type="text"
                                     placeholder="No. SK Pendirian {{ $title }}"
                                     name="no_sk_pendirian"
-                                    value="{{ $kelompok['no_sk_pendirian'] }}"
+                                    value="{{ old('no_sk_pendirian', $kelompok?->no_sk_pendirian) }}"
                                     maxlength="255"
                                 >
                             </div>
@@ -95,7 +96,7 @@
                                 <select class="form-control input-sm select2 required" id="id_master" name="id_master">
                                     <option value="">-- Silakan Masukkan Kategori {{ $title }}--</option>
                                     @foreach ($list_master as $data)
-                                        <option value="{{ $data['id'] }}" @selected($kelompok['id_master'] == $data['id'])>{{ $data['kelompok'] }}</option>
+                                        <option value="{{ $data['id'] }}" @selected(old('id_master', $kelompok?->id_master) == $data['id'])>{{ $data['kelompok'] }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -103,7 +104,7 @@
                         <div class="form-group">
                             <label class="col-sm-3 control-label" for="id_ketua">Ketua <?= $title ?></label>
                             <div class="col-sm-7">
-                                <select class="form-control input-sm select2 required" id="kelompok_penduduk" name="id_ketua" data-tipe="{{ $ci->controller }}" data-kelompok="{{ optional($kelompok)['id'] ?? 0 }}" data-ajax-url="{{ site_url($ci->controller . '/apipendudukkelompok') }}" data-ajax-placeholder="Cari NIK / Nama..." @disabled($kelompok !== null)>
+                                <select class="form-control input-sm select2 required" id="kelompok_penduduk" name="id_ketua" data-tipe="{{ $controller }}" data-kelompok="{{ optional($kelompok)['id'] ?? 0 }}" data-ajax-url="{{ route($controller . '.apipendudukkelompok') }}" data-ajax-placeholder="Cari NIK / Nama..." @disabled($kelompok !== null)>
                                     <option value="">-- Silakan Masukkan NIK / Nama--</option>
                                     @if ($kelompok?->id_ketua)
                                         @php
@@ -119,7 +120,7 @@
                         <div class="form-group">
                             <label class="col-sm-3 control-label" for="keterangan">Deskripsi <?= $title ?></label>
                             <div class="col-sm-7">
-                                <textarea name="keterangan" class="form-control input-sm" placeholder="Deskripsi {{ $title }}" rows="3" maxlength="300">{{ $kelompok['keterangan'] }}</textarea>
+                                <textarea name="keterangan" class="form-control input-sm" placeholder="Deskripsi {{ $title }}" rows="3" maxlength="300">{{ old('keterangan', $kelompok?->keterangan) }}</textarea>
                             </div>
                         </div>
                     </div>

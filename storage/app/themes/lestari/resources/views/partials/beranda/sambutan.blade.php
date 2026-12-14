@@ -65,7 +65,7 @@
                         @if ($lvKadesKehadiran)
                             <li>
                                 <span>{{ ucwords($sebutanKades) }}</span>
-                                <span class="lv-status {{ $lvKadesHadir ? 'lv-status--ok' : 'lv-status--off' }}">{{ $lvKadesHadir ? $cfg('teks_hadir', 'Ada di kantor') : $cfg('teks_tidak_hadir', 'Tidak di kantor') }}</span>
+                                <span class="lv-status {{ $lvKadesHadir ? 'lv-status--ok' : 'lv-status--off' }}">{{ $lvKadesHadir ? $cfg('teks_hadir', 'Hadir') : $cfg('teks_tidak_hadir', 'Tidak Hadir') }}</span>
                             </li>
                         @endif
                     </ul>

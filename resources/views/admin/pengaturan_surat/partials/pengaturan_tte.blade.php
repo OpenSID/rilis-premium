@@ -44,7 +44,7 @@
         <div id="modul-tte">
             <div class="form-group">
                 <label>URL API Server TTE</label>
-                <input type="text" name="tte_api" class="form-control input-sm" value="{{ $tte_demo ? site_url() : $list_setting?->firstWhere('key', 'tte_api')?->value }}" @disabled(!$kades)>
+                <input type="text" name="tte_api" class="form-control input-sm" value="{{ $tte_demo ? url('/') : $list_setting?->firstWhere('key', 'tte_api')?->value }}" @disabled(!$kades)>
             </div>
             <div class="form-group">
                 <label>Username Login TTE</label>
@@ -76,7 +76,7 @@
                 <div class="form-group">
                     <label>Gambar Visual</label>
                     <div class="input-group input-group-sm  col-md-2 col-sm-12">
-                        <img class="img-responsive" src="{{ setting('visual_tte_gambar') == null ? asset('images/bsre.png') : base_url(LOKASI_MEDIA . '/' . setting('visual_tte_gambar')) }}" alt="Kantor Desa">
+                        <img class="img-responsive" src="{{ setting('visual_tte_gambar') == null ? asset('images/bsre.png') : url_berkas(LOKASI_MEDIA . '/' . setting('visual_tte_gambar')) }}" alt="Kantor Desa">
                     </div>
                     <div class="input-group input-group-sm  col-md-2 col-sm-12">
                         <input type="text" class="form-control" id="file_path">

@@ -4,7 +4,7 @@
 <head>
     <title>{{ ucwords($file) }}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link href="{{ base_url('assets/css/report.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/report.css') }}" rel="stylesheet">
     @include('admin.layouts.components.headjs')
     @stack('css')
     @stack('scripts')
@@ -162,8 +162,8 @@
                     <td>Alamat</td>
                     <td>:</td>
                     <td>{{ strtoupper($penduduk->keluarga->alamat ?? $penduduk->alamat) }}<br>
-                        RT. {{ strtoupper($penduduk->wilayah->rt) }} RW. {{ $penduduk->wilayah->rw }}
-                        {{ ucwords(setting('sebutan_dusun')) }} {{ strtoupper($penduduk->wilayah->dusun) }}
+                        RT. {{ strtoupper($penduduk->wilayah?->rt) }} RW. {{ $penduduk->wilayah?->rw }}
+                        {{ ucwords(setting('sebutan_dusun')) }} {{ strtoupper($penduduk->wilayah?->dusun) }}
                     </td>
                 </tr>
                 <tr>

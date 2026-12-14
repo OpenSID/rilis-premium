@@ -9,6 +9,9 @@
             }
         }
     }
+
+    // The detail links carry this table's filter because the session filter is shared by every open tab.
+    $filterRincian = ['bulan' => $bulan ?? null, 'tahun' => $tahun ?? null, 'dusun' => $dusun ?? null];
 @endphp
 
 @push('css')
@@ -77,100 +80,100 @@
             <tr>
                 <td class="no_urut">1</td>
                 <td colspan="2">Penduduk/Keluarga awal bulan ini</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNI_L'] + $penduduk_awal['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNI_P'] + $penduduk_awal['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['WNI_L'] + $penduduk_awal['WNA_L'] + ($penduduk_awal['WNI_P'] + $penduduk_awal['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_awal['KK'], route('laporan.detail_penduduk', ['rincian' => 'awal', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNI_L'] + $penduduk_awal['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNI_P'] + $penduduk_awal['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['WNI_L'] + $penduduk_awal['WNA_L'] + ($penduduk_awal['WNI_P'] + $penduduk_awal['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_awal['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'awal', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
             <tr>
                 <td class="no_urut">2</td>
                 <td colspan="2">Kelahiran/Keluarga baru bulan ini</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNI_L'] + $kelahiran['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNI_P'] + $kelahiran['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['WNI_L'] + $kelahiran['WNA_L'] + ($kelahiran['WNI_P'] + $kelahiran['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kelahiran['KK'], route('laporan.detail_penduduk', ['rincian' => 'lahir', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNI_L'] + $kelahiran['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNI_P'] + $kelahiran['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['WNI_L'] + $kelahiran['WNA_L'] + ($kelahiran['WNI_P'] + $kelahiran['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kelahiran['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'lahir', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
             <tr>
                 <td class="no_urut">3</td>
                 <td colspan="2">Kematian bulan ini</td>
-                <td class="bilangan">{!! displayData($kematian['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['WNI_L'] + $kematian['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['WNI_P'] + $kematian['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['WNI_L'] + $kematian['WNA_L'] + ($kematian['WNI_P'] + $kematian['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($kematian['KK'], route('laporan.detail_penduduk', ['rincian' => 'mati', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNI_L'] + $kematian['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNI_P'] + $kematian['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['WNI_L'] + $kematian['WNA_L'] + ($kematian['WNI_P'] + $kematian['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($kematian['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'mati', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
             <tr>
                 <td class="no_urut">4</td>
                 <td colspan="2">Pendatang bulan ini</td>
-                <td class="bilangan">{!! displayData($pendatang['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['WNI_L'] + $pendatang['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['WNI_P'] + $pendatang['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['WNI_L'] + $pendatang['WNA_L'] + ($pendatang['WNI_P'] + $pendatang['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pendatang['KK'], route('laporan.detail_penduduk', ['rincian' => 'datang', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNI_L'] + $pendatang['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNI_P'] + $pendatang['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['WNI_L'] + $pendatang['WNA_L'] + ($pendatang['WNI_P'] + $pendatang['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pendatang['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'datang', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
             <tr>
                 <td class="no_urut">5</td>
                 <td colspan="2">Pindah/Keluarga pergi bulan ini</td>
-                <td class="bilangan">{!! displayData($pindah['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['WNI_L'] + $pindah['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['WNI_P'] + $pindah['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['WNI_L'] + $pindah['WNA_L'] + ($pindah['WNI_P'] + $pindah['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($pindah['KK'], route('laporan.detail_penduduk', ['rincian' => 'pindah', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNI_L'] + $pindah['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNI_P'] + $pindah['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['WNI_L'] + $pindah['WNA_L'] + ($pindah['WNI_P'] + $pindah['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($pindah['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'pindah', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
             <tr>
                 <td class="no_urut">6</td>
                 <td colspan="2">Penduduk hilang bulan ini</td>
-                <td class="bilangan">{!! displayData($hilang['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['WNI_L'] + $hilang['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['WNI_P'] + $hilang['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['WNI_L'] + $hilang['WNA_L'] + ($hilang['WNI_P'] + $hilang['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($hilang['KK'], route('laporan.detail_penduduk', ['rincian' => 'hilang', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNI_L'] + $hilang['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNI_P'] + $hilang['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['WNI_L'] + $hilang['WNA_L'] + ($hilang['WNI_P'] + $hilang['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($hilang['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'hilang', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
             <tr>
                 <td class="no_urut">7</td>
                 <td colspan="2">Penduduk/Keluarga akhir bulan ini</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_L'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_P'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_L'] + $penduduk_akhir['WNA_L'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_P'] + $penduduk_akhir['WNA_P'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_L'] + $penduduk_akhir['WNA_L'] + ($penduduk_akhir['WNI_P'] + $penduduk_akhir['WNA_P']), route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['KK_L'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['KK_P'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
-                <td class="bilangan">{!! displayData($penduduk_akhir['KK'], route('laporan.detail_penduduk', ['rincian' => 'akhir', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'wni_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'wni_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'wna_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'wna_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_L'] + $penduduk_akhir['WNA_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'jml_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_P'] + $penduduk_akhir['WNA_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'jml_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['WNI_L'] + $penduduk_akhir['WNA_L'] + ($penduduk_akhir['WNI_P'] + $penduduk_akhir['WNA_P']), route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'jml']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['KK_L'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'kk_l']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['KK_P'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'kk_p']), $aksi ?? null) !!}</td>
+                <td class="bilangan">{!! displayData($penduduk_akhir['KK'], route('laporan.detail_penduduk', [...$filterRincian, 'rincian' => 'akhir', 'tipe' => 'kk']), $aksi ?? null) !!}</td>
             </tr>
         </tbody>
     </table>

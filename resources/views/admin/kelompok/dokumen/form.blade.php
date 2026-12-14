@@ -20,7 +20,8 @@
     @endphp
 
     <div class="box box-info">
-        {!! form_open_multipart($form_action, 'class="form-horizontal" id="validasi"') !!}
+        <form action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal" id="validasi">
+            @csrf
 
         {{-- simpan id_kelompok sebagai hidden input --}}
         <input type="hidden" name="id_kelompok" value="{{ $id_kelompok }}">
@@ -55,7 +56,7 @@
                     <div class="form-group">
                         <label class="col-sm-4 control-label">Dokumen</label>
                         <div class="col-sm-4">
-                            <i class="fa fa-file-pdf-o pop-up-pdf" aria-hidden="true" style="font-size: 60px;" data-title="Berkas {{ $dokumen['nomor_surat'] }}" data-url="{{ site_url("{$tipe}/dokumen-tampilkan_berkas/{$dokumen['id']}/0/1") }}"></i>
+                            <i class="fa fa-file-pdf-o pop-up-pdf" aria-hidden="true" style="font-size: 60px;" data-title="Berkas {{ $dokumen->nomor_surat }}" data-url="{{ url("{$tipe}/dokumen-tampilkan_berkas/{$dokumen->id}/0/1") }}"></i>
 
                         </div>
                     </div>
@@ -64,7 +65,7 @@
                     <label class="control-label col-sm-4" for="upload">Unggah Dokumen</label>
                     <div class="col-sm-6">
                         <div class="input-group input-group-sm">
-                            <input type="text" class="form-control {{ $dokumen || $tipeDokumen === 2 ? '' : 'required' }}" id="file_path" name="satuan">
+                            <input type="text" class="form-control {{ $dokumen || $tipeDokumen === 2 ? '' : 'required' }}" id="file_path" name="satuan_path">
                             <input id="file" type="file" class="hidden" name="satuan" accept=".jpg,.jpeg,.png,.pdf" />
                             <span class="input-group-btn">
                                 <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i>
@@ -130,7 +131,7 @@
                 <i class="fa fa-check"></i> Simpan
             </button>
         </div>
-        {!! form_close() !!}
+        </form>
     </div>
 @endsection
 

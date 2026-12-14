@@ -7,7 +7,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat_dinas_arsip') }}">Daftar Surat Keluar</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_dinas_arsip.index') }}">Daftar Surat Keluar</a></li>
     <li class="breadcrumb-item active">Grafik Surat Keluar</li>
 @endsection
 
@@ -67,7 +67,7 @@
                         data: [
                             @foreach ($stat as $data)
                                 @if ($data->log_surat_count > 0)
-                                    ['{{ $data->nama }}', {{ $data->log_surat_count }}],
+                                    [@json($data->nama), {{ (int) $data->log_surat_count }}],
                                 @endif
                             @endforeach
                         ]

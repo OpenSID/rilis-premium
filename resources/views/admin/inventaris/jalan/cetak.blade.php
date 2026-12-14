@@ -1,6 +1,6 @@
 @extends('admin.layouts.print_layout')
 
-@section('title', "KARTU INVENTARIS BARANG (KIB) C. GEDUNG DAN BANGUNAN")
+@section('title', "KARTU INVENTARIS BARANG (KIB) D. JALAN, IRIGASI, DAN JARINGAN")
 
 @section('styles')
     <style>
@@ -52,7 +52,7 @@
 @section('header')
     <div class="" align="center">
         <h3> KARTU INVENTARIS BARANG (KIB) <br>
-            C. GEDUNG DAN BANGUNAN
+            D. JALAN, IRIGASI, DAN JARINGAN
         </h3>
         <br>
     </div>

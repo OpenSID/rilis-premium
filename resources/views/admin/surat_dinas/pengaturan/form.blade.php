@@ -12,14 +12,15 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat_dinas') }}">Daftar Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_dinas.index') }}">Daftar Surat</a></li>
     <li class="active">{{ $action }} Pengaturan Surat</li>
 @endsection
 
 @section('content')
     @include('admin.layouts.components.notifikasi')
 
-    {!! form_open($formAction, 'id="validasi" enctype="multipart/form-data"') !!}
+    <form action="{{ $formAction }}" id="validasi" method="POST" enctype="multipart/form-data">
+    @csrf
     <input type="hidden" id="id_surat" name="id_surat" value="{{ $suratDinas->id }}">
     <div class="nav-tabs-custom">
         <div class="container-fluid identitas-surat">
@@ -176,7 +177,7 @@
                 });
 
                 $.ajax({
-                    url: `{{ ci_route('surat_dinas/update', $suratDinas->id) }}`,
+                    url: `{{ route('surat_dinas.update', $suratDinas->id) }}`,
                     method: 'POST',
                     xhrFields: {
                         responseType: 'blob'
@@ -246,7 +247,7 @@
             });
 
             $.ajax({
-                url: `{{ ci_route('surat_dinas/validasi', $suratDinas->id ?? '') }}`,
+                url: `{{ ($suratDinas->id ? route('surat_dinas.validasi', $suratDinas->id) : '') }}`,
                 method: 'POST',
                 dataType: 'json',
             }).done(function(response) {

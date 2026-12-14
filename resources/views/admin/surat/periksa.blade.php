@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">Daftar Cetak Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('surat') }}">Daftar Cetak Surat</a></li>
     <li class="active"> Surat {{ ucwords($surat->nama) }}</li>
     <li class="active"> Konsep Surat {{ ucwords($surat->nama) }}</li>
 @endsection
@@ -18,7 +18,8 @@
 @section('content')
     @include('admin.layouts.components.notifikasi')
 
-    {!! form_open(null, 'class="form-horizontal"') !!}
+    <form class="form-horizontal" method="POST">
+        @csrf
     <input type="hidden" id="idsurat" value="{{ $surat->id }}">
     <div class="box box-info">
         <div class="box-header with-border">
@@ -70,13 +71,13 @@
                             @if ($list_dokumen_syarat != null)
                                 @foreach ($list_dokumen_syarat as $key => $syarat)
                                     <tr>
-                                        <td class="padat"><?= $key + 1 ?></td>
+                                        <td class="padat">{{ $key + 1 }}</td>
                                         <td> {{ $syarat['nama'] }}</td>
                                         <td class="padat">
                                             @if ($syarat['id'] == '-1')
                                                 <strong class="text-red"><i class="fa fa-exclamation-triangle text-red"></i>Bawa bukti fisik ke Kantor Desa</strong>
                                             @else
-                                                <a href="{{ ci_route('permohonan_surat_admin.tampilkan', "{$syarat['id']}/{$syarat['id_pend']}") }}" class="btn btn-social btn-info btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block syarat"
+                                                <a href="{{ url("permohonan_surat_admin/tampilkan/{$syarat['id']}/{$syarat['id_pend']}") }}" class="btn btn-social btn-info btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block syarat"
                                                     title="Tampilkan"><i class="fa fa-eye"></i> Cek Dokumen</a>
                                             @endif
                                         </td>
@@ -114,7 +115,7 @@
                             @if ($surat->tolak)
                                 @foreach ($surat->tolak as $key => $keterangan)
                                     <tr>
-                                        <td class="padat"><?= $key + 1 ?></td>
+                                        <td class="padat">{{ $key + 1 }}</td>
                                         <td> {{ $keterangan->keterangan }}</td>
                                         <td class="padat">{{ $keterangan->created_at->format('d-m-Y') }}</td>
                                     </tr>
@@ -135,15 +136,15 @@
         <div class="box-header with-border">
             <h3 class="box-title">Pratinjau Surat</h3>
             <div class="box-tools pull-right">
-                <a href="{{ ci_route('keluar.unduh/tinymce', "{$surat->id}/true") }}" target="_blank" class="btn btn-box-tool" title="Buka di Tab Baru"><i class="fa fa-external-link"></i> Buka di Tab Baru</a>
+                <a href="{{ url("keluar/unduh/tinymce/{$surat->id}/true") }}" target="_blank" class="btn btn-box-tool" title="Buka di Tab Baru"><i class="fa fa-external-link"></i> Buka di Tab Baru</a>
             </div>
         </div>
         <div class="box-body">
             <div class="row">
                 <div class="col-sm-12">
-                    <object data="{{ ci_route('keluar.unduh/tinymce', "{$surat->id}/true") }}#toolbar=0" style="width: 100%; min-height: 600px; height: 800px;" type="application/pdf">
+                    <object data="{{ url("keluar/unduh/tinymce/{$surat->id}/true") }}#toolbar=0" style="width: 100%; min-height: 600px; height: 800px;" type="application/pdf">
                         <div class="alert alert-warning">
-                            <p>Browser Anda tidak mendukung pratinjau PDF langsung. Silakan <a href="{{ ci_route('keluar.unduh/tinymce', "{$surat->id}/true") }}" target="_blank" class="btn btn-xs btn-primary"><i class="fa fa-external-link"></i> Klik Disini</a> untuk melihat atau mengunduh dokumen.</p>
+                            <p>Browser Anda tidak mendukung pratinjau PDF langsung. Silakan <a href="{{ url("keluar/unduh/tinymce/{$surat->id}/true") }}" target="_blank" class="btn btn-xs btn-primary"><i class="fa fa-external-link"></i> Klik Disini</a> untuk melihat atau mengunduh dokumen.</p>
                         </div>
                     </object>
                 </div>
@@ -184,12 +185,12 @@
             </div>
         </div>
         <div class="box-footer text-center">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('keluar.masuk'), 'label' => 'Daftar Permohonan', 'id' => 'back'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('keluar.masuk'), 'label' => 'Daftar Permohonan', 'id' => 'back'])
 
             @if (is_file($surat->filesurat . '.pdf'))
                 <button type="button" class="btn btn-social btn-primary btn-sm preview"><i class="fa fa-file-pdf-o"></i>Lihat PDF</button>
             @elseif(is_file($surat->filesurat . '.rtf'))
-                <a href="{{ ci_route('keluar.unduh.rtf', $surat->id) }}" class="btn bg-purple btn-sm" title="Unduh Surat RTF" target="_blank"><i class="fa fa-file-word-o"></i> Unduh File</a>
+                <a href="{{ route('keluar.unduh', ['tipe' => 'rtf', 'logSurat' => $surat->id]) }}" class="btn bg-purple btn-sm" title="Unduh Surat RTF" target="_blank"><i class="fa fa-file-word-o"></i> Unduh File</a>
             @endif
 
             <button type="button" class="btn btn-social btn-success btn-sm verifikasi" data-ulang="{{ $surat->verifikasi_operator == -1 ? 'true' : 'false' }}"><i class="fa fa-check-circle"></i>{{ $surat->verifikasi_operator == -1 ? 'Kirim Ulang' : 'Setujui' }}</button>
@@ -226,11 +227,11 @@
                 }
 
                 var ulr_ajax = {
-                    'confirm': `{{ ci_route('keluar.verifikasi') }}`,
+                    'confirm': `{{ route('keluar.verifikasi') }}`,
                 }
 
                 var redirect = {
-                    'confirm': `{{ ci_route('keluar.masuk') }}`,
+                    'confirm': `{{ route('keluar.masuk') }}`,
                 }
                 var data = {
                     id: id
@@ -241,8 +242,8 @@
             $('button.ditolak').click(function(e) {
                 e.preventDefault();
                 var id = $('#idsurat').val();
-                var ulr_ajax = `{{ ci_route('keluar.tolak') }}`;
-                var redirect = `{{ ci_route('keluar.masuk') }}`;
+                var ulr_ajax = `{{ route('keluar.tolak') }}`;
+                var redirect = `{{ route('keluar.masuk') }}`;
                 ditolak(id, ulr_ajax, redirect, 'Konfirmasi Pengembalian Surat', 'Pesan singkat alasan pengembalian', 'Pesan singkat alasan permohonan surat dikembalikan');
             });
 
@@ -250,8 +251,8 @@
                 e.preventDefault();
                 console.log(e)
                 var id = $('#idsurat').val();
-                var ulr_ajax = `{{ ci_route('keluar.kembalikan') }}`;
-                var redirect = `{{ ci_route('keluar.masuk') }}`;
+                var ulr_ajax = `{{ route('keluar.kembalikan') }}`;
+                var redirect = `{{ route('keluar.masuk') }}`;
                 ditolak(id, ulr_ajax, redirect, 'Konfirmasi Pengembalian Permohonan', 'Pesan singkat alasan permohonan surat dikembalikan', 'Pesan singkat alasan permohonan surat dikembalikan');
             });
 
@@ -263,7 +264,7 @@
                         popup: 'swal-lg',
                     },
                     title: 'Lihat',
-                    html: `<object data="{{ ci_route('keluar.unduh/tinymce', $surat->id . '/true') }}#toolbar=0" style="width: 100%;min-height: 400px;" type="application/pdf"></object>`,
+                    html: `<object data="{{ url('keluar/unduh/tinymce/' . $surat->id . '/true') }}#toolbar=0" style="width: 100%;min-height: 400px;" type="application/pdf"></object>`,
                     showCancelButton: true,
                     cancelButtonText: 'tutup',
                     showConfirmButton: false,
@@ -278,7 +279,7 @@
                         popup: 'swal-lg',
                     },
                     title: 'Lihat',
-                    html: `<object data="{{ ci_route('keluar.unduh/lampiran', $surat->id . '/true') }}#toolbar=0" style="width: 100%;min-height: 400px;" type="application/pdf"></object>`,
+                    html: `<object data="{{ url('keluar/unduh/lampiran/' . $surat->id . '/true') }}#toolbar=0" style="width: 100%;min-height: 400px;" type="application/pdf"></object>`,
                     showCancelButton: true,
                     cancelButtonText: 'tutup',
                     showConfirmButton: false,

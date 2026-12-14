@@ -297,24 +297,24 @@ function set_marker_persil_content(
       content = `
         <div class="persil">
           <h4>Leter C-Desa </h4>
-          <h4><b>Nomor ${data.nomor}</b> </h4> 
+          <h4><b>Nomor ${escape_lapak(data.nomor)}</b> </h4> 
           <hr>
           <table>
             <tbody>
               <tr>
                 <td>Nama Pemilik Tanah </td>
                 <td> : </td>
-                <td> ${data.nama_kepemilikan} </td>
+                <td> ${escape_lapak(data.nama_kepemilikan)} </td>
               </tr>
               <tr>
                 <td>Kelas Tanah</td>
                 <td> : </td>
-                <td> ${data.kode} </td>
+                <td> ${escape_lapak(data.kode)} </td>
               </tr>
               <tr>
                 <td>Lokasi</td>
                 <td> : </td>
-                <td> ${data.alamat} </td>
+                <td> ${escape_lapak(data.alamat)} </td>
               </tr>
           </tbody></table>
         </div>
@@ -2720,13 +2720,26 @@ function jenis_garis(jenis) {
   return dashArray;
 }
 
+/**
+ * Neutralize markup in text that is stored already HTML-entity encoded (Lokasi, Area, Garis),
+ * without escaping "&" again so existing entities keep rendering correctly.
+ *
+ * @param {*} teks
+ * @returns {string}
+ */
+function escape_tag(teks) {
+  if (teks === null || teks === undefined) {
+    return "";
+  }
+  return String(teks).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 function popUpContent(daftar, lokasi_gambar) {
   var foto;
   var content_area;
   if (daftar.foto) {
     foto =
       '<img src="' +
-      daftar.foto_lokasi +
+      escape_lapak(daftar.foto_lokasi) +
       '" style="max-width:200px;height:auto;border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px;border:2px solid #555555;"/>';
   } else foto = "";
 
@@ -2735,13 +2748,13 @@ function popUpContent(daftar, lokasi_gambar) {
     '<div id="siteNotice">' +
     "</div>" +
     '<h4 id="firstHeading" class="firstHeading text-center">' +
-    daftar.nama +
+    escape_tag(daftar.nama) +
     "</h4>" +
     '<div id="bodyContent"><center>' +
     foto +
     "</center>" +
     '<p style="white-space: pre-line">' +
-    daftar.desk +
+    escape_tag(daftar.desk) +
     "</p>" +
     "</div>" +
     "</div>";

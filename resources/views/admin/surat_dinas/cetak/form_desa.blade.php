@@ -40,7 +40,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat_dinas_cetak') }}">Daftar Cetak Surat Dinas </a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_dinas_cetak.index') }}">Daftar Cetak Surat Dinas </a></li>
     <li class="active"> Surat {{ ucwords($surat['nama']) }}</li>
 @endsection
 
@@ -49,13 +49,14 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('surat_dinas_cetak'), 'label' => 'Daftar Cetak Surat Dinas'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('surat_dinas_cetak.index'), 'label' => 'Daftar Cetak Surat Dinas'])
 
         </div>
         <div class="box-body">
-            {!! form_open($form_action, 'id="validasi" method="POST" class="form-surat form-horizontal"') !!}
+            <form action="{{ $form_action }}" id="validasi" method="POST" class="form-surat form-horizontal">
+            @csrf
             <input type="hidden" id="url_surat" name="url_surat" value="{{ $url }}">
-            <input type="hidden" id="url_remote" name="url_remote" value="{{ ci_route('surat_dinas_cetak.nomor_surat_duplikat') }}">
+            <input type="hidden" id="url_remote" name="url_remote" value="{{ route('surat_dinas_cetak.nomor_surat_duplikat') }}">
 
             @include('admin.surat_dinas.cetak.nomor_surat')
 

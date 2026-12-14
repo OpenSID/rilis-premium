@@ -7,13 +7,14 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url($tipe) }}">Data {{ $module_name }}</a></li>
+    <li><a href="{{ url($tipe) }}">Data {{ $module_name }}</a></li>
     <li class="active">Data Dokumen {{ $module_name }}</li>
 @endsection
 
 @section('content')
     @include('admin.layouts.components.notifikasi')
-    {!! form_open(null, 'id="mainform" name="mainform"') !!}
+    <form id="mainform" name="mainform" method="POST">
+        @csrf
     <div class="row">
         <div class="col-md-12">
             <div class="box box-info">
@@ -54,7 +55,7 @@
             </div>
         </div>
     </div>
-    {!! form_close() !!}
+    </form>
     @include('admin.layouts.components.konfirmasi_hapus')
 @endsection
 

@@ -1,1 +1,14 @@
-Deny from all
+# --- OpenSID: kode modul tidak boleh diakses langsung lewat web ---
+# Aset modul dilayani dari public/modules, bukan dari folder ini.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F,L]
+</IfModule>

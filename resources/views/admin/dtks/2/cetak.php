@@ -204,7 +204,7 @@
 
 use App\Enums\StatusKawinEnum;
 
-    function tentukanJumlahTerpilih(array $list_kode, $value)
+function tentukanJumlahTerpilih(array $list_kode, $value)
 {
     $index = 0;
     $kode_terpilih = [];

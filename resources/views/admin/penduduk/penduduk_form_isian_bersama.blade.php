@@ -8,7 +8,7 @@
                     <i class="fa fa-calendar"></i>
                 </div>
                 <input class="form-control input-sm pull-right tgl_sekarang required" name="tgl_peristiwa" type="text"
-                    value="{{ $penduduk['tgl_peristiwa'] ? rev_tgl($penduduk['tgl_peristiwa']) : date('d-m-Y') }}">
+                    value="{{ old('tgl_peristiwa', $penduduk['tgl_peristiwa'] ? rev_tgl($penduduk['tgl_peristiwa']) : date('d-m-Y')) }}">
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
                     <i class="fa fa-calendar"></i>
                 </div>
                 <input class="form-control input-sm pull-right tgl_sekarang required" name="tgl_lapor" type="text"
-                    value="{{ $penduduk['tgl_lapor'] ? rev_tgl($penduduk['tgl_lapor']) : date('d-m-Y') }}">
+                    value="{{ old('tgl_lapor', $penduduk['tgl_lapor'] ? rev_tgl($penduduk['tgl_lapor']) : date('d-m-Y')) }}">
             </div>
         </div>
     </div>
@@ -1013,7 +1013,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input class="form-control input-sm pull-right required tgl_minimal" id="tgl_1" name="tgl_peristiwa" type="text" data-tgl-lebih-besar="#tgl_lapor" value="{{ $sekarang }}">
+                            <input class="form-control input-sm pull-right required tgl_minimal" id="tgl_1" name="tgl_peristiwa" type="text" data-tgl-lebih-besar="#tgl_lapor" value="{{ old('tgl_peristiwa', $sekarang) }}">
                         </div>
                     </div>
                 </div>
@@ -1025,7 +1025,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input class="form-control input-sm pull-right tgl_indo required" id="tgl_lapor" name="tgl_lapor" type="text" value="{{ $sekarang }}">
+                            <input class="form-control input-sm pull-right tgl_indo required" id="tgl_lapor" name="tgl_lapor" type="text" value="{{ old('tgl_lapor', $sekarang) }}">
                         </div>
                     </div>
                 </div>
@@ -1049,6 +1049,13 @@
                 format: 'DD-MM-YYYY',
                 locale: 'id',
                 maxDate: 'now',
+            }).on('dp.error', function(e) {
+                // The picker puts the previous date back without telling the user, so explain why the typed date is gone.
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Tanggal lahir tidak valid',
+                    text: 'Tanggal lahir ' + (e.date ? e.date.format('DD-MM-YYYY') + ' ' : '') + 'melebihi tanggal hari ini, sehingga dikembalikan ke tanggal sebelumnya.',
+                });
             });
 
             // Mulai Suku
@@ -1073,7 +1080,7 @@
                                 success({ results: [] });
                             });
                         },
-                        url: "{{ config_item('server_pantau') }}/index.php/api/wilayah/adat?token={{ config_item('token_pantau') }}",
+                        url: "{{ config('services.opendesa.server_pantau') }}/index.php/api/wilayah/adat?token={{ config('services.opendesa.token_pantau') }}",
                         dataType: 'json',
                         delay: 250,
                         data: function (params) {
@@ -1141,7 +1148,7 @@
                                 success({ results: [] });
                             });
                         },
-                        url: "{{ config_item('server_pantau') }}/index.php/api/wilayah/suku?token={{ config_item('token_pantau') }}",
+                        url: "{{ config('services.opendesa.server_pantau') }}/index.php/api/wilayah/suku?token={{ config('services.opendesa.token_pantau') }}",
                         dataType: 'json',
                         delay: 250,
                         data: function(params) {
@@ -1223,7 +1230,7 @@
                         removeAllItems: () => 'Hapus data terpilih'
                     },
                     ajax: {
-                        url: "{{ config_item('server_pantau') }}/index.php/api/wilayah/marga?token={{ config_item('token_pantau') }}",
+                        url: "{{ config('services.opendesa.server_pantau') }}/index.php/api/wilayah/marga?token={{ config('services.opendesa.token_pantau') }}",
                         dataType: 'json',
                         delay: 250,
                         data: function(params) {
@@ -1357,7 +1364,7 @@
                                 success({ results: [] });
                             });
                         },
-                        url: "{{ config_item('server_pantau') }}/index.php/api/wilayah/pekerjaan-pmi?token={{ config_item('token_pantau') }}",
+                        url: "{{ config('services.opendesa.server_pantau') }}/index.php/api/wilayah/pekerjaan-pmi?token={{ config('services.opendesa.token_pantau') }}",
                         // url: "http://pantau.test/api/wilayah/pekerjaan-pmi",
                         dataType: 'json',
                         delay: 250,
@@ -1671,9 +1678,9 @@
             //Jika tidak, pakai foto default
             if (foto && foto !== 'kuser.png' && foto !== 'wuser.png') {
                 ukuran_foto = ukuran || null
-                file_foto = '{{ base_url(LOKASI_USER_PICT) }}' + (ukuran_foto || '') + foto;
+                file_foto = '{{ url(LOKASI_USER_PICT) }}/' + (ukuran_foto || '') + foto;
             } else {
-                file_foto = sex == '2' ? '{{ base_url(FOTO_DEFAULT_WANITA) }}' : '{{ base_url(FOTO_DEFAULT_PRIA) }}';
+                file_foto = sex == '2' ? '{{ url(FOTO_DEFAULT_WANITA) }}' : '{{ url(FOTO_DEFAULT_PRIA) }}';
             }
 
             return file_foto;

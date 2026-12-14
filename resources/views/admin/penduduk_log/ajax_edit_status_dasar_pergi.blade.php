@@ -3,6 +3,7 @@
     $sekarang = $log_status_dasar['tgl_peristiwa'] != '' ? $log_status_dasar['tgl_peristiwa'] : date('d-m-Y');
 @endphp
 <form action="{{ $form_action }}" method="post" id="validasi" class="tgl_lapor_peristiwa">
+    @csrf
     <div class='modal-body'>
         <div class="row">
             <div class="col-sm-12">
@@ -28,7 +29,7 @@
                         </div>
                         <div class="form-group">
                             <label for="catatan">Maksud dan Tujuan Kedatangan</label>
-                            <textarea id="maksud_tujuan" name="maksud_tujuan" class="form-control input-sm" placeholder="Maksud dan Tujuan Kedatangan" style="height: 50px;">{{ $log_status_dasar['catatan'] }}</textarea>
+                            <textarea id="maksud_tujuan" name="maksud_tujuan" class="form-control input-sm" maxlength="50" placeholder="Maksud dan Tujuan Kedatangan" style="height: 50px;">{{ $log_status_dasar['catatan'] }}</textarea>
                         </div>
                     </div>
                 </div>

@@ -29,7 +29,7 @@
                 <select id="dusun" class="form-control input-sm required">
                     <option value="">Pilih {{ ucwords(setting('sebutan_dusun')) }}</option>
                     @foreach ($wilayah as $keyDusun => $dusun)
-                        <option value="{{ $keyDusun }}" @selected($keyDusun == $kk->wilayah->dusun)>{{ $keyDusun }}</option>
+                        <option value="{{ $keyDusun }}" @selected($keyDusun == $kk->wilayah?->dusun)>{{ $keyDusun }}</option>
                     @endforeach
                 </select>
             </div>
@@ -38,9 +38,9 @@
                 <select id="rw" class="form-control input-sm required">
                     <option class="placeholder" value="">Pilih RW</option>
                     @foreach ($wilayah as $keyDusun => $dusun)
-                        <optgroup value="{{ $keyDusun }}" label="{{ $keyDusun }}" @disabled($keyDusun != $kk->wilayah->dusun)>
+                        <optgroup value="{{ $keyDusun }}" label="{{ $keyDusun }}" @disabled($keyDusun != $kk->wilayah?->dusun)>
                             @foreach ($dusun as $keyRw => $rw)
-                                <option value="{{ $keyDusun }}__{{ $keyRw }}" @selected($kk->wilayah->rw == $keyRw && $kk->wilayah->dusun == $keyDusun)>
+                                <option value="{{ $keyDusun }}__{{ $keyRw }}" @selected($kk->wilayah?->rw == $keyRw && $kk->wilayah?->dusun == $keyDusun)>
                                     {{ $keyRw }}</option>
                             @endforeach
                         </optgroup>
@@ -53,7 +53,7 @@
                     <option class="placeholder" value="">Pilih RT </option>
                     @foreach ($wilayah as $keyDusun => $dusun)
                         @foreach ($dusun as $keyRw => $rw)
-                            <optgroup value="{{ $keyDusun }}__{{ $keyRw }}" label="{{ $keyRw }}" @disabled($keyDusun != $kk->wilayah->dusun || $keyRw != $kk->wilayah->rw)>
+                            <optgroup value="{{ $keyDusun }}__{{ $keyRw }}" label="{{ $keyRw }}" @disabled($keyDusun != $kk->wilayah?->dusun || $keyRw != $kk->wilayah?->rw)>
                                 @foreach ($rw as $rt)
                                     <option value="{{ $rt->id }}" @selected($kk->id_cluster == $rt->id)>
                                         {{ $rt->rt }}</option>
@@ -85,7 +85,7 @@
         </div>
     </div>
     <div class="modal-footer">
-        @if ($kk->kepalaKeluarga->status_dasar == 1)
+        @if ($kk->kepalaKeluarga?->status_dasar == 1)
             {!! batal() !!}
             <button type="submit" class="btn btn-social btn-info btn-sm"><i class="fa fa-check"></i>
                 Simpan</button>
@@ -96,7 +96,7 @@
 </form>
 <script type="text/javascript">
     $(document).ready(function() {
-        @if ($kk->kepalaKeluarga->status_dasar != 1)
+        @if ($kk->kepalaKeluarga?->status_dasar != 1)
             $("#validasi :input").prop("disabled", true);
             $("#tutup").prop("disabled", false);
         @endif

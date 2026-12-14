@@ -5,20 +5,20 @@
 
 @php
     $label = 'Tinjau Surat';
-    $urlDaftar = ci_route('surat');
+    $urlDaftar = route('surat.index');
     $cetak = 'Cetak';
 
     if ($urlSurat = old('url_surat')) {
         $cetak = 'Form Isian';
-        $hash = $penduduk?->nik ? "#{$penduduk->id}#{$penduduk->nik}#{$penduduk->nama}" : '';
-        $urlDaftar = site_url("surat/form/{$urlSurat}{$hash}");
+        $hash = ($penduduk ?? null)?->nik ? "#{$penduduk->id}#{$penduduk->nik}#{$penduduk->nama}" : '';
+        $urlDaftar = route('surat.form', ['url' => $urlSurat]) . $hash;
     }
 @endphp
 
 @isset($ubah)
     @php
         $label = 'Ubah Surat';
-        $urlDaftar = ci_route('keluar');
+        $urlDaftar = url('keluar');
         $cetak = 'Arsip Layanan';
     @endphp
 @endisset
@@ -39,12 +39,13 @@
     @include('admin.layouts.components.notifikasi')
 
     <div class="box">
-        {!! form_open(null, 'id="validasi"') !!}
+        <form id="validasi" method="POST">
+            @csrf
             <div class="nav-tabs-custom">
                 <!-- Tabs navigation -->
                 <ul class="nav nav-tabs">
                     <li class="active"><a href="#{{ $surat->formatSurat->url_surat ?? $surat->url_surat }}" data-toggle="tab">{{ $surat->formatSurat->judul_surat ?? $surat->judul_surat }}</a></li>
-                    @foreach ($lampiran as $key => $tab)
+                    @foreach (($lampiran ?? []) as $key => $tab)
                         <li><a href="#{{ $loop->index }}" data-toggle="tab">{{ $key }}</a></li>
                     @endforeach
                 </ul>
@@ -53,15 +54,15 @@
                         <div class="box-body">
                             <input type="hidden" id="id_surat" value="{{ $id_surat }}">
                             <div class="form-group">
-                                <textarea id="editor" name="isi_surat" data-filemanager='<?= json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) ?>' data-salintemplate="isi" class="form-control input-sm editor required">{{ $isi_surat }}</textarea>
+                                <textarea id="editor" name="isi_surat" data-filemanager='{!! json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) !!}' data-salintemplate="isi" class="form-control input-sm editor required">{{ $isi_surat }}</textarea>
                             </div>
                         </div>
                     </div>
-                    @foreach ($lampiran as $kode => $isiLampiran)
+                    @foreach (($lampiran ?? []) as $kode => $isiLampiran)
                         <div class="tab-pane" id="{{ $loop->index }}">
                             <div class="box-body">
                                 <div class="form-group">
-                                    <textarea name="isi_lampiran[]" data-filemanager='<?= json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) ?>'
+                                    <textarea name="isi_lampiran[]" data-filemanager='{!! json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) !!}'
                                         data-salintemplate="isi" 
                                         class="form-control input-sm lampiran required">
                                         {{ $isiLampiran }}
@@ -74,7 +75,7 @@
             </div>
             <div class="box-footer text-center">
                 @include('admin.layouts.components.tombol_kembali', ['url' => $urlDaftar, 'label' => $cetak . ' Surat', 'id' => 'back'])
-                @if ($tolak != '-1' && !$ubah)
+                @if (($tolak ?? null) != '-1' && ! ($ubah ?? false))
                     <a onclick="formAction('validasi', '{{ $aksi_konsep }}')" id="konsep" class="btn btn-social btn-warning btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-file-code-o"></i>
                         Konsep
                     </a>
@@ -86,12 +87,12 @@
                 <a id="pengaturan" href="#" title="Pengaturan PDF" data-toggle="modal" data-target="#modal-pengaturan" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
                     <i class="fa fa-gear"></i> Pengaturan
                 </a>
-                @if ($tolak != '-1')
-                    <a href="{{ ci_route('keluar/masuk') }}" id="next" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hide">
+                @if (($tolak ?? null) != '-1')
+                    <a href="{{ url('keluar/masuk') }}" id="next" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hide">
                         Kembali Ke Arsip Layanan <i class="fa fa-arrow-circle-right"></i>
                     </a>
                 @else
-                    <a href="{{ ci_route('keluar/ditolak') }}" id="next" style="display:none" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
+                    <a href="{{ url('keluar/ditolak') }}" id="next" style="display:none" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
                         Kembali Ke Daftar Surat Ditolak <i class="fa fa-arrow-circle-right"></i>
                     </a>
                 @endif
@@ -119,7 +120,7 @@
                                     min="0"
                                     max="100"
                                     step="0.01"
-                                    value="{{ $ci->session->pengaturan_surat['tinggi_header'] ?? setting('tinggi_header') }}"
+                                    value="{{ session('pengaturan_surat.tinggi_header') ?? setting('tinggi_header') }}"
                                 />
                                 <span class="input-group-addon input-sm">cm</span>
                             </div>
@@ -134,7 +135,7 @@
                                     min="0"
                                     max="100"
                                     step="0.01"
-                                    value="{{ $ci->session->pengaturan_surat['tinggi_footer'] ?? setting('tinggi_footer') }}"
+                                    value="{{ session('pengaturan_surat.tinggi_footer') ?? setting('tinggi_footer') }}"
                                 />
                                 <span class="input-group-addon input-sm">cm</span>
                             </div>
@@ -145,7 +146,7 @@
                                 <div class="col-sm-12">
                                     <select class="select2 form-control" name="font_surat">
                                         @foreach ($font_option as $font)
-                                            <option value="{{ $font }}" @selected($font == ($ci->session->pengaturan_surat['font_surat'] ?? setting('font_surat')))>
+                                            <option value="{{ $font }}" @selected($font == (session('pengaturan_surat.font_surat') ?? setting('font_surat')))>
                                                 {{ $font }}
                                             </option>
                                         @endforeach
@@ -169,7 +170,7 @@
                                                 max="10"
                                                 step="0.01"
                                                 style="text-align:right;"
-                                                value="{{ json_decode($ci->session->pengaturan_surat['surat_margin'])->{$key} ?? $value }}"
+                                                value="{{ data_get(json_decode((string) session('pengaturan_surat.surat_margin')), $key, $value) }}"
                                             >
                                             <span class="input-group-addon input-sm">cm</span>
                                         </div>
@@ -190,7 +191,7 @@
 
 @push('scripts')
     <script type="text/javascript">
-        var ubah = `{{ $ubah ? '?ubah=1' : '' }}`;
+        var ubah = `{{ ($ubah ?? false) ? '?ubah=1' : '' }}`;
 
         function cetak_pdf() {
             tinymce.triggerSave();
@@ -287,7 +288,7 @@
                                         confirmButtonText: 'Ke Arsip Layanan',
                                         allowOutsideClick: false
                                     }).then((result) => {
-                                        window.location.href = data.redirect || '{{ ci_route("keluar/masuk") }}';
+                                        window.location.href = data.redirect || '{{ url('keluar/masuk') }}';
                                     });
                                 } else {
                                     Swal.fire({
@@ -430,8 +431,8 @@
 
                 $.ajax({
                     method: 'POST',
-                    url: '{{ ci_route('surat_master.pengaturan_sementara') }}',
-                    data: $(this).serialize(), // Serialize form data
+                    url: '{{ route('surat_master.pengaturan_sementara') }}',
+                    data: $(this).serialize() + '&_token=' + encodeURIComponent('{{ csrf_token() }}'), // The Laravel route verifies the Laravel token, not the CI3 one.
                     success: function(response) {
                         // Handle success response
                         $('#modal-pengaturan').modal('hide'); // Hide the modal

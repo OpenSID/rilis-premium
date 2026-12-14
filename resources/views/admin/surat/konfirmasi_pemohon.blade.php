@@ -34,7 +34,7 @@
         <a href="#" class="btn btn-social btn-success btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#daftar-dokumen-{{ $individu->id }}" data-title="Daftar Dokumen"><i
                 class="fa fa-book"
             ></i> Daftar Dokumen</a>
-        <a href="{{ site_url("penduduk/dokumen/{$individu->id}") }}" class="@disabled(empty($individu->id)) btn btn-social btn-primary btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-gears"></i> Manajemen Dokumen
+        <a href="{{ url("penduduk/dokumen/{$individu->id}") }}" class="@disabled(empty($individu->id)) btn btn-social btn-primary btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-gears"></i> Manajemen Dokumen
         </a>
     </div>
 </div>
@@ -58,10 +58,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($list_dokumen as $key => $data)
+                            @forelse (($list_dokumen ?? []) as $key => $data)
                                 <tr>
                                     <td class="padat">{{ $key + 1 }}</td>
-                                    <td class="aksi"><a href="{{ site_url("penduduk/unduh_berkas/{$data['id']}") }}" class="btn bg-purple btn-sm" title="Unduh Dokumen"><i class="fa fa-download"></i></a></td>
+                                    <td class="aksi"><a href="{{ url("penduduk/unduh_berkas/{$data['id']}") }}" class="btn bg-purple btn-sm" title="Unduh Dokumen"><i class="fa fa-download"></i></a></td>
                                     <td>{{ $data['nama'] }}</td>
                                     <td class="padat">{{ tgl_indo2($data['tgl_upload']) }}</td>
                                 </tr>

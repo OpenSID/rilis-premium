@@ -28,7 +28,7 @@
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nomor_urut">Nomor Urut</label>
                 <div class="col-sm-8">
-                    <input id="nomor_urut" name="nomor_urut" class="form-control input-sm number required" type="text" placeholder="Nomor Urut" value="{{ $surat_keluar['nomor_urut'] }}" data-url-duplikat="{{ route('buku-umum.surat_keluar.nomor_surat_duplikat') }}" data-id="{{ $surat_keluar->id }}"></input>
+                    <input id="nomor_urut" name="nomor_urut" class="form-control input-sm number required" type="text" placeholder="Nomor Urut" value="{{ old('nomor_urut', $surat_keluar['nomor_urut']) }}" data-url-duplikat="{{ route('buku-umum.surat_keluar.nomor_surat_duplikat') }}" data-id="{{ $surat_keluar->id }}"></input>
                 </div>
             </div>
             @if (null !== $surat_keluar['berkas_scan'] && $surat_keluar['berkas_scan'] != '.')
@@ -64,11 +64,11 @@
                 <div class="col-sm-8">
                     <select class="form-control input-sm select2-tags required" id="kode_surat" name="kode_surat" style="width: 100%;">
                         <option value=''>-- Pilih Kode/Klasifikasi Surat --</option>
-                        @if ($surat_keluar['kode_surat'])
-                            <option value="{{ $surat_keluar['kode_surat'] }}" selected>{{ $surat_keluar['kode_surat'] }}</option>
+                        @if (old('kode_surat', $surat_keluar['kode_surat']))
+                            <option value="{{ old('kode_surat', $surat_keluar['kode_surat']) }}" selected>{{ old('kode_surat', $surat_keluar['kode_surat']) }}</option>
                         @endif
                         @foreach ($klasifikasi as $item)
-                            <option value="{{ $item->kode }}" @selected($item->kode == $surat_keluar['kode_surat'])>{{ $item->kode . ' - ' . $item->nama }}</option>
+                            <option value="{{ $item->kode }}" @selected($item->kode == old('kode_surat', $surat_keluar['kode_surat']))>{{ $item->kode . ' - ' . $item->nama }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -83,7 +83,7 @@
                         class="form-control input-sm required nomor_sk"
                         type="text"
                         placeholder="Nomor Surat"
-                        value="{{ $surat_keluar->nomor_surat }}"
+                        value="{{ old('nomor_surat', $surat_keluar->nomor_surat) }}"
                     ></input>
                 </div>
             </div>
@@ -94,20 +94,20 @@
                         <div class="input-group-addon">
                             <i class="fa fa-calendar"></i>
                         </div>
-                        <input class="form-control input-sm pull-right required" id="tgl_2" name="tanggal_surat" type="text" value="{{ tgl_indo_out($surat_keluar->tanggal_surat) }}">
+                        <input class="form-control input-sm pull-right required" id="tgl_2" name="tanggal_surat" type="text" value="{{ old('tanggal_surat', tgl_indo_out($surat_keluar->tanggal_surat)) }}">
                     </div>
                 </div>
             </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="pengirim">Tujuan</label>
                 <div class="col-sm-8">
-                    <input id="tujuan" name="tujuan" class="form-control input-sm required" type="text" placeholder="Tujuan" value="{{ $surat_keluar->tujuan }}"></input>
+                    <input id="tujuan" name="tujuan" class="form-control input-sm required" type="text" placeholder="Tujuan" value="{{ old('tujuan', $surat_keluar->tujuan) }}"></input>
                 </div>
             </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="disposisi_kepada">Isi Singkat/Perihal</label>
                 <div class="col-sm-8">
-                    <textarea id="isi_singkat" name="isi_singkat" class="form-control input-sm required" placeholder="Isi Singkat/Perihal" rows="3" style="resize:none;">{{ $surat_keluar->isi_singkat }}</textarea>
+                    <textarea id="isi_singkat" name="isi_singkat" class="form-control input-sm required" placeholder="Isi Singkat/Perihal" rows="3" style="resize:none;">{{ old('isi_singkat', $surat_keluar->isi_singkat) }}</textarea>
                 </div>
             </div>
         </div>

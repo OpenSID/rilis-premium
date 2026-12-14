@@ -102,7 +102,7 @@
 
             //Menampilkan Peta wilayah yg sudah ada
             @if (!empty($area['path']))
-                var wilayah = {{ $area['path'] }};
+                var wilayah = @json(json_decode($area['path']));
                 showCurrentArea(wilayah, peta_area, TAMPIL_LUAS);
             @endif
 

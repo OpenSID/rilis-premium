@@ -101,13 +101,13 @@
                             <div class="form-group">
                                 <label class="col-sm-3 control-label" for="tanggal_bangunan">Tanggal Dokumen Bangunan</label>
                                 <div class="col-sm-4">
-                                    <input maxlength="50" value="{{ old('tanggal_bangunan', $main?->tanggal_dokument) }}" class="form-control input-sm datepicker required" name="tanggal_bangunan" id="tanggal_bangunan" type="text" />
+                                    <input maxlength="50" value="{{ old('tanggal_bangunan', $main?->tanggal_dokument ? date('d-m-Y', strtotime($main->tanggal_dokument)) : null) }}" class="form-control input-sm datepicker required" name="tanggal_bangunan" id="tanggal_bangunan" type="text" />
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-sm-3 control-label" for="tanggal_mulai">Tanggal Mulai </label>
                                 <div class="col-sm-4">
-                                    <input class="form-control input-sm datepicker required" value="{{ old('tanggal_mulai', $main?->tanggal) }}" id="tanggal_mulai" name="tanggal_mulai" type="text" />
+                                    <input class="form-control input-sm datepicker required" value="{{ old('tanggal_mulai', $main?->tanggal ? date('d-m-Y', strtotime($main->tanggal)) : null) }}" id="tanggal_mulai" name="tanggal_mulai" type="text" />
                                 </div>
                             </div>
                             <div class="form-group">

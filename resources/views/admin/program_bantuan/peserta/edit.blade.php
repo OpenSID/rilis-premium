@@ -21,6 +21,7 @@
     });
 </script>
 <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal">
+    @csrf
     <div class='modal-body'>
         <div class="box-header with-border">
             <h3 class="box-title">Rincian Program</h3>

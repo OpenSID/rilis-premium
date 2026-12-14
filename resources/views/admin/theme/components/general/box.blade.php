@@ -45,7 +45,9 @@
                 // kabupaten/kota -- gratis untuk semua (ribbon biru seperti
                 // "Umum"), teks ribbon "Tema Mitra" supaya asal kemitraan
                 // terlihat. Lihat App\Models\Theme::KATEGORI_MITRA.
-                $kategoriTema = $kategori ?? \App\Models\Theme::KATEGORI_PREMIUM;
+                // Tema terpasang tanpa kategori = tema buatan desa (Umum),
+                // selaras dengan berhakAktivasi() di bawah.
+                $kategoriTema = $kategori ?? ($marketplace ? \App\Models\Theme::KATEGORI_PREMIUM : \App\Models\Theme::KATEGORI_UMUM);
                 $isKategoriUmum = $kategoriTema === \App\Models\Theme::KATEGORI_UMUM;
                 $isKategoriMitra = $kategoriTema === \App\Models\Theme::KATEGORI_MITRA;
                 $isKategoriEksklusif = $kategoriTema === \App\Models\Theme::KATEGORI_PREMIUM_EKSKLUSIF;
@@ -124,21 +126,17 @@
                 @endif
             @else
                 @php
-                    // rencana-refaktor-tema-siappakai.md §1.4/Fase 2: khusus
-                    // tenant SiapPakai, Fase 1 menaruh SELURUH katalog (gratis
-                    // maupun Tema Pro) ke storage/app/themes/ yang sama untuk
-                    // semua tenant -- tema `premium` yang belum dipesan desa
-                    // ini kini bisa tampil "terpasang lokal" (!$marketplace)
-                    // padahal belum berhak. Tanpa cek ini tombol "Aktifkan"
-                    // akan tampil untuk SEMUA tema premium tanpa jalan
-                    // pemesanan, beda dari instalasi mandiri yang tak pernah
-                    // sampai di sini kecuali sudah lolos unduhan berbayar.
-                    $berhakAktivasi = \App\Actions\Theme\ActivateTheme::berhakAktivasi($kategoriTema, $slug, $nama);
+                    // Penentu yang sama dengan aksi theme/aktifkan (SiapPakai
+                    // dan instalasi mandiri): Tema Pro yang belum dipesan desa
+                    // ini tidak mendapat tombol "Aktifkan". `$kategori` dikirim
+                    // apa adanya -- kategori kosong berarti tema buatan desa
+                    // dan bebas diaktifkan, sama seperti di server.
+                    $berhakAktivasi = \App\Actions\Theme\ActivateTheme::berhakAktivasi($kategori ?? null, $slug, $nama);
                 @endphp
                 @if ($berhakAktivasi && can('u'))
                     <a href="#" onclick="submitPostRequest('{{ route('theme.aktifkan', $id) }}'); return false;" class="btn btn-info btn-sm" title="Aktifkan Tema"><i class="fa fa-toggle-off"></i></a>
                 @elseif (! $berhakAktivasi)
-                    {{-- Belum berhak (khusus SiapPakai, lihat berhakAktivasi()) --
+                    {{-- Belum berhak (lihat berhakAktivasi()) --
                          tautan pemesanan, bukan penolakan tanpa jalan keluar,
                          meniru pola "Hubungi" yang sudah ada utk tema belum
                          terpasang. TODO (Layanan_OpenDESA#1371): endpoint

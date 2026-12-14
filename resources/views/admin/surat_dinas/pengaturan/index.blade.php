@@ -16,41 +16,16 @@
     @include('admin.layouts.components.notifikasi')
     <div class="box box-info">
         <div class="box-header with-border">
+            <x-tambah-button :url="'surat_dinas/form'" />
+            <x-hapus-button confirmDelete="true" selectData="true" :url="'surat_dinas/delete'" method="DELETE" />
+            <x-impor-ekspor-grup-button :impor="route('surat_dinas.impor')" :ekspor="route('surat_dinas.ekspor')" target="impor-surat" />
+
             @if (can('u'))
-                <a href="{{ ci_route('surat_dinas.form') }}" title="Tambah Format Surat" class="btn btn-social bg-olive btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-plus"></i> Tambah</a>
-            @endif
-            @if (can('h'))
-                <a href="#confirm-delete" title="Hapus Data" onclick="deleteAllBox('mainform','{{ ci_route('surat_dinas/delete') }}', 'DELETE')" class="btn btn-social btn-danger btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hapus-terpilih"><i
-                        class='fa fa-trash-o'></i>
-                    Hapus</a>
-            @endif
-            @if (can('u'))
-                <div class="btn-group-vertical radius-3">
-                    <a class="btn btn-social btn-sm bg-navy" data-toggle="dropdown"><i class='fa fa-arrow-circle-down'></i>
-                        Impor / Ekspor</a>
-                    <ul class="dropdown-menu" role="menu">
-                        <li>
-                            <a
-                                href="{{ ci_route('surat_dinas.impor') }}"
-                                class="btn btn-social btn-block btn-sm"
-                                data-target="#impor-surat"
-                                data-remote="false"
-                                data-toggle="modal"
-                                data-backdrop="false"
-                                data-keyboard="false"
-                            ><i class="fa fa-upload"></i> Impor Surat</a>
-                        </li>
-                        <li>
-                            <a target="_blank" class="btn btn-social btn-block btn-sm aksi-terpilih" title="Ekspor Surat" onclick="formAction('mainform', '{{ ci_route('surat_dinas.ekspor') }}'); return false;"><i class="fa fa-download"></i> Ekspor Surat</a>
-                        </li>
-                    </ul>
-                </div>
-                <a href="{{ ci_route('surat_dinas.pengaturan') }}" title="Pengaturan" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
-                    <i class="fa fa-gear"></i> Pengaturan
-                </a>
+                <x-btn-button judul="Pengaturan" icon="fa fa-gear" type="bg-purple" :url="'surat_dinas/pengaturan'" />
             @endif
         </div>
-        {!! form_open(null, 'id="mainform" name="mainform"') !!}
+        <form id="mainform" name="mainform" method="POST">
+        @csrf
         <div class="box-body">
             <div class="row mepet">
                 <div class="col-sm-2">
@@ -102,7 +77,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('surat_dinas.datatables') }}",
+                    url: "{{ route('surat_dinas.datatables') }}",
                     method: 'POST',
                     data: function(d) {
                         d.status = $('#status').val();

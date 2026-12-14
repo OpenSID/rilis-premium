@@ -26,7 +26,7 @@
                 </div>
             </div>
         </div>
-        @if (strpos($form_action, 'insert') !== false && is_null($suratMaster->template))
+        @if (strpos($form_action ?? '', 'insert') !== false && is_null($suratMaster->template))
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nama">Pemohon Surat</label>
                 <div class="col-sm-3">

@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen.rincian', $suplemen->id) }}">{{ $module_name }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('suplemen.rincian', $suplemen->id) }}">{{ $module_name }}</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
@@ -17,9 +17,9 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('suplemen'), 'label' => 'Daftar Suplemen'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('suplemen.index'), 'label' => 'Daftar Suplemen'])
 
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('suplemen.rincian', $suplemen->id), 'label' => "Daftar {$module_name}"])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('suplemen.rincian', $suplemen->id), 'label' => "Daftar {$module_name}"])
         </div>
         @include('admin.suplemen.rincian')
         <div class="box-body">
@@ -27,6 +27,7 @@
             <hr>
             @if ($action == 'Tambah')
                 <form id="main" name="main" method="POST" class="form-horizontal">
+                    @csrf
                     <div class="form-group">
                         <label class="col-sm-3 control-label">Warga Terdata</label>
                         <div class="col-sm-9">
@@ -55,7 +56,8 @@
                     </div>
                 </form>
             @endif
-            {!! form_open($form_action, 'class="form-horizontal" id="validasi"') !!}
+            <form action="{{ $form_action }}" method="POST" class="form-horizontal" id="validasi">
+                @csrf
             @if ($individu)
                 @include('admin.suplemen.konfirmasi_terdata')
             @endif
@@ -65,13 +67,13 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="nama">{{ $suplemen->sasaran == 1 ? 'NIK' : 'No. KK' }}</label>
                     <div class="col-sm-9">
-                        <input class="form-control input-sm" type="text" disabled value="{{ $terdata->terdata_plus }}">
+                        <input class="form-control input-sm" type="text" disabled value="{{ $terdata?->terdata_plus }}">
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="nama">{{ $suplemen->sasaran == 1 ? 'Nama Terdata' : 'Kepala Keluarga' }}</label>
                     <div class="col-sm-9">
-                        <input class="form-control input-sm" type="text" disabled value="{{ $terdata->terdata_nama }}">
+                        <input class="form-control input-sm" type="text" disabled value="{{ $terdata?->terdata_nama }}">
                     </div>
                 </div>
             @endif
@@ -79,7 +81,8 @@
             <div class="form-group">
                 <label class=" col-sm-3 control-label" for="keterangan">Keterangan</label>
                 <div class="col-sm-9">
-                    <textarea name="keterangan" class="form-control input-sm" maxlength="300" placeholder="Keterangan" rows="3" style="resize:none;">{{ $terdata->keterangan }}</textarea>
+                    <textarea name="keterangan" class="form-control input-sm" maxlength="100" placeholder="Keterangan" rows="3" style="resize:none;">{{ old('keterangan', $terdata?->keterangan) }}</textarea>
+                    @include('admin.suplemen.batas_karakter', ['max' => 100])
                 </div>
             </div>
 
@@ -87,7 +90,7 @@
                 <button type="reset" class="btn btn-social btn-danger btn-sm" onclick="reset_form($(this).val());"><i class="fa fa-times"></i> Batal</button>
                 <button type="submit" class="btn btn-social btn-info btn-sm pull-right"><i class="fa fa-check"></i> Simpan</button>
             </div>
-            {!! form_close() !!}
+            </form>
         </div>
     </div>
 @endsection
@@ -96,7 +99,7 @@
     <script>
         $('#terdata').select2({
             ajax: {
-                url: "{{ ci_route('suplemen.apipenduduksuplemen') }}",
+                url: "{{ route('suplemen.apipenduduksuplemen') }}",
                 dataType: 'json',
                 data: function(params) {
                     return {

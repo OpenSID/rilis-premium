@@ -19,10 +19,10 @@
                     <div class="box-header with-border">
                         <div class="row">
                             <div class="col-sm-12">
-                                <a href="{{ route('laporan.detail_dialog', ['aksi' => 'cetak', 'rincian' => $rincian, 'tipe' => $tipe]) }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
+                                <a href="{{ route('laporan.detail_dialog', [...$filter, 'aksi' => 'cetak', 'rincian' => $rincian, 'tipe' => $tipe]) }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
                                     data-title="Cetak Data"
                                 ><i class="fa fa-print"></i>Cetak</a>
-                                <a href="{{ route('laporan.detail_dialog', ['aksi' => 'unduh', 'rincian' => $rincian, 'tipe' => $tipe]) }}" class="btn btn-social bg-navy btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
+                                <a href="{{ route('laporan.detail_dialog', [...$filter, 'aksi' => 'unduh', 'rincian' => $rincian, 'tipe' => $tipe]) }}" class="btn btn-social bg-navy btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
                                     data-title="Unduh Data"
                                 ><i class="fa fa-download"></i>Unduh</a>
                                 @include('admin.layouts.components.tombol_kembali', ['url' => route('laporan.index'), 'label' => 'Laporan Bulanan'])

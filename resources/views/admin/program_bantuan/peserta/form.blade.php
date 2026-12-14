@@ -10,8 +10,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
-    <li><a href="{{ site_url("peserta_bantuan/detail/{$detail['id']}") }}"> Rincian Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('peserta_bantuan.detail', $detail['id']) }}"> Rincian Program Bantuan</a></li>
     <li class="active">Peserta Program Bantuan</li>
 @endsection
 
@@ -33,6 +33,7 @@
                             <h5><b>Tambah Peserta Program</b></h5>
                             <hr>
                             <form id="main" name="main" method="POST" class="form-horizontal">
+                                @csrf
                                 <div class="form-group">
                                     <label class="col-sm-4 col-lg-3 control-label @if ($detail['sasaran'] != 1) no-padding-top @endif" for="nik">Cari {{ $detail['judul_cari_peserta'] }}</label>
                                     <div class="col-sm-9">
@@ -47,14 +48,14 @@
                                         >
                                             <option value="">-- Silakan Masukan {{ $detail['judul_cari_peserta'] }} --
                                             </option>
-                                            @if ($individu['nik'])
+                                            @if ($individu['nik'] ?? null)
                                                 <option value="{{ $individu['id'] }}" selected>{{ 'NIK: ' . $individu['nik'] . ' - ' . $individu['nama'] . ' - ' . $individu['alamat_wilayah'] }}</option>
                                             @endif
                                         </select>
                                     </div>
                                 </div>
                                 <hr>
-                                @if ($individu['nik'])
+                                @if ($individu['nik'] ?? null)
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="box box-info box-solid">
@@ -75,6 +76,7 @@
                                         <h3 class="box-title">Identitas Pada Kartu Peserta</h3>
                                     </div>
                                     <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal">
+                                        @csrf
                                         <div class="box-body">
                                             <input name="peserta" type="hidden" value="{{ $individu['id_peserta'] }}">
                                             <input name="kartu_id_pend" type="hidden" value="{{ $individu['id'] }}">

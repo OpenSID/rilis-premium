@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">{{ $title }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('surat') }}">{{ $title }}</a></li>
 @endsection
 
 @section('content')
@@ -22,11 +22,11 @@
             <div class="box box-info">
                 @if ($tab_ini == 10)
                     <div class="box-header with-border">
-                        <a href="{{ ci_route('surat_dinas_arsip.graph') }}" class="btn btn-social bg-orange btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-pie-chart"></i> Pie Surat Keluar</a>
-                        <a href="{{ ci_route('surat_dinas_arsip.dialog_cetak/cetak') }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
+                        <a href="{{ route('surat_dinas_arsip.graph') }}" class="btn btn-social bg-orange btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-pie-chart"></i> Pie Surat Keluar</a>
+                        <a href="{{ route('surat_dinas_arsip.dialog_cetak', ['aksi' => 'cetak']) }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
                             data-title="Cetak Arsip Surat Dinas"
                         ><i class="fa fa-print"></i> Cetak</a>
-                        <a href="{{ ci_route('surat_dinas_arsip.dialog_cetak/unduh') }}" class="btn btn-social bg-navy btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
+                        <a href="{{ route('surat_dinas_arsip.dialog_cetak', ['aksi' => 'unduh']) }}" class="btn btn-social bg-navy btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" data-remote="false" data-toggle="modal" data-target="#modalBox"
                             data-title="Unduh Arsip Surat Dinas"
                         ><i class="fa fa-download"></i> Unduh</a>
                     </div>
@@ -59,7 +59,7 @@
                                                 <select class="form-control input-sm select2 filter-table" name="jenis" style="width: 100%;">
                                                     <option value="">Pilih Jenis Surat</option>
                                                     @foreach ($jenis_surat as $data)
-                                                        <option data='{!! json_encode($data) !!}' value="{{ $data['id'] ?? '' }}">
+                                                        <option data='{{ json_encode($data) }}' value="{{ $data['id'] ?? '' }}">
                                                             {{ $data['nama'] ?? '' }}
                                                         </option>
                                                     @endforeach
@@ -117,7 +117,7 @@
         $(document).ready(function() {
             var TableData = $('#tabeldata').DataTable({
                 ajax: {
-                    url: "{{ ci_route('surat_dinas_arsip.datatables') }}?state={{ $state }}",
+                    url: "{{ route('surat_dinas_arsip.datatables') }}?state={{ $state }}",
                     method: 'POST',
                     data: function(req) {
                         req.tahun = $('select[name=tahun]').val()
@@ -212,8 +212,8 @@
                     $('button.kembalikan').click(function(e) {
                         e.preventDefault();
                         var id = $(e.target).closest('button').data('id')
-                        var ulr_ajax = `{{ ci_route('surat_dinas_arsip.kembalikan') }}`;
-                        var redirect = `{{ ci_route('surat_dinas_arsip.tolak') }}`;
+                        var ulr_ajax = `{{ route('surat_dinas_arsip.kembalikan') }}`;
+                        var redirect = `{{ route('surat_dinas_arsip.masuk') }}`;
                         var pesan = `Kembalikan surat ke pemohon untuk diperbaiki?`;
                         ditolak(id, ulr_ajax, redirect, pesan);
                     });
@@ -228,13 +228,13 @@
                             },
                             title: 'TTE',
                             html: `
-                    @if (empty($list_setting?->firstWhere('key', 'tte_api')?->value) || $list_setting?->firstWhere('key', 'tte_api')?->value == base_url())
+                    @if (empty(setting('tte_api')) || rtrim((string) setting('tte_api'), '/') == url('/'))
                         <div class="alert alert-warning alert-dismissible">
                             <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
                             Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config('opensid.nama_aplikasi') }} dan Hanya berlaku untuk Surat yang Menggunakan TinyMCE
                         </div>
                     @endif
-                    <object data='{{ ci_route('surat_dinas_arsip.unduh.tinymce') }}/${id}/true' style="width: 100%;min-height: 400px;" type="application/pdf"></object>
+                    <object data='{{ url('surat_dinas_arsip/unduh/tinymce') }}/${id}/true' style="width: 100%;min-height: 400px;" type="application/pdf"></object>
                     <input type="password" id="passphrase" autocomplete="off" class="swal2-input" placeholder="Masukkan Passphrase">
                 `,
                             showCancelButton: true,
@@ -253,7 +253,7 @@
                                 formData.append('tipe', 'surat_dinas');
                                 formData.append('passphrase', passphrase);
 
-                                return fetch("{{ ci_route('external_api.tte.sign_visible') }}", {
+                                return fetch("{{ url('external_api/tte/sign_visible') }}", {
                                     headers: {
                                         'X-Requested-With': 'XMLHttpRequest',
                                     },
@@ -291,65 +291,7 @@
                                         title: 'Dokumen berhasil tertanda tangani secara elektronik',
                                         showConfirmButton: true,
                                     }).then((result) => {
-                                        window.location.replace("{{ ci_route('surat_dinas_arsip.masuk') }}");
-                                    })
-                                }
-                            }
-
-                        })
-                    });
-
-                    $('a.kirim-kecamatan').click(function(e) {
-                        e.preventDefault();
-                        var id = $(e.target).closest('a').data('id')
-                        Swal.fire({
-                            title: 'Apakah Anda yakin ingin mengirim surat ini ke ' + '{{ setting('sebutan_kecamatan') }}' + ' ?',
-                            showCancelButton: true,
-                            confirmButtonText: 'Kirim',
-                            showLoaderOnConfirm: true,
-                            preConfirm: () => {
-
-                                const formData = new FormData();
-                                formData.append('sidcsrf', getCsrfToken());
-                                formData.append('id', id);
-
-                                return fetch("{{ ci_route('external_api.surat_kecamatan.kirim') }}", {
-                                    method: 'post',
-                                    body: formData,
-                                }).then(response => {
-                                    if (response.ok) {
-                                        return response.json();
-                                    }
-
-                                    if (!response.ok) {
-                                        throw new Error(response.statusText)
-                                    }
-                                }).catch(error => {
-                                    Swal.showValidationMessage(
-                                        `Request failed: ${error}`
-                                    )
-
-                                })
-                            },
-                            allowOutsideClick: () => !Swal.isLoading()
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                let response = result.value
-                                if (response.status == false) {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Dokumen berhasil dikirim ke kecamatan',
-                                        showConfirmButton: true,
-                                    }).then((result) => {
-                                        window.location.replace("{{ ci_route('surat_dinas_arsip') }}");
-                                    })
-                                } else {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Dokumen berhasil dikirim ke kecamatan',
-                                        showConfirmButton: true,
-                                    }).then((result) => {
-                                        window.location.replace("{{ ci_route('surat_dinas_arsip') }}");
+                                        window.location.replace("{{ route('surat_dinas_arsip.masuk') }}");
                                     })
                                 }
                             }
@@ -363,7 +305,7 @@
                 TableData.draw()
                 $('select.filter-table[name=bulan]').find('option:gt(0)').remove()
                 if ($(this).val() != '') {
-                    $.get('{{ ci_route('surat_dinas_arsip.bulanTahun') }}/' + $(this).val(), {}, function(data) {
+                    $.get('{{ url('surat_dinas_arsip/bulanTahun') }}/' + $(this).val(), {}, function(data) {
                         for (var i in data.bulan) {
                             $('select.filter-table[name=bulan]').append('<option value="' + data.bulan[i]['bulan'] + '">' + data.bulan[i]['name'] + '</option>')
                         }
@@ -388,7 +330,7 @@
                     icon: 'warning',
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        submitPostRequest("{{ ci_route('surat_dinas_arsip.perbaiki') }}", 'POST');
+                        submitPostRequest("{{ route('surat_dinas_arsip.perbaiki') }}", 'POST');
                     }
                 })
             });

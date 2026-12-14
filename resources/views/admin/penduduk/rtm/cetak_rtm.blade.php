@@ -2,9 +2,9 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-    <title>{{ ucwords($file) }}</title>
+    <title>{{ ucwords($file ?? '') }}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link href="{{ base_url('assets/css/report.css') }}" rel="stylesheet">
+    <link href="{{ url_berkas('assets/css/report.css') }}" rel="stylesheet">
     @include('admin.layouts.components.headjs')
     @stack('css')
     @stack('scripts')
@@ -24,19 +24,19 @@
             <table width="100%" cellpadding="3" cellspacing="4">
                 <tr>
                     <td width="100">Nama KK</td>
-                    <td width="600">: {{ strtoupper($kepala_kk['nama']) }}</td>
+                    <td width="600">: {{ strtoupper(($kepala_kk['nama'] ?? '')) }}</td>
                     <td width="160">{{ ucwords(setting('sebutan_kecamatan')) }}</td>
                     <td width="150">: {{ strtoupper($desa['nama_kecamatan']) }}</td>
                 </tr>
                 <tr>
                     <td>Alamat</td>
-                    <td>: {{ strtoupper($kepala_kk['keluarga']['wilayah']['dusun']) }} </td>
+                    <td>: {{ strtoupper(($kepala_kk['keluarga']['wilayah']['dusun'] ?? '')) }} </td>
                     <td>Kabupaten/Kota</td>
                     <td>: {{ $desa['nama_kabupaten'] }}</td>
                 </tr>
                 <tr>
                     <td>RT / RW</td>
-                    <td>: {{ $kepala_kk['keluarga']['wilayah']['rt'] }} / {{ $kepala_kk['keluarga']['wilayah']['rw'] }}
+                    <td>: {{ ($kepala_kk['keluarga']['wilayah']['rt'] ?? '') }} / {{ ($kepala_kk['keluarga']['wilayah']['rw'] ?? '') }}
                     </td>
                     <td>Kode Pos</td>
                     <td>: {{ strtoupper($desa['kode_pos']) }}</td>
@@ -137,7 +137,7 @@
                     <td>&nbsp;</td>
                 </tr>
                 <tr>
-                    <td width="25%" align="center">{{ strtoupper($kepala_kk['nama']) }}</td>
+                    <td width="25%" align="center">{{ strtoupper(($kepala_kk['nama'] ?? '')) }}</td>
                     <td width="50%"></td>
                     <td width="25%" align="center" width="150">{{ strtoupper($desa['nama_kepala_desa']) }}</td>
                 </tr>

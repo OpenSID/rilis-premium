@@ -15,7 +15,16 @@
                 <td>AKSI</td>
             </tr>
             @php $jumlah_isian = 0; @endphp
+            @php $value = null; @endphp
             @foreach ($kode_isian as $key => $value)
+                @php
+                    // Stored JSON rows do not always carry every key, and an undefined property is a 500 on Laravel pages.
+                    $value = (object) array_merge(
+                        ['statis' => false, 'tipe' => '', 'kode' => '', 'nama' => '', 'label' => '', 'deskripsi' => '', 'required' => 0, 'kolom' => null, 'atribut' => '', 'pilihan' => [], 'refrensi' => null, 'kaitkan_kode' => ''],
+                        (array) $value,
+                    );
+                    $value->pilihan ??= [];
+                @endphp
                 @if (!$value->statis)
                     @php $jumlah_isian++; @endphp
                     <tr class="@if(!$viewOnly) duplikasi @endif ui-sortable-handle" id="gandakan-{{ $key }}" data-id="{{ $key }}">
@@ -82,6 +91,7 @@
                 @endif
             @endforeach
             @if ($jumlah_isian == 0)
+                @php $value = (object) ['kode' => '', 'nama' => '', 'label' => '', 'deskripsi' => '', 'kaitkan_kode' => '', 'tipe' => '', 'required' => 0, 'kolom' => null, 'atribut' => '', 'pilihan' => [], 'refrensi' => null]; @endphp
                 <tr class="duplikasi ui-sortable-handle" id="gandakan-0" data-id="0">
                     <td><i class="fa fa-sort-alpha-desc" aria-hidden="true"></i></td>
                     <td>
@@ -95,12 +105,12 @@
                     </td>
                     <td>
                         <input type="hidden" name="kode_kode[]" value="">
-                        <input type="text" name="nama_kode[]" class="form-control input-sm isian" placeholder="Masukkan Nama" @disabled($value->tipe == '')>
+                        <input type="text" name="nama_kode[]" class="form-control input-sm isian" placeholder="Masukkan Nama" @disabled($value?->tipe == '')>
                     </td>
-                    <td><input type="text" name="label_kode[]" class="form-control input-sm isian" placeholder="Masukkan Label" @disabled($value->tipe == '')>
+                    <td><input type="text" name="label_kode[]" class="form-control input-sm isian" placeholder="Masukkan Label" @disabled($value?->tipe == '')>
                     </td>
-                    <td><input type="text" name="deskripsi_kode[]" class="form-control input-sm isian" placeholder="Masukkan Placeholder" @disabled($value->tipe == '')></td>
-                    <td class="text-center"><input class="isian-required" type="checkbox" value="1" @checked($value->required) @disabled($value->tipe == '') name="required_kode[{{ $jumlah_isian }}]"></td>
+                    <td><input type="text" name="deskripsi_kode[]" class="form-control input-sm isian" placeholder="Masukkan Placeholder" @disabled($value?->tipe == '')></td>
+                    <td class="text-center"><input class="isian-required" type="checkbox" value="1" @checked($value?->required) @disabled($value?->tipe == '') name="required_kode[{{ $jumlah_isian }}]"></td>
                     <td class="text-center">
                         <select class="form-control input-sm" name="kolom[]">
                             <option value="" selected>Pilihan lebar</option>
@@ -110,13 +120,13 @@
                         </select>
                     </td>
                     <td>
-                        <textarea class="form-control input-sm isian isian-atribut" name="atribut_kode[]" rows="5" placeholder="Masukkan Atribut" @disabled($value->tipe == '')>{{ $value->atribut }}</textarea>
+                        <textarea class="form-control input-sm isian isian-atribut" name="atribut_kode[]" rows="5" placeholder="Masukkan Atribut" @disabled($value?->tipe == '')>{{ $value?->atribut }}</textarea>
                     </td>
                     <td>
-                        <textarea class="form-control input-sm isian isian-pilihan  @display($value->tipe != 'select-manual')" name="pilihan_kode[]" rows="5" placeholder="Masukkan Pilihan" @disabled($value->tipe == '')>{{ (string) $value->atribut }}</textarea>
-                        <select class="form-control input-sm isian select-manual @display($value->tipe == 'select-manual')" name="pilihan_kode[{{ $jumlah_isian }}][]" multiple placeholder="Masukkan Pilihan" @disabled($value->tipe == '')>
+                        <textarea class="form-control input-sm isian isian-pilihan  @display($value?->tipe != 'select-manual')" name="pilihan_kode[]" rows="5" placeholder="Masukkan Pilihan" @disabled($value?->tipe == '')>{{ (string) $value?->atribut }}</textarea>
+                        <select class="form-control input-sm isian select-manual @display($value?->tipe == 'select-manual')" name="pilihan_kode[{{ $jumlah_isian }}][]" multiple placeholder="Masukkan Pilihan" @disabled($value?->tipe == '')>
                         </select>
-                        <select class="form-control input-sm isian isian-referensi @display($value->tipe == 'select-otomatis')" name="referensi_kode[]" placeholder="Masukkan Pilihan" @disabled($value->tipe == '')>
+                        <select class="form-control input-sm isian isian-referensi @display($value?->tipe == 'select-otomatis')" name="referensi_kode[]" placeholder="Masukkan Pilihan" @disabled($value?->tipe == '')>
                             <option value="" selected>Pilihan Referensi</option>
                             @foreach (\App\Enums\ReferensiEnum::all() as $key => $value)
                                 <option value="{{ $value }}">{{ $key }}</option>

@@ -106,7 +106,7 @@
 
             //Menampilkan Peta wilayah yg sudah ada
             @if (!empty($garis['path']))
-                var wilayah = {{ $garis['path'] }};
+                var wilayah = @json(json_decode($garis['path']));
                 showCurrentLine(wilayah, peta_garis, jenis, tebal, warna, TAMPIL_LUAS);
             @endif
 

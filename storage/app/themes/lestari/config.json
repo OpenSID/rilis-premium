@@ -373,18 +373,18 @@
     {
         "judul": "Teks Status Hadir",
         "key": "teks_hadir",
-        "value": "Ada di kantor",
+        "value": "Hadir",
         "type": "input-text",
-        "keterangan": "Contoh: Ada di kantor",
+        "keterangan": "Contoh: Hadir",
         "options": null,
         "readonly": false
     },
     {
         "judul": "Teks Status Tidak Hadir",
         "key": "teks_tidak_hadir",
-        "value": "Tidak di kantor",
+        "value": "Tidak Hadir",
         "type": "input-text",
-        "keterangan": "Contoh: Tidak di kantor",
+        "keterangan": "Contoh: Tidak Hadir",
         "options": null,
         "readonly": false
     },

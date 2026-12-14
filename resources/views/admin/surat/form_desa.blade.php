@@ -40,7 +40,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">Daftar Cetak Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat.index') }}">Daftar Cetak Surat</a></li>
     <li class="active"> Surat {{ ucwords($surat['nama']) }}</li>
 @endsection
 
@@ -49,44 +49,46 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => site_url('surat'), 'label' => 'Daftar Cetak Surat'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('surat.index'), 'label' => 'Daftar Cetak Surat'])
 
         </div>
 
         <div class="box-body">
-            {!! form_open($form_action, 'id="validasi" method="POST" class="form-surat form-horizontal"') !!}
+            <form action="{{ $form_action }}" id="validasi" method="POST" class="form-surat form-horizontal">
+            @csrf
             <input type="hidden" id="url_surat" name="url_surat" value="{{ $url }}">
-            <input type="hidden" id="url_remote" name="url_remote" value="{{ site_url('surat/nomor_surat_duplikat') }}">
+            <input type="hidden" id="url_remote" name="url_remote" value="{{ route('surat.nomor_surat_duplikat') }}">
 
             @include('admin.surat.nomor_surat')
 
             @php
-                $sumberDataPenduduk = !is_array($surat->form_isian->individu->data) ? [$surat->form_isian->individu->data] : $surat->form_isian->individu->data ?? [];
+                $dataIndividu = $surat->form_isian->individu->data ?? null;
+                $sumberDataPenduduk = is_array($dataIndividu) ? $dataIndividu : [$dataIndividu];
             @endphp
 
-            @if ($judul_kategori['individu'] != '-')
+            @if (($judul_kategori['individu'] ?? null) != '-')
                 <div class="form-group subtitle_head" data-json='{!! json_encode($sumberDataPenduduk) !!}'>
                     <label class="col-sm-3 control-label" for="status">{{ strtoupper(str_replace('_', ' ', $judul_kategori['individu'] ?? 'Keterangan Pemohon')) }}</label>
                     @includeWhen(count($sumberDataPenduduk) > 1, 'admin.surat.opsi_sumber_penduduk', [
-                        'opsiSumberPenduduk' => $surat->form_isian->individu->data,
+                        'opsiSumberPenduduk' => $sumberDataPenduduk,
                         'kategori' => 'individu',
                         'pendudukLuar' => $pendudukLuar,
                     ])
                 </div>
             @endif
 
-            @if ($surat->form_isian->individu->info)
+            @if ($surat->form_isian->individu->info ?? null)
                 <div class="callout callout-warning">
                     <b>{{ $surat->form_isian->individu->info }}</b>
                 </div>
             @endif
 
-            @includeWhen(in_array(1, $sumberDataPenduduk), 'admin.surat.penduduk_desa', ['opsiSumberPenduduk' => $surat->form_isian->individu->data, 'kategori' => 'individu'])
+            @includeWhen(in_array(1, $sumberDataPenduduk), 'admin.surat.penduduk_desa', ['opsiSumberPenduduk' => $sumberDataPenduduk, 'kategori' => 'individu'])
 
             @foreach ($pendudukLuar as $index => $penduduk)
                 @includeWhen(in_array($index, $sumberDataPenduduk), 'admin.surat.penduduk_luar_desa', [
                     'index' => $index,
-                    'opsiSumberPenduduk' => $surat->form_isian->individu->data,
+                    'opsiSumberPenduduk' => $sumberDataPenduduk,
                     'kategori' => 'individu',
                     'input' => explode(',', $penduduk['input']),
                 ])
@@ -106,7 +108,7 @@
                 <button type="reset" class="btn btn-social btn-danger btn-sm" onclick="reset_form($(this).val());"><i class="fa fa-times"></i> Batal</button>
                 <button type="submit" class="btn btn-social btn-info btn-sm pull-right"><i class="fa fa-check-square-o"></i> Lanjut</button>
             </div>
-            {!! form_close() !!}
+            </form>
         </div>
     </div>
 @endsection

@@ -7,7 +7,7 @@
 
     <div class="box-body">
         <div class="form-group">
-            <textarea name="template_desa" data-filemanager='<?= json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) ?>' data-salintemplate="isi" class="form-control input-sm editor required">{{ $suratMaster->template_desa ?? $suratMaster->template }}</textarea>
+            <textarea name="template_desa" data-filemanager='{{ json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) }}' data-salintemplate="isi" class="form-control input-sm editor required">{{ $suratMaster->template_desa ?? $suratMaster->template }}</textarea>
         </div>
     </div>
 </div>
@@ -35,7 +35,7 @@
         <div class="nav-tabs-custom">
             <ul class="nav nav-tabs customized-tab" id="tabs">
                 <li data-name="utama" class="active">
-                    <a href="#form-utama" data-toggle="tab">{{ $suratMaster->form_isian->individu->judul ?? 'Utama' }}</a>
+                    <a href="#form-utama" data-toggle="tab">{{ $suratMaster->form_isian?->individu?->judul ?? 'Utama' }}</a>
                 </li>
                 @forelse ($kategori as $item => $value)
                     @if ($item == 'individu')
@@ -55,19 +55,19 @@
                         <div class="row">
                             <label for="isi-judul" class="col-sm-2">Judul Bagian</label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-sm required judul isi-judul" name="judul" value="{{ $suratMaster->form_isian->individu->judul ?: 'Utama' }}" minlength="3" maxlength="20">
+                                <input type="text" class="form-control input-sm required judul isi-judul" name="judul" value="{{ ($suratMaster->form_isian?->individu?->judul ?? null) ?: 'Utama' }}" minlength="3" maxlength="20">
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px">
                             <label for="isi-label" class="col-sm-2" title="Isi dengan karakter - untuk sembunyikan label">Label Bagian</label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-sm required isi-label" name="label" value="{{ $suratMaster->form_isian->individu->label ?? 'Keterangan Pemohon' }}" minlength="1" maxlength="30">
+                                <input type="text" class="form-control input-sm required isi-label" name="label" value="{{ $suratMaster->form_isian?->individu?->label ?? 'Keterangan Pemohon' }}" minlength="1" maxlength="30">
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px">
                             <label for="isi-label" class="col-sm-2">Info Bagian</label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-sm isi-info" name="info" value="{{ $suratMaster->form_isian->individu->info ?? '' }}" maxlength="100">
+                                <input type="text" class="form-control input-sm isi-info" name="info" value="{{ $suratMaster->form_isian?->individu?->info ?? '' }}" maxlength="100">
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px">
@@ -77,7 +77,7 @@
                                     type="text"
                                     class="form-control input-sm required prefix_tinymce isi-prefix"
                                     name="prefix"
-                                    value="{{ strtolower($suratMaster->form_isian->individu->prefix ?? 'individu') }}"
+                                    value="{{ strtolower($suratMaster->form_isian?->individu?->prefix ?? 'individu') }}"
                                     minlength="3"
                                     maxlength="50"
                                     readonly
@@ -108,8 +108,8 @@
                                         <td>Tampil Sumber Data</td>
                                         <td>
                                             <select id="sumber_data" class="form-control input-sm isi-sumber-data" name="sumber" disabled>
-                                                <option value="1" @selected('1' == $suratMaster->form_isian->individu->sumber)>YA
-                                                <option value="0" @selected('0' == $suratMaster->form_isian->individu->sumber)>TIDAK
+                                                <option value="1" @selected('1' == ($suratMaster->form_isian?->individu?->sumber ?? null))>YA
+                                                <option value="0" @selected('0' == ($suratMaster->form_isian?->individu?->sumber ?? null))>TIDAK
                                             </select>
                                         </td>
                                     </tr>
@@ -119,9 +119,9 @@
                                         <td>
                                             @php $desa_pend = strtoupper(setting('sebutan_desa')) @endphp
                                             <select id="data_utama" class="form-control input-sm select2 required" name="data_utama[]" multiple>
-                                                <option value="1" @selected(in_array(1, $suratMaster->form_isian->individu->data ?? []))>{{ strtoupper('PENDUDUK ' . $desa_pend) }}</option>
+                                                <option value="1" @selected(in_array(1, $suratMaster->form_isian?->individu?->data ?? []))>{{ strtoupper('PENDUDUK ' . $desa_pend) }}</option>
                                                 @foreach ($pendudukLuar as $index => $penduduk)
-                                                    <option value="{{ $index }}" @selected(in_array($index, $suratMaster->form_isian->individu->data ?? []))>{{ strtoupper(SebutanDesa($penduduk['title'])) }}</option>
+                                                    <option value="{{ $index }}" @selected(in_array($index, $suratMaster->form_isian?->individu?->data ?? []))>{{ strtoupper(SebutanDesa($penduduk['title'])) }}</option>
                                                 @endforeach
                                             </select>
                                         </td>
@@ -131,8 +131,8 @@
                                         <td>Data Orang Tua</td>
                                         <td>
                                             <select id="data_orang_tua" class="form-control input-sm" name="data_orang_tua">
-                                                <option value="0" @selected(0 == $suratMaster->form_isian->individu->data_orang_tua)>TIDAK</option>
-                                                <option value="1" @selected(1 == $suratMaster->form_isian->individu->data_orang_tua)>YA</option>
+                                                <option value="0" @selected(0 == ($suratMaster->form_isian?->individu?->data_orang_tua ?? null))>TIDAK</option>
+                                                <option value="1" @selected(1 == ($suratMaster->form_isian?->individu?->data_orang_tua ?? null))>YA</option>
                                             </select>
                                         </td>
                                     </tr>
@@ -141,8 +141,8 @@
                                         <td>Data Pasangan</td>
                                         <td>
                                             <select id="data_pasangan" class="form-control input-sm" name="data_pasangan">
-                                                <option value="0" @selected(0 == $suratMaster->form_isian->individu->data_pasangan)>TIDAK</option>
-                                                <option value="1" @selected(1 == $suratMaster->form_isian->individu->data_pasangan)>YA</option>
+                                                <option value="0" @selected(0 == ($suratMaster->form_isian?->individu?->data_pasangan ?? null))>TIDAK</option>
+                                                <option value="1" @selected(1 == ($suratMaster->form_isian?->individu?->data_pasangan ?? null))>YA</option>
                                             </select>
                                         </td>
                                     </tr>
@@ -153,7 +153,7 @@
                                             <select class="form-control input-sm" name="individu_sex">
                                                 <option value="">SEMUA</option>
                                                 @foreach ($form_isian['daftar_jenis_kelamin'] as $key => $data)
-                                                    <option value="{{ $key }}" @selected($key == $suratMaster->form_isian->individu->sex)>
+                                                    <option value="{{ $key }}" @selected($key == ($suratMaster->form_isian?->individu?->sex ?? null))>
                                                         {{ $data }}
                                                     </option>
                                                 @endforeach
@@ -168,7 +168,7 @@
                                                 @foreach ($form_isian['daftar_status_dasar'] as $key => $data)
                                                     @php
                                                         $select = false;
-                                                        if (in_array($key, is_array($suratMaster->form_isian->individu->status_dasar) ? $suratMaster->form_isian->individu->status_dasar : [$suratMaster->form_isian->individu->status_dasar])) {
+                                                        if (in_array($key, is_array(($suratMaster->form_isian?->individu?->status_dasar ?? null)) ? ($suratMaster->form_isian?->individu?->status_dasar ?? null) : [($suratMaster->form_isian?->individu?->status_dasar ?? null)])) {
                                                             $select = true;
                                                         }
                                                     @endphp
@@ -187,7 +187,7 @@
                                                 @foreach ($form_isian['daftar_shdk'] as $key => $data)
                                                     @php
                                                         $select = false;
-                                                        if (in_array($key, $suratMaster->form_isian->individu->kk_level ?? [])) {
+                                                        if (in_array($key, $suratMaster->form_isian?->individu?->kk_level ?? [])) {
                                                             $select = true;
                                                         }
                                                     @endphp
@@ -208,8 +208,8 @@
                 </div>
                 @forelse ($kategori_nama as $item)
                     @php
-                        $kategori = $kategori_isian[$item];
-                        $tampil_sumber = $suratMaster->form_isian->{$item}->sumber == '1' ? '' : 'hide';
+                        $kategori = $kategori_isian[$item] ?? [];
+                        $tampil_sumber = ($suratMaster->form_isian?->{$item}?->sumber ?? null) == '1' ? '' : 'hide';
                     @endphp
                     <div class="tab-pane" id="tab-{{ $item }}">
                         <div class="box-body">
@@ -217,33 +217,33 @@
                             <div class="row">
                                 <label for="isi-judul" class="col-sm-2">Judul Bagian</label>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm required judul_tinymce isi-judul" name="kategori_judul[{{ $item }}]" value="{{ $suratMaster->form_isian->$item->judul ?? ucwords(str_replace('_', ' ', $item)) }}" minlength="3" maxlength="20">
+                                    <input type="text" class="form-control input-sm required judul_tinymce isi-judul" name="kategori_judul[{{ $item }}]" value="{{ $suratMaster->form_isian?->{$item}?->judul ?? ucwords(str_replace('_', ' ', $item)) }}" minlength="3" maxlength="20">
                                 </div>
                             </div>
                             <div class="row" style="margin-top: 5px">
                                 <label for="isi-label" class="col-sm-2" title="Isi dengan karakter - untuk sembunyikan label">Label Bagian</label>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm required judul isi-label" name="kategori_label[{{ $item }}]" value="{{ $suratMaster->form_isian->$item->label ?? ucwords(str_replace('_', ' ', $item)) }}" minlength="1" maxlength="30">
+                                    <input type="text" class="form-control input-sm required judul isi-label" name="kategori_label[{{ $item }}]" value="{{ $suratMaster->form_isian?->{$item}?->label ?? ucwords(str_replace('_', ' ', $item)) }}" minlength="1" maxlength="30">
                                 </div>
                             </div>
                             <div class="row" style="margin-top: 5px">
                                 <label for="isi-label" class="col-sm-2">Info Bagian</label>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm isi-info" name="kategori_info[{{ $item }}]" value="{{ $suratMaster->form_isian->$item->info ?? '' }}" maxlength="100">
+                                    <input type="text" class="form-control input-sm isi-info" name="kategori_info[{{ $item }}]" value="{{ $suratMaster->form_isian?->{$item}?->info ?? '' }}" maxlength="100">
                                 </div>
                             </div>
                             <div class="row" style="margin-top: 5px">
                                 <label for="isi-prefix" class="col-sm-2">Prefix Bagian</label>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm required prefix_tinymce isi-prefix" name="kategori_prefix[{{ $item }}]" value="{{ strtolower($suratMaster->form_isian->$item->prefix ?? $item) }}" minlength="3" maxlength="50">
+                                    <input type="text" class="form-control input-sm required prefix_tinymce isi-prefix" name="kategori_prefix[{{ $item }}]" value="{{ strtolower($suratMaster->form_isian?->{$item}?->prefix ?? $item) }}" minlength="3" maxlength="50">
                                 </div>
                             </div>
                             <div class="row" style="margin-top: 5px">
                                 <label for="isi-sebagai" class="col-sm-2">Sebagai</label>
                                 <div class="col-sm-8">
                                     <select id="{{ $item }}_sebagai" class="form-control input-sm isi-sebagai-data" name="kategori_sebagai[{{ $item }}]" onchange='ubah_sebagai_dinamis("#tab-{{ $item }}", this.value)'>
-                                        <option value="0" @selected('0' == $suratMaster->form_isian->{$item}->sebagai)>Tidak Ada
-                                        <option value="2" @selected('2' == $suratMaster->form_isian->{$item}->sebagai)>Pemohon
+                                        <option value="0" @selected('0' == ($suratMaster->form_isian?->{$item}?->sebagai ?? null))>Tidak Ada
+                                        <option value="2" @selected('2' == ($suratMaster->form_isian?->{$item}?->sebagai ?? null))>Pemohon
                                     </select>
                                 </div>
                             </div>
@@ -261,8 +261,8 @@
                                             <td>Tampil Sumber Data</td>
                                             <td>
                                                 <select id="sumber_data_{{ $item }}" class="form-control input-sm isi-sumber-data" name="kategori_sumber[{{ $item }}]" onchange='tampil_sumber_dinamis("#tab-{{ $item }}", this.value)'>
-                                                    <option value="1" @selected('1' == $suratMaster->form_isian->{$item}->sumber)>YA
-                                                    <option value="0" @selected('0' == $suratMaster->form_isian->{$item}->sumber)>TIDAK
+                                                    <option value="1" @selected('1' == ($suratMaster->form_isian?->{$item}?->sumber ?? null))>YA
+                                                    <option value="0" @selected('0' == ($suratMaster->form_isian?->{$item}?->sumber ?? null))>TIDAK
                                                 </select>
                                             </td>
                                         </tr>
@@ -271,8 +271,8 @@
                                             <td>Sumber Data Wajib Diisi</td>
                                             <td>
                                                 <select id="sumber_data_wajib_{{ $item }}" class="form-control input-sm" name="sumber_data_wajib[{{ $item }}]">
-                                                    <option value="1" @selected(1 == $suratMaster->form_isian->{$item}->sumber_wajib)>YA
-                                                    <option value="0" @selected(0 == $suratMaster->form_isian->{$item}->sumber_wajib)>TIDAK
+                                                    <option value="1" @selected(1 == ($suratMaster->form_isian?->{$item}?->sumber_wajib ?? null))>YA
+                                                    <option value="0" @selected(0 == ($suratMaster->form_isian?->{$item}?->sumber_wajib ?? null))>TIDAK
                                                 </select>
                                             </td>
                                         </tr>
@@ -282,9 +282,9 @@
                                             <td>
                                                 @php $desa_pend = strtoupper(setting('sebutan_desa')) @endphp
                                                 <select id="data_utama_{{ $item }}" class="form-control input-sm kategori" name="kategori_data_utama[{{ $item }}][]" multiple>
-                                                    <option value="1" @selected(in_array(1, $suratMaster->form_isian->{$item}->data ?? []))>{{ strtoupper('PENDUDUK ' . $desa_pend) }}</option>
+                                                    <option value="1" @selected(in_array(1, $suratMaster->form_isian?->{$item}?->data ?? []))>{{ strtoupper('PENDUDUK ' . $desa_pend) }}</option>
                                                     @foreach ($pendudukLuar as $index => $penduduk)
-                                                        <option value="{{ $index }}" @selected(in_array($index, $suratMaster->form_isian->{$item}->data ?? []))>{{ strtoupper(SebutanDesa($penduduk['title'])) }}</option>
+                                                        <option value="{{ $index }}" @selected(in_array($index, $suratMaster->form_isian?->{$item}?->data ?? []))>{{ strtoupper(SebutanDesa($penduduk['title'])) }}</option>
                                                     @endforeach
                                                 </select>
                                                 @push('scripts')
@@ -301,7 +301,7 @@
                                                 <select class="form-control input-sm kategori select2" name="kategori_individu_sex[{{ $item }}]">
                                                     <option value="">SEMUA</option>
                                                     @foreach ($form_isian['daftar_jenis_kelamin'] as $key => $data)
-                                                        <option value="{{ $key }}" @selected($key == $suratMaster->form_isian->$item->sex)>
+                                                        <option value="{{ $key }}" @selected($key == ($suratMaster->form_isian?->{$item}?->sex ?? null))>
                                                             {{ $data }}
                                                         </option>
                                                     @endforeach
@@ -317,7 +317,7 @@
                                                     @foreach ($form_isian['daftar_status_dasar'] as $key => $data)
                                                         @php
                                                             $select = false;
-                                                            if (in_array($key, $suratMaster->form_isian->$item->status_dasar ?? [])) {
+                                                            if (in_array($key, $suratMaster->form_isian?->{$item}?->status_dasar ?? [])) {
                                                                 $select = true;
                                                             }
                                                         @endphp
@@ -336,7 +336,7 @@
                                                     @foreach ($form_isian['daftar_shdk'] as $key => $data)
                                                         @php
                                                             $select = false;
-                                                            if (in_array($key, $suratMaster->form_isian->$item->kk_level ?? [])) {
+                                                            if (in_array($key, $suratMaster->form_isian?->{$item}?->kk_level ?? [])) {
                                                                 $select = true;
                                                             }
                                                         @endphp
@@ -356,8 +356,8 @@
                                                         @if ($key == $item)
                                                             @continue
                                                         @endif
-                                                        <option value="{{ $key }}" @selected($key == $suratMaster->form_isian->$item->hubungan)>
-                                                            {{ $data->judul ?: $key }}
+                                                        <option value="{{ $key }}" @selected($key == ($suratMaster->form_isian?->{$item}?->hubungan ?? null))>
+                                                            {{ ($data->judul ?? null) ?: $key }}
                                                         </option>
                                                     @endforeach
                                                 </select>

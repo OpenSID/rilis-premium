@@ -1,8 +1,8 @@
 @php
     $fonts = '';
     $cssFont = '';
-    foreach (glob(LOKASI_FONT_DESA . '*.ttf') as $font) {
-        $url = url($font);
+    foreach (glob(base_path(LOKASI_FONT_DESA) . '*.ttf') as $font) {
+        $url = url_berkas(LOKASI_FONT_DESA . basename($font));
         $nameFont = ucfirst(pathinfo($font, PATHINFO_FILENAME));
 
         $fonts .= $nameFont . '=' . pathinfo($font, PATHINFO_FILENAME) . '; ';

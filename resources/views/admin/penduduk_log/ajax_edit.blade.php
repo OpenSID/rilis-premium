@@ -3,6 +3,7 @@
     $sekarang = $log_status_dasar['tgl_peristiwa'] != '' ? $log_status_dasar['tgl_peristiwa'] : date('d-m-Y');
 @endphp
 <form action="{{ $form_action }}" method="post" id="validasi" class="tgl_lapor_peristiwa" enctype="multipart/form-data">
+    @csrf
     <div class='modal-body'>
         <div class="box-body">
             <div class="form-group">
@@ -62,7 +63,7 @@
                         min="1"
                         max="20"
                         placeholder="Anak Ke"
-                        value="{{ $log_status_dasar->penduduk->kelahiran_anak_ke }}"
+                        value="{{ $log_status_dasar->penduduk?->kelahiran_anak_ke }}"
                     ></input>
                 </div>
                 <div class="form-group mati">
@@ -104,7 +105,7 @@
             @if ($log_status_dasar['kode_peristiwa'] == App\Enums\PeristiwaPendudukEnum::BARU_PINDAH_MASUK->value)
                 <div class="form-group">
                     <label for="alamat_sebelumnya">Alamat Sebelumnya</label>
-                    <textarea id="alamat_sebelumnya" name="alamat_sebelumnya" class="form-control input-sm required" placeholder="Alamat Sebelumnya" rows="5">{{ $log_status_dasar->penduduk->alamat_sebelumnya }}</textarea>
+                    <textarea id="alamat_sebelumnya" name="alamat_sebelumnya" class="form-control input-sm required" placeholder="Alamat Sebelumnya" rows="5">{{ $log_status_dasar->penduduk?->alamat_sebelumnya }}</textarea>
                 </div>
             @endif
             <div class="form-group">
@@ -134,7 +135,7 @@
         </div>
     </div>
     <div class="modal-footer">
-        <?= batal() ?>
+        {!! batal() !!}
         <button type="submit" class="btn btn-social btn-info btn-sm" id="ok"><i class='fa fa-check'></i> Simpan</button>
     </div>
 </form>

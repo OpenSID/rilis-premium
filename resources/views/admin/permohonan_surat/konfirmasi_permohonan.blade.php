@@ -1,9 +1,10 @@
 @include('admin.layouts.components.validasi_form')
 <form id="validasi" action="{{ $form_action }}" method="post">
+    @csrf
     <div class="modal-body">
         <div class="form-group">
-            <label class="control-label" for="pesan">Pesan Singkat Permohonan Surat {{ $judul }}</label>
-            <textarea name="pesan" class="form-control input-sm required" placeholder="Pesan singkat alasan permohonan surat dibatalkan" rows="5"></textarea>
+            <label class="control-label" for="pesan">Pesan Singkat Permohonan Surat {{ $judul ?? '' }}</label>
+            <textarea name="pesan" class="form-control input-sm required" placeholder="Pesan singkat alasan permohonan surat dibatalkan" rows="5">{{ old('pesan') }}</textarea>
         </div>
     </div>
     <div class="modal-footer">
