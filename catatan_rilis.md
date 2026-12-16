@@ -58,6 +58,9 @@ Rilis versi 2612.0.2 ini berisi perbaikan restore database menghilangkan view se
 6. [8190](https://github.com/OpenSID/premium/issues/8190) Perbaikan celah prioritas sedang di area sistem, GIS, aset, dan pembangunan modul Laravel-native.
 7. [7569](https://github.com/OpenSID/premium/issues/7569) Perbaikan celah XSS pada form pengaturan surat dinas.
 8. [7569](https://github.com/OpenSID/premium/issues/7569) Paket modul dipasang tanpa penyaringan jenis berkas dan verifikasi integritas, folder Modules tidak dijaga setelah terpasang.
+10. [8194](https://github.com/OpenSID/premium/issues/8194) Perubahan isi modul setelah terpasang tidak terdeteksi, tambah manifes hash SHA-256 per modul dan penjaga di Info Sistem.
+11. [8197](https://github.com/OpenSID/premium/issues/8197) Perbaikan parameter query pada halaman publik dan API modul yang lolos tanpa pemeriksaan.
+12. [8210](https://github.com/OpenSID/premium/issues/8210) Perbaikan ketidaksesuaian hak akses grup pada controller dan route admin.
 
 
 
@@ -114,3 +117,4 @@ Rilis versi 2612.0.2 ini berisi perbaikan restore database menghilangkan view se
 22. [8141](https://github.com/OpenSID/premium/issues/8141) Refaktor Cetak Surat Dinas (cetak-surat-dinas) ke Laravel native.
 23. [7401](https://github.com/OpenSID/premium/issues/7401) Refaktor Permohonan Surat (permohonan-surat) ke Laravel native.
 24. [8142](https://github.com/OpenSID/premium/issues/8142) Refaktor Arsip Surat Dinas (arsip-surat-dinas) ke Laravel native.
+25. [8152](https://github.com/OpenSID/premium/issues/8152) Refaktor modul LayananMandiri dan pemindahan kelas pendukung.

@@ -106,6 +106,8 @@ Modules/*
 !Modules/Kehadiran/**
 !Modules/Lapak/
 !Modules/Lapak/**
+!Modules/LayananMandiri/
+!Modules/LayananMandiri/**
 
 # Do not ignore specific files
 !Modules/.gitkeep

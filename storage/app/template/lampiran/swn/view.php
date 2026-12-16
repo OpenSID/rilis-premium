@@ -74,49 +74,49 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Nama lengkap dan alias</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma_dwN]</strong></td>
+            <td colspan="26"><strong>[NAma_dwN]</strong></td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Bin</td>
             <td>: </td>
-            <td colspan="27">[Form_bin_dwN]</td>
+            <td colspan="26">[Form_bin_dwN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Nomor Induk Kependudukan</td>
             <td>: </td>
-            <td colspan="27">[NiK_dwN]</td>
+            <td colspan="26">[NiK_dwN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Tempat dan Tanggal Lahir</td>
             <td>: </td>
-            <td colspan="27">[TtL_dwN]</td>
+            <td colspan="26">[TtL_dwN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Agama</td>
             <td>: </td>
-            <td colspan="27">[AgAma_dwN]</td>
+            <td colspan="26">[AgAma_dwN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Pekerjaan</td>
             <td>: </td>
-            <td colspan="27">[PeKerjaan_dwN]</td>
+            <td colspan="26">[PeKerjaan_dwN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Tempat tinggal terakhir </td>
             <td>: </td>
-            <td colspan="27">[AlAmat_dwN]</td>
+            <td colspan="26">[AlAmat_dwN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Keperluan </td>
             <td>: </td>
-            <td colspan="27">Menjadi Wali Nikah</td>
+            <td colspan="26">Menjadi Wali Nikah</td>
         </tr>
     </table>
 

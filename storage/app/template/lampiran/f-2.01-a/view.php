@@ -83,7 +83,7 @@
         <tr>
             <td colspan="13">Nomor Dokumen Perjalanan RI*</td>
             <td class="kanan">:</td>
-            <?= kotak($input['dokumen_perjalanan_pelapor'], 16); ?>
+            <?= kotak($input['dokumen_perjalanan_pelapor'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Kartu Keluarga</td>

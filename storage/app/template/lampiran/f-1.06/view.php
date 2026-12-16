@@ -281,7 +281,7 @@
             <td>&nbsp;</td>
         </tr>
         <tr>
-            <td colspan="7" style="height: 30px;">&nbsp;</td>
+            <td colspan="5" style="height: 30px;">&nbsp;</td>
         </tr>
         <tr>
             <td>&nbsp;</td>

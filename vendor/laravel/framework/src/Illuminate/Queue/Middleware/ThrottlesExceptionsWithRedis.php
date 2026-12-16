@@ -8,6 +8,8 @@ use Illuminate\Redis\Limiters\DurationLimiter;
 use Illuminate\Support\InteractsWithTime;
 use Throwable;
 
+use function call_user_func;
+
 class ThrottlesExceptionsWithRedis extends ThrottlesExceptions
 {
     use InteractsWithTime;
@@ -86,7 +88,6 @@ class ThrottlesExceptionsWithRedis extends ThrottlesExceptions
     /**
      * Specify the Redis connection that should be used.
      *
-     * @param  string  $name
      * @return $this
      */
     public function connection(string $name)

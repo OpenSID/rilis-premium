@@ -64,6 +64,7 @@ class MailerBundle extends AbstractBundle
                 ->scalarNode('message_bus')->resolvesAtCompileTime()->defaultNull()->info('The message bus to use. Defaults to the default bus if the Messenger component is installed.')->end()
                 ->scalarNode('dsn')->defaultNull()->end()
                 ->arrayNode('transports', 'transport')
+                    ->normalizeKeys(false)
                     ->useAttributeAsKey('name')
                     ->arrayPrototype()
                         ->beforeNormalization()
@@ -111,7 +112,9 @@ class MailerBundle extends AbstractBundle
                     ->useAttributeAsKey('name')
                     ->prototype('array')
                         ->normalizeKeys(false)
-                        ->acceptAndWrap(['string'], 'value')
+                        ->treatNullLike(null)
+                        ->treatTrueLike(true)
+                        ->acceptAndWrap(['string', 'array'], 'value')
                         ->beforeNormalization()
                             ->ifArray()
                             ->then(static fn ($v) => array_keys($v) !== ['value'] ? ['value' => $v] : $v)
@@ -196,6 +199,7 @@ class MailerBundle extends AbstractBundle
                         ->end()
                         ->arrayNode('certificates')
                             ->info('Recipient S/MIME certificates, as a map of email address to certificate file path. Cannot be used together with "repository".')
+                            ->normalizeKeys(false)
                             ->useAttributeAsKey('email')
                             ->scalarPrototype()->end()
                         ->end()
@@ -282,6 +286,7 @@ class MailerBundle extends AbstractBundle
                         ->end()
                         ->arrayNode('keys')
                             ->info('Recipient PGP public keys, as a map of email address to the path of a file holding exactly one key with a user ID for that address. Cannot be used together with "repository".')
+                            ->normalizeKeys(false)
                             ->useAttributeAsKey('email')
                             ->scalarPrototype()->end()
                         ->end()
@@ -418,11 +423,7 @@ class MailerBundle extends AbstractBundle
                 $headers->addMethodCall('add', [new Definition(TrackingHeader::class, [$tracking['opens'], $tracking['clicks']])]);
             }
             foreach ($config['headers'] as $name => $data) {
-                $value = $data['value'];
-                if (\in_array(strtolower($name), ['from', 'to', 'cc', 'bcc', 'reply-to'], true)) {
-                    $value = (array) $value;
-                }
-                $headers->addMethodCall('addHeader', [$name, $value]);
+                $headers->addMethodCall('addHeader', [$name, $data['value']]);
             }
             $messageListener = $container->getDefinition('mailer.message_listener');
             $messageListener->setArgument(0, $headers);

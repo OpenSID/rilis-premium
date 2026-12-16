@@ -83,7 +83,8 @@ class InlineFragmentRenderer extends RoutableFragmentRenderer
 
                 $this->dispatcher->dispatch($event, KernelEvents::EXCEPTION);
             } elseif (isset($options['alt'])) {
-                $this->logger?->warning(\sprintf('Exception thrown when rendering the "%s" fragment, using its "alt" URI instead (%s: %s at %s line %s)', $reference?->controller ?? $uri, get_debug_type($e), $e->getMessage(), basename($e->getFile()), $e->getLine()), ['exception' => $e]);
+                // the message quotes the one of the exception: a "{exception}" in it must not expand to the context below
+                $this->logger?->warning(str_replace('{exception}', '{ exception }', \sprintf('Exception thrown when rendering the "%s" fragment, using its "alt" URI instead (%s: %s at %s line %s)', $reference?->controller ?? $uri, get_debug_type($e), $e->getMessage(), basename($e->getFile()), $e->getLine())), ['exception' => $e]);
             }
 
             // let's clean up the output buffers that were created by the sub-request
@@ -123,7 +124,8 @@ class InlineFragmentRenderer extends RoutableFragmentRenderer
         unset($server['HTTP_IF_MODIFIED_SINCE']);
         unset($server['HTTP_IF_NONE_MATCH']);
 
-        $subRequest = Request::create($uri, 'get', [], $cookies, [], $server);
+        // an empty content keeps the sub-request from reading the body of the main request from php://input
+        $subRequest = Request::create($uri, 'get', [], $cookies, [], $server, '');
 
         static $setSession;
 

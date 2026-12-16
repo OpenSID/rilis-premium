@@ -2,6 +2,8 @@
 
 namespace Illuminate\Cache;
 
+use function is_null;
+
 class ApcStore extends TaggableStore
 {
     use RetrievesMultipleKeys;
@@ -23,7 +25,6 @@ class ApcStore extends TaggableStore
     /**
      * Create a new APC store.
      *
-     * @param  \Illuminate\Cache\ApcWrapper  $apc
      * @param  string  $prefix
      */
     public function __construct(ApcWrapper $apc, $prefix = '')

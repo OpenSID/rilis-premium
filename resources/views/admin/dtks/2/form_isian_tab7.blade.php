@@ -18,7 +18,9 @@
                     @foreach ($dtks->lampiran as $lampiran)
                         <tr data-id="{{ $lampiran->id }}">
                             <td>
-                                <a href="#" data-id="{{ $lampiran->id }}" class="btn-hapus btn bg-maroon btn-sm" title="Hapus Data" data-toggle="modal" data-target="#modal-confirm-delete-lampiran"><i class="fa fa-trash"></i> Hapus</a>
+                                @can('dtks:hapus')
+                                    <a href="#" data-id="{{ $lampiran->id }}" class="btn-hapus btn bg-maroon btn-sm" title="Hapus Data" data-toggle="modal" data-target="#modal-confirm-delete-lampiran"><i class="fa fa-trash"></i> Hapus</a>
+                                @endcan
                             </td>
                             <td>
                                 {{ $lampiran->judul }}
@@ -278,7 +280,7 @@
                             $('#form-7-upload').trigger('reset');
                             $('#tabel_lampiran tbody').append(`<tr data-id="` + data.data.id + `">` +
                                 `<td>` +
-                                `<a href="#" data-id="` + data.data.id + `" class="btn-hapus btn bg-maroon btn-sm"  title="Hapus Data" data-toggle="modal" data-target="#modal-confirm-delete-lampiran"><i class="fa fa-trash"></i> Hapus</a>` +
+                                (hapus == 1 ? `<a href="#" data-id="` + data.data.id + `" class="btn-hapus btn bg-maroon btn-sm"  title="Hapus Data" data-toggle="modal" data-target="#modal-confirm-delete-lampiran"><i class="fa fa-trash"></i> Hapus</a>` : ``) +
                                 `</td>` +
                                 `<td>` +
                                 data.data.judul +

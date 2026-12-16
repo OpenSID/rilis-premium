@@ -303,7 +303,7 @@
             <td colspan="1">Thn.</td>
             <td class="kotak tengah">&nbsp;&nbsp;</td>
             <td class="kotak tengah">&nbsp;&nbsp;</td>
-            <td colspan="20">&nbsp;</td>
+            <td colspan="18">&nbsp;</td>
         </tr>
         <tr>
             <td colspan="48">&nbsp;</td>

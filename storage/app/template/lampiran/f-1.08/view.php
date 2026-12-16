@@ -312,7 +312,7 @@
 			<td class="kotak satu"><?= $input['status_kk_bagi_yang_pindah']; ?></td>
 			<td colspan=4 class="padat">1. Numpang KK</td>
 			<td colspan=5 class="padat">2. Membuat KK Baru</td>
-			<td colspan=13 class="padat">3. Nama Kep. Keluarga dan Nomor KK Tetap</td>
+			<td colspan=12 class="padat">3. Nama Kep. Keluarga dan Nomor KK Tetap</td>
 		</tr>
 		<tr>
 			<td>7.</td>
@@ -421,7 +421,7 @@
 		<tr class="pendek">
 			<td><?= str_replace(' ', '&nbsp;', 'No.                            .., tgl.       ., 20') ?></td>
 			<td>&nbsp;</td>
-			<td><?= str_replace(' ', '&nbsp;', "No. {$format_surat}, tgl.       ., 20") ?></td>
+			<td><?= str_replace(' ', '&nbsp;', 'No. '.($format_surat ?? '').', tgl.       ., 20') ?></td>
 		</tr>
 		<tr style="font-size: 8mm; line-height: normal;">
 			<td>&nbsp;</td>

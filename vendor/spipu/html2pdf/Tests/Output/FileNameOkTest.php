@@ -7,7 +7,7 @@
  *
  * @package   Html2pdf
  * @author    Laurent MINGUET <webmaster@html2pdf.fr>
- * @copyright 2025 Laurent MINGUET
+ * @copyright 2008-2026 Laurent MINGUET
  */
 
 namespace Spipu\Html2Pdf\Tests\Output;
@@ -34,7 +34,7 @@ class FileNameOkTest extends AbstractTest
         $object->output('test.pdf');
         $result = ob_get_clean();
 
-        $this->assertContains('PhpUnit Test', $result);
+        $this->assertStringContainsString('PhpUnit Test', $result);
     }
 
     /**
@@ -48,7 +48,7 @@ class FileNameOkTest extends AbstractTest
         $object->writeHTML('Hello World');
         $result = $object->output('test.bad', 'S');
 
-        $this->assertContains('PhpUnit Test', $result);
+        $this->assertStringContainsString('PhpUnit Test', $result);
     }
 
     /**

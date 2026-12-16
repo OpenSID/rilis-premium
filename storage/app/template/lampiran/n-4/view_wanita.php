@@ -42,49 +42,49 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">1. Nama lengkap dan alias</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma]</strong></td>
+            <td colspan="26"><strong>[NAma]</strong></td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">2. Bin</td>
             <td>: </td>
-            <td colspan="27">[Form_biN]</td>
+            <td colspan="26">[Form_biN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">3. Nomor Induk Kependudukan</td>
             <td>: </td>
-            <td colspan="27">[NiK]</td>
+            <td colspan="26">[NiK]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">4. Tempat dan Tanggal Lahir</td>
             <td>: </td>
-            <td colspan="27">[TtL]</td>
+            <td colspan="26">[TtL]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">5. Kewarganegaraan</td>
             <td>: </td>
-            <td colspan="27">[WArga_negara]</td>
+            <td colspan="26">[WArga_negara]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">6. Agama</td>
             <td>: </td>
-            <td colspan="27">[AgAma]</td>
+            <td colspan="26">[AgAma]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">7. Pekerjaan</td>
             <td>: </td>
-            <td colspan="27">[PeKerjaan]</td>
+            <td colspan="26">[PeKerjaan]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">8. Alamat</td>
             <td>: </td>
-            <td colspan="27">[Alamat_lengkap]</td>
+            <td colspan="26">[Alamat_lengkap]</td>
         </tr>
     </table>
 
@@ -98,49 +98,49 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">1. Nama lengkap dan alias</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma_dcpw]</strong></td>
+            <td colspan="26"><strong>[NAma_dcpw]</strong></td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">2. Binti</td>
             <td>: </td>
-            <td colspan="27">[Form_binti_dcpW]</td>
+            <td colspan="26">[Form_binti_dcpW]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">3. Nomor Induk Kependudukan</td>
             <td>: </td>
-            <td colspan="27">[NiK_dcpw]</td>
+            <td colspan="26">[NiK_dcpw]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">4. Tempat dan Tanggal Lahir</td>
             <td>: </td>
-            <td colspan="27">[TtL_dcpw]</td>
+            <td colspan="26">[TtL_dcpw]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">5. Kewarganegaraan</td>
             <td>: </td>
-            <td colspan="27">[WArga_negara_dcpw]</td>
+            <td colspan="26">[WArga_negara_dcpw]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">6. Agama</td>
             <td>: </td>
-            <td colspan="27">[AgAma_dcpw]</td>
+            <td colspan="26">[AgAma_dcpw]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">7. Pekerjaan</td>
             <td>: </td>
-            <td colspan="27">[PeKerjaan_dcpw]</td>
+            <td colspan="26">[PeKerjaan_dcpw]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">8. Alamat</td>
             <td>: </td>
-            <td colspan="27">[Alamat_lengkap_dcpw]</td>
+            <td colspan="26">[Alamat_lengkap_dcpw]</td>
         </tr>
     </table>
 

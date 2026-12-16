@@ -14,6 +14,13 @@ use Illuminate\Support\Traits\ReflectsClosures;
 use PHPUnit\Framework\Assert as PHPUnit;
 use RuntimeException;
 
+use function array_slice;
+use function count;
+use function get_class;
+use function is_array;
+use function is_string;
+use function sprintf;
+
 class BusFake implements Fake, QueueingDispatcher
 {
     use MatchesProperties, ReflectsClosures;
@@ -76,17 +83,13 @@ class BusFake implements Fake, QueueingDispatcher
 
     /**
      * Indicates if commands should be serialized and restored when pushed to the Bus.
-     *
-     * @var bool
      */
     protected bool $serializeAndRestore = false;
 
     /**
      * Create a new bus fake instance.
      *
-     * @param  \Illuminate\Contracts\Bus\QueueingDispatcher  $dispatcher
      * @param  array|string  $jobsToFake
-     * @param  \Illuminate\Bus\BatchRepository|null  $batchRepository
      */
     public function __construct(QueueingDispatcher $dispatcher, $jobsToFake = [], ?BatchRepository $batchRepository = null)
     {
@@ -349,7 +352,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Assert if a chain of jobs was dispatched.
      *
-     * @param  array  $expectedChain
      * @return void
      */
     public function assertChained(array $expectedChain)
@@ -371,9 +373,9 @@ class BusFake implements Fake, QueueingDispatcher
         } elseif (! is_string($command)) {
             $instance = $command;
 
-            $command = get_class($instance);
+            $command = $instance::class;
 
-            $callback = function ($job) use ($instance) {
+            $callback = function ($job) use ($instance): bool {
                 return serialize($this->resetChainPropertiesToDefaults($job)) === serialize($instance);
             };
         }
@@ -404,7 +406,7 @@ class BusFake implements Fake, QueueingDispatcher
      */
     protected function resetChainPropertiesToDefaults($job)
     {
-        return tap(clone $job, function ($job) {
+        return tap(clone $job, function ($job): void {
             $job->chainConnection = null;
             $job->chainQueue = null;
             $job->chainCatchCallbacks = null;
@@ -448,7 +450,7 @@ class BusFake implements Fake, QueueingDispatcher
         $chain = $expectedChain;
 
         PHPUnit::assertTrue(
-            $this->dispatched($command, $callback)->contains(function ($job) use ($chain) {
+            $this->dispatched($command, $callback)->contains(function ($job) use ($chain): bool {
                 if (count($chain) !== count($job->chained)) {
                     return false;
                 }
@@ -516,6 +518,40 @@ class BusFake implements Fake, QueueingDispatcher
     }
 
     /**
+     * Assert if a job was batched based on a truth-test callback.
+     *
+     * @param  string|\Closure  $command
+     * @param  callable|array<string, mixed>|int|null  $callback
+     * @return void
+     */
+    public function assertBatchedJob($command, $callback = null)
+    {
+        if ($command instanceof Closure) {
+            [$command, $callback] = [$this->firstClosureParameterType($command), $command];
+        }
+
+        if (is_numeric($callback)) {
+            $count = $this->batchedJobs($command)->count();
+
+            PHPUnit::assertSame(
+                $callback, $count,
+                sprintf(
+                    "The expected [{$command}] job was batched {$count} %s instead of {$callback} %s.",
+                    Str::plural('time', $count),
+                    Str::plural('time', $callback)
+                )
+            );
+
+            return;
+        }
+
+        PHPUnit::assertTrue(
+            $this->batchedJobs($command, $callback)->isNotEmpty(),
+            "The expected [{$command}] job was not batched."
+        );
+    }
+
+    /**
      * Assert the number of batches that have been dispatched.
      *
      * @param  int  $count
@@ -536,7 +572,7 @@ class BusFake implements Fake, QueueingDispatcher
     public function assertNothingBatched()
     {
         $jobNames = (new Collection($this->batches))
-            ->map(fn ($batch) => $batch->jobs->map(fn ($job) => get_class($job)))
+            ->map(fn ($batch) => $batch->jobs->map(fn ($job) => $job::class))
             ->flatten()
             ->join("\n- ");
 
@@ -567,7 +603,7 @@ class BusFake implements Fake, QueueingDispatcher
             return new Collection;
         }
 
-        $callback = $this->resolveTruthTest($callback) ?: fn () => true;
+        $callback = $this->resolveTruthTest($callback) ?: fn (): bool => true;
 
         return (new Collection($this->commands[$command]))->filter(fn ($command) => $callback($command));
     }
@@ -575,7 +611,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Get all of the jobs dispatched synchronously matching a truth-test callback.
      *
-     * @param  string  $command
      * @param  callable|array<string, mixed>|null  $callback
      * @return \Illuminate\Support\Collection
      */
@@ -585,7 +620,7 @@ class BusFake implements Fake, QueueingDispatcher
             return new Collection;
         }
 
-        $callback = $this->resolveTruthTest($callback) ?: fn () => true;
+        $callback = $this->resolveTruthTest($callback) ?: fn (): bool => true;
 
         return (new Collection($this->commandsSync[$command]))->filter(fn ($command) => $callback($command));
     }
@@ -593,7 +628,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Get all of the jobs dispatched after the response was sent matching a truth-test callback.
      *
-     * @param  string  $command
      * @param  callable|array<string, mixed>|null  $callback
      * @return \Illuminate\Support\Collection
      */
@@ -603,7 +637,7 @@ class BusFake implements Fake, QueueingDispatcher
             return new Collection;
         }
 
-        $callback = $this->resolveTruthTest($callback) ?: fn () => true;
+        $callback = $this->resolveTruthTest($callback) ?: fn (): bool => true;
 
         return (new Collection($this->commandsAfterResponse[$command]))->filter(fn ($command) => $callback($command));
     }
@@ -621,6 +655,23 @@ class BusFake implements Fake, QueueingDispatcher
         }
 
         return (new Collection($this->batches))->filter(fn ($batch) => $callback($batch));
+    }
+
+    /**
+     * Get all of the batched jobs, including chained jobs, matching a truth-test callback.
+     *
+     * @param  string  $command
+     * @param  callable|array<string, mixed>|null  $callback
+     * @return \Illuminate\Support\Collection
+     */
+    public function batchedJobs($command, $callback = null)
+    {
+        $callback = $this->resolveTruthTest($callback) ?: fn (): bool => true;
+
+        return (new Collection($this->batches))
+            ->flatMap(fn (PendingBatch $batch) => $batch->jobs->flatten())
+            ->filter(fn ($job) => $job instanceof $command && $callback($job))
+            ->values();
     }
 
     /**
@@ -665,7 +716,7 @@ class BusFake implements Fake, QueueingDispatcher
     public function dispatch($command)
     {
         if ($this->shouldFakeJob($command)) {
-            $this->commands[get_class($command)][] = $this->getCommandRepresentation($command);
+            $this->commands[$command::class][] = $this->getCommandRepresentation($command);
         } else {
             return $this->dispatcher->dispatch($command);
         }
@@ -683,7 +734,7 @@ class BusFake implements Fake, QueueingDispatcher
     public function dispatchSync($command, $handler = null)
     {
         if ($this->shouldFakeJob($command)) {
-            $this->commandsSync[get_class($command)][] = $this->getCommandRepresentation($command);
+            $this->commandsSync[$command::class][] = $this->getCommandRepresentation($command);
         } else {
             return $this->dispatcher->dispatchSync($command, $handler);
         }
@@ -699,7 +750,7 @@ class BusFake implements Fake, QueueingDispatcher
     public function dispatchNow($command, $handler = null)
     {
         if ($this->shouldFakeJob($command)) {
-            $this->commands[get_class($command)][] = $this->getCommandRepresentation($command);
+            $this->commands[$command::class][] = $this->getCommandRepresentation($command);
         } else {
             return $this->dispatcher->dispatchNow($command, $handler);
         }
@@ -714,7 +765,7 @@ class BusFake implements Fake, QueueingDispatcher
     public function dispatchToQueue($command)
     {
         if ($this->shouldFakeJob($command)) {
-            $this->commands[get_class($command)][] = $this->getCommandRepresentation($command);
+            $this->commands[$command::class][] = $this->getCommandRepresentation($command);
         } else {
             return $this->dispatcher->dispatchToQueue($command);
         }
@@ -730,7 +781,7 @@ class BusFake implements Fake, QueueingDispatcher
     public function dispatchAfterResponse($command, $handler = null)
     {
         if ($this->shouldFakeJob($command)) {
-            $this->commandsAfterResponse[get_class($command)][] = $this->getCommandRepresentation($command);
+            $this->commandsAfterResponse[$command::class][] = $this->getCommandRepresentation($command);
         } else {
             $this->dispatcher->dispatchAfterResponse($command, $handler);
         }
@@ -766,7 +817,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Attempt to find the batch with the given ID.
      *
-     * @param  string  $batchId
      * @return \Illuminate\Bus\Batch|null
      */
     public function findBatch(string $batchId)
@@ -799,7 +849,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Record the fake pending batch dispatch.
      *
-     * @param  \Illuminate\Bus\PendingBatch  $pendingBatch
      * @return \Illuminate\Bus\Batch
      */
     public function recordPendingBatch(PendingBatch $pendingBatch)
@@ -829,7 +878,7 @@ class BusFake implements Fake, QueueingDispatcher
             ->contains(function ($job) use ($command) {
                 return $job instanceof Closure
                     ? $job($command)
-                    : $job === get_class($command);
+                    : $job === $command::class;
             });
     }
 
@@ -845,14 +894,13 @@ class BusFake implements Fake, QueueingDispatcher
             ->contains(function ($job) use ($command) {
                 return $job instanceof Closure
                     ? $job($command)
-                    : $job === get_class($command);
+                    : $job === $command::class;
             });
     }
 
     /**
      * Specify if commands should be serialized and restored when being batched.
      *
-     * @param  bool  $serializeAndRestore
      * @return $this
      */
     public function serializeAndRestore(bool $serializeAndRestore = true)
@@ -887,7 +935,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Set the pipes commands should be piped through before dispatching.
      *
-     * @param  array  $pipes
      * @return $this
      */
     public function pipeThrough(array $pipes)
@@ -922,7 +969,6 @@ class BusFake implements Fake, QueueingDispatcher
     /**
      * Map a command to a handler.
      *
-     * @param  array  $map
      * @return $this
      */
     public function map(array $map)

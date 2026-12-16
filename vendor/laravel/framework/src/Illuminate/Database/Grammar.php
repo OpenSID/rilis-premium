@@ -8,6 +8,9 @@ use Illuminate\Support\Stringable;
 use Illuminate\Support\Traits\Macroable;
 use RuntimeException;
 
+use function count;
+use function is_array;
+
 abstract class Grammar
 {
     use Macroable;
@@ -21,8 +24,6 @@ abstract class Grammar
 
     /**
      * Create a new grammar instance.
-     *
-     * @param  \Illuminate\Database\Connection  $connection
      */
     public function __construct(Connection $connection)
     {

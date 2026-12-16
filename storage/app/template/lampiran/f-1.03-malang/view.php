@@ -149,11 +149,11 @@
 						<td rowspan="3">Jenis Permohonan</td>
 						<td rowspan="3" class="kotak satu"><?= trim($input['jenis_permohonan'], "'"); ?></td>
 						<td colspan=11 class="padat">1. Surat Keterangan Kependudukan</td>
-						<td colspan=11 class="padat">4. Surat Keterangan Tempat Tinggal (SKTT) </td>
+						<td colspan=10 class="padat">4. Surat Keterangan Tempat Tinggal (SKTT) </td>
 					</tr>
 					<tr>
 						<td colspan=11 class="padat">2. Surat Keterangan Pindah</td>
-						<td colspan=11 class="padat">5. Bagi Orang Asing Tinggal Terbatas</td>
+						<td colspan=10 class="padat">5. Bagi Orang Asing Tinggal Terbatas</td>
 					</tr>
 					<tr>
 						<td colspan=11 class="padat">3. Surat Keterangan Pindah Luar Negeri (SKPLN)</td>
@@ -190,7 +190,7 @@
 						<td colspan=8 class="kotak" style="text-transform: uppercase;"><?= $config['nama_desa']; ?></td>
 						<td colspan=1>&nbsp;</td>
 						<td colspan=4>c. Kab/Kota</td>
-						<td colspan=10 class="kotak" style="text-transform: uppercase;"><?= $config['nama_kabupaten']; ?></td>
+						<td colspan=9 class="kotak" style="text-transform: uppercase;"><?= $config['nama_kabupaten']; ?></td>
 					</tr>
 
 					<tr>
@@ -199,7 +199,7 @@
 						<td colspan=8 class="kotak" style="text-transform: uppercase;"><?= $config['nama_kecamatan']; ?></td>
 						<td colspan=1>&nbsp;</td>
 						<td colspan=4>d. Provinsi</td>
-						<td colspan=10 class="kotak" style="text-transform: uppercase;"><?= $config['nama_propinsi']; ?></td>
+						<td colspan=9 class="kotak" style="text-transform: uppercase;"><?= $config['nama_propinsi']; ?></td>
 					</tr>
 
 					<tr>
@@ -259,7 +259,7 @@
 						<td colspan=8 class="kotak" style="text-transform: uppercase;"><?= $input['desa_atau_kelurahan_tujuan']; ?></td>
 						<td colspan=1>&nbsp;</td>
 						<td colspan=4>c. Kab/Kota</td>
-						<td colspan=10 class="kotak" style="text-transform: uppercase;"><?= $input['kabupaten_tujuan']; ?></td>
+						<td colspan=9 class="kotak" style="text-transform: uppercase;"><?= $input['kabupaten_tujuan']; ?></td>
 					</tr>
 					<tr>
 						<td>&nbsp;</td>
@@ -267,7 +267,7 @@
 						<td colspan=8 class="kotak" style="text-transform: uppercase;"><?= $input['kecamatan_tujuan']; ?></td>
 						<td colspan=1>&nbsp;</td>
 						<td colspan=4>d. Provinsi</td>
-						<td colspan=10 class="kotak" style="text-transform: uppercase;"><?= $input['provinsi_tujuan']; ?></td>
+						<td colspan=9 class="kotak" style="text-transform: uppercase;"><?= $input['provinsi_tujuan']; ?></td>
 					</tr>
 
 					<tr>
@@ -478,7 +478,7 @@
 					</tr>
 
 					<tr>
-						<td colspan=19>&nbsp;</td>
+						<td colspan=18>&nbsp;</td>
 						<td colspan=4>Kode Negara</td>
 					</tr>
 
@@ -535,7 +535,7 @@
 								<?php endif; ?>
 							</td>
 						<?php endfor; ?>
-						<td colspan="12">&nbsp;</td>
+						<td colspan="7">&nbsp;</td>
 					</tr>
 					<tr>
 						<td colspan=22>&nbsp;</td>

@@ -53,44 +53,44 @@ $individu['umur'] = str_pad($individu['umur'], 3, '0', STR_PAD_LEFT);
 
 $ibu = (new PendudukSaja())->dataIbu($individu['id'], $input['id_pend_ibu'] ?? null);
 if ($ibu) {
-    $input['nik_ibu']             = get_nik($ibu['nik']);
-    $input['nama_ibu']            = $ibu['nama'];
-    $input['tempat_lahir_ibu']    = strtoupper($ibu['tempatlahir']);
-    $input['tanggal_lahir_ibu']   = $ibu['tanggallahir'];
-    $input['umur_ibu']            = str_pad($ibu['umur'], 3, '0', STR_PAD_LEFT);
-    $input['pekerjaanid_ibu']     = str_pad($ibu['pekerjaan_id'], 2, '0', STR_PAD_LEFT);
-    $input['pekerjaanibu']        = $ibu['pek'];
-    $input['alamat_ibu']          = trim($ibu['alamat'] . ' ' . $ibu['dusun']);
-    $input['rt_ibu']              = $ibu['rt'];
-    $input['rw_ibu']              = $ibu['rw'];
+    $input['nik_ibu']             = get_nik($ibu['nik'] ?? '');
+    $input['nama_ibu']            = $ibu['nama'] ?? '';
+    $input['tempat_lahir_ibu']    = strtoupper($ibu['tempatlahir'] ?? '');
+    $input['tanggal_lahir_ibu']   = $ibu['tanggallahir'] ?? '';
+    $input['umur_ibu']            = str_pad((string) ($ibu['umur'] ?? ''), 3, '0', STR_PAD_LEFT);
+    $input['pekerjaanid_ibu']     = str_pad((string) ($ibu['pekerjaan_id'] ?? ''), 2, '0', STR_PAD_LEFT);
+    $input['pekerjaanibu']        = $ibu['pek'] ?? $ibu['pekerjaan'] ?? '';
+    $input['alamat_ibu']          = trim(($ibu['alamat'] ?? '') . ' ' . ($ibu['dusun'] ?? ''));
+    $input['rt_ibu']              = $ibu['rt'] ?? '';
+    $input['rw_ibu']              = $ibu['rw'] ?? '';
     $input['desaibu']             = $config['nama_desa'];
     $input['kecibu']              = $config['nama_kecamatan'];
     $input['kabibu']              = $config['nama_kabupaten'];
     $input['provinsiibu']         = $config['nama_propinsi'];
-    $input['kewarganegaraan_ibu'] = $ibu['wn'];
+    $input['kewarganegaraan_ibu'] = $ibu['wn'] ?? $ibu['warganegara'] ?? '';
 } else {
-    $input['pekerjaanid_ibu'] = str_pad($input['pekerjaanid_ibu'], 2, '0', STR_PAD_LEFT);
-    $input['umur_ibu']        = str_pad($input['umur_ibu'], 3, '0', STR_PAD_LEFT);
+    $input['pekerjaanid_ibu'] = str_pad((string) ($input['pekerjaanid_ibu'] ?? ''), 2, '0', STR_PAD_LEFT);
+    $input['umur_ibu']        = str_pad((string) ($input['umur_ibu'] ?? ''), 3, '0', STR_PAD_LEFT);
 }
 
 $ayah = (new PendudukSaja())->dataAyah($individu['id'], $input['id_pend_ayah'] ?? null);
 if ($ayah) {
-    $input['nik_ayah']             = get_nik($ayah['nik']);
-    $input['nama_ayah']            = $ayah['nama'];
-    $input['tempat_lahir_ayah']    = strtoupper($ayah['tempatlahir']);
-    $input['tanggal_lahir_ayah']   = $ayah['tanggallahir'];
-    $input['umur_ayah']            = str_pad($ayah['umur'], 3, '0', STR_PAD_LEFT);
-    $input['pekerjaanid_ayah']     = str_pad($ayah['pekerjaan_id'], 2, '0', STR_PAD_LEFT);
-    $input['pekerjaanayah']        = $ayah['pek'];
-    $input['alamat_ayah']          = trim($ayah['alamat'] . ' ' . $ayah['dusun']);
-    $input['rt_ayah']              = $ayah['rt'];
-    $input['rw_ayah']              = $ayah['rw'];
+    $input['nik_ayah']             = get_nik($ayah['nik'] ?? '');
+    $input['nama_ayah']            = $ayah['nama'] ?? '';
+    $input['tempat_lahir_ayah']    = strtoupper($ayah['tempatlahir'] ?? '');
+    $input['tanggal_lahir_ayah']   = $ayah['tanggallahir'] ?? '';
+    $input['umur_ayah']            = str_pad((string) ($ayah['umur'] ?? ''), 3, '0', STR_PAD_LEFT);
+    $input['pekerjaanid_ayah']     = str_pad((string) ($ayah['pekerjaan_id'] ?? ''), 2, '0', STR_PAD_LEFT);
+    $input['pekerjaanayah']        = $ayah['pek'] ?? $ayah['pekerjaan'] ?? '';
+    $input['alamat_ayah']          = trim(($ayah['alamat'] ?? '') . ' ' . ($ayah['dusun'] ?? ''));
+    $input['rt_ayah']              = $ayah['rt'] ?? '';
+    $input['rw_ayah']              = $ayah['rw'] ?? '';
     $input['desaayah']             = $config['nama_desa'];
     $input['kecayah']              = $config['nama_kecamatan'];
     $input['kabayah']              = $config['nama_kabupaten'];
     $input['provinsiayah']         = $config['nama_propinsi'];
-    $input['kewarganegaraan_ayah'] = $ayah['wn'];
+    $input['kewarganegaraan_ayah'] = $ayah['wn'] ?? $ayah['warganegara'] ?? '';
 } else {
-    $input['pekerjaanid_ayah'] = str_pad($input['pekerjaanid_ayah'], 2, '0', STR_PAD_LEFT);
-    $input['umur_ayah']        = str_pad($input['umur_ayah'], 3, '0', STR_PAD_LEFT);
+    $input['pekerjaanid_ayah'] = str_pad((string) ($input['pekerjaanid_ayah'] ?? ''), 2, '0', STR_PAD_LEFT);
+    $input['umur_ayah']        = str_pad((string) ($input['umur_ayah'] ?? ''), 3, '0', STR_PAD_LEFT);
 }

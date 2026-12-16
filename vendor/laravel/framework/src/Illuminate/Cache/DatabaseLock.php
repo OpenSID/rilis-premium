@@ -8,6 +8,8 @@ use Illuminate\Database\QueryException;
 use Illuminate\Database\SqlServerConnection;
 use Throwable;
 
+use function count;
+
 class DatabaseLock extends Lock
 {
     use DetectsConcurrencyErrors;
@@ -43,7 +45,6 @@ class DatabaseLock extends Lock
     /**
      * Create a new lock instance.
      *
-     * @param  \Illuminate\Database\Connection  $connection
      * @param  string  $table
      * @param  string  $name
      * @param  int  $seconds

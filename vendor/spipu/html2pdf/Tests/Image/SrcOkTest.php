@@ -7,7 +7,7 @@
  *
  * @package   Html2pdf
  * @author    Laurent MINGUET <webmaster@html2pdf.fr>
- * @copyright 2025 Laurent MINGUET
+ * @copyright 2008-2026 Laurent MINGUET
  */
 
 namespace Spipu\Html2Pdf\Tests\Image;
@@ -30,6 +30,6 @@ class SrcOkTest extends AbstractTest
         $object->writeHTML('Hello World <img src="'.dirname(__FILE__).'/res/logo.png" />');
         $result = $object->output('test.pdf', 'S');
 
-        $this->assertContains('PhpUnit Test', $result);
+        $this->assertStringContainsString('PhpUnit Test', $result);
     }
 }

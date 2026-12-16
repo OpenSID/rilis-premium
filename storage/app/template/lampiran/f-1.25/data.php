@@ -40,12 +40,12 @@ if (! defined('BASEPATH')) exit('No direct script access allowed');
     // include data kode
     include STORAGEPATH . 'app/template/lampiran/kode.php';
 
-    $input['alasan_pindah']                    = array_search(strtolower($input['alasan_pindah']), array_map('strtolower', $data['kode']['alasan_pindah']));
-    $input['jenis_kepindahan']                 = array_search(strtolower($input['jenis_kepindahan']), array_map('strtolower', $data['kode']['jenis_kepindahan']));
-    $input['status_kk_bagi_yang_tidak_pindah'] = array_search(strtolower($input['status_kk_bagi_yang_tidak_pindah']), array_map('strtolower', $data['kode']['status_kk_tidak_pindah']));
-    $input['status_kk_bagi_yang_pindah']       = array_search(strtolower($input['status_kk_bagi_yang_pindah']), array_map('strtolower', $data['kode']['status_kk_pindah']));
+    $input['alasan_pindah']                    = array_search(strtolower($input['alasan_pindah'] ?? ''), array_map('strtolower', $data['kode']['alasan_pindah']));
+    $input['jenis_kepindahan']                 = array_search(strtolower($input['jenis_kepindahan'] ?? ''), array_map('strtolower', $data['kode']['jenis_kepindahan']));
+    $input['status_kk_bagi_yang_tidak_pindah'] = array_search(strtolower($input['status_kk_bagi_yang_tidak_pindah'] ?? ''), array_map('strtolower', $data['kode']['status_kk_tidak_pindah']));
+    $input['status_kk_bagi_yang_pindah']       = array_search(strtolower($input['status_kk_bagi_yang_pindah'] ?? ''), array_map('strtolower', $data['kode']['status_kk_pindah']));
 
-    switch (strtoupper($input['klasifikasi_pindah'])) {
+    switch (strtoupper($input['klasifikasi_pindah'] ?? '')) {
         case 'DALAM SATU DESA/KELURAHAN':
             $input['judul_format'] = 'Dalam Satu Desa/Kelurahan';
             $input['kode_format']  = 'F-1.23';

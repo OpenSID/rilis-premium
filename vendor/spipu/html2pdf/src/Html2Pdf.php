@@ -7,11 +7,12 @@
  *
  * @package   Html2pdf
  * @author    Laurent MINGUET <webmaster@html2pdf.fr>
- * @copyright 2025 Laurent MINGUET
+ * @copyright 2008-2026 Laurent MINGUET
  */
 
 namespace Spipu\Html2Pdf;
 
+use DateTimeImmutable;
 use Spipu\Html2Pdf\Exception\Html2PdfException;
 use Spipu\Html2Pdf\Exception\ImageException;
 use Spipu\Html2Pdf\Exception\LongSentenceException;
@@ -20,6 +21,7 @@ use Spipu\Html2Pdf\Exception\HtmlParsingException;
 use Spipu\Html2Pdf\Extension\Core;
 use Spipu\Html2Pdf\Extension\ExtensionInterface;
 use Spipu\Html2Pdf\Parsing\HtmlLexer;
+use Spipu\Html2Pdf\Parsing\Marker;
 use Spipu\Html2Pdf\Parsing\Node;
 use Spipu\Html2Pdf\Parsing\TagParser;
 use Spipu\Html2Pdf\Parsing\TextParser;
@@ -71,10 +73,14 @@ class Html2Pdf
      */
     private $svgDrawer;
 
+    private Marker $marker;
+
     /**
      * @var SecurityInterface
      */
     private $security;
+
+    private FileLoader $fileLoader;
 
     protected $_langue           = 'fr';        // locale of the messages
     protected $_orientation      = 'P';         // page orientation : Portrait ou Landscape
@@ -179,8 +185,6 @@ class Html2Pdf
      * @param string  $encoding    charset encoding; default is UTF-8
      * @param array   $margins     Default margins (left, top, right, bottom)
      * @param false|int $pdfa        If TRUE set the document to PDF/A mode.
-     *
-     * @return Html2Pdf
      */
     public function __construct(
         $orientation = 'P',
@@ -188,7 +192,7 @@ class Html2Pdf
         $lang = 'fr',
         $unicode = true,
         $encoding = 'UTF-8',
-        $margins = array(5, 5, 5, 8),
+        $margins = [5, 5, 5, 8],
         $pdfa = false
     ) {
         // init the page number
@@ -206,8 +210,16 @@ class Html2Pdf
         // load the Locale
         Locale::load($this->_langue);
 
+        // forget the sub object of a previous document not cleaned (after an exception for example):
+        // it would measure this document with the security service and the file loader of the previous one
+        self::$_subobj = null;
+
         $this->security = new Security();
+        $this->fileLoader = new FileLoader($this->security);
+        $this->marker = new Marker();
         $this->pdf = new MyPdf($orientation, 'mm', $format, $unicode, $encoding, false, $pdfa);
+        $this->pdf->setMarker($this->marker);
+        $this->setGenerationDateTime(new DateTimeImmutable());
 
         $this->cssConverter = new CssConverter();
         $textParser = new TextParser($encoding);
@@ -216,10 +228,10 @@ class Html2Pdf
             $this->pdf,
             new TagParser($textParser),
             $this->cssConverter,
-            $this->security
+            $this->fileLoader
         );
         $this->parsingCss->fontSet();
-        $this->_defList = array();
+        $this->_defList = [];
 
         // init some tests
         $this->setTestTdInOnePage(true);
@@ -230,23 +242,21 @@ class Html2Pdf
 
         $this->lexer = new HtmlLexer();
         // init the HTML parsing object
-        $this->parsingHtml = new Parsing\Html($textParser);
+        $this->parsingHtml = new Parsing\Html($textParser, $this->marker);
         $this->_subHtml = null;
         $this->_subPart = false;
 
         $this->setDefaultMargins($margins);
         $this->setMargins();
-        $this->_marges = array();
+        $this->_marges = [];
 
         // init the form's fields
-        $this->_lstField = array();
+        $this->_lstField = [];
 
         $this->svgDrawer = new SvgDrawer($this->pdf, $this->cssConverter);
 
         $this->addExtension(new Core\HtmlExtension());
         $this->addExtension(new Core\SvgExtension($this->svgDrawer));
-
-        return $this;
     }
 
     /**
@@ -258,8 +268,8 @@ class Html2Pdf
     {
         return array(
             'major'     => 5,
-            'minor'     => 3,
-            'revision'  => 3,
+            'minor'     => 4,
+            'revision'  => 0,
         );
     }
 
@@ -295,7 +305,7 @@ class Html2Pdf
     public function setSecurityService(SecurityInterface $security): self
     {
         $this->security = $security;
-        $this->parsingCss->setSecurityService($security);
+        $this->fileLoader->setSecurityService($security);
 
         return $this;
     }
@@ -331,6 +341,34 @@ class Html2Pdf
     public function getSentenceMaxLines()
     {
         return $this->_sentenceMaxLines;
+    }
+
+    /**
+     * Set the generation date and time of the document, used by the automatic footer, the [[date_*]] markers
+     * of the HTML and the PDF metadata ; to call before writeHTML()
+     */
+    public function setGenerationDateTime(DateTimeImmutable $dateTime): self
+    {
+        $this->pdf->setGenerationDateTime($dateTime);
+        $this->marker->setCurrentDate($dateTime);
+
+        return $this;
+    }
+
+    /**
+     * Get the generation date and time of the document, the creation date and time of this object by default
+     */
+    public function getGenerationDateTime(): DateTimeImmutable
+    {
+        return $this->pdf->getGenerationDateTime();
+    }
+
+    /**
+     * Get the markers [[code]] replaced in the HTML and in the automatic footer
+     */
+    public function getMarker(): Marker
+    {
+        return $this->marker;
     }
 
     /**
@@ -554,7 +592,8 @@ class Html2Pdf
     public function clean()
     {
         self::$_subobj = null;
-        self::$_tables = array();
+        self::$_tables = [];
+        $this->fileLoader->clean();
 
         Locale::clean();
 
@@ -622,11 +661,9 @@ class Html2Pdf
     /**
      * convert HTML to PDF
      *
-     * @param string $html
-     *
      * @return Html2Pdf
      */
-    public function writeHTML($html)
+    public function writeHTML(string $html)
     {
         $html = $this->parsingHtml->prepareHtml($html);
         $html = $this->parsingCss->extractStyle($html);
@@ -640,11 +677,9 @@ class Html2Pdf
     /**
      * Preview the HTML before conversion
      *
-     * @param string $html
-     *
      * @return void
      */
-    public function previewHTML($html)
+    public function previewHTML(string $html)
     {
         $html = $this->parsingHtml->prepareHtml($html);
 
@@ -780,7 +815,10 @@ class Html2Pdf
                     $posX = $this->cssConverter->convertToMM($this->_background['posX'], $this->pdf->getW() - $imageWidth);
                     $posY = $this->cssConverter->convertToMM($this->_background['posY'], $this->pdf->getH() - $imageHeight);
 
-                    $this->pdf->Image($this->_background['img']['file'], $posX, $posY, $imageWidth);
+                    $file = $this->fileLoader->getImageFile((string) $this->_background['img']['src']);
+                    if ($file !== null) {
+                        $this->pdf->Image($file, $posX, $posY, $imageWidth);
+                    }
                 }
             }
 
@@ -1160,6 +1198,18 @@ class Html2Pdf
 
         // set the security service
         self::$_subobj->setSecurityService($this->getSecurityService());
+
+        // share the file loader, so that each remote file is loaded once for the whole document
+        self::$_subobj->setFileLoader($this->fileLoader);
+    }
+
+    /**
+     * Use the file loader of the main document
+     */
+    private function setFileLoader(FileLoader $fileLoader): void
+    {
+        $this->fileLoader = $fileLoader;
+        $this->parsingCss->setFileLoader($fileLoader);
     }
 
     /**
@@ -1182,9 +1232,6 @@ class Html2Pdf
         } else {
             $marge = $this->_margeLeft+$this->_margeRight;
         }
-
-        // BUGFIX : we have to call the method, because of a bug in php 5.1.6
-        self::$_subobj->pdf->getPage();
 
         // clone the sub object
         $subHtml = clone self::$_subobj;
@@ -1548,17 +1595,10 @@ class Html2Pdf
         // get the size of the image
         // WARNING : if URL, "allow_url_fopen" must turn to "on" in php.ini
 
-        if (strpos($src,'data:') === 0) {
-            $src = base64_decode( preg_replace('#^data:image/[^;]+;base64,#', '', $src) );
-            $infos = @getimagesizefromstring($src);
-            $src = "@{$src}";
-        } else {
-            $this->security->checkValidPath((string) $src);
-            $infos = @getimagesize($src);
-        }
+        $infos = $this->fileLoader->getImageSize((string) $src);
 
         // if the image does not exist, or can not be loaded
-        if (!is_array($infos) || count($infos)<2) {
+        if ($infos === null) {
             if ($this->_testIsImage) {
                 $e = new ImageException('Unable to get the size of the image ['.$src.']');
                 $e->setImage($src);
@@ -1567,19 +1607,17 @@ class Html2Pdf
 
             // display a gray rectangle
             $src = null;
-            $infos = array(16, 16);
+            $infos = [16, 16];
 
             // if we have a fallback Image, we use it
             if ($this->_fallbackImage) {
-                $src = $this->_fallbackImage;
-                $this->security->checkValidPath((string) $src);
-                $infos = @getimagesize($src);
-
-                if (count($infos)<2) {
-                    $e = new ImageException('Unable to get the size of the fallback image ['.$src.']');
-                    $e->setImage($src);
+                $infos = $this->fileLoader->getImageSize((string) $this->_fallbackImage);
+                if ($infos === null) {
+                    $e = new ImageException('Unable to get the size of the fallback image ['.$this->_fallbackImage.']');
+                    $e->setImage($this->_fallbackImage);
                     throw $e;
                 }
+                $src = $this->_fallbackImage;
             }
         }
 
@@ -1693,11 +1731,15 @@ class Html2Pdf
 
         // display the image
         if (!$this->_subPart && !$this->_isSubPart) {
+            $file = null;
             if ($src) {
-                $this->pdf->Image($src, $x, $y, $w, $h, '', $this->_isInLink);
+                $file = $this->fileLoader->getImageFile((string) $src);
+            }
+            if ($file !== null) {
+                $this->pdf->Image($file, $x, $y, $w, $h, '', $this->_isInLink);
             } else {
                 // rectangle if the image can not be loaded
-                $this->pdf->SetFillColorArray(array(240, 220, 220));
+                $this->pdf->SetFillColorArray([240, 220, 220]);
                 $this->pdf->Rect($x, $y, $w, $h, 'F');
             }
         }
@@ -1860,11 +1902,14 @@ class Html2Pdf
 
             // get the size of the image
             // WARNING : if URL, "allow_url_fopen" must be turned to "on" in php.ini
-            $this->security->checkValidPath((string) $iName);
-            $imageInfos=@getimagesize($iName);
+            $imageInfos = $this->fileLoader->getImageSize((string) $iName);
+            $iFile = null;
+            if ($imageInfos !== null) {
+                $iFile = $this->fileLoader->getImageFile((string) $iName);
+            }
 
             // if the image can not be loaded
-            if (!is_array($imageInfos) || count($imageInfos)<2) {
+            if ($iFile === null) {
                 if ($this->_testIsImage) {
                     $e = new ImageException('Unable to get the size of the image ['.$iName.']');
                     $e->setImage($iName);
@@ -1931,7 +1976,7 @@ class Html2Pdf
                             $cW = $imageXmax-$iX;
                         }
 
-                        $this->pdf->Image($iName, $iX, $iY, $imageWidth, $imageHeight, '', '');
+                        $this->pdf->Image($iFile, $iX, $iY, $imageWidth, $imageHeight, '', '');
                     }
                 }
 
@@ -2717,25 +2762,18 @@ class Html2Pdf
                 if ($background['img']) {
                     // get the size of the image
                     // WARNING : if URL, "allow_url_fopen" must be turned to "on" in php.ini
-                    if( strpos($background['img'],'data:') === 0 ) {
-                        $src = base64_decode( preg_replace('#^data:image/[^;]+;base64,#', '', $background['img']) );
-                        $infos = @getimagesizefromstring($src);
-                        $background['img'] = "@{$src}";
-                    }else{
-                        $this->security->checkValidPath((string) $background['img']);
-                        $infos = @getimagesize($background['img']);
-                    }
-                    if (is_array($infos) && count($infos)>1) {
+                    $infos = $this->fileLoader->getImageSize((string) $background['img']);
+                    if ($infos !== null) {
                         $background['img'] = [
-                            'file'   => $background['img'],
-                            'width'  => (int) $infos[0],
-                            'height' => (int) $infos[1]
+                            'src'    => $background['img'],
+                            'width'  => $infos[0],
+                            'height' => $infos[1]
                         ];
                     } else {
-                        $background = array();
+                        $background = [];
                     }
                 } else {
-                    $background = array();
+                    $background = [];
                 }
             }
 
@@ -5848,14 +5886,14 @@ class Html2Pdf
         // set certificate file
         $certificate = (string) $param['src'];
         $this->security->checkValidPath($certificate);
-        if(!file_exists($certificate)) {
+        if (!$this->isExistingFile($certificate)) {
             return true;
         }
 
         // Set private key
         $privkey = (string) $param['privkey'];
         $this->security->checkValidPath($privkey);
-        if(strlen($privkey)==0 || !file_exists($privkey)) {
+        if (!$this->isExistingFile($privkey)) {
             $privkey = $certificate;
         }
 
@@ -5897,6 +5935,19 @@ class Html2Pdf
         // nothing to do here
 
         return true;
+    }
+
+    /**
+     * Check that a path is an existing file, a path with a null byte being considered as missing
+     */
+    protected function isExistingFile(string $path): bool
+    {
+        // file_exists() throws a ValueError on a null byte since PHP 8.6
+        if (str_contains($path, "\0")) {
+            return false;
+        }
+
+        return file_exists($path);
     }
 
     /**

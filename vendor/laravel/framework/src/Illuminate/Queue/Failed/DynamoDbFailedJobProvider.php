@@ -9,6 +9,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 
+use function is_null;
+
 class DynamoDbFailedJobProvider implements FailedJobProviderInterface
 {
     /**
@@ -35,7 +37,6 @@ class DynamoDbFailedJobProvider implements FailedJobProviderInterface
     /**
      * Create a new DynamoDb failed job provider.
      *
-     * @param  \Aws\DynamoDb\DynamoDbClient  $dynamo
      * @param  string  $applicationName
      * @param  string  $table
      */
@@ -110,8 +111,8 @@ class DynamoDbFailedJobProvider implements FailedJobProviderInterface
         ]);
 
         return (new Collection($results['Items']))
-            ->sortByDesc(fn ($result) => (int) $result['failed_at']['N'])
-            ->map(function ($result) {
+            ->sortByDesc(fn ($result): int => (int) $result['failed_at']['N'])
+            ->map(function ($result): object {
                 return (object) [
                     'id' => $result['uuid']['S'],
                     'connection' => $result['connection']['S'],

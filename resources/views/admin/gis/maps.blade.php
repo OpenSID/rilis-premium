@@ -1,5 +1,6 @@
 @extends('admin.layouts.index')
 @include('admin.layouts.components.asset_highcharts')
+@include('admin.layouts.components.datetime_picker')
 
 @section('content')
     @include('admin.layouts.components.notifikasi')

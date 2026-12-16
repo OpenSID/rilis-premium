@@ -18,6 +18,12 @@ use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
+use function call_user_func;
+use function count;
+use function in_array;
+use function is_array;
+use function is_null;
+
 /**
  * @method array validate(array $rules, ...$params)
  * @method array validateWithBag(string $errorBag, array $rules, ...$params)
@@ -149,7 +155,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Get the full URL for the request with the added query string parameters.
      *
-     * @param  array  $query
      * @return string
      */
     public function fullUrlWithQuery(array $query)
@@ -221,7 +226,7 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     {
         $segments = explode('/', $this->decodedPath());
 
-        return array_values(array_filter($segments, function ($value) {
+        return array_values(array_filter($segments, function ($value): bool {
             return $value !== '';
         }));
     }
@@ -383,12 +388,11 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Merge new input into the current request's input array.
      *
-     * @param  array  $input
      * @return $this
      */
     public function merge(array $input)
     {
-        return tap($this, function (Request $request) use ($input) {
+        return tap($this, function (Request $request) use ($input): void {
             $request->getInputSource()
                 ->replace((new Collection($input))->reduce(
                     function ($requestInput, $value, $key) {
@@ -404,7 +408,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Merge new input into the request's input, but only when that key is missing from the request.
      *
-     * @param  array  $input
      * @return $this
      */
     public function mergeIfMissing(array $input)
@@ -418,7 +421,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Replace the input values for the current request.
      *
-     * @param  array  $input
      * @return $this
      */
     public function replace(array $input)
@@ -432,10 +434,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      * This method belongs to Symfony HttpFoundation and is not usually needed when using Laravel.
      *
      * Instead, you may use the "input" method.
-     *
-     * @param  string  $key
-     * @param  mixed  $default
-     * @return mixed
      *
      * @deprecated use ->input() instead
      */
@@ -647,7 +645,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Set the locale for the request instance.
      *
-     * @param  string  $locale
      * @return void
      */
     public function setRequestLocale(string $locale)
@@ -658,7 +655,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Set the default locale for the request instance.
      *
-     * @param  string  $locale
      * @return void
      */
     public function setDefaultRequestLocale(string $locale)
@@ -734,7 +730,7 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      */
     public function getUserResolver()
     {
-        return $this->userResolver ?: function () {
+        return $this->userResolver ?: function (): void {
             //
         };
     }
@@ -742,7 +738,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Set the user resolver callback.
      *
-     * @param  \Closure  $callback
      * @return $this
      */
     public function setUserResolver(Closure $callback)
@@ -759,7 +754,7 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      */
     public function getRouteResolver()
     {
-        return $this->routeResolver ?: function () {
+        return $this->routeResolver ?: function (): void {
             //
         };
     }
@@ -767,7 +762,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
     /**
      * Set the route resolver callback.
      *
-     * @param  \Closure  $callback
      * @return $this
      */
     public function setRouteResolver(Closure $callback)
@@ -779,8 +773,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
 
     /**
      * Get all of the input and files for the request.
-     *
-     * @return array
      */
     public function toArray(): array
     {
@@ -791,7 +783,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      * Determine if the given offset exists.
      *
      * @param  string  $offset
-     * @return bool
      */
     public function offsetExists($offset): bool
     {
@@ -807,7 +798,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      * Get the value at the given offset.
      *
      * @param  string  $offset
-     * @return mixed
      */
     public function offsetGet($offset): mixed
     {
@@ -819,7 +809,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      *
      * @param  string  $offset
      * @param  mixed  $value
-     * @return void
      */
     public function offsetSet($offset, $value): void
     {
@@ -830,7 +819,6 @@ class Request extends SymfonyRequest implements Arrayable, ArrayAccess
      * Remove the value at the given offset.
      *
      * @param  string  $offset
-     * @return void
      */
     public function offsetUnset($offset): void
     {

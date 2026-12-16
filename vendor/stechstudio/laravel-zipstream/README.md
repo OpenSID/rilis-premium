@@ -10,7 +10,32 @@ A fast and simple streaming zip file downloader for Laravel.
 - Builds zip files from local or S3 file sources, or any other PSR7 stream.
 - Provides a direct download stream to your user. The zip download begins immediately even though the zip is still being created. No need to save the zip to disk first.
 - Calculates the zip filesize up front for the `Content-Length` header. The user gets an accurate download time estimate in their browser.
-- Built on top of the excellent [ZipStream-PHP](https://github.com/maennchen/ZipStream-PHP) library.
+
+## Four ways to build the zip
+
+Your code stays the same. Leave it as is, and PHP builds the zip in the request. Add `handoff()`, and the package passes the file list to a faster builder, which streams the zip to the customer instead:
+
+```php
+return Zip::create('photos.zip', $files)->handoff();
+```
+
+| | Where the zip is built | Best for | Why choose it |
+|---|---|---|---|
+| **PHP** (the default) | In the request, with [ZipStream-PHP](https://github.com/maennchen/ZipStream-PHP) | Any app, with nothing to set up | Simplicity. Nothing to install or run, and it works everywhere. |
+| **Go on the app's server** | [zipstream-server](https://github.com/stechstudio/zipstream-server), next to the app, behind the site's nginx | Apps on your own servers, such as with Forge, Ploi or Vito | Less CPU and memory, and PHP is free in milliseconds. It runs beside the app, so there's nothing new to host. |
+| **Cloudflare Worker** | [zipstream-worker](https://github.com/stechstudio/zipstream-worker), on Cloudflare | Laravel Cloud, or any app that would rather not run a server | Takes zip work off your web servers entirely. Cloudflare builds and sends every zip, and there's no server to run. A great fit when no zip will top 100 GB. |
+| **Go as a service** | zipstream-server on a box of its own, serving any number of apps | Hosts where you can't change nginx, or many apps sharing one service | Takes zip work off your web servers too, where a Worker isn't a good fit: zips over 100 GB, caches or saves over 100 MiB, lists over 32 MiB, or no Cloudflare account. It's the answer for truly massive zips, and it can [back up a Worker](#use-a-worker-and-a-go-service-together) for them. |
+
+### Why hand off
+
+- **Free up PHP workers.** A PHP download holds a worker until the last byte. A 5 GB zip going to a customer at 2 MB/s holds one for about 40 minutes, while page requests wait on the rest of the pool. A handed-off download frees the worker in a few milliseconds.
+- **Use less CPU.** On Linux, PHP used 4 to 6 CPU seconds per GB of zip, and Go used 2 to 2.5. The Worker uses about 2.4, on Cloudflare's machines rather than yours.
+- **Use far less memory.** Each PHP download added about 6 MB, on top of a worker that took 85 MB in a bare Laravel app and takes more in a real one. Go added under 1 MB per download, and stayed under 50 MB in all with 40 downloads at once.
+- **Finish zips of many files sooner.** Go and the Worker open the next file while the current one streams; PHP opens files one at a time. Over a home connection, a typical zip finished 2 to 3 times sooner, and a 2,000-file zip 14 times sooner. Inside AWS, where each request to S3 is quicker, the gap narrows.
+- **Pay less.** Zip downloads stop deciding how big your PHP servers must be, since one small Go process serves them all. The Worker needs Cloudflare's Workers Paid plan, $5 a month, which covers about 12 TB of zips. Cloudflare doesn't charge for the Worker's bandwidth, and R2 charges no egress fees. Laravel Cloud's object storage is built on R2, so the Worker suits Laravel Cloud apps well.
+- **Keep PHP as the fallback.** If the builder is down or can't be reached, the package logs a warning and PHP streams the zip. A zip the builder can't take, such as one with compression or a `then()` callback, throws an exception that says why, so you find out while testing.
+
+The PHP and Go figures come from benchmarks of laravel-zipstream 5.11 against the Go prototype of zipstream-server, both reading real S3, on a 6-core Linux box. Handed-off zips are stored without compression, which suits photos, videos and archives, since they don't compress anyway. [Hand off the zip](#hand-off-the-zip) has the setup for each builder.
 
 ## Upgrading
 
@@ -324,6 +349,227 @@ public function boot()
 ```
 
 Your custom type will be checked before the built-in types, so you can even override default behavior by matching the same source patterns.
+
+<a name="hand-off-downloads-to-zipstream-server"></a>
+
+## Hand off the zip
+
+Call `handoff()`, and the package sends the zip's file list to one of three builders, as compared in [Four ways to build the zip](#four-ways-to-build-the-zip):
+
+- [Go on the app's server](#set-up-go-on-the-apps-server): [zipstream-server](https://github.com/stechstudio/zipstream-server) runs next to the app, and nginx streams the zip from it. It reads S3, URL and local files directly.
+- [Go as a service](#set-up-go-as-a-service): zipstream-server runs on a box of its own, and the app redirects the customer to it.
+- [Cloudflare Worker](#set-up-the-cloudflare-worker): [zipstream-worker](https://github.com/stechstudio/zipstream-worker) runs on Cloudflare, and the app redirects the customer to it.
+
+```php
+return Zip::create('photos.zip', $files)
+    ->setMeta(['order_id' => $order->id])
+    ->handoff();
+```
+
+The zip holds the same files, names and comments as one PHP would build. If the server is down, the package logs a warning and streams the zip with PHP as before.
+
+### Set up Go on the app's server
+
+1. Install the server. This downloads the right build for the machine, checks it against the release's checksums, and prints the next two steps:
+
+    ```bash
+    php artisan zipstream:install
+    ```
+
+2. Run the server as a daemon, as the site user, from the site's folder. In Ploi or Forge, add a daemon with this command:
+
+    ```bash
+    php artisan zipstream:serve
+    ```
+
+    For systemd, use the unit in zipstream-server's [`deploy/zipstream.service`](https://github.com/stechstudio/zipstream-server/blob/main/deploy/zipstream.service).
+
+3. Add the nginx block that `zipstream:install` printed to the site's `server { }` block, then reload nginx. It looks like this, with your socket path:
+
+    ```nginx
+    location /_zipstream/ {
+        internal;
+        proxy_pass http://unix:/home/ploi/example.com/storage/zipstream/server.sock:/zips/;
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+    }
+    ```
+
+4. Check the whole path, from PHP to the server through nginx:
+
+    ```bash
+    php artisan zipstream:handoff-check
+    ```
+
+    Run this after setup. If nginx can't open the socket, customers get a 502 rather than a PHP download, and the check says which permission is in the way.
+
+The app and the server share a secret, derived from `APP_KEY`, so there's nothing to set. To use your own, set `ZIPSTREAM_HANDOFF_SECRET`.
+
+Everything lives in `storage/zipstream`: the server binaries, its `config.json` (written from your Laravel config), the socket, and download lists waiting to start. The `handoff` section of `config/zipstream.php` holds the rest: timeouts, how long presigned S3 URLs last, and `allowed_roots`, the folders local files may come from. The default, `/`, lets the server read any file the site user can, as PHP does; list narrower folders to limit it. Set `ZIPSTREAM_HANDOFF_ENABLED=false` to stream every zip with PHP. Set `ZIPSTREAM_HANDOFF_CALLBACK_URL` when the server can't reach the app at its public URL, for example behind a load balancer.
+
+### Deploys and upgrades
+
+Add `zipstream:install` to the deploy script, after `config:cache`:
+
+```bash
+php artisan config:cache
+php artisan zipstream:install
+```
+
+Each package release pins the server version it was tested with. On a deploy, `zipstream:install` does nothing unless something changed. When the pinned version or the server's config changed (a new `APP_KEY`, say), it installs the new build and reloads the running server.
+
+A reload doesn't drop anything. The server starts a new worker on the same socket, sends new downloads to it, and lets the old worker finish the downloads it is streaming, for up to 30 minutes. If the new worker fails to start, the old one keeps serving and `zipstream:install` prints a warning without failing the deploy. The next deploy tries again.
+
+- `php artisan zipstream:status` shows the installed, pinned and running versions, and how many downloads are in progress.
+- `php artisan zipstream:reload` reloads by hand, for example after changing `.env` without a deploy.
+- A reload applies a new `ZIPSTREAM_HANDOFF_SOCKET_MODE`. A new `ZIPSTREAM_HANDOFF_SOCKET` path takes a restart: the server stops, and the daemon starts it on the new path.
+- Set `ZIPSTREAM_SERVER_VERSION` to pin a different server version.
+
+Stopping or restarting the daemon doesn't cut off downloads either. The server stops taking new ones at once, and the downloads in progress run to the end. So a deploy that restarts every daemon on the site, as Forge and Vito can, is safe. The old server's last log lines go missing, because the daemon manager stops reading its output, but its downloads and callbacks finish. `zipstream:status` counts the downloads older servers are still finishing.
+
+<a name="run-the-server-on-its-own-box"></a>
+
+### Set up Go as a service
+
+The setup above needs the server on the app's box and a block in the site's nginx config. Where you can't change nginx, as on Laravel Cloud, run the server on a box of its own and use the service driver. The app redirects the customer to the service, and the service streams the zip.
+
+1. Set up the service box with zipstream-server's [service mode guide](https://github.com/stechstudio/zipstream-server#service-mode). One service can serve many apps. Give each app its own key and secret in the service's `config.json`.
+
+2. Set these in the app's environment:
+
+    ```bash
+    ZIPSTREAM_HANDOFF_DRIVER=service
+    ZIPSTREAM_HANDOFF_URL=https://zips.example.com   # https in production; http is for local tests
+    ZIPSTREAM_HANDOFF_KEY=myapp      # this app's key in the service's config.json
+    ZIPSTREAM_HANDOFF_SECRET=...     # this app's secret there
+    ```
+
+    The service driver doesn't derive a secret from `APP_KEY`, so set one.
+
+3. Check the whole path:
+
+    ```bash
+    php artisan zipstream:handoff-check
+    ```
+
+    It checks that the service answers, that the app redirects to it, and that the service sends the zip. If the app sits behind a proxy or load balancer, trust it (`$middleware->trustProxies(at: '*')` in `bootstrap/app.php`), or the check's signed URL fails with a 403.
+
+The service holds no S3 keys and can't read the app's files. It gets presigned URLs, so every file must be on S3 or another URL. A local file, or a cache or save to a local path, throws a `HandoffNotSupportedException`. The service won't fetch from loopback or private addresses, so a URL in a zip can't reach the service's own network.
+
+Start a download with a link, a form or `window.location`. The app redirects the browser to the service, on another site, so a download made with `fetch` or XHR can't follow it.
+
+If the app runs on more than one instance, use a shared cache store, such as Redis or the database. The callback that reports a finished download can reach any instance, and it reads the zip's snapshot from the cache.
+
+If the service is down, or the nginx in front of it answers 502, 503 or 504, the package logs a warning and PHP streams the zip. `saveTo()` falls back the same way, except on a 504 or a connection lost after the app sent the list: the service may still be writing, so it throws a `HandoffSaveFailedException`. A DNS or certificate error also goes to your exception handler, since it won't fix itself. `zipstream:install`, `serve`, `reload` and `status` are for the local driver and don't run with the service driver.
+
+<a name="run-the-service-on-a-cloudflare-worker"></a>
+
+### Set up the Cloudflare Worker
+
+[zipstream-worker](https://github.com/stechstudio/zipstream-worker) speaks the same protocol as the service, so you can deploy it to Cloudflare instead of running a box. It reads files from S3, R2 or any URL, and writes caches and saves to S3 or R2.
+
+1. Deploy it with its [README](https://github.com/stechstudio/zipstream-worker#deploy).
+2. Add the app to the Worker. This prints the lines for the app's environment:
+
+    ```bash
+    npm run add-app myapp
+    ```
+
+3. Set those lines in the app's environment:
+
+    ```bash
+    ZIPSTREAM_HANDOFF_DRIVER=service
+    ZIPSTREAM_HANDOFF_URL=https://zipstream-worker.example.workers.dev
+    ZIPSTREAM_HANDOFF_KEY=myapp
+    ZIPSTREAM_HANDOFF_SECRET=...
+    ```
+
+4. Check the whole path with `php artisan zipstream:handoff-check`.
+
+Everything in [Set up Go as a service](#set-up-go-as-a-service) applies. A Worker also has limits of its own:
+
+- It builds zips up to about 100 GB, and less for many files: each 10,000 files use as much CPU as about 13 GB. Cloudflare stops a download after 5 minutes of CPU, so the Worker refuses a bigger zip. A [fallback service](#use-a-worker-and-a-go-service-together) builds it if you have one, and PHP streams it if you don't.
+- It uploads at most 100 MiB. A bigger cache is skipped and the download goes on. A bigger save comes back to the app, and PHP saves the zip.
+- It gives a cache at most 15 seconds to finish after the customer disconnects. A cache that takes longer fails, and `ZipHandoffComplete` reports it.
+- It takes a list of at most 32 MiB, or about 20,000 to 50,000 files.
+- Each file without a size costs the Worker a lookup. The package lists sizes for S3 files that share a folder, which needs `s3:ListBucket` on the bucket. Without it, the Worker looks each size up. Set sizes yourself when you have them, as in [Specify your own filesizes](#specify-your-own-filesizes).
+
+### Use a Worker and a Go service together
+
+Let the Worker build most zips and send the ones past its limits to Go as a service:
+
+```env
+ZIPSTREAM_HANDOFF_URL=https://zipstream-worker.example.workers.dev
+ZIPSTREAM_HANDOFF_FALLBACK_URL=https://zips.example.com
+```
+
+Give the Go service the same app key and secret as the Worker. Every zip goes to the Worker first. The Go service builds the ones the Worker refuses or can't fully handle:
+
+- zips over about 100 GB, or fewer GB with many files;
+- lists over 32 MiB;
+- saves over 100 MiB;
+- caches over 100 MiB. The Worker says up front that it would skip one, from zipstream-worker 1.3.0. If the Go service can't take the zip, the Worker sends it without the cache.
+
+Any other refusal, such as a bad signature, goes to PHP, and so does a zip the Go service can't take. `php artisan zipstream:handoff-check` checks both services: it checks that the Go service is up and accepts a list signed with your key and secret.
+
+### Build the zip near your files
+
+Whatever builds the zip reads every file from your bucket, one request per file. Run it in the bucket's region, and each request is a short hop. Run it far away, and a zip of many files spends most of its time waiting on round trips.
+
+- **Go on the app's server:** the server reads from wherever the app runs. Keep the app in the bucket's region.
+- **Go as a service:** put the service box in the bucket's region.
+- **Cloudflare Worker:** Cloudflare runs a Worker near the visitor unless told otherwise. For files in S3, add a placement hint with the bucket's region, as in [Run it near your files](https://github.com/stechstudio/zipstream-worker#run-it-near-your-files). In our tests that halved the time for zips of many files, and naming the wrong region made them about three times slower than no hint, in one run.
+
+If your files are in more than one region, run a service or Worker in each, and point each app at the one near its files.
+
+### Cache and save
+
+`cache()`, `cacheToDisk()`, `saveTo()` and `saveToDisk()` work with `handoff()`. The server writes the zip to the local file or S3 object itself.
+
+```php
+// Stream to the customer and write a copy to S3 at the same time.
+return Zip::create('photos.zip', $files)
+    ->cacheToDisk('s3', "zips/{$order->id}.zip")
+    ->handoff();
+
+// Have the server write the zip, and get its size back.
+$size = Zip::create('photos.zip', $files)->handoff()->saveToDisk('s3', 'exports');
+```
+
+- A cache finishes even if the customer disconnects, so the next request can use it. If writing the cache fails, the download carries on, the package logs a warning, and `ZipHandoffComplete` reports it.
+- `saveTo()` waits until the server has written the zip, with no time limit. Set `save_timeout` in the `handoff` config to cap the wait. PHP's own time limit still applies to a web request, so run a large save in a queue job. If the server can't be reached, PHP saves the zip itself. If the server took the zip and then failed or ran out of time, `saveTo()` throws a `HandoffSaveFailedException` rather than write the file a second time.
+- Local files must be inside `allowed_roots`, and the service driver can't write them at all. The server writes to a temporary file next to the target and renames it when done, so no one reads half a zip.
+
+### What can't be handed off
+
+`handoff()` throws a `HandoffNotSupportedException` that lists every problem, when the zip uses any of these:
+
+- `cache()`, `cacheToDisk()`, `saveTo()` or `saveToDisk()` to a stream, to S3 without credentials to sign the upload, or to a custom file type that doesn't implement `STS\ZipStream\Contracts\HandoffTarget`
+- a `then()` callback
+- deflate compression, in config or on a file
+- a custom file type that doesn't implement `STS\ZipStream\Contracts\HandoffSource`
+- more than 1 MB of raw data from `addRaw()`
+- with the service driver, a local file, or a cache or save to a local path
+
+A custom file type opts in by returning its source from `toHandoffSource()`: one of `['url' => ...]`, `['path' => ...]` or `['data' => ...]`. To cache or save to it, it returns its target from `toHandoffTarget()`: `['path' => ...]`, or `['url' => ..., 'headers' => [...], 'max_size' => ...]` for an HTTP PUT.
+
+### Events
+
+A handed-off zip fires two events instead of `ZipStreaming` and `ZipStreamed`:
+
+- `ZipHandedOff($builder, $id, $size)` when the server accepts the zip.
+- `ZipHandoffComplete($builder, $id, $status, $bytes, $error, $cacheStatus, $cacheError)` when the download ends. `$status` is `completed`, `failed` or `cancelled`, when the customer disconnects. `$cacheStatus` is `completed` or `failed` when the zip has a cache, and null otherwise.
+
+A handed-off `saveTo()` fires both events before it returns.
+
+In `ZipHandoffComplete`, the Builder is rebuilt from a snapshot in your cache. Its name, meta, fingerprint and file list match the original, but its files can't be read again.
+
+### Limits
+
+- A presigned S3 URL stops working when the credentials that signed it expire. EC2 instance-role credentials can expire in under an hour, so a very long download can fail partway.
+- The server needs a size for every file, and looks up any the list doesn't give. With the service driver, the package first fills in sizes for S3 files that share a folder, with one listing per 1,000 files and at most 10 seconds in all. If a URL gives no length, the zip streams with PHP.
+- S3 takes at most 5 GB in one upload, as it does from PHP. A bigger zip isn't cached, though the download goes on, and a bigger save throws a `HandoffSaveFailedException`.
+- S3 drops an upload that sends nothing for about 20 seconds. A cache is written only as fast as the customer downloads, so a customer who pauses can make an S3 cache fail. A local cache doesn't have this problem.
 
 ## Filename sanitization
 

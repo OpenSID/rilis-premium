@@ -54,7 +54,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <table align="center" style="padding: 5px 15px; border: solid 1px black;">
                     <tr>
                         <td><strong style="font-size: 12pt;">FORMULIR PENCATATAN PERKAWINAN</strong></td>
@@ -304,7 +304,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
@@ -366,7 +366,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="30">&nbsp;</td>
+            <td colspan="29">&nbsp;</td>
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
@@ -392,7 +392,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>II. DATA AYAH DARI SUAMI</strong>
             </td>
         </tr>
@@ -569,7 +569,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
 
         <tr>
@@ -577,7 +577,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>III. DATA IBU DARI SUAMI</strong>
             </td>
         </tr>
@@ -721,7 +721,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="5">&nbsp;</td>
+            <td colspan="1">&nbsp;</td>
         </tr>
         <tr>
             <td colspan="13">&nbsp;</td>
@@ -754,14 +754,14 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
         <tr>
             <td colspan="48">&nbsp;</td>
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>IV. DATA ISTRI</strong>
             </td>
         </tr>
@@ -908,7 +908,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="5">&nbsp;</td>
+            <td colspan="1">&nbsp;</td>
         </tr>
         <tr>
             <td colspan="13">&nbsp;</td>
@@ -995,7 +995,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
@@ -1067,7 +1067,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>V. DATA AYAH DARI ISTRI</strong>
             </td>
         </tr>
@@ -1211,7 +1211,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="5">&nbsp;</td>
+            <td colspan="1">&nbsp;</td>
         </tr>
         <tr>
             <td colspan="13">&nbsp;</td>
@@ -1244,7 +1244,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
 
         <tr>
@@ -1252,7 +1252,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>VI. DATA IBU DARI ISTRI</strong>
             </td>
         </tr>
@@ -1396,7 +1396,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="5">&nbsp;</td>
+            <td colspan="1">&nbsp;</td>
         </tr>
         <tr>
             <td colspan="13">&nbsp;</td>
@@ -1429,7 +1429,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
 
         <tr>
@@ -1437,7 +1437,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>VII. DATA SAKSI</strong>
             </td>
         </tr>
@@ -1447,7 +1447,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>DATA SAKSI I</strong>
             </td>
         </tr>
@@ -1591,7 +1591,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="5">&nbsp;</td>
+            <td colspan="1">&nbsp;</td>
         </tr>
         <tr>
             <td colspan="13">&nbsp;</td>
@@ -1624,7 +1624,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
 
         <tr>
@@ -1632,7 +1632,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>DATA SAKSI II</strong>
             </td>
         </tr>
@@ -1798,7 +1798,7 @@
                 </td>
             <?php endfor; ?>
             <td>&nbsp;</td>
-            <td colspan="33"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
+            <td colspan="32"> Lihat tata cara pengisian formulir X JENIS PEKERJAAN No. 1 s/d 88</td>
         </tr>
 
         <tr>
@@ -1806,7 +1806,7 @@
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>
-            <td colspan="48">
+            <td colspan="47">
                 <strong>VIII. DATA PERKAWINAN</strong>
             </td>
         </tr>
@@ -1896,7 +1896,7 @@
                     <?php endif; ?>
                 </td>
             <?php endfor; ?>
-            <td colspan="9">&nbsp;</td>
+            <td colspan="3">&nbsp;</td>
         </tr>
         <tr>
             <td>&nbsp;&nbsp;</td>

@@ -7,6 +7,9 @@ use Illuminate\Contracts\Cache\Store;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\InteractsWithTime;
 
+use function array_slice;
+use function is_null;
+
 class StorageStore implements Store
 {
     use InteractsWithTime, RetrievesMultipleKeys;
@@ -42,7 +45,6 @@ class StorageStore implements Store
     /**
      * Create a new storage cache store instance.
      *
-     * @param  \Illuminate\Contracts\Filesystem\Filesystem  $disk
      * @param  string  $directory
      * @param  string  $prefix
      * @param  array|bool|null  $serializableClasses
@@ -109,7 +111,7 @@ class StorageStore implements Store
     {
         $raw = $this->getPayload($key);
 
-        return tap(((int) $raw['data']) + $value, function ($newValue) use ($key, $raw) {
+        return tap(((int) $raw['data']) + $value, function ($newValue) use ($key, $raw): void {
             $this->put($key, $newValue, $raw['time'] ?? 0);
         });
     }

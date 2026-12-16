@@ -32,7 +32,7 @@
             <div class="box box-info">
                 <div class="box-header with-border">
                     <div class="row mepet">
-                        @if (can('hapus') && $selected_nav == 'pesan')
+                        @if (can('ubah') && $selected_nav == 'pesan')
                             <div class="col-sm-2">
                                 <a href="#confirm-arsip" data-toggle="modal" class="btn btn-social btn-warning btn-sm btn-block aksi-terpilih disabled" title="Arsipkan Pesan Terpilih"><i class="fa fa-archive"></i> Arsipkan</a>
                             </div>
@@ -72,7 +72,7 @@
         </div>
     </div>
 
-    @if (can('hapus'))
+    @if (can('ubah'))
         <div class="modal fade" id="confirm-arsip" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -160,7 +160,7 @@
                 TableData.draw();
             });
 
-            if (hapus == 0 || {{ $selected_nav == 'arsip' ? 'true' : 'false' }}) {
+            if (ubah == 0 || {{ $selected_nav == 'arsip' ? 'true' : 'false' }}) {
                 TableData.column(0).visible(false);
             }
 

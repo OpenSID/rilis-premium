@@ -5,6 +5,10 @@ namespace Illuminate\Process;
 use Illuminate\Contracts\Process\ProcessResult as ProcessResultContract;
 use OutOfBoundsException;
 
+use function count;
+use function is_array;
+use function is_string;
+
 class FakeProcessSequence
 {
     /**
@@ -30,8 +34,6 @@ class FakeProcessSequence
 
     /**
      * Create a new fake process sequence instance.
-     *
-     * @param  array  $processes
      */
     public function __construct(array $processes = [])
     {

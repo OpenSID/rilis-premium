@@ -1,0 +1,17 @@
+{
+    "name": "LayananMandiri",
+    "alias": "Layanan Mandiri",
+    "description": "Halaman admin Layanan Mandiri: Kotak Pesan, Pendaftar, Pendapat, dan Pengaturan (premium#7456)",
+    "keywords": [],
+    "providers": [
+        "Modules\\LayananMandiri\\Providers\\LayananMandiriServiceProvider"
+    ],
+    "files": [],
+    "totalInstall": 0,
+    "price": "RP. 0",
+    "version": "1.0.0",
+    "requires_entitlement": false,
+    "removable": false,
+    "marketplace": false,
+    "menu_slug": "layanan-mandiri"
+}

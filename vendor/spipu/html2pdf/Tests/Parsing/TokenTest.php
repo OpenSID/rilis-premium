@@ -7,18 +7,18 @@
  *
  * @package   Html2pdf
  * @author    Laurent MINGUET <webmaster@html2pdf.fr>
- * @copyright 2025 Laurent MINGUET
+ * @copyright 2008-2026 Laurent MINGUET
  */
 
 namespace Spipu\Html2Pdf\Tests\Parsing;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 use Spipu\Html2Pdf\Parsing\Token;
 
 /**
  * Class TokenTest
  */
-class TokenTest extends PHPUnit_Framework_TestCase
+class TokenTest extends TestCase
 {
 
     /**
