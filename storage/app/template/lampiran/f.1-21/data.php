@@ -37,14 +37,14 @@
 
     defined('BASEPATH') || exit('No direct script access allowed');
 
-    define('MAX_ANGGOTA_F116', 10);
-    define('MAX_ANGGOTA_F101', 10);
+    defined('MAX_ANGGOTA_F116') || define('MAX_ANGGOTA_F116', 10);
+    defined('MAX_ANGGOTA_F101') || define('MAX_ANGGOTA_F101', 10);
 
     $semuaAnggota = App\Models\PendudukSaja::where('id_kk', $individu['id_kk'])->get();
     $anggota      = $semuaAnggota->toArray();
     $anggota_ikut = $semuaAnggota->filter(static fn($q) => !$q->isKepalaKeluarga())->values();
 
-    switch (strtolower($input['alasan_permohonan'])) {
+    switch (strtolower($input['alasan_permohonan'] ?? '')) {
         case 'karena penambahan anggota keluarga (kelahiran, kedatangan)':
             $input['alasan_permohonan'] = 1;
             break;

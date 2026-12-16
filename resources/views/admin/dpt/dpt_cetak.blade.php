@@ -55,9 +55,9 @@
                     <td>{{ strtoupper($data->nama) }}</td>
                     <td>{{ $data->jenis_kelamin }}</td>
                     <td>{{ strtoupper($data->keluarga->alamat ?? $data->alamat_sekarang) }}</td>
-                    <td>{{ strtoupper($data->keluarga->wilayah->dusun ?? $data->wilayah->dusun) }}</td>
-                    <td>{{ $data->keluarga->wilayah->rw ?? $data->wilayah->rw }}</td>
-                    <td>{{ $data->keluarga->wilayah->rt ?? $data->wilayah->rt }}</td>
+                    <td>{{ strtoupper($data->keluarga->wilayah->dusun ?? $data->wilayah?->dusun) }}</td>
+                    <td>{{ $data->keluarga->wilayah->rw ?? $data->wilayah?->rw }}</td>
+                    <td>{{ $data->keluarga->wilayah->rt ?? $data->wilayah?->rt }}</td>
                     <td>{{ $data->tempatlahir }}</td>
                     <td>{{ tgl_indo($data->tanggallahir) }}</td>
                     <td align="right">{{ usia($data->tanggallahir, $tglPemilihan, '%y') }}</td>

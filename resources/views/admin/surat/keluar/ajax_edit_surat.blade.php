@@ -1,4 +1,5 @@
 <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data">
+    @csrf
     <div class="modal-body">
         <div class="form-group">
             <label for="alasan">Alasan</label>

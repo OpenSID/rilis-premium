@@ -55,7 +55,7 @@
     </table>
 
     <p style="margin: 0; text-align: center;" class="title-nikah"><u>SURAT KETERANGAN KEMATIAN</u></p>
-    <p style="margin: 0; text-align: center;">Nomor : <?= $format_surat ?></p>
+    <p style="margin: 0; text-align: center;">Nomor : <?= $format_surat ?? '' ?></p>
 
     <p>Yang bertanda tangan di bawah ini menjelaskan dengan sesungguhnya bahwa : </p>
     <table id="kop" class="disdukcapil">

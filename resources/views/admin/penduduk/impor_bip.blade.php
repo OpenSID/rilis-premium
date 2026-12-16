@@ -15,10 +15,11 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('penduduk'), 'label' => 'Data Penduduk'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('penduduk.index'), 'label' => 'Data Penduduk'])
         </div>
         <div class="box-body">
-            {!! form_open($form_action, 'class="form-horizontal" id="impor" enctype="multipart/form-data"') !!}
+            <form action="{{ $form_action }}" method="POST" class="form-horizontal" id="impor" enctype="multipart/form-data">
+            @csrf
             <p><b>Penting: Impor BIP hanya bisa dilakukan ketika data penduduk belum ada</b></p>
             <p>Proses ini untuk mengimpor data Buku Induk Penduduk (BIP) yang diperoleh dari Disdukcapil dalam format Excel.
             </p>
@@ -43,10 +44,7 @@
                 </small>
             </p>
             <p>
-            @php
-                ci()->load->helper('number');
-            @endphp
-            <p>Batas maksimal pengunggahan berkas <strong>{{ byte_format(min(max_upload(), (int) (setting('impor_data_penduduk') ?: 2) * 1024 * 1024), 0) }}</strong></p>
+            <p>Batas maksimal pengunggahan berkas <strong>{{ \Illuminate\Support\Number::fileSize(min(max_upload(), (int) (setting('impor_data_penduduk') ?: 2) * 1024 * 1024)) }}</strong></p>
             <p>Proses ini akan membutuhkan waktu beberapa menit, menyesuaikan dengan spesifikasi komputer server SID,
                 banyaknya data dan sambungan internet yang tersedia.</p>
             </p>
@@ -58,9 +56,9 @@
                                 <label for="file" class="col-md-2 col-lg-3 control-label">Pilih File .xls:</label>
                                 <div class="col-sm-12 col-md-5 col-lg-5">
                                     <div class="input-group input-group-sm">
-                                        <input type="text" class="form-control" id="file_path_bip" name="userfile">
+                                        <input type="text" class="form-control" id="file_path_bip" name="userfile_path">
                                         <input type="file" class="hidden" id="file_bip" name="userfile"
-                                            accept="application/octet-stream, application/vnd.ms-excel, application/x-csv, text/x-csv, text/csv, application/csv, application/excel, application/vnd.msexcel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel.sheet.macroenabled.12"
+                                            accept=".xls"
                                         />
                                         <span class="input-group-btn">
                                             <button type="button" class="btn btn-info" id="file_browser_bip"><i class="fa fa-search"></i> Browse</button>

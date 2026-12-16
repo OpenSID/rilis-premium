@@ -2,6 +2,27 @@
 
 @section('title', 'Laporan Suplemen ' . set_ucwords($suplemen['nama']))
 
+@push('css')
+    <style>
+        /* Lebar kolom tetap dan isi panjang tanpa spasi dipecah di dalam kolomnya agar tabel muat di lembar. */
+        table.border.thick {
+            table-layout: fixed;
+        }
+
+        table.border.thick th,
+        table.border.thick td {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        table.border.thick th.padat,
+        table.border.thick td.padat {
+            width: 4%;
+            white-space: normal;
+        }
+    </style>
+@endpush
+
 @section('header')
     <div style="text-align: center; margin-bottom: 10px;">
         @if ($aksi != 'unduh')

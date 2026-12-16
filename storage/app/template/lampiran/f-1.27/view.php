@@ -148,7 +148,7 @@
 	<p style="text-align: center;">
 		<strong style="font-size: 12pt;">FORMULIR PERMOHONAN PINDAH DATANG WNI</strong><br>
 		<strong><?= $input['judul_format'] ?></strong><br>
-		No. <?= $format_surat ?>
+		No. <?= $format_surat ?? '' ?>
 	</p>
 
 	<table class="disdukcapil">

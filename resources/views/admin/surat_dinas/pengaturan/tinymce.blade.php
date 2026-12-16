@@ -7,7 +7,7 @@
 
     <div class="box-body">
         <div class="form-group">
-            <textarea name="template_desa" data-filemanager='{!! json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) !!}' data-urlkodeisian="surat_dinas" data-urlsalintemplate="surat_dinas" data-salintemplate="isi" class="form-control input-sm editor required">{{ $suratDinas->template_desa ?? $suratDinas->template }}</textarea>
+            <textarea name="template_desa" data-filemanager='{!! json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) !!}' data-urlkodeisian="surat_dinas" data-urlsalintemplate="surat_dinas" data-salintemplate="isi" class="form-control input-sm editor required">{{ old('template_desa', $suratDinas->template_desa ?? $suratDinas->template) }}</textarea>
         </div>
     </div>
 </div>
@@ -42,7 +42,7 @@
                         <div class="row">
                             <label for="isi-judul" class="col-sm-2">Judul Bagian</label>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-sm required judul isi-judul" name="judul" value="{{ $suratDinas->form_isian->individu->judul ?: 'Utama' }}" minlength="3" maxlength="20">
+                                <input type="text" class="form-control input-sm required judul isi-judul" name="judul" value="{{ old('judul', $suratDinas->form_isian?->individu?->judul ?: 'Utama') }}" minlength="3" maxlength="20">
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px">
@@ -78,7 +78,7 @@
                 </div>
                 @forelse ($kategori_nama as $item)
                     @php
-                        $kategori = $kategori_isian[$item];
+                        $kategori = $kategori_isian[$item] ?? [];
                     @endphp
                     <div class="tab-pane" id="tab-{{ $item }}">
                         <div class="box-body">

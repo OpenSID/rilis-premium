@@ -9,9 +9,9 @@
 
 @section('breadcrumb')
     @if ($edit == '2')
-        <li><a href="{{ ci_route('penduduk') }}"> Daftar Penduduk</a></li>
+        <li><a href="{{ route('penduduk.index') }}"> Daftar Penduduk</a></li>
     @else
-        <li><a href="{{ ci_route("penduduk.form.{$id}.1") }}"> Biodata Penduduk</a></li>
+        <li><a href="{{ route('penduduk.form', $id) }}"> Biodata Penduduk</a></li>
         <li><a href=#> Lokasi Tempat Tinggal</a></li>
     @endif
 @endsection
@@ -21,6 +21,7 @@
 
     <div class="box box-info">
         <form id="validasi" action="{{ $form_action }}" method="POST" class="form-horizontal">
+            @csrf
             <div class="box-body">
                 <div id="tampil-map"></div>
             </div>
@@ -40,10 +41,10 @@
                 </div>
 
                 @if ($edit == '0')
-                    <a href="{{ ci_route('penduduk') }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Kembali"><i class="fa fa-arrow-circle-o-left"></i> Kembali</a>
-                    <a href="{{ ci_route("penduduk.ajax_penduduk_maps.{$id}.2") }}" class="btn btn-social btn-warning btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Ubah"><i class="fa fa-edit"></i> Ubah</a>
+                    <a href="{{ route('penduduk.index') }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Kembali"><i class="fa fa-arrow-circle-o-left"></i> Kembali</a>
+                    <a href="{{ route('penduduk.ajax_penduduk_maps', [$id, 2]) }}" class="btn btn-social btn-warning btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Ubah"><i class="fa fa-edit"></i> Ubah</a>
                 @elseif ($edit == '1')
-                    <a href="{{ ci_route("penduduk.form.{$id}.1") }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Kembali"><i class="fa fa-arrow-circle-o-left"></i> Kembali</a>
+                    <a href="{{ route('penduduk.form', $id) }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Kembali"><i class="fa fa-arrow-circle-o-left"></i> Kembali</a>
                     @include('admin.layouts.components.buttons.ekspor_gpx')
                     <button type='reset' class='btn btn-social btn-danger btn-sm' id="reset-peta"><i class='fa fa-times'></i> Reset</button>
                     @if ($penduduk['status_dasar'] == 1 || !isset($penduduk['status_dasar']))
@@ -51,7 +52,7 @@
                             Simpan</button>
                     @endif
                 @elseif ($edit == '2')
-                    <a href="{{ ci_route('penduduk') }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Kembali"><i class="fa fa-arrow-circle-o-left"></i> Kembali</a>
+                    <a href="{{ route('penduduk.index') }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Kembali"><i class="fa fa-arrow-circle-o-left"></i> Kembali</a>
                     @include('admin.layouts.components.buttons.ekspor_gpx')
                     <button type='reset' class='btn btn-social btn-danger btn-sm' id="reset-peta"><i class='fa fa-times'></i> Reset</button>
                     @if ($penduduk['status_dasar'] == 1 || !isset($penduduk['status_dasar']))

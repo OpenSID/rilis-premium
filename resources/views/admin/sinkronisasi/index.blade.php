@@ -35,17 +35,19 @@
                                     <td class="aksi">
                                         @php $slug = \Illuminate\Support\Str::slug($data); @endphp
                                         @if (in_array($slug, ['penduduk', 'identitas-desa', 'program-bantuan', 'pembangunan']))
-                                            @if (setting('sinkronisasi_opendk') && $list_setting?->firstWhere('key', 'api_opendk_key')?->value)
-                                                <a href="#" data-href="{{ route('sinkronisasi.kirim', $slug) }}"
-                                                    class="btn btn-social btn-primary btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block kirim_data"
-                                                    title="Kirim Data"
-                                                    data-modul='{{ isset($modul[$data]) ? json_encode($modul[$data], JSON_THROW_ON_ERROR) : '' }}'
-                                                    data-body="Apakah yakin mengirim data {{ $data }} ke OpenDK?">
-                                                    <i class="fa fa-random"></i> Kirim Data
-                                                </a>
-                                            @else
-                                                <a href="#" title="API Key Belum Ditentukan" class="btn btn-social btn-primary btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" disabled><i class="fa fa-random"></i> Kirim Data</a>
-                                            @endif
+                                            @can('sinkronisasi:ubah')
+                                                @if (setting('sinkronisasi_opendk') && $list_setting?->firstWhere('key', 'api_opendk_key')?->value)
+                                                    <a href="#" data-href="{{ route('sinkronisasi.kirim', $slug) }}"
+                                                        class="btn btn-social btn-primary btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block kirim_data"
+                                                        title="Kirim Data"
+                                                        data-modul='{{ isset($modul[$data]) ? json_encode($modul[$data], JSON_THROW_ON_ERROR) : '' }}'
+                                                        data-body="Apakah yakin mengirim data {{ $data }} ke OpenDK?">
+                                                        <i class="fa fa-random"></i> Kirim Data
+                                                    </a>
+                                                @else
+                                                    <a href="#" title="API Key Belum Ditentukan" class="btn btn-social btn-primary btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" disabled><i class="fa fa-random"></i> Kirim Data</a>
+                                                @endif
+                                            @endcan
                                         @else
                                             <a href="{{ route('sinkronisasi.kirim', $slug) }}" class="btn btn-social btn-warning btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Buka Modul"><i class="fa fa-link"></i> Buka Modul</a>
                                         @endif

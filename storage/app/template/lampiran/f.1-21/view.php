@@ -165,7 +165,7 @@
             <td colspan="3" class="tengah">RW.</td>
             <td colspan="5" class="kotak"><?= $individu['rw']?></td>
             <td colspan="5" class="left">Pos. Kod.</td>
-            <td colspan="5" class="kotak"><?= $individu['kode_pos']?></td>
+            <td colspan="5" class="kotak"><?= $individu['kode_pos'] ?? '' ?></td>
             <td colspan="7">&nbsp;</td>
             <td colspan="2">&nbsp;</td>
             <td colspan="5">&nbsp;</td>

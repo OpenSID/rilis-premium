@@ -51,7 +51,7 @@
                     <tr>
                         <td><strong>Lokasi Pembangunan</strong></td>
                         <td> : </td>
-                        <td> {{ $pembangunan->wilayah?->dusun }}</td>
+                        <td> {{ $pembangunan->alamat }}</td>
                     </tr>
                     <tr>
                         <td><strong>Sumber Anggaran</strong></td>
@@ -88,7 +88,12 @@
                     @foreach ($dokumentasi as $value)
                         <tr>
                             <td class="text-center">
-                                <h4>{{ $value->keterangan . ' ' . $value->persentase }}</h4>
+                                @if (filled($value->persentase))
+                                    <h4>{{ $value->persentase }}</h4>
+                                @endif
+                                @if (filled($value->keterangan))
+                                    <p>{{ $value->keterangan }}</p>
+                                @endif
                                 <img class="gambar-pembangunan" src="{{ is_file(base_path(LOKASI_GALERI . $value->gambar)) ? to_base64(base_path(LOKASI_GALERI . $value->gambar)) : '' }}" width="400" height="200" alt="{{ $pembangunan->judul }}">
                             </td>
                         </tr>

@@ -18,6 +18,7 @@
 </style>
 
 <form action="{{ $form_action }}" method="post" id="validasi" class="form-horizontal">
+    @csrf
     <input type="hidden" name="list_id" value="">
     <div id="atur_bagan" class='modal-body'>
         <div class="pengurus alert notif-info">
@@ -37,7 +38,7 @@
                             <option value="">Pilih Atasan</option>
                             <option value="-1">-- Tidak ada atasan (keluarkan dari bagan) --</option>
                             @foreach ($atasan as $data)
-                                <option value="{{ $data['id'] }}" @selected($pamong['atasan'] == $data['id'])>{{ $data['nama'] }} ({{ $data['jabatan']['nama'] }})</option>
+                                <option value="{{ $data['id'] }}">{{ $data['nama'] }} ({{ $data['jabatan']['nama'] }})</option>
                             @endforeach
                         </select>
                     </div>
@@ -45,7 +46,7 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label bagan" for="jabatan">Tingkat</label>
                     <div class="col-sm-9">
-                        <input name="bagan_tingkat" class="form-control input-sm number" type="text" placeholder="Angka menunjukkan tingkat di bagan organisasi. Contoh: 2" value="{{ $pamong['bagan_tingkat'] }}">
+                        <input name="bagan_tingkat" class="form-control input-sm number" type="text" placeholder="Angka menunjukkan tingkat di bagan organisasi. Contoh: 2" value="">
                     </div>
                 </div>
                 <div class="form-group">

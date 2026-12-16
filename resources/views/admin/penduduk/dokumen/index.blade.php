@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('penduduk') }}"> Data {{ $module_name }}</a></li>
+    <li><a href="{{ route('penduduk.index') }}"> Data {{ $module_name }}</a></li>
     <li class="active">Dokumen / Kelengkapan {{ $module_name }}</li>
 @endsection
 
@@ -18,7 +18,7 @@
         <div class="box-header with-border">
             @if (can('u'))
                 <a
-                    href="{{ ci_route('penduduk.dokumen_form', $penduduk->id) }}"
+                    href="{{ route('penduduk.dokumen_form', $penduduk->id) }}"
                     title="Tambah"
                     data-remote="false"
                     data-toggle="modal"
@@ -28,13 +28,13 @@
                 ><i class='fa fa-plus'></i>Tambah</a>
             @endif
             @if (can('h'))
-                <a href="#confirm-delete" title="Hapus Data" onclick="deleteAllBox('mainform','{{ ci_route('penduduk.delete_dokumen', $penduduk->id) }}', 'DELETE')" class="btn btn-social btn-danger btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hapus-terpilih"><i
+                <a href="#confirm-delete" title="Hapus Data" onclick="deleteAllBox('mainform','{{ route('penduduk.delete_dokumen', $penduduk->id) }}', 'DELETE')" class="btn btn-social btn-danger btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hapus-terpilih"><i
                         class='fa fa-trash-o'
                     ></i> Hapus</a>
             @endif
             @include('admin.layouts.components.tombol_kembali', [
-                'url' => preg_match('/bumindes_arsip/i', $_SERVER['HTTP_REFERER']) ? ci_route('bumindes_arsip.clear') : ci_route('penduduk.detail', $penduduk->id),
-                'label' => 'Halaman ' . $_SERVER['HTTP_REFERER'] == ci_route('bumindes_arsip') ? 'Bumindes Arsip' : 'Biodata Penduduk',
+                'url' => preg_match('/bumindes_arsip/i', (string) request()->headers->get('referer')) ? url('bumindes_arsip/clear') : route('penduduk.detail', $penduduk->id),
+                'label' => 'Halaman ' . request()->headers->get('referer') == url('bumindes_arsip') ? 'Bumindes Arsip' : 'Biodata Penduduk',
             ])
 
         </div>
@@ -53,15 +53,16 @@
                         <tr>
                             <td nowrap style="padding-top : 10px;padding-bottom : 10px;">Alamat</td>
                             <td nowrap> : {{ $penduduk->alamat_sekarang ?? $penduduk->alamat }} RT/RW :
-                                {{ $penduduk->wilayah->rt }}/{{ $penduduk->wilayah->rw }}
-                                {{ strtoupper(setting('sebutan_dusun')) }} : {{ $penduduk->wilayah->dusun }} </td>
+                                {{ $penduduk->wilayah?->rt }}/{{ $penduduk->wilayah?->rw }}
+                                {{ strtoupper(setting('sebutan_dusun')) }} : {{ $penduduk->wilayah?->dusun }} </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+                @csrf
             <div class="table-responsive">
-                @if ($parent_jenis)
+                @if (! empty($parent_jenis))
                     <h5 class="box-title text-center">Daftar Kategori {{ $parent_jenis }}</h5>
                 @endif
                 <table class="table table-bordered table-hover tabel-daftar" id="tabeldata">
@@ -92,7 +93,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('penduduk.dokumen_datatables') }}?id_pend={{ $penduduk->id }}",
+                    url: "{{ route('penduduk.dokumen_datatables') }}?id_pend={{ $penduduk->id }}",
                     method: 'POST',
                 },
                 columns: [{

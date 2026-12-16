@@ -19,12 +19,12 @@
                         <tr>
                             <td>Kepala Keluarga</td>
                             <td>:</td>
-                            <td>{{ $keluarga->kepalaKeluarga->nik . ' - ' . $keluarga->kepalaKeluarga->nama }}</td>
+                            <td>{{ $keluarga->kepalaKeluarga?->nik . ' - ' . $keluarga->kepalaKeluarga?->nama }}</td>
                         </tr>
                         <tr>
                             <td>Alamat</td>
                             <td>:</td>
-                            <td>{{ $keluarga->kepalaKeluarga->alamat_wilayah }}</td>
+                            <td>{{ $keluarga->kepalaKeluarga?->alamat_wilayah }}</td>
                         </tr>
                     </tbody>
                 </table>

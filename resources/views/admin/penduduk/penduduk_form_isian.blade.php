@@ -7,13 +7,14 @@
 <div class="col-md-9">
     <div class="box box-primary">
         <div class="box-header with-border">
-            @if (preg_match('/keluarga/i', $_SERVER['HTTP_REFERER']))
-                @include('admin.layouts.components.tombol_kembali', ['url' => $_SERVER['HTTP_REFERER'], 'label' => 'Daftar Anggota Keluarga'])
+            @php($referer = (string) request()->headers->get('referer'))
+            @if (preg_match('/keluarga/i', $referer))
+                @include('admin.layouts.components.tombol_kembali', ['url' => $referer, 'label' => 'Daftar Anggota Keluarga'])
             @endif
-            @if (preg_match('/rtm/i', $_SERVER['HTTP_REFERER']))
-                @include('admin.layouts.components.tombol_kembali', ['url' => $_SERVER['HTTP_REFERER'], 'label' => 'Anggota Rumah Tangga'])
+            @if (preg_match('/rtm/i', $referer))
+                @include('admin.layouts.components.tombol_kembali', ['url' => $referer, 'label' => 'Anggota Rumah Tangga'])
             @endif
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('penduduk.clear'), 'label' => 'Daftar Penduduk'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('penduduk.clear'), 'label' => 'Daftar Penduduk'])
         </div>
         <div class="box-body">
             @include('admin.penduduk.penduduk_form_isian_bersama')

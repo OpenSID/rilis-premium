@@ -15,7 +15,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url(str_replace('_anggota', '', $controller)) }}"> Data  {{ $module_name }}</a></li>
+    <li><a href="{{ url(str_replace('_anggota', '', $controller)) }}"> Data  {{ $module_name }}</a></li>
     <li class="active">
         {{ ucwords($kelompok['nama']) }}
     </li>
@@ -50,7 +50,7 @@
                     <x-hapus-button 
                         confirmDelete="true"
                         selectData="true"
-                        :url="$ci->controller . '/delete_all/' . $kelompok['id']"
+                        :url="$controller . '/delete_all/' . $kelompok['id']"
                     />
 
                     @php
@@ -150,6 +150,7 @@
                     <hr>
                     <div class="dataTables_wrapper form-inline dt-bootstrap no-footer">
                         <form id="mainform" name="mainform" method="post">
+                            @csrf
                             <div class="table-responsive dataTables_wrapper">
                                 <table class="table table-bordered table-striped dataTable table-hover tabel-daftar" id="tabeldata">
                                     <thead class="bg-gray disabled color-palette">
@@ -238,14 +239,14 @@
                     {
                         data: 'nik',
                         name: 'nik',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {
                         data: 'nama',
                         name: 'nama',
                         class: 'no-wrap',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {

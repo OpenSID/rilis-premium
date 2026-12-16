@@ -46,7 +46,7 @@
                 <div class="box-header with-border">
                     @include('admin.layouts.components.tombol_kembali', ['url' => url('web/' . $cat), 'label' => 'Daftar Artikel'])
 
-                    @if ($artikel['slug'] ?? null)
+                    @if (($artikel['slug'] ?? null) && ($published ?? false))
                         <x-btn-button judul="Lihat Artikel" icon="fa fa-eye" slug='true' blank='true' type="bg-green" file="true" :url="$artikel['url_slug']" />
                     @endif
                 </div>

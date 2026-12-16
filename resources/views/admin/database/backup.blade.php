@@ -32,8 +32,8 @@
                                                             <td class="col-sm-10"><b>Backup Seluruh Database SID <code>(.sql atau .sql.gz)</code></b></td>
                                                             <td class="col-sm-2">
                                                                 <div class="btn-group btn-group-vertical" style="width:100%">
-                                                                    <a class="btn btn-social btn-info btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" 
-                                                                        title="Perkiraan ukuran file backup sql berdasarkan jumlah tabel dan baris data adalah {{ $size_sql }}">
+                                                                    <a class="btn btn-social btn-info btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true"
+                                                                        @if (! setting('multi_desa')) title="Perkiraan ukuran file backup sql berdasarkan jumlah tabel dan baris data adalah {{ $size_sql }}" @endif>
                                                                         <i class="fa fa-arrow-circle-down"></i> Pilih Aksi
                                                                     </a>
                                                                     <ul class="dropdown-menu" role="menu">
@@ -111,7 +111,9 @@
                                                 <li> Usahakan untuk melakukan backup secara rutin dan terjadwal. </li>
                                                 <li> Backup yang dihasilkan sebaiknya disimpan di komputer terpisah dari server SID. </li>
                                                 <li> Untuk restore database ke OpenSID Database Gabungan, bisa gunakan backup database <code>.sid</code></li>
-                                                <li>Perkiraan Ukuran File Backup SQL Berdasarkan Jumlah Tabel Dan Baris Data Adalah <code>{{ $size_sql }}</code></li>
+                                                @if (! setting('multi_desa'))
+                                                    <li>Perkiraan Ukuran File Backup SQL Berdasarkan Jumlah Tabel Dan Baris Data Adalah <code>{{ $size_sql }}</code></li>
+                                                @endif
                                             </ul>
                                         </div>
                                     </div>

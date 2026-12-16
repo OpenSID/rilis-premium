@@ -1,6 +1,6 @@
 <div class="tab-pane active" id="umum">
 <div class="box-header with-border">
-    @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('identitas_desa'), 'label' => 'Data Identitas
+    @include('admin.layouts.components.tombol_kembali', ['url' => route('identitas_desa.index'), 'label' => 'Data Identitas
     ' . ucwords(setting('sebutan_desa'))])
 </div>
 <div class="box-body">
@@ -15,8 +15,8 @@
                 name="pilih_desa"
                 class="form-control input-sm select-nama-desa"
                 data-placeholder="{{ $main['nama_desa'] }} - {{ $main['nama_kecamatan'] }} - {{ $main['nama_kabupaten'] }} - {{ $main['nama_propinsi'] }}"
-                data-token="{{ config_item('token_pantau') }}"
-                data-tracker='{{ config_item('server_pantau') }}'
+                data-token="{{ config('services.opendesa.token_pantau') }}"
+                data-tracker='{{ config('services.opendesa.server_pantau') }}'
                 style="display: none;"></select>
             @endif
             <input
@@ -270,7 +270,7 @@
     <hr>
     <h5 class="text-bold"> KONTAK PEMBERITAHUAN</h5>
     @php
-    $required = !config_item('demo_mode') ? 'required' : '';
+    $required = !config('opensid.demo_mode') ? 'required' : '';
     @endphp
     <div class="form-group">
         <label class="col-sm-3 control-label" for="nama_kontak">Nama {{ ucwords(setting('sebutan_pemerintah_desa')) }}</label>

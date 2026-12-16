@@ -3,7 +3,7 @@
 @extends('admin.layouts.index')
 
 @php
-    $tipe = ucfirst($ci->controller);
+    $tipe = ucfirst($controller);
 @endphp
 
 @section('title')
@@ -24,24 +24,24 @@
         <div class="col-md-12">
             <div class="box box-info">
                 <div class="box-header with-border">
-                    <x-tambah-button :url="$ci->controller . '/form'" />
+                    <x-tambah-button :url="$controller . '/form'" />
                     
                     <x-hapus-button 
                         confirmDelete="true"
                         selectData="true"
-                        :url="$ci->controller . '/delete_all'"
+                        :url="$controller . '/delete_all'"
                     />
 
                     @php
                         $listCetakUnduh = [
                             [
-                                'url' => $ci->controller . '/dialog/cetak',
+                                'url' => $controller . '/dialog/cetak',
                                 'judul' => 'Cetak',
                                 'icon' => 'fa fa-print',
                                 'modal' => true,
                             ],
                             [
-                                'url' => $ci->controller . '/dialog/unduh',
+                                'url' => $controller . '/dialog/unduh',
                                 'judul' => 'Unduh',
                                 'icon' => 'fa fa-download',
                                 'modal' => true,
@@ -57,14 +57,14 @@
                     />
 
                     <x-btn-button
-                        :url="$ci->controller . '_master'"
+                        :url="$controller . '_master'"
                         judul="Kategori"
                         icon="fa fa-list"
                         type="bg-orange"
                     />
 
                     <x-btn-button
-                        :url="$ci->controller . '/clear'"
+                        :url="$controller . '/clear'"
                         judul="Bersihkan"
                         icon="fa fa-refresh"
                         type="bg-purple"
@@ -89,7 +89,8 @@
                         </div>
                     </div>
                     <hr class="batas">
-                    {!! form_open(null, 'id="mainform" name="mainform"') !!}
+                    <form id="mainform" name="mainform" method="POST">
+                        @csrf
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover tabel-daftar" id="tabeldata">
                             <thead class="bg-gray">
@@ -121,7 +122,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route($ci->controller . '.datatables') }}",
+                    url: "{{ route($controller . '.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status_dasar = $('#status_dasar').val();

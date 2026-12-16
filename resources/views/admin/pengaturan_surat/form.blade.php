@@ -12,14 +12,15 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat_master') }}">Daftar Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_master.index') }}">Daftar Surat</a></li>
     <li class="active">{{ $action }} Pengaturan Surat</li>
 @endsection
 
 @section('content')
     @include('admin.layouts.components.notifikasi')
 
-    {!! form_open($formAction, 'id="validasi" enctype="multipart/form-data"') !!}
+    <form action="{{ $formAction }}" id="validasi" method="POST" enctype="multipart/form-data">
+    @csrf
     <input type="hidden" id="id_surat" name="id_surat" value="{{ $suratMaster->id }}">
     <div class="nav-tabs-custom">
         <div class="container-fluid identitas-surat">
@@ -154,7 +155,7 @@
                 // Disable all <a> links within the form
                 $('form a')
                     .not('#tabs a')
-                    .not('a[href="{{ ci_route('surat_master') }}"]')
+                    .not('a[href="{{ route('surat_master.index') }}"]')
                     .not('#restore_surat_bawaan')
                     .not('#ok-restore')
                     .css({
@@ -238,7 +239,7 @@
                 serverSide: true,
                 bPaginate: false,
                 ajax: {
-                    url: "{{ ci_route('surat_master.syaratSuratDatatables', $suratMaster->id) }}",
+                    url: "{{ route('surat_master.syaratSuratDatatables', $suratMaster?->id) }}",
                     method: 'POST',
                 },
                 drawCallback: function(settings) {
@@ -281,7 +282,7 @@
             });
 
             $.ajax({
-                url: `{{ ci_route('surat_master/update', $suratMaster->id) }}`,
+                url: `{{ route('surat_master.update', $suratMaster?->id) }}`,
                 method: 'POST',
                 xhrFields: {
                     responseType: 'blob'
@@ -327,12 +328,32 @@
                         alert(ex); // This is an error
                     }
                 }
-            }).fail(function(response, status, xhr) {
-                Swal.fire({
-                    title: xhr.statusText,
-                    icon: 'error',
-                    text: response.statusText,
-                })
+            }).fail(function(jqXHR) {
+                var tampilkanGalat = function(pesan) {
+                    Swal.fire({
+                        title: 'Pratinjau gagal dibuat',
+                        icon: 'error',
+                        text: pesan || jqXHR.statusText || 'Terjadi kesalahan pada server. Silakan coba lagi atau hubungi administrator.',
+                    });
+                };
+
+                // The response is read as a blob, so the JSON message has to be read from it asynchronously.
+                if (jqXHR.response instanceof Blob) {
+                    jqXHR.response.text().then(function(isi) {
+                        var pesan = '';
+                        try {
+                            var json = JSON.parse(isi);
+                            pesan = json.statusText || json.message || '';
+                        } catch (e) {}
+                        tampilkanGalat(pesan);
+                    }).catch(function() {
+                        tampilkanGalat('');
+                    });
+
+                    return;
+                }
+
+                tampilkanGalat('');
             })
         }
 
@@ -347,7 +368,7 @@
             });
 
             $.ajax({
-                url: `{{ ci_route('surat_master/validasi', $suratMaster->id ?? '') }}`,
+                url: `{{ ($suratMaster?->id ? route('surat_master.validasi', $suratMaster->id) : '') }}`,
                 method: 'POST',
                 dataType: 'json',
             }).done(function(response) {

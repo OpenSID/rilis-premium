@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
     <li class="active">Program Bantuan {{ $nama_excerpt }}</li>
 @endsection
 
@@ -28,17 +28,17 @@
                 <div class="box-header with-border">
                     @php 
                     $listTambah = [
-                        ['url' => "peserta_bantuan/aksi/1/{$detail['id']}", 'judul' => "Tambah Satu Peserta Baru", 'icon' => 'fa fa-plus'],
-                        ['url' => "peserta_bantuan/aksi/2/{$detail['id']}", 'judul' => "Tambah Beberapa Peserta Baru", 'icon' => 'fa fa-plus']
+                        ['url' => route('peserta_bantuan.aksi', [1, $detail['id']]), 'judul' => "Tambah Satu Peserta Baru", 'icon' => 'fa fa-plus'],
+                        ['url' => route('peserta_bantuan.aksi', [2, $detail['id']]), 'judul' => "Tambah Beberapa Peserta Baru", 'icon' => 'fa fa-plus']
                     ];
 
                     $listCetakUnduh = [
-                        ['url' => "peserta_bantuan/daftar/{$detail['id']}/cetak", 'judul' => "Cetak", 'icon' => 'fa fa-print', 'target' => true],
-                        ['url' => "peserta_bantuan/daftar/{$detail['id']}/unduh", 'judul' => "Unduh", 'icon' => 'fa fa-download', 'target' => true]
+                        ['url' => route('peserta_bantuan.daftar', [$detail['id'], 'cetak']), 'judul' => "Cetak", 'icon' => 'fa fa-print', 'target' => true],
+                        ['url' => route('peserta_bantuan.daftar', [$detail['id'], 'unduh']), 'judul' => "Unduh", 'icon' => 'fa fa-download', 'target' => true]
                     ];
                     @endphp
                     <x-split-button judul="Tambah" :list="$listTambah" />
-                    <x-hapus-button :url="'peserta_bantuan/delete_all/' . $detail['id']"  :confirmDelete="true" :selectData="true" />
+                    <x-hapus-button :url="route('peserta_bantuan.delete_all', $detail['id'])"  :confirmDelete="true" :selectData="true" />
                     <x-split-button judul="Cetak/Unduh" :list="$listCetakUnduh" :icon="'fa fa-arrow-circle-down'" :type="'bg-purple'" :target="true" />
                     <x-kembali-button judul="Kembali ke Daftar Program Bantuan" :url="'program_bantuan'" />
                 </div>
@@ -53,6 +53,7 @@
                                         <h5><b>Daftar Peserta</b></h5>
                                     </div>
                                     <form id="mainform" name="mainform" method="post">
+                                        @csrf
                                         <div class="col-sm-12">
                                             <div class="table-responsive">
                                                 <table class="table table-bordered table-striped dataTable table-hover tabel-daftar" id="tabeldata">
@@ -107,7 +108,7 @@
                 processing: true,
                 serverSide: false,
                 ajax: {
-                    url: "{{ ci_route('peserta_bantuan.datatables', $detail['id']) }}",
+                    url: "{{ route('peserta_bantuan.datatables', $detail['id']) }}",
                     method: 'POST',
                     data: function(req) {}
                 },
@@ -146,7 +147,7 @@
                     @endif {
                         data: 'peserta_info',
                         name: 'peserta_info',
-                        searchable: false,
+                        searchable: true,
                         orderable: false
                     },
                     {

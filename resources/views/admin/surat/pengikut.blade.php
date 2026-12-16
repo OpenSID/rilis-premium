@@ -21,7 +21,7 @@
                         @foreach ($pengikut as $key => $data)
                             <tr>
                                 <td class="padat">
-                                    <input type="checkbox" name="id_pengikut[]" value="<?= $data->id ?>" onchange="ket_($(this).is(':unchecked'),'<?= $data->id ?>');" />
+                                    <input type="checkbox" name="id_pengikut[]" value="{{ $data->id }}" onchange="ket_($(this).is(':unchecked'),'{{ $data->id }}');" />
                                 </td>
                                 <td class="padat">{{ $data->nik }}</td>
                                 <td nowrap>{{ $data->nama }}</td>
@@ -30,7 +30,7 @@
                                 <td nowrap>{{ tgl_indo($data->tanggallahir) }}</td>
                                 <td nowrap>{{ $data->penduduk_hubungan }}</td>
                                 <td nowrap>{{ $data->umur }}</td>
-                                <td><input id="ket_<?= $data->id ?>" name="ket_<?= $data->id ?>" value="" disabled="disabled"></td>
+                                <td><input id="ket_{{ $data->id }}" name="ket_{{ $data->id }}" value="" disabled="disabled"></td>
                             </tr>
                         @endforeach
                     </tbody>

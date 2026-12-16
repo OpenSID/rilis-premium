@@ -76,8 +76,8 @@
                                 <input name="pi[{{ $data->nik }}][pendidikan_dasar_perubahan]" type="text" class="form-control input-sm" disabled />
                             </td>
                             <td>
-                                {{ $data?->pekerjaan?->nama }}
-                                <input name="pi[{{ $data->nik }}][pekerjaan_semula]" type="hidden" class="form-control input-sm" value="{{ $data?->pekerjaan?->nama }}" />
+                                {{ $data?->pekerjaan }}
+                                <input name="pi[{{ $data->nik }}][pekerjaan_semula]" type="hidden" class="form-control input-sm" value="{{ $data?->pekerjaan }}" />
                             </td>
                             <td>
                                 <input name="pi[{{ $data->nik }}][pekerjaan_menjadi]" type="text" class="form-control input-sm" disabled />

@@ -335,7 +335,7 @@
 			<?php for ($j = 0; $j < 2; $j++): ?>
 				<td class="kotak padat tengah">&nbsp;</td>
 			<?php endfor; ?>
-			<td colspan="12">&nbsp;</td>
+			<td colspan="10">&nbsp;</td>
 		</tr>
 		<tr><td colspan="48">&nbsp;</td></tr>
 		<tr>

@@ -1,6 +1,6 @@
 # Html2Pdf
 
-Html2Pdf is a HTML to PDF converter written in PHP, and compatible with PHP **7.2** to **8.4**.
+Html2Pdf is a HTML to PDF converter written in PHP, and compatible with PHP **8.3** to **8.6**.
 
 It allows the conversion of valid HTML in PDF format, to generate documents like invoices, documentation, ...
 
@@ -15,7 +15,7 @@ It uses TCPDF for the PDF part.
 
 ## Requirements
 
-Html2Pdf works with PHP >7.2 and Composer.
+Html2Pdf works with PHP >=8.3 and Composer.
 
 You will also need at least the following php extensions:
 
@@ -46,4 +46,4 @@ For questions and bug reports, please use the GitHub issues page.
 
 This program is distributed under the OSL License. For more information see the [./LICENSE.md](./LICENSE.md) file.
 
-Copyright 2008-2025 by Laurent Minguet
+Copyright 2008-2026 by Laurent Minguet

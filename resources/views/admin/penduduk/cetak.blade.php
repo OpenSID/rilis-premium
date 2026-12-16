@@ -52,14 +52,14 @@
             @foreach ($main as $data)
                 <tr>
                     <td>{{ $start + $loop->iteration }}</td>
-                    <td>{{ $privasi_nik ? sensor_nik_kk($data->keluarga->no_kk) : $data->keluarga->no_kk }}</td>
+                    <td>{{ $privasi_nik ? sensor_nik_kk($data->keluarga?->no_kk) : $data->keluarga?->no_kk }}</td>
                     <td>{{ $privasi_nik ? sensor_nik_kk($data->nik) : $data->nik }}</td>
                     <td>{{ $data->tag_id_card }}</td>
                     <td>{{ strtoupper($data->nama) }}</td>
                     <td>{{ strtoupper($data->keluarga->alamat_wilayah ?? $data->alamat_wilayah) }}</td>
-                    <td>{{ strtoupper($data->wilayah->dusun) }}</td>
-                    <td>{{ $data->wilayah->rw }}</td>
-                    <td>{{ $data->wilayah->rt }}</td>
+                    <td>{{ strtoupper((string) $data->wilayah?->dusun) }}</td>
+                    <td>{{ $data->wilayah?->rw }}</td>
+                    <td>{{ $data->wilayah?->rt }}</td>
                     <td>{{ $data->jenis_kelamin }}</td>
                     <td>{{ $data->tempatlahir }}</td>
                     <td>{{ tgl_indo($data->tanggallahir) }}</td>

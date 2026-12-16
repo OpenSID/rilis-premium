@@ -5,7 +5,7 @@
             @if ($judul_kategori[$key] != '-')
                 <div class="form-group subtitle_head">
                     <label class="col-sm-3 control-label" for="status">{{ str_replace('_', ' ', strtoupper($judul_kategori[$key] ?? $key)) }}</label>
-                    <input name="anchor" type="hidden" value="<?= $anchor ?>" />
+                    <input name="anchor" type="hidden" value="{{ $anchor ?? '' }}" />
                 </div>
             @endif
             @if ($surat->form_isian->{$key}->info)
@@ -14,7 +14,7 @@
                 </div>
             @endif
 
-            @if ($kategori["saksi_{$key}"])
+            @if ($kategori["saksi_{$key}"] ?? null)
                 @php
                     $individu = $kategori["saksi_{$key}"];
                     $list_dokumen = $kategori["list_dokumen_{$key}"];
@@ -27,7 +27,7 @@
             @foreach ($kategori['kode_isian'] as $label => $item)
                 @include('admin.surat_dinas.cetak.baris_kode_isian', ['groupLabel' => $item, 'keyname' => $key, 'label' => $label])
             @endforeach
-            @if ($surat->form_isian->$key->sebagai == 2)
+            @if (($surat->form_isian->$key->sebagai ?? null) == 2)
                 <input type="hidden" name="sebagai" value="{{ $key }}">
             @endif
         </div>
@@ -39,7 +39,7 @@
         function submit_form_ambil_data() {
             $('input').removeClass('required');
             $('select').removeClass('required');
-            $('#' + 'validasi').attr('action', '');
+            $('#validasi').attr('action', '{{ route('surat_dinas_cetak.form_penduduk', $url) }}');
             $('#' + 'validasi').attr('target', '');
             $('#' + 'validasi').submit();
         }

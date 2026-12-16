@@ -23,11 +23,13 @@
                             <td><input type="text" class="form-control" name="content_kodeisian[]" readonly value="{{ $isian->content }}" /></td>
                             <td class="aksi">
                                 @includeIf('admin.layouts.components.buttons.edit', [
+                                    'url' => null,
                                     'modal' => true,
                                     'modalTarget' => 'form-kodeisian',
                                     'canClass' => 'can-edit',
                                 ])
                                 @includeIf('admin.layouts.components.buttons.hapus', [
+                                    'confirmDelete' => false,
                                     'onclick' => "$(this).closest('tr').remove()",
                                 ])
                             </td>
@@ -142,11 +144,13 @@
                             <td><input type="text" class="form-control" name="content_kodeisian[]" readonly value="${_content}" /></td>
                             <td class="aksi">
                                 @includeIf('admin.layouts.components.buttons.edit', [
+                                    'url' => null,
                                     'modal' => true,
                                     'modalTarget' => 'form-kodeisian',
                                     'canClass' => 'can-edit',
                                 ])
                                 @includeIf('admin.layouts.components.buttons.hapus', [
+                                    'confirmDelete' => false,
                                     'onclick' => "$(this).closest('tr').remove()",
                                 ])
                             </td>

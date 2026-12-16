@@ -7,27 +7,27 @@
  *
  * @package   Html2pdf
  * @author    Laurent MINGUET <webmaster@html2pdf.fr>
- * @copyright 2025 Laurent MINGUET
+ * @copyright 2008-2026 Laurent MINGUET
  */
 
 namespace Spipu\Html2Pdf\Tests\Parsing;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 use Spipu\Html2Pdf\Parsing\HtmlLexer;
 
 /**
  * Class HtmlLexerTest
  */
-class HtmlLexerTest extends PHPUnit_Framework_TestCase
+class HtmlLexerTest extends TestCase
 {
     /**
      * Test: tokenize
      *
      * @param string $html           html to test
      * @param array  $expectedTokens expected token
-     *
-     * @dataProvider tokenizeProvider
      */
+    #[DataProvider('tokenizeProvider')]
     public function testTokenize($html, $expectedTokens)
     {
         $lexer = new HtmlLexer();
@@ -47,7 +47,7 @@ class HtmlLexerTest extends PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    public function tokenizeProvider()
+    public static function tokenizeProvider()
     {
         return array(
             array(

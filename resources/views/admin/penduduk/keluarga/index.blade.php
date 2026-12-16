@@ -52,7 +52,7 @@
                         'modal' => false,
                         'target' => false,
                         'data' => [
-                            'onclick' => "formAction('mainform','" . ci_route('keluarga.cetak_kk') . "', '_blank'); return false;",
+                            'onclick' => "formAction('mainform','" . route('keluarga.cetak_kk') . "', '_blank'); return false;",
                             'class' => 'aksi-terpilih'
                         ]
                     ],
@@ -63,7 +63,7 @@
                         'modal' => false,
                         'target' => false,
                         'data' => [
-                            'onclick' => "formAction('mainform','" . ci_route('keluarga.doc_kk') . "'); return false;",
+                            'onclick' => "formAction('mainform','" . route('keluarga.doc_kk') . "'); return false;",
                             'class' => 'aksi-terpilih'
                         ]
                     ]
@@ -78,7 +78,7 @@
                         'target' => '#tambah-rtm', // id modal konfirmasi
                         'data' => [
                             'class' => 'aksi-tambah-rtm aksi-terpilih', // tambahkan class unik untuk event handler
-                            'data-url' => ci_route('keluarga.tambah_rtm_all'), // simpan URL target di data attribute
+                            'data-url' => route('keluarga.tambah_rtm_all'), // simpan URL target di data attribute
                             'data-form' => 'mainform', // simpan form yang akan diproses
                         ]
                     ];
@@ -105,7 +105,7 @@
                         'modal' => false,
                         'target' => false,
                         'data' => [
-                            'onclick' => "deleteAllBox('mainform', '" . ci_route('keluarga.delete_all') . "')",
+                            'onclick' => "deleteAllBox('mainform', '" . route('keluarga.delete_all') . "')",
                             'class' => 'hapus-terpilih'
                         ]
                     ];
@@ -238,7 +238,8 @@
                 @include('admin.layouts.components.wilayah')
             </div>
             <hr class="batas">
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+                @csrf
             @if ($judul_statistik)
                 <h5 id="judul-statistik" class="box-title text-center"><b>{{ $judul_statistik }}</b></h5>
             @endif
@@ -292,7 +293,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('keluarga.datatables') }}",
+                    url: "{{ route('keluarga.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status = $('#status').val();
@@ -336,7 +337,7 @@
                         name: 'no_kk',
                         render: function(item, data, row) {
                             return !item ? '' :
-                                `<a href='{{ ci_route('keluarga.kartu_keluarga') }}/${row.id}'>${item}</a>`
+                                `<a href='{{ url('keluarga/kartu_keluarga') }}/${row.id}'>${item}</a>`
                         },
                         searchable: true,
                         orderable: true,
@@ -354,7 +355,7 @@
                         defaultContent: '',
                         render: function(item, data, row) {
                             return !item ? '' :
-                                `<a href='{{ ci_route('penduduk.detail') }}/${row.nik_kepala}'>${item}</a>`
+                                `<a href='{{ url('penduduk/detail') }}/${row.nik_kepala}'>${item}</a>`
                         },
                         searchable: true,
                         orderable: false

@@ -7,7 +7,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('penduduk.clear') }}"> Data {{ $module_name }}</a></li>
+    <li><a href="{{ route('penduduk.clear') }}"> Data {{ $module_name }}</a></li>
     <li class="active">Biodata {{ $module_name }}</li>
 @endsection
 

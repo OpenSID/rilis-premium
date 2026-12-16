@@ -2,7 +2,10 @@
 
 namespace Illuminate\Cache;
 
+use function array_key_exists;
 use function Illuminate\Support\enum_value;
+use function is_array;
+use function is_null;
 
 class MemoizedTaggedCache extends TaggedCache
 {
@@ -15,15 +18,11 @@ class MemoizedTaggedCache extends TaggedCache
 
     /**
      * The tagged cache instance.
-     *
-     * @var \Illuminate\Cache\TaggedCache
      */
     protected TaggedCache $taggedCache;
 
     /**
      * The memoized store instance.
-     *
-     * @var \Illuminate\Cache\MemoizedStore
      */
     protected MemoizedStore $memoizedStore;
 
@@ -50,7 +49,6 @@ class MemoizedTaggedCache extends TaggedCache
      *
      * @param  \UnitEnum|array|string  $key
      * @param  mixed  $default
-     * @return mixed
      */
     public function get($key, $default = null): mixed
     {
@@ -66,15 +64,12 @@ class MemoizedTaggedCache extends TaggedCache
             $this->cache[$prefixedKey] = $this->taggedCache->get($key);
         }
 
-        return is_null($this->cache[$prefixedKey])
-            ? value($default)
-            : $this->cache[$prefixedKey];
+        return $this->cache[$prefixedKey] ?? value($default);
     }
 
     /**
      * Retrieve multiple items from the cache by key.
      *
-     * @param  array  $defaults
      * @return array
      */
     public function many(array $defaults)
@@ -144,7 +139,6 @@ class MemoizedTaggedCache extends TaggedCache
     /**
      * Store multiple items in the cache for a given number of seconds.
      *
-     * @param  array  $values
      * @param  \DateTimeInterface|\DateInterval|int|null  $ttl
      * @return bool
      */
@@ -267,8 +261,6 @@ class MemoizedTaggedCache extends TaggedCache
 
     /**
      * Remove all items from the cache.
-     *
-     * @return bool
      */
     public function clear(): bool
     {

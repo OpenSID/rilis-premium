@@ -8,8 +8,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('pengurus') }}"> Pengurus</a></li>
-    <li class="breadcrumb-item"><a href="{{ ci_route('pengurus.jabatan') }}">Daftar Jabatan Pengurus</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('buku-umum.pengurus.index') }}"> Pengurus</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('buku-umum.pengurus.jabatan') }}">Daftar Jabatan Pengurus</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
@@ -25,15 +25,16 @@
                     <x-kembali-button judul="Kembali Ke Daftar Jabatan" url="pengurus/jabatan"/>
                 </div>
                 <div class="box-body">
-                    {!! form_open($form_action, 'id="validasi"') !!}
+                    <form action="{{ $form_action }}" method="POST" id="validasi">
+                    @csrf
                     <div class="box-body">
                         <div class="form-group">
                             <label class="control-label">Nama Jabatan</label>
-                            <input type="text" class="form-control input-sm nama_terbatas required" id="nama" name="nama" placeholder="Nama Jabatan" value="{{ $jabatan->nama }}" />
+                            <input type="text" class="form-control input-sm nama_terbatas required" id="nama" name="nama" placeholder="Nama Jabatan" value="{{ old('nama', $jabatan?->nama) }}" />
                         </div>
                         <div class="form-group">
                             <label class="control-label">Tupoksi Jabatan</label>
-                            <textarea name="tupoksi" class="form-control input-sm editor required" rows="5" placeholder="Tupoksi Jabatan">{{ $jabatan->tupoksi }}</textarea>
+                            <textarea name="tupoksi" class="form-control input-sm editor required" rows="5" placeholder="Tupoksi Jabatan">{{ old('tupoksi', $jabatan?->tupoksi) }}</textarea>
                         </div>
                     </div>
                     <div class="box-footer">

@@ -7,12 +7,12 @@
  *
  * @package   Html2pdf
  * @author    Laurent MINGUET <webmaster@html2pdf.fr>
- * @copyright 2025 Laurent MINGUET
+ * @copyright 2008-2026 Laurent MINGUET
  */
 
 namespace Spipu\Html2Pdf\Tests\Parsing;
 
-use Spipu\Html2Pdf\Tests\CrossVersionCompatibility\TextParserTestCase;
+use Spipu\Html2Pdf\Tests\TestCase\TextParserTestCase;
 
 /**
  * Class TextParserTest
@@ -22,7 +22,7 @@ class TextParserTest extends TextParserTestCase
     /**
      * Test if it works
      */
-    public function testOk()
+    public function testOk(): void
     {
         $result = $this->parser->prepareTxt('hello  world', false);
         $this->assertSame('hello  world', $result);

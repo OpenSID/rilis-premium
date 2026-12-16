@@ -9,7 +9,7 @@
     <link href="{{ asset('installer/styles.css') }}" rel="stylesheet">
 </head>
 
-<body class="min-h-screen h-full w-full bg-cover bg-no-repeat bg-center flex" style="background-image: url('{{ base_url() }}');">
+<body class="min-h-screen h-full w-full bg-cover bg-no-repeat bg-center flex">
     <div class="p-12 h-full m-auto">
         <div class="mx-auto w-full max-w-5xl w-[64rem]">
             <div class="bg-white shadow sm:rounded-lg">

@@ -68,7 +68,7 @@
                                     </div>
                                 </div>
                                 <div class="c-flex" style="margin:10px 0 0;width:100%;text-align:center;">                                    
-                                    <div class="btn btn-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'} btn-sm">${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : item.attributes.status_kehadiran}</div>                                    
+                                    <div class="btn btn-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'} btn-sm">${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : (item.attributes.status_kehadiran.charAt(0).toUpperCase() + item.attributes.status_kehadiran.slice(1))}</div>                                    
                                 </div>  
                                 ${mediaSosial}                              
                             </div>

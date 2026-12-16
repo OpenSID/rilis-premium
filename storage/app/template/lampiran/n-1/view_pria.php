@@ -68,74 +68,74 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">1. Nama</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma]</strong></td>
+            <td colspan="26"><strong>[NAma]</strong></td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">2. Nomor Induk Kependudukan (NIK)</td>
             <td>: </td>
-            <td colspan="27">[NiK]</td>
+            <td colspan="26">[NiK]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">3. Jenis Kelamin</td>
             <td>: </td>
-            <td colspan="27">[JeNis_kelamin]</td>
+            <td colspan="26">[JeNis_kelamin]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">4. Tempat dan Tanggal Lahir</td>
             <td>: </td>
-            <td colspan="27">[TtL]</td>
+            <td colspan="26">[TtL]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">5. Kewarganegaraan</td>
             <td>: </td>
-            <td colspan="27">[WArga_negara]</td>
+            <td colspan="26">[WArga_negara]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">6. Agama</td>
             <td>: </td>
-            <td colspan="27">[AgAma]</td>
+            <td colspan="26">[AgAma]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">7. Pekerjaan</td>
             <td>: </td>
-            <td colspan="27">[PeKerjaan]</td>
+            <td colspan="26">[PeKerjaan]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">8. Pendidikan Terakhir</td>
             <td>: </td>
-            <td colspan="27">[PeNdidikan_kk]</td>
+            <td colspan="26">[PeNdidikan_kk]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">9. Bin</td>
             <td>: </td>
-            <td colspan="27">[Form_biN]</td>
+            <td colspan="26">[Form_biN]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">10. Alamat</td>
             <td>: </td>
-            <td colspan="27">[Alamat_lengkap]</td>
+            <td colspan="26">[Alamat_lengkap]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">11. Status Perkawinan</td>
             <td>: </td>
-            <td colspan="27"></td>
+            <td colspan="26"></td>
 
         </tr>
         <tr>
@@ -150,7 +150,7 @@
                 </table>
             </td>
             <td>: </td>
-            <td colspan="27">[Form_status_kawiN]</td>
+            <td colspan="26">[Form_status_kawiN]</td>
 
         </tr>
         <tr>
@@ -165,14 +165,14 @@
                 </table>
             </td>
             <td>: </td>
-            <td colspan="27">-</td>
+            <td colspan="26">-</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">12. Nama istri / suami terdahulu</td>
             <td>: </td>
-            <td colspan="27">[NAma_dit]</td>
+            <td colspan="26">[NAma_dit]</td>
 
         </tr>
     </table>
@@ -187,49 +187,49 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Nama Lengkap dan alias</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma_dapp]</strong></td>
+            <td colspan="26"><strong>[NAma_dapp]</strong></td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Nomor Induk Kependudukan (NIK)</td>
             <td>: </td>
-            <td colspan="27">[NiK_dapp]</td>
+            <td colspan="26">[NiK_dapp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Tempat dan Tanggal Lahir</td>
             <td>: </td>
-            <td colspan="27">[TtL_dapp]</td>
+            <td colspan="26">[TtL_dapp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Kewarganegaraan</td>
             <td>: </td>
-            <td colspan="27">[WArga_negara_dapp]</td>
+            <td colspan="26">[WArga_negara_dapp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Agama</td>
             <td>: </td>
-            <td colspan="27">[AgAma_dapp]</td>
+            <td colspan="26">[AgAma_dapp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Pekerjaan</td>
             <td>: </td>
-            <td colspan="27">[PeKerjaan_dapp]</td>
+            <td colspan="26">[PeKerjaan_dapp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Alamat</td>
             <td>: </td>
-            <td colspan="27">[Alamat_lengkap_dapp]</td>
+            <td colspan="26">[Alamat_lengkap_dapp]</td>
 
         </tr>
     </table>
@@ -243,49 +243,49 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Nama Lengkap dan alias</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma_dipp]</strong></td>
+            <td colspan="26"><strong>[NAma_dipp]</strong></td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Nomor Induk Kependudukan (NIK)</td>
             <td>: </td>
-            <td colspan="27">[NiK_dipp]</td>
+            <td colspan="26">[NiK_dipp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Tempat dan Tanggal Lahir</td>
             <td>: </td>
-            <td colspan="27">[TtL_dipp]</td>
+            <td colspan="26">[TtL_dipp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Kewarganegaraan</td>
             <td>: </td>
-            <td colspan="27">[WArga_negara_dipp]</td>
+            <td colspan="26">[WArga_negara_dipp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Agama</td>
             <td>: </td>
-            <td colspan="27">[AgAma_dipp]</td>
+            <td colspan="26">[AgAma_dipp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Pekerjaan</td>
             <td>: </td>
-            <td colspan="27">[PeKerjaan_dipp]</td>
+            <td colspan="26">[PeKerjaan_dipp]</td>
 
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Alamat</td>
             <td>: </td>
-            <td colspan="27">[Alamat_lengkap_dipp]</td>
+            <td colspan="26">[Alamat_lengkap_dipp]</td>
 
         </tr>
     </table>

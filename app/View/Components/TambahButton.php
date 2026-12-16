@@ -54,8 +54,7 @@ class TambahButton extends Component
         public bool $buttonOnly = false,
         public string $modalTarget = 'modalBox',
         public string $judul = 'Tambah'
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

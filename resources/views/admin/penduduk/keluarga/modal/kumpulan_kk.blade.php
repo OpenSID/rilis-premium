@@ -16,7 +16,7 @@
                                 class="form-control input-sm select2 select2-kk-ajax"
                                 data-placeholder="-- Cari No KK --"
                                 multiple
-                                data-url="{{ ci_route('keluarga.list_kk_ajax') }}"
+                                data-url="{{ route('keluarga.list_kk_ajax') }}"
                             >
                             </select>
                         </div>

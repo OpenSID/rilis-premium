@@ -115,5 +115,14 @@
                 </tr>
             @endforeach
         </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="2" style="text-align:right">Total</th>
+                @foreach ($total as $jumlah)
+                    <th style="text-align:right">{{ number_format($jumlah, 0, '.', '.') }}</th>
+                @endforeach
+                <th></th>
+            </tr>
+        </tfoot>
     </table>
 @endsection

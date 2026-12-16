@@ -3,8 +3,8 @@
 
     @foreach ($formData as $field)
         @php
-            $class = $field['atribut'] ? buat_class($field['atribut'], '', $field['required']) : '';
-            $widthClass = $field['kolom'] ? 'col-sm-' . $field['kolom'] : 'col-sm-12';
+            $class = ($field['atribut'] ?? '') ? buat_class($field['atribut'], '', $field['required'] ?? false) : '';
+            $widthClass = ($field['kolom'] ?? '') ? 'col-sm-' . $field['kolom'] : 'col-sm-12';
         @endphp
 
         <div class="form-group">
@@ -18,7 +18,7 @@
                                     <i class="fa fa-calendar"></i>
                                 </div>
                                 <input type="text" class="form-control input-sm pull-right {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}"
-                                    value="{{ old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') }}"
+                                    value="{{ old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') }}"
                                 >
                             </div>
                         </div>
@@ -30,7 +30,7 @@
                     <div class="row">
                         <div class="{{ $widthClass }}">
                             <input type="text" class="form-control {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}"
-                                value="{{ old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') }}"
+                                value="{{ old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') }}"
                             >
                         </div>
                     </div>
@@ -41,7 +41,7 @@
                     <div class="row">
                         <div class="{{ $widthClass }}">
                             <input type="number" class="form-control {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}"
-                                value="{{ old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') }}"
+                                value="{{ old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') }}"
                             >
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                                     <i class="fa fa-clock-o"></i>
                                 </div>
                                 <input class="form-control input-sm {{ $class }}" type="text" maxlength="50" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}"
-                                    value="{{ old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') }}"
+                                    value="{{ old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') }}"
                                 >
                             </div>
                         </div>
@@ -67,7 +67,7 @@
                 <div class="col-sm-9">
                     <div class="row">
                         <div class="{{ $widthClass }}">
-                            <textarea class="form-control {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}" placeholder="{{ $field['deskripsi_kode'] }}">{{ old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') }}</textarea>
+                            <textarea class="form-control {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}" placeholder="{{ $field['deskripsi_kode'] ?? '' }}">{{ old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -77,9 +77,9 @@
                     <div class="row">
                         <div class="{{ $widthClass }}">
                             <select class="form-control {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}">
-                                <option value="">-- {{ $field['deskripsi_kode'] }} --</option>
-                                @foreach ($field['pilihan_kode'] as $pilih)
-                                    <option value="{{ $pilih }}" @selected(old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') == $pilih)>
+                                <option value="">-- {{ $field['deskripsi_kode'] ?? '' }} --</option>
+                                @foreach (is_array($field['pilihan_kode'] ?? null) ? $field['pilihan_kode'] : [] as $pilih)
+                                    <option value="{{ $pilih }}" @selected(old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') == $pilih)>
                                         {{ $pilih }}
                                     </option>
                                 @endforeach
@@ -93,9 +93,9 @@
                     <div class="row">
                         <div class="{{ $widthClass }}">
                             <select class="form-control {{ $class }}" name="input_data[{{ $field['nama_kode'] }}]" id="{{ $field['nama_kode'] }}">
-                                <option value="">-- {{ $field['deskripsi_kode'] }} --</option>
-                                @foreach ($field['referensi_kode'] as $pilih)
-                                    <option value="{{ $pilih }}" @selected(old('input_data[' . $field['nama_kode'] . ']', isset($existingData[$field['nama_kode']]) ? $existingData[$field['nama_kode']] : '') == $pilih)>
+                                <option value="">-- {{ $field['deskripsi_kode'] ?? '' }} --</option>
+                                @foreach (is_array($field['referensi_kode'] ?? null) ? $field['referensi_kode'] : [] as $pilih)
+                                    <option value="{{ $pilih }}" @selected(old('input_data.' . $field['nama_kode'], $existingData[$field['nama_kode']] ?? '') == $pilih)>
                                         {{ $pilih }}
                                     </option>
                                 @endforeach

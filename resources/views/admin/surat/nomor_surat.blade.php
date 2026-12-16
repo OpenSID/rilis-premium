@@ -22,9 +22,10 @@
                 var url = $('#url_surat').val();
                 $.ajax({
                     type: "POST",
-                    url: "{{ site_url('surat/format_nomor_surat') }}",
+                    url: "{{ route('surat.format_nomor_surat') }}",
                     dataType: 'json',
                     data: {
+                        _token: '{{ csrf_token() }}',
                         nomor: nomor,
                         url: url
                     },

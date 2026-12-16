@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">Daftar Cetak Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_dinas_cetak.index') }}">Daftar Cetak Surat</a></li>
     <li class="active"> Surat {{ ucwords($surat->nama) }}</li>
     <li class="active"> Konsep Surat {{ ucwords($surat->nama) }}</li>
 @endsection
@@ -19,12 +19,13 @@
     @include('admin.layouts.components.notifikasi')
 
     <div class="box">
-        {!! form_open(null, 'id="validasi"') !!}
+        <form id="validasi" method="POST">
+        @csrf
         <div class="nav-tabs-custom">
             <!-- Tabs navigation -->
             <ul class="nav nav-tabs">
                 <li class="active"><a href="#{{ $surat->url_surat }}" data-toggle="tab">{{ $surat->judul_surat }}</a></li>
-                @foreach ($lampiran as $key => $tab)
+                @foreach ($lampiran ?? [] as $key => $tab)
                     <li><a href="#{{ $loop->index }}" data-toggle="tab">{{ $key }}</a></li>
                 @endforeach
             </ul>
@@ -33,15 +34,15 @@
                     <div class="box-body">
                         <input type="hidden" id="id_surat" value="{{ $id_surat }}">
                         <div class="form-group">
-                            <textarea id="editor" name="isi_surat" data-filemanager='<?= json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) ?>' data-salintemplate="isi" class="form-control input-sm editor required">{{ $isi_surat }}</textarea>
+                            <textarea id="editor" name="isi_surat" data-filemanager='{!! json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) !!}' data-salintemplate="isi" class="form-control input-sm editor required">{{ $isi_surat }}</textarea>
                         </div>
                     </div>
                 </div>
-                @foreach ($lampiran as $kode => $isiLampiran)
+                @foreach ($lampiran ?? [] as $kode => $isiLampiran)
                     <div class="tab-pane" id="{{ $loop->index }}">
                         <div class="box-body">
                             <div class="form-group">
-                                <textarea name="isi_lampiran[]" data-filemanager='<?= json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) ?>' 
+                                <textarea name="isi_lampiran[]" data-filemanager='{!! json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) !!}'
                                         data-salintemplate="isi" 
                                         class="form-control input-sm lampiran required">
                                     {{ $isiLampiran }}
@@ -53,9 +54,9 @@
             </div>
         </div>
         <div class="box-footer text-center">
-            @include('admin.layouts.components.tombol_kembali', ['url' => site_url('surat_dinas_cetak/form/' . old('url_surat')), 'label' => 'Format Surat', 'id' => 'back'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('surat_dinas_cetak.form', ['url' => old('url_surat')]), 'label' => 'Format Surat', 'id' => 'back'])
 
-            @if ($tolak != '-1')
+            @if (($tolak ?? null) != '-1')
                 <a onclick="formAction('validasi', '{{ $aksi_konsep }}')" id="konsep" class="btn btn-social btn-warning btn-sm"><i class="fa fa-file-code-o"></i>
                     Konsep</a>
             @endif
@@ -63,12 +64,12 @@
             <button type="button" id="ubah-surat" title="Ubah Surat" data-toggle="modal" data-target="#modal-ubah-surat" class="btn btn-social btn-success btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
                 <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Ubah Surat
             </button>
-            @if ($tolak != '-1')
-                <a href="{{ ci_route('surat_dinas_arsip.masuk') }}" id="next" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hide">
+            @if (($tolak ?? null) != '-1')
+                <a href="{{ url('surat_dinas_arsip/masuk') }}" id="next" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hide">
                     ke Permohonan Surat<i class="fa fa-arrow-circle-right"></i>
                 </a>
             @else
-                <a href="{{ ci_route('surat_dinas_arsip.ditolak') }}" id="next" style="display:none" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
+                <a href="{{ url('surat_dinas_arsip/ditolak') }}" id="next" style="display:none" class="btn btn-social btn-info btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block">
                     Ke Daftar Surat Ditolak <i class="fa fa-arrow-circle-right"></i>
                 </a>
             @endif
@@ -173,7 +174,7 @@
                                         confirmButtonText: 'Ke Arsip Permohonan',
                                         allowOutsideClick: false
                                     }).then((result) => {
-                                        window.location.href = data.redirect || '{{ ci_route("surat_dinas_arsip/masuk") }}';
+                                        window.location.href = data.redirect || '{{ url('surat_dinas_arsip/masuk') }}';
                                     });
                                 } else {
                                     Swal.fire({

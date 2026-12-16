@@ -38,9 +38,9 @@ declare(strict_types=1);
  */
 
 return [
-    'no_file_selected'   => 'You did not select a file to upload.',
+    'no_file_selected' => 'You did not select a file to upload.',
     'file_exceeds_limit' => 'The uploaded file exceeds the maximum allowed size in your PHP configuration file.',
-    'invalid_filetype'   => 'The filetype you are attempting to upload is not allowed.',
-    'invalid_filesize'   => 'The file you are attempting to upload is larger than the permitted size.',
-    'dangerous_file'     => 'The filetype you are attempting to upload is dangerous.',
+    'invalid_filetype' => 'The filetype you are attempting to upload is not allowed.',
+    'invalid_filesize' => 'The file you are attempting to upload is larger than the permitted size.',
+    'dangerous_file' => 'The filetype you are attempting to upload is dangerous.',
 ];

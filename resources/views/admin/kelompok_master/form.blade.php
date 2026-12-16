@@ -1,7 +1,7 @@
 @extends('admin.layouts.index')
 @include('admin.layouts.components.asset_validasi')
 
-@php $tipe = ucfirst(str_replace('_master', '', $ci->controller)); @endphp
+@php $tipe = ucfirst(str_replace('_master', '', $controller)); @endphp
 
 @section('title')
     <h1>Kategori {{ $tipe }}
@@ -10,8 +10,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="<?= site_url(strtolower($tipe)) ?>"><?= $tipe ?></a></li>
-    <li><a href="<?= site_url($ci->controller) ?>"> Kategori <?= $tipe ?></a></li>
+    <li><a href="{{ url(strtolower($tipe)) }}">{{ $tipe }}</a></li>
+    <li><a href="{{ url($controller) }}"> Kategori {{ $tipe }}</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
@@ -19,22 +19,23 @@
     <div class="box box-info">
         <div class="box-header with-border">
             <x-kembali-button 
-                :url="$ci->controller"
+                :url="$controller"
                 :judul="'Kembali Ke Daftar Kategori ' . $tipe"
             />
         </div>
-        <form id="validasi" action="<?= $form_action ?>" method="POST" enctype="multipart/form-data" class="form-horizontal">
+        <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal">
+            @csrf
             <div class="box-body">
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="nama">Klasifikasi/Kategori <?= $tipe ?></label>
                     <div class="col-sm-8">
-                        <input id="kelompok" class="form-control input-sm required judul" type="text" placeholder="Kategori <?= $tipe ?>" name="kelompok" value="<?= $kelompok_master->kelompok ?>"></input>
+                        <input id="kelompok" class="form-control input-sm required judul" type="text" placeholder="Kategori <?= $tipe ?>" name="kelompok" value="{{ old('kelompok', $kelompok_master?->kelompok) }}"></input>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="Deskripsi">Deskripsi <?= $tipe ?></label>
                     <div class="col-sm-8">
-                        <textarea name="deskripsi" class="form-control input-sm" placeholder="Deskripsi <?= $tipe ?>" rows="5"><?= $kelompok_master->deskripsi ?></textarea>
+                        <textarea name="deskripsi" class="form-control input-sm" placeholder="Deskripsi <?= $tipe ?>" rows="5">{!! old('deskripsi') !== null ? e(old('deskripsi')) : $kelompok_master?->deskripsi !!}</textarea>
                     </div>
                 </div>
             </div>

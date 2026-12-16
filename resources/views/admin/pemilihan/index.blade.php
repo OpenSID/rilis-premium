@@ -9,7 +9,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('dpt') }}"> DPT</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('dpt.index') }}"> DPT</a></li>
     <li class="active">Data {{ $module_name }}</li>
 @endsection
 
@@ -18,17 +18,18 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.buttons.tambah', ['url' => 'pemilihan/form'])
+            @include('admin.layouts.components.buttons.tambah', ['url' => route('pemilihan.form')])
             @include('admin.layouts.components.buttons.hapus', [
-                'url' => "pemilihan/delete_all",
+                'url' => route('pemilihan.delete_all'),
                 'confirmDelete' => true,
                 'selectData' => true,
             ])
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('dpt'), 'label' => 'DPT'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('dpt.index'), 'label' => 'DPT'])
 
         </div>
         <div class="box-body">
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+                @csrf
             <div class="table-responsive">
                 <table class="table table-bordered table-hover" id="tabeldata">
                     <thead>
@@ -56,7 +57,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('pemilihan.datatables') }}",
+                    url: "{{ route('pemilihan.datatables') }}",
                     method: 'POST',
                 },
                 columns: [{

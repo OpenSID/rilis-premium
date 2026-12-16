@@ -24,10 +24,12 @@
                             <td class="aksi">
                                 @includeIf('admin.layouts.components.buttons.edit', [
                                     'modal' => true,
+                                    'url' => null,
                                     'modalTarget' => 'form-kodeisian',
                                     'canClass' => 'can-edit',
                                 ])
                                 @includeIf('admin.layouts.components.buttons.hapus', [
+                                    'confirmDelete' => false,
                                     'onclick' => "$(this).closest('tr').remove()",
                                 ])
                             </td>
@@ -167,10 +169,12 @@
                             <td class="aksi">
                                 @includeIf('admin.layouts.components.buttons.edit', [
                                     'modal' => true,
+                                    'url' => null,
                                     'modalTarget' => 'form-kodeisian',
                                     'canClass' => 'can-edit',
                                 ])
                                 @includeIf('admin.layouts.components.buttons.hapus', [
+                                    'confirmDelete' => false,
                                     'onclick' => "$(this).closest('tr').remove()",
                                 ])
                             </td>

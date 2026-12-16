@@ -6,13 +6,14 @@
     </h1>
 @endsection
 @section('breadcrumb')
-    <li><a href="{{ site_url(str_replace('_anggota', '', $controller)) }}"> Daftar {{ $tipe }}</a></li>
+    <li><a href="{{ url(str_replace('_anggota', '', $controller)) }}"> Daftar {{ $tipe }}</a></li>
     <li class="active">Data Anggota {{ $module_name }}</li>
 @endsection
 
 @section('content')
     @include('admin.layouts.components.notifikasi')
-    {!! form_open_multipart($form_action, 'class="form-horizontal" id="form_validasi"') !!}
+    <form action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal" id="form_validasi">
+    @csrf
     <div class="row">
         <div class="col-md-3">
             @include('admin.layouts.components.ambil_foto', [
@@ -177,7 +178,7 @@
                         <label class="col-sm-4 control-label" for="no_anggota">Nomor Anggota <span class="text-red">*</span></label>
                         <div class="col-sm-8">
                             <input id="no_anggota" class="form-control input-sm" type="text" placeholder="Nomor Anggota" name="no_anggota" value="{{ old('no_anggota', $pend['no_anggota'] ?? '') }}">
-                            <p><code>*Pastikan nomor anggota belum pernah dipakai.</code></p>
+                            <p><code>*Pastikan nomor anggota belum pernah dipakai. Nomor berupa angka dimulai dari 1.</code></p>
                         </div>
                     </div>
                     <div class="form-group">
@@ -298,7 +299,7 @@
             var _val = $(elm).val();
             $('.data_penduduk_desa').empty();
             if (!$.isEmptyObject(_val)) {
-                $.get('{{ ci_route('kelompok_anggota.anggota') }}', {
+                $.get('{{ route('kelompok_anggota.anggota') }}', {
                     id_penduduk: _val,
                     id_anggota: id_anggota,
                     kategori: kategori

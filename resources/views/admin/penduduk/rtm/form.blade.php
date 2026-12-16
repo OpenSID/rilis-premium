@@ -26,7 +26,7 @@
                     type="text"
                     placeholder="BDT"
                     name="bdt"
-                    value="<?= $kk['bdt'] ?>"
+                    value="{{ old('bdt', $kk?->bdt) }}"
                     minlength="16"
                     maxlength="16"
                 />
@@ -52,7 +52,7 @@
         $('#nik').select2({
             dropdownParent: $('#modalBox'),
             ajax: {
-                url: '{{ ci_route('rtm.apipendudukrtm') }}',
+                url: '{{ route('rtm.apipendudukrtm') }}',
                 dataType: 'json',
                 data: function(params) {
                     return {
@@ -76,8 +76,8 @@
             var id = $(this).val();
             if (id) {
                 $.ajax({
-                    url: '{{ ci_route("rtm.list_anggota_kk") }}/' + id,
-                    method: 'POST',
+                    url: '{{ route('rtm.list_anggota_kk') }}/' + id,
+                    method: 'GET',
                     dataType: 'json',
                     success: function(response) {
                         var html =

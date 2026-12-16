@@ -11,7 +11,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">{{ $title }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('surat') }}">{{ $title }}</a></li>
 @endsection
 
 @section('content')
@@ -89,7 +89,7 @@
                                                 <select class="form-control input-sm select2 filter-table" name="jenis" style="width: 100%;">
                                                     <option value="">Pilih Jenis Surat</option>
                                                     @foreach ($jenis_surat as $data)
-                                                        <option data='{!! json_encode($data) !!}' value="{{ $data['id'] ?? '' }}">
+                                                        <option data="{{ json_encode($data->only(['id', 'nama'])) }}" value="{{ $data['id'] ?? '' }}">
                                                             {{ $data['nama'] ?? '' }}
                                                         </option>
                                                     @endforeach
@@ -173,7 +173,7 @@
         $(document).ready(function() {
             var TableData = $('#tabeldata').DataTable({
                 ajax: {
-                    url: "{{ ci_route('keluar.datatables') }}?state={{ $state }}",
+                    url: "{{ route('keluar.datatables') }}?state={{ $state }}",
                     method: 'POST',
                     data: function(req) {
                         req.tahun = $('select[name=tahun]').val()
@@ -306,8 +306,8 @@
                     $('button.kembalikan').click(function(e) {
                         e.preventDefault();
                         var id = $(e.target).closest('button').data('id')
-                        var ulr_ajax = `{{ ci_route('keluar.kembalikan') }}`;
-                        var redirect = `{{ ci_route('tolak') }}`;
+                        var ulr_ajax = `{{ route('keluar.kembalikan') }}`;
+                        var redirect = `{{ route('keluar.masuk') }}`;
                         var pesan = `Kembalikan surat ke pemohon untuk diperbaiki?`;
                         ditolak(id, ulr_ajax, redirect, pesan);
                     });
@@ -322,13 +322,13 @@
                             },
                             title: 'TTE',
                             html: `
-                                @if (empty($list_setting?->firstWhere('key', 'tte_api')?->value) || $list_setting?->firstWhere('key', 'tte_api')?->value == base_url())
+                                @if (empty(setting('tte_api')) || rtrim((string) setting('tte_api'), '/') == url('/'))
                                     <div class="alert alert-warning alert-dismissible">
                                         <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
                                         Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config('opensid.nama_aplikasi') }} dan Hanya berlaku untuk Surat yang Menggunakan TinyMCE
                                     </div>
                                 @endif
-                                <object data='{{ ci_route('keluar.unduh.tinymce') }}/${id}/true' style="width: 100%;min-height: 400px;" type="application/pdf"></object>
+                                <object data='{{ url('keluar/unduh/tinymce') }}/${id}/true' style="width: 100%;min-height: 400px;" type="application/pdf"></object>
                                 <input type="password" id="passphrase" autocomplete="off" class="swal2-input" placeholder="Masukkan Passphrase">
                             `,
                             showCancelButton: true,
@@ -346,7 +346,7 @@
                                 formData.append('id', id);
                                 formData.append('passphrase', passphrase);
 
-                                return fetch("{{ ci_route('external_api.tte.sign_visible') }}", {
+                                return fetch("{{ url('external_api/tte/sign_visible') }}", {
                                     headers: {
                                         'X-Requested-With': 'XMLHttpRequest',
                                         // other headers as needed
@@ -391,7 +391,7 @@
                                         title: 'Dokumen berhasil tertanda tangani secara elektronik',
                                         showConfirmButton: true,
                                     }).then((result) => {
-                                        window.location.replace("{{ ci_route('keluar.masuk') }}");
+                                        window.location.replace("{{ route('keluar.masuk') }}");
                                     })
                                 }
                             }
@@ -413,7 +413,7 @@
                                 formData.append('sidcsrf', getCsrfToken());
                                 formData.append('id', id);
 
-                                return fetch("{{ ci_route('external_api.surat_kecamatan.kirim') }}", {
+                                return fetch("{{ url('external_api/surat_kecamatan/kirim') }}", {
                                     method: 'post',
                                     body: formData,
                                 }).then(response => {
@@ -448,7 +448,7 @@
                                         showConfirmButton: true,
                                     }).then((result) => {
                                         if (result.isConfirmed) {
-                                            window.location.replace("{{ ci_route('keluar') }}");
+                                            window.location.replace("{{ route('keluar.index') }}");
                                         }
                                     });
                                 }
@@ -546,7 +546,7 @@
                 // update list bulan
                 $('select.filter-table[name=bulan]').find('option:gt(0)').remove()
                 if ($(this).val() != '') {
-                    $.get('{{ ci_route('keluar.bulanTahun') }}/' + $(this).val(), {}, function(data) {
+                    $.get('{{ url('keluar/bulanTahun') }}/' + $(this).val(), {}, function(data) {
                         for (var i in data.bulan) {
                             $('select.filter-table[name=bulan]').append('<option value="' + data.bulan[i]['bulan'] + '">' + data.bulan[i]['name'] + '</option>')
                         }
@@ -573,7 +573,7 @@
                     icon: 'warning',
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        submitPostRequest("{{ ci_route('keluar.perbaiki') }}", 'POST');
+                        submitPostRequest("{{ route('keluar.perbaiki') }}", 'POST');
                     }
                 })
             });
@@ -590,7 +590,7 @@
                 icon: 'warning',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    submitPostRequest("{{ ci_route('keluar.lock_surat') }}/" + id, 'POST');
+                    submitPostRequest("{{ url('keluar/lock_surat') }}/" + id, 'POST');
                 }
             })
         }
@@ -605,7 +605,7 @@
                 icon: 'warning',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location.href = "{{ ci_route('keluar.set_keluar') }}/" + id;
+                    window.location.href = "{{ url('keluar/set_keluar') }}/" + id;
                 }
             })
         }

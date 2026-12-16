@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen') }}">Daftar Data Suplemen</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('suplemen.index') }}">Daftar Data Suplemen</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
@@ -17,14 +17,15 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('suplemen.rincian', $suplemen->id), 'label' => 'Daftar Terdata Suplemen'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('suplemen.rincian', $suplemen->id), 'label' => 'Daftar Terdata Suplemen'])
         </div>
-        {!! form_open($form_action, 'class="form-horizontal" id="validasi" enctype="multipart/form-data"') !!}
+        <form action="{{ $form_action }}" method="POST" class="form-horizontal" id="validasi" enctype="multipart/form-data">
+        @csrf
         <div class="box-body">
             <div class="col-sm-12 form-group">
                 <label for="file" class="control-label">File Data Suplemen : </label>
                 <div class="input-group input-group-sm">
-                    <input type="text" class="form-control" id="file_path" name="userfile" required>
+                    <input type="text" class="form-control" id="file_path" name="nama_berkas" required>
                     <input type="file" class="hidden" id="file" name="userfile" accept=".xlsx,.xlsm">
                     <span class="input-group-btn">
                         <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i> Browse</button>

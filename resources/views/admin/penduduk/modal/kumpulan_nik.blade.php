@@ -14,7 +14,7 @@
                         class="form-control input-sm select2 select2-nik-ajax"
                         data-placeholder="-- Cari NIK --"
                         multiple
-                        data-url="{{ ci_route('penduduk.list_nik_ajax') }}"
+                        data-url="{{ route('penduduk.list_nik_ajax') }}"
                     >
                     </select>
                 </div>

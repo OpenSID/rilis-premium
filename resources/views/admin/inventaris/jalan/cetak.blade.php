@@ -1,6 +1,6 @@
 @extends('admin.layouts.print_layout')
 
-@section('title', "KARTU INVENTARIS BARANG (KIB) C. GEDUNG DAN BANGUNAN")
+@section('title', "KARTU INVENTARIS BARANG (KIB) D. JALAN, IRIGASI, DAN JARINGAN")
 
 @section('styles')
     <style>
@@ -52,7 +52,7 @@
 @section('header')
     <div class="" align="center">
         <h3> KARTU INVENTARIS BARANG (KIB) <br>
-            C. GEDUNG DAN BANGUNAN
+            D. JALAN, IRIGASI, DAN JARINGAN
         </h3>
         <br>
     </div>
@@ -136,12 +136,12 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfooot>
+                        <tfoot>
                             <tr>
                                 <th colspan="14" style="text-align:right">Total:</th>
                                 <th colspan="3">{{ number_format($total, 0, '.', '.') }}</th>
                             </tr>
-                        </tfooot>
+                        </tfoot>
                     </table>
                 </td>
             </tr>

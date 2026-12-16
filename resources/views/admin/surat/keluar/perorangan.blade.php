@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('keluar') }}">Arsip Layanan Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('keluar.index') }}">Arsip Layanan Surat</a></li>
     <li class="active">Rekam Surat Perseorangan</li>
 @endsection
 
@@ -32,7 +32,7 @@
                                     <td>
                                         <div class="form-group">
                                             <div>
-                                                <select class="form-control required input-sm select2-nik-ajax" id="nik" name="nik" data-url="{{ ci_route('surat/list_penduduk_bersurat_ajax') }}">
+                                                <select class="form-control required input-sm select2-nik-ajax" id="nik" name="nik" data-url="{{ url('surat/list_penduduk_bersurat_ajax') }}">
                                                     @if ($penduduk)
                                                         <option value="{{ $penduduk->id }}">NIK/Tag ID Card : {{ $penduduk->nik }} - {{ $penduduk->nama }} Alamat: {{ $penduduk->alamat_wilayah }}</option>
                                                     @endif
@@ -109,7 +109,7 @@
         $(document).ready(function() {
             var TableData = $('#tabeldata').DataTable({
                 ajax: {
-                    url: "{{ ci_route('keluar.perorangan_datatables') }}",
+                    url: "{{ route('keluar.perorangan_datatables') }}",
                     method: 'POST',
                 },
                 columns: [{
@@ -198,7 +198,7 @@
                 $('tbody.info-penduduk').hide()
                 if ($(this).val() > 0) {
                     $('tbody.info-penduduk').show()
-                    $.get("{{ ci_route('keluar.dataPenduduk') }}/" + $(this).val(), function(data) {
+                    $.get("{{ url('keluar/dataPenduduk') }}/" + $(this).val(), function(data) {
                         if (data) {
                             $('tbody.info-penduduk td.ttl').text(data.ttl)
                             $('tbody.info-penduduk td.alamat').text(data.alamat)
@@ -210,7 +210,7 @@
             })
 
             $('#nik').val(0)
-            var penduduk = @json($penduduk->id);
+            var penduduk = @json($penduduk?->id);
             if (penduduk) {
                 $('#nik').val(penduduk)
             }

@@ -18,7 +18,7 @@
         </div>
         <div class="form-group">
             <label>Template Header Surat</label>
-            <textarea name="header_surat" class="form-control input-sm editor required" data-filemanager='<?= json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) ?>' data-salintemplate="header-footer"
+            <textarea name="header_surat" class="form-control input-sm editor required" data-filemanager='{{ json_encode(['external_filemanager_path' => filemanager_base_url(), 'filemanager_title' => 'File Manager']) }}' data-salintemplate="header-footer"
                 data-jenis="header">{{ setting('header_surat') }}</textarea>
         </div>
     </div>

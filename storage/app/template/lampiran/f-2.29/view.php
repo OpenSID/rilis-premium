@@ -19,21 +19,21 @@
             <td colspan="22"><?= $config['nama_desa']; ?></td>
             <td colspan="2">Ket</td>
             <td colspan="4">Lembar 1</td>
-            <td colspan="10">Untuk Yang Bersangkutan</td>
+            <td colspan="9">Untuk Yang Bersangkutan</td>
         </tr>
         <tr>
             <td colspan="10">Kecamatan</td>
             <td>: </td>
             <td colspan="24"><?= $config['nama_kecamatan']; ?></td>
             <td colspan="4">Lembar 2</td>
-            <td colspan="10">Untuk UPTD/Instansi Pelaksana</td>
+            <td colspan="9">Untuk UPTD/Instansi Pelaksana</td>
         </tr>
         <tr>
             <td colspan="10">Kabupaten/Kota</td>
             <td>:</td>
             <td colspan="24"><?= $config['nama_kabupaten']; ?></td>
             <td colspan="4">Lembar 3</td>
-            <td colspan="10">Untuk Desa/kelurahan</td>
+            <td colspan="9">Untuk Desa/kelurahan</td>
         </tr>
         <tr>
             <td colspan="11">&nbsp;</td>
@@ -42,7 +42,7 @@
             <?php endfor; ?>
             <td colspan="14">&nbsp;</td>
             <td colspan="4">Lembar 4</td>
-            <td colspan="10">Untuk Kecamatan</td>
+            <td colspan="9">Untuk Kecamatan</td>
         </tr>
         <tr>
             <td colspan="10">Kode Wilayah</td>

@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat') }}">Cetak Layanan Surat</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('surat.index') }}">Cetak Layanan Surat</a></li>
 @endsection
 
 @section('content')
@@ -20,7 +20,8 @@
             <select id="cetak-surat" name="cetak_surat" class="form-control input-sm" data-placeholder="--- Cari Judul Surat Yang Akan Dicetak ---"></select>
         </div>
 
-        {!! form_open($formAction, 'id="validasi"') !!}
+        <form id="validasi" method="POST" action="{{ route('surat.search') }}">
+        @csrf
         <div class="box-body">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover tabel-daftar" id="tabeldata">
@@ -72,7 +73,7 @@
 
             var TableData = $('#tabeldata').DataTable({
                 ajax: {
-                    url: "{{ ci_route('surat.datatables') }}",
+                    url: "{{ route('surat.datatables') }}",
                     method: 'POST',
                 },
                 columns: [{

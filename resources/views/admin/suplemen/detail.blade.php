@@ -47,7 +47,7 @@
             @include('admin.layouts.components.tombol_ekspor', [
                 'ekspor' => "suplemen/ekspor/{$suplemen->id}",
             ])
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('suplemen'), 'label' => 'Daftar Data Suplemen'])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('suplemen.index'), 'label' => 'Daftar Data Suplemen'])
         </div>
         @include('admin.suplemen.rincian')
         <hr style="margin-bottom: 5px;">
@@ -64,7 +64,8 @@
                 @include('admin.layouts.components.wilayah')
             </div>
             <hr>
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+                @csrf
             <div class="table-responsive">
                 <table class="table table-bordered table-hover" id="tabeldata">
                     <thead>
@@ -100,7 +101,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('suplemen.datatables_terdata') }}",
+                    url: "{{ route('suplemen.datatables_terdata') }}",
                     method: 'POST',
                     data: function(req) {
                         req.id = {{ $suplemen->id }};

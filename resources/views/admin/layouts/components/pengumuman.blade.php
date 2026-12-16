@@ -22,6 +22,7 @@
                 <h4 class="modal-title" id="myModalLabel">{!! $judul !!}</h4>
             </div>
             <div class="modal-body">
+                <div id="pesan_gagal" class="alert alert-danger" role="alert" style="display: none;"></div>
                 <div id="isi">
 
                     {!! $isi !!}
@@ -45,7 +46,7 @@
                 @if ($jenis == 'pengumuman')
                     <button type="reset" data-dismiss="modal" id="btnSetuju" class="btn btn-social btn-warning btn-sm"><i class="fa fa-sign-out"></i> OK</button>
                 @else
-                    <button type="reset" data-dismiss="modal" id="btnTidak" class="btn btn-social btn-danger btn-sm"><i class="fa fa-sign-out"></i> Tidak</button>
+                    <button type="reset" data-dismiss="modal" id="btnTidak" class="btn btn-social btn-danger btn-sm pull-left"><i class="fa fa-sign-out"></i> Tidak</button>
                     <button type="submit" id="btnSetuju" class="btn btn-social btn-warning btn-sm"><i class="fa fa-check"></i> Setuju</button>
                 @endif
             </div>
@@ -64,22 +65,41 @@
             $('#indikator').hide();
         });
 
-        $('#btnSetuju').on('click', function() {
-            var link = `{{ url($aksi_ya) }}`;
-            $('#isi').hide();
-            $('#m_footer').hide();
-            $('#indikator').show();
-            $('#btnSetuju').prop('disabled', true);
-            $('#btnTidak').prop('disabled', true);
+        function tampilkanProses(proses) {
+            $('#isi').toggle(! proses);
+            $('#m_footer').toggle(! proses);
+            $('#indikator').toggle(proses);
+            $('#btnSetuju, #btnTidak').prop('disabled', proses);
+        }
+
+        function kirimPengumuman(link) {
+            $('#pesan_gagal').hide();
+            tampilkanProses(true);
+
             $.ajax({
                 type: "POST",
                 url: link,
                 data: $('#form-pengumuman').serialize(),
+                timeout: 30000,
                 success: function() {
                     $('#indikator').hide();
                     $('#pengumuman').modal('hide');
+                },
+                error: function(xhr) {
+                    // 401 and 419: the session or token on this page is stale, so a retry cannot succeed.
+                    var pesan = [401, 419].includes(xhr.status) ?
+                        'Sesi Anda telah berakhir sehingga pilihan Anda belum tersimpan. Silakan muat ulang halaman.' :
+                        'Pilihan Anda belum tersimpan karena server tidak dapat dihubungi atau terjadi kesalahan. Silakan coba lagi.';
+
+                    tampilkanProses(false);
+                    $('#pesan_gagal').text(pesan).show();
                 }
             });
+        }
+
+        $('#btnSetuju').on('click', function() {
+            kirimPengumuman(`{{ url($aksi_ya) }}`);
+
             return false;
         });
 
@@ -93,20 +113,8 @@
                 return false;
             }
 
-            $('#isi').hide();
-            $('#m_footer').hide();
-            $('#indikator').show();
-            $('#btnSetuju').prop('disabled', true);
-            $('#btnTidak').prop('disabled', true);
-            $.ajax({
-                type: "POST",
-                url: link,
-                data: $('#form-pengumuman').serialize(),
-                success: function() {
-                    $('#indikator').hide();
-                    $('#pengumuman').modal('hide');
-                }
-            });
+            kirimPengumuman(link);
+
             return false;
         });
     </script>

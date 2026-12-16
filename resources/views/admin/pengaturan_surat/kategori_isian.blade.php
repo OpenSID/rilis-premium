@@ -16,7 +16,15 @@
             </tr>
             @php $jumlah_isian = 0; @endphp
             @foreach ($kategori as $key => $value)
-                @php $jumlah_isian++; @endphp
+                @php
+                    $jumlah_isian++;
+                    // Stored JSON rows do not always carry every key, and an undefined property is a 500 on Laravel pages.
+                    $value = (object) array_merge(
+                        ['kategori' => $key_kategori ?? '', 'tipe' => '', 'kode' => '', 'nama' => '', 'label' => '', 'deskripsi' => '', 'required' => 0, 'kolom' => null, 'atribut' => '', 'pilihan' => [], 'refrensi' => null, 'kaitkan_kode' => ''],
+                        (array) $value,
+                    );
+                    $value->pilihan ??= [];
+                @endphp
                 <tr class="duplikasi kategori ui-sortable-handle" id="gandakan-{{ $value->kategori }}-{{ $key }}" data-id="{{ $key }}">
                     <td><i class="fa fa-sort-alpha-desc" aria-hidden="true"></i></td>
                     <td>
@@ -79,6 +87,7 @@
                 </tr>
             @endforeach
             @if ($jumlah_isian == 0)
+                @php $value = (object) ['kategori' => $item, 'kode' => '', 'nama' => '', 'label' => '', 'deskripsi' => '', 'kaitkan_kode' => '', 'tipe' => '', 'required' => 0, 'kolom' => null, 'atribut' => '', 'pilihan' => [], 'refrensi' => null]; @endphp
                 <tr class="duplikasi kategori ui-sortable-handle" id="gandakan-{{ $item }}-0" data-id="0">
                     <td><i class="fa fa-sort-alpha-desc" aria-hidden="true"></i></td>
                     <td>
@@ -100,7 +109,7 @@
                         <input class="isian-required" type="checkbox" value="1" @checked($value->required) @disabled($value->tipe == '') name="kategori_required_kode[{{ $item }}][]">
                     </td>
                     <td class="text-center">
-                        <select class="form-control input-sm" name="kategori_kolom[{{ $value->kategori }}][]">
+                        <select class="form-control input-sm" name="kategori_kolom[{{ $item }}][]">
                             <option value="" selected>Pilihan lebar kolom</option>
                             @foreach (range(1, 12) as $itemKolom)
                                 <option value="{{ $itemKolom }}">col-{{ $itemKolom }}</option>
@@ -127,7 +136,7 @@
                             <button type="button" class="btn btn-flat btn-danger btn-sm hapus-kode" title="Hapus Kode Isian"><i class="fa fa-trash-o"></i></button>
                             <button type="button" class="btn btn-flat btn-warning btn-sm pindah-kode hide" title="Pindah Kode Isian"><i class='fa fa-exchange'></i></button>
                             <button type="button" class="btn btn-flat btn-primary btn-sm kaitkan-kode" title="Kaitkan Kode Isian"><i class='fa fa-link'></i></button>
-                            <input type="hidden" class="form-control input-sm kaitkan hide" name="kategori_kaitkan_kode[{{ $value->kategori }}][]" value="" />
+                            <input type="hidden" class="form-control input-sm kaitkan hide" name="kategori_kaitkan_kode[{{ $item }}][]" value="" />
                         </div>
                     </td>
                 </tr>

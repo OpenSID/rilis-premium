@@ -10,7 +10,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('pengurus') }}">{{ $pemerintah }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('buku-umum.pengurus.index') }}">{{ $pemerintah }}</a></li>
     <li class="active">Bagan {{ $pemerintah }}</li>
 @endsection
 

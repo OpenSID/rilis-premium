@@ -26,10 +26,10 @@
     <div class="form-group">
         <label class="col-sm-3 control-label"><strong class="label-nama-nik">Nama Lengkap / NIK KTP</strong></label>
         <div class="col-sm-5 col-lg-6">
-            <input {{ $kategori == 'individu' || $surat->form_isian->{$kategori}->sumber_wajib ? 'data-visible-required=1' : '' }} name="{{ $kategori }}[nama]" value="{{ old("{$kategori}.nama") }}" class="form-control input-sm isi-penduduk-luar" type="text" placeholder="Nama Lengkap" />
+            <input {{ $kategori == 'individu' || ($surat->form_isian->{$kategori}->sumber_wajib ?? false) ?'data-visible-required=1' : '' }} name="{{ $kategori }}[nama]" value="{{ old("{$kategori}.nama") }}" class="form-control input-sm isi-penduduk-luar" type="text" placeholder="Nama Lengkap" />
         </div>
         <div class="col-sm-3 col-lg-2">
-            <input {{ ($kategori == 'individu' || $surat->form_isian->{$kategori}->sumber_wajib) && !$isMeninggal ? 'data-visible-required=1' : '' }} name="{{ $kategori }}[nik]" value="{{ old("{$kategori}.nik") }}" class="form-control input-sm isi-penduduk-luar nik field-capil" type="text" placeholder="NIK" />
+            <input {{ ($kategori == 'individu' || ($surat->form_isian->{$kategori}->sumber_wajib ?? false)) &&!$isMeninggal ? 'data-visible-required=1' : '' }} name="{{ $kategori }}[nik]" value="{{ old("{$kategori}.nik") }}" class="form-control input-sm isi-penduduk-luar nik field-capil" type="text" placeholder="NIK" />
         </div>
     </div>
     @if (in_array('tempat_lahir', $input) && in_array('tanggal_lahir', $input))

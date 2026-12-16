@@ -19,12 +19,16 @@ use Laravel\Prompts\TextPrompt;
 use stdClass;
 use Symfony\Component\Console\Input\InputInterface;
 
+use function defined;
+use function is_array;
+use function is_callable;
+use function is_string;
+
 trait ConfiguresPrompts
 {
     /**
      * Configure the prompt fallbacks.
      *
-     * @param  \Symfony\Component\Console\Input\InputInterface  $input
      * @return void
      */
     protected function configurePrompts(InputInterface $input)
@@ -209,8 +213,6 @@ trait ConfiguresPrompts
      * @param  mixed  $field
      * @param  mixed  $value
      * @param  mixed  $rules
-     * @param  array  $messages
-     * @param  array  $attributes
      * @return \Illuminate\Validation\Validator
      */
     protected function getPromptValidatorInstance($field, $value, $rules, array $messages = [], array $attributes = [])
@@ -290,9 +292,7 @@ trait ConfiguresPrompts
                 ? ['None', ...$options]
                 : ['' => 'None'] + $options;
 
-            if ($default === null) {
-                $default = 'None';
-            }
+            $default ??= 'None';
         }
 
         $answers = $this->components->choice($label, $options, $default, null, true);
@@ -303,8 +303,8 @@ trait ConfiguresPrompts
 
         if ($required === false) {
             return array_is_list($options)
-                ? array_values(array_filter($answers, fn ($value) => $value !== 'None'))
-                : array_filter($answers, fn ($value) => $value !== '');
+                ? array_values(array_filter($answers, fn ($value): bool => $value !== 'None'))
+                : array_filter($answers, fn ($value): bool => $value !== '');
         }
 
         return $answers;

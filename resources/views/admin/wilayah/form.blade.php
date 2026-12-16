@@ -3,13 +3,13 @@
 @section('title')
     <h1>
         Wilayah Administratif {{ $wilayahLabel }}
-        <small>{{ $aksi ? 'Ubah' : 'Tambah' }} Data</small>
+        <small>{{ ($aksi ?? null) ? 'Ubah' : 'Tambah' }} Data</small>
     </h1>
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('wilayah.index') }}"> Wilayah Administratif {{ $wilayahLabel }}</a></li>
-    <li class="active">{{ $aksi ? 'Ubah' : 'Tambah' }} Data</li>
+    <li><a href="{{ route('wilayah.index') }}"> Wilayah Administratif {{ $wilayahLabel }}</a></li>
+    <li class="active">{{ ($aksi ?? null) ? 'Ubah' : 'Tambah' }} Data</li>
 @endsection
 
 @section('content')
@@ -20,7 +20,8 @@
             @include('admin.layouts.components.tombol_kembali', ['url' => '#', 'label' => 'Wilayah Administratif ' . $wilayahLabel, 'onclick' => 'window.history.back()'])
 
         </div>
-        {!! form_open_multipart($form_action, 'class="form-horizontal" id="validasi"') !!}
+        <form action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal" id="validasi">
+            @csrf
         <div class="box-body">
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nama">Nama {{ $wilayahLabel }}</label>
@@ -32,11 +33,11 @@
                         type="text"
                         placeholder="Nama {{ $wilayahLabel }}"
                         name="{{ $level }}"
-                        value="{{ $wilayah->$level }}"
+                        value="{{ old($level, $wilayah?->$level) }}"
                     >
                 </div>
             </div>
-            @if ($wilayah->kepala)
+            @if ($wilayah?->kepala)
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="kepala_lama">Kepala {{ $wilayahLabel }} Sebelumnya</label>
                     <div class="col-sm-7">
@@ -50,8 +51,8 @@
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="id_kepala">NIK / Nama Kepala {{ $wilayahLabel }}</label>
                 <div class="col-sm-7">
-                    <select class="form-control select2 select2-infinite" data-url="wilayah/apipendudukwilayah" data-filter-status="{{ \App\Enums\StatusDasarEnum::HIDUP }}" style="width: 100%;" id="id_kepala" name="id_kepala">
-                        <option selected="selected">-- Silakan Masukan NIK / Nama--</option>
+                    <select class="form-control select2 select2-infinite" data-url="{{ route('wilayah.apipendudukwilayah') }}" data-filter-status="{{ \App\Enums\StatusDasarEnum::HIDUP }}" style="width: 100%;" id="id_kepala" name="id_kepala">
+                        <option value="" selected="selected">-- Silakan Masukan NIK / Nama--</option>
                     </select>
                 </div>
             </div>

@@ -86,7 +86,7 @@
                                             <span class="w-1.5 h-1.5 rounded-full mr-1.5 ${
                                                 item.attributes.status_kehadiran === 'hadir' ? 'bg-green-600' : 'bg-red-600'
                                             }"></span>
-                                            ${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : item.attributes.status_kehadiran}
+                                            ${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : (item.attributes.status_kehadiran.charAt(0).toUpperCase() + item.attributes.status_kehadiran.slice(1))}
                                         </span>
                                     </div>` : ''
                                 }

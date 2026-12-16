@@ -2,7 +2,7 @@
 
 @extends('admin.layouts.index')
 
-@php $tipe = str_replace('_master', '', $ci->controller); @endphp
+@php $tipe = str_replace('_master', '', $controller); @endphp
 
 @section('title')
     <h1>
@@ -11,7 +11,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="<?= site_url($tipe) ?>"> Daftar <?= ucfirst($tipe) ?></a></li>
+    <li><a href="{{ url($tipe) }}"> Daftar {{ ucfirst($tipe) }}</a></li>
     <li class="active">Kategori {{ ucfirst($tipe) }}</li>
 @endsection
 
@@ -22,11 +22,11 @@
     <div class="box box-info">
         <div class="box-header with-border">
             <x-tambah-button 
-                :url="$ci->controller . '/form'" 
+                :url="$controller . '/form'" 
             />
 
             <x-hapus-button 
-                :url="$ci->controller . '/delete_all'"
+                :url="$controller . '/delete_all'"
                 :confirmDelete="true"
                 :selectData="true"
             />
@@ -37,7 +37,8 @@
             />
         </div>
         <div class="box-body">
-            {!! form_open(null, 'id="mainform" name="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+                @csrf
             <div class="table-responsive">
                 <table class="table table-bordered table-hover tabel-daftar" id="tabeldata">
                     <thead class="bg-gray">
@@ -65,7 +66,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ $ci->controller . '/datatables' }}",
+                    url: "{{ $controller . '/datatables' }}",
                     method: 'POST',
                 },
                 columns: [{

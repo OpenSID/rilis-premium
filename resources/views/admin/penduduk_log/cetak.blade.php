@@ -47,17 +47,17 @@
             @foreach ($main as $item)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $privasi_nik ? sensor_nik_kk($item->penduduk->nik) : $item->penduduk->nik }}</td>
-                    <td>{{ strtoupper($item->penduduk->nama) }}</td>
+                    <td>{{ $privasi_nik ? sensor_nik_kk((string) $item->penduduk?->nik) : $item->penduduk?->nik }}</td>
+                    <td>{{ strtoupper((string) $item->penduduk?->nama) }}</td>
                     <td>
-                        {{ $privasi_nik ? sensor_nik_kk($item->keluarga->no_kk) : $item->keluarga->no_kk }}
-                        {{ ' / ' . strtoupper($item?->penduduk?->keluarga?->kepalaKeluarga?->nama) }}
+                        {{ $privasi_nik ? sensor_nik_kk((string) $item->keluarga?->no_kk) : $item->keluarga?->no_kk }}
+                        {{ ' / ' . strtoupper((string) $item->penduduk?->keluarga?->kepalaKeluarga?->nama) }}
                     </td>
-                    <td>{{ $item->penduduk->jenis_kelamin }}</td>
-                    <td>{{ strtoupper($item->penduduk->wilayah->dusun) }}</td>
-                    <td>{{ $item->penduduk->wilayah->rw }}</td>
-                    <td>{{ $item->penduduk->wilayah->rt }}</td>
-                    <td align="right">{{ $item?->penduduk?->umur }}</td>
+                    <td>{{ $item->penduduk?->jenis_kelamin }}</td>
+                    <td>{{ strtoupper((string) $item->penduduk?->wilayah?->dusun) }}</td>
+                    <td>{{ $item->penduduk?->wilayah?->rw }}</td>
+                    <td>{{ $item->penduduk?->wilayah?->rt }}</td>
+                    <td align="right">{{ $item->penduduk?->umur }}</td>
                     <td>{{ \App\Models\LogPenduduk::kodePeristiwaAll($item->kode_peristiwa) }}</td>
                     <td>{{ tgl_indo($item->tgl_peristiwa) }}</td>
                     <td>{{ tgl_indo($item->tgl_lapor) }}</td>

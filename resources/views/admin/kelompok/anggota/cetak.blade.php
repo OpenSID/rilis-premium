@@ -3,6 +3,8 @@
 
 @section('title', 'Daftar Anggota ' . ucwords($label . ' ' . $kelompok['nama']))
 
+@includeWhen($is_landscape ?? false, 'admin.layouts.components.print_landscape')
+
 @section('styles')
     <style>
         td,
@@ -17,6 +19,10 @@
 
         .underline {
             text-decoration: underline;
+        }
+
+        @page {
+            size: landscape;
         }
     </style>
 @endsection

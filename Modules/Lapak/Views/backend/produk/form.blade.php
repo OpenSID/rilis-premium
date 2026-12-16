@@ -68,7 +68,6 @@
                                         <input
                                             id="harga"
                                             name="harga"
-                                            onkeyup="cek_nominal();"
                                             class="form-control input-sm number required"
                                             type="number"
                                             placeholder="Harga Produk"
@@ -120,7 +119,7 @@
                                             min="0"
                                             max="100"
                                             step="1"
-                                            value="{{ $main->potongan ?? 0 }}"
+                                            value="{{ $main->tipe_potongan == 1 ? ($main->potongan ?? 0) : '' }}"
                                         />
                                         <span class="input-group-addon input-sm">%</span>
                                     </div>
@@ -137,13 +136,13 @@
                                             {{ $main->tipe_potongan == 2 ? '' : 'disabled' }}
                                             id="nominal"
                                             name="nominal"
-                                            onkeyup="cek_nominal();"
+                                            data-msg-max="Potongan nominal tidak boleh melebihi harga produk"
                                             placeholder="Potongan Nominal (Rp.)"
                                             style="text-align:right;"
                                             min="0"
                                             max="99999999999"
                                             step="10"
-                                            value="{{ $main->potongan ?? 0 }}"
+                                            value="{{ $main->tipe_potongan == 2 ? ($main->potongan ?? 0) : '' }}"
                                         />
                                     </div>
                                 </div>
@@ -221,15 +220,25 @@
                     $('#tampil-nominal').show();
                     $('#nominal').addClass('required');
                     $('#persen').removeClass('required');
-                    $('#nominal').removeAttr("disabled");
-                    cek_nominal();
+                    $('#nominal').prop('disabled', false);
+                    // A hidden field must stay disabled, otherwise the browser still validates it and blocks the submit without a visible message.
+                    $('#persen').prop('disabled', true);
                 } else {
                     $('#tampil-nominal').hide();
                     $('#tampil-persen').show();
                     $('#persen').addClass('required');
                     $('#nominal').removeClass('required');
-                    $('#persen').removeAttr("disabled");
+                    $('#persen').prop('disabled', false);
+                    $('#nominal').prop('disabled', true);
                     cek_persen();
+                }
+            });
+
+            batasi_nominal();
+            $('#harga').on('input change', function() {
+                batasi_nominal();
+                if ($('#nominal').val() !== '' && !$('#nominal').prop('disabled')) {
+                    $('#nominal').valid();
                 }
             });
         });
@@ -240,10 +249,13 @@
             }
         }
 
-        function cek_nominal() {
-            if (parseInt($('#nominal').val()) > parseInt($('#harga').val())) {
-                $('#nominal').val($('#harga').val());
-            }
+        /**
+         * The nominal discount limit follows the price, so jQuery Validate shows a message
+         * for a value that is typed, pasted or changed through the price instead of cutting it silently.
+         */
+        function batasi_nominal() {
+            const harga = parseInt($('#harga').val(), 10);
+            $('#nominal').attr('max', harga > 0 ? harga : 99999999999);
         }
     </script>
 @endpush

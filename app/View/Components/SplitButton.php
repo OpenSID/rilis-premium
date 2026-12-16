@@ -52,8 +52,7 @@ class SplitButton extends Component
         public string $icon = 'fa fa-plus',
         public string $type = 'btn-success',
         public array $list = []
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

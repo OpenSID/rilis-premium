@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-lg-3 col-sm-6 col-xs-12 widget-surat">
-        <a href="{{ ci_route('surat_dinas_arsip.masuk') }}">
+        <a href="{{ route('surat_dinas_arsip.masuk') }}">
             <div class="info-box bg-aqua {{ $tab_ini == 11 ? 'active' : '' }}">
                 <span class="info-box-icon"><i class="fa fa-envelope-o fa-nav"></i></span>
                 <div class="info-box-content">
@@ -16,7 +16,7 @@
     </div>
 
     <div class="col-lg-3 col-sm-6 col-xs-12 widget-surat">
-        <a href="{{ ci_route('surat_dinas_arsip') }}">
+        <a href="{{ route('surat_dinas_arsip.index') }}">
             <div class="info-box bg-green {{ $tab_ini == 10 ? 'active' : '' }}">
                 <span class="info-box-icon"><i class="fa fa-book fa-nav"></i></span>
                 <div class="info-box-content">
@@ -33,7 +33,7 @@
 
     @if ($operator && (setting('verifikasi_kades') == 1 || setting('verifikasi_sekdes') == 1))
         <div class="col-lg-3 col-sm-6 col-xs-12 widget-surat">
-            <a href="{{ ci_route('surat_dinas_arsip.ditolak') }}">
+            <a href="{{ route('surat_dinas_arsip.ditolak') }}">
                 <div class="info-box bg-red {{ $tab_ini == 12 ? 'active' : '' }}">
                     <span class="info-box-icon"><i class="fa fa-window-close fa-nav"></i></span>
                     <div class="info-box-content">

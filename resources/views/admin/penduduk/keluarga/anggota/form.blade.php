@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('keluarga') }}"> Data {{ $module_name }}</a></li>
+    <li><a href="{{ route('keluarga.index') }}"> Data {{ $module_name }}</a></li>
     <li class="active">Biodata Anggota {{ $module_name }}</li>
 @endsection
 
@@ -28,8 +28,8 @@
                         <div class="col-md-12">
                             <div class='box box-primary'>
                                 <div class="box-header with-border">
-                                    @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('keluarga'), 'label' => 'Daftar Keluarga'])
-                                    @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('keluarga.anggota.' . $id_kk), 'label' => 'Daftar Anggota Keluarga'])
+                                    @include('admin.layouts.components.tombol_kembali', ['url' => route('keluarga.index'), 'label' => 'Daftar Keluarga'])
+                                    @include('admin.layouts.components.tombol_kembali', ['url' => route('keluarga.anggota', $id_kk), 'label' => 'Daftar Anggota Keluarga'])
                                 </div>
                                 <div class='box-body'>
                                     <div class="row">

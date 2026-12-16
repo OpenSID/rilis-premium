@@ -11,6 +11,7 @@ use Psr\Http\Message\StreamInterface;
 use STS\ZipStream\Contracts\FileContract;
 use STS\ZipStream\Events\ZipStreamed;
 use STS\ZipStream\Events\ZipStreaming;
+use STS\ZipStream\Handoff\Handoff;
 use STS\ZipStream\Models\File;
 use STS\ZipStream\Models\TempFile;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -33,11 +34,16 @@ class Builder implements Responsable
 
     protected OutputStream $outputStream;
 
+    /** Where cache() sends a copy. A file isn't opened until PHP streams, so a handed-off zip leaves no empty file. */
+    protected StreamInterface|FileContract $cacheOutput;
+
     protected StreamInterface $cacheOutputStream;
 
     protected Closure $afterProcessing;
 
     protected array $directories = [];
+
+    protected bool $handoff = false;
 
     public function __construct(array $files = [])
     {
@@ -128,10 +134,10 @@ class Builder implements Responsable
 
     public function cache($output): self
     {
-        $this->cacheOutputStream = match (true) {
+        $this->cacheOutput = match (true) {
             $output instanceof StreamInterface => $output,
-            $output instanceof FileContract    => $output->getWritableStream(),
-            is_string($output)                 => File::makeWriteable($output)->getWritableStream(),
+            $output instanceof FileContract    => $output,
+            is_string($output)                 => File::makeWriteable($output),
             default                            => throw new InvalidArgumentException('Invalid cache output provided'),
         };
 
@@ -145,12 +151,21 @@ class Builder implements Responsable
 
     public function saveTo($output): int
     {
+        $output = match (true) {
+            $output instanceof StreamInterface => $output,
+            $output instanceof FileContract    => $output,
+            is_string($output)                 => File::makeWriteable(Str::finish($output, "/").$this->getOutputName()),
+            default                            => throw new InvalidArgumentException('Invalid output provided'),
+        };
+
+        if ($this->handoff && ($size = Handoff::save($this, $output)) !== null) {
+            return $this->bytesSent = $size;
+        }
+
         $this->outputStream = match (true) {
             $output instanceof OutputStream    => $output,
             $output instanceof StreamInterface => new OutputStream($output),
-            $output instanceof FileContract    => $output->getWritableStream(),
-            is_string($output)                 => File::makeWriteable(Str::finish($output, "/").$this->getOutputName())->getWritableStream(),
-            default                            => throw new InvalidArgumentException('Invalid output provided'),
+            default                            => $output->getWritableStream(),
         };
 
         $this->sendHeaders = false;
@@ -203,6 +218,43 @@ class Builder implements Responsable
         return $this;
     }
 
+    public function handoff(): self
+    {
+        $this->handoff = true;
+
+        return $this;
+    }
+
+    public function isHandedOff(): bool
+    {
+        return $this->handoff;
+    }
+
+    public function getFiles(): Collection
+    {
+        return $this->queue->values();
+    }
+
+    public function getDirectories(): array
+    {
+        return $this->directories;
+    }
+
+    public function hasCache(): bool
+    {
+        return isset($this->cacheOutput);
+    }
+
+    public function getCacheOutput(): StreamInterface|FileContract|null
+    {
+        return $this->cacheOutput ?? null;
+    }
+
+    public function hasAfterProcessing(): bool
+    {
+        return isset($this->afterProcessing);
+    }
+
     public function canPredictZipSize(): bool
     {
         return config('zipstream.predict_size')
@@ -232,6 +284,10 @@ class Builder implements Responsable
 
     public function response(): StreamedResponse
     {
+        if ($this->isHandedOff() && $response = Handoff::respond($this)) {
+            return $response;
+        }
+
         $this->sendHeaders = true;
 
         return new StreamedResponse(function () {
@@ -252,7 +308,8 @@ class Builder implements Responsable
             outputStream: $this->getOutputStream(),
             httpHeaderCallback: $this->header(...),
             outputName: $this->getOutputName(),
-            flushOutput: true
+            // Flushing sends the web response's headers, so only when the zip is the response.
+            flushOutput: $this->sendHeaders
         );
 
         $this->queue->each->prepare($zip);
@@ -270,7 +327,10 @@ class Builder implements Responsable
             $this->outputStream = new OutputStream(fopen('php://output', 'wb'));
         }
 
-        if (isset($this->cacheOutputStream)) {
+        if (isset($this->cacheOutput)) {
+            $this->cacheOutputStream ??= $this->cacheOutput instanceof FileContract
+                ? $this->cacheOutput->getWritableStream()
+                : $this->cacheOutput;
             $this->outputStream->cacheTo($this->cacheOutputStream);
         }
 

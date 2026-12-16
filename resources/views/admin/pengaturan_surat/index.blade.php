@@ -18,11 +18,12 @@
         <div class="box-header with-border">
             <x-tambah-button :url="'surat_master/form'" />
             <x-hapus-button confirmDelete="true" selectData="true" :url="'surat_master/delete'" method="DELETE" />
-            <x-impor-ekspor-grup-button :impor="ci_route('surat_master.impor')" :ekspor="ci_route('surat_master.ekspor')" target="impor-surat" />
+            <x-impor-ekspor-grup-button :impor="route('surat_master.impor')" :ekspor="route('surat_master.ekspor')" target="impor-surat" />
 
             <x-btn-button judul="Pengaturan" icon="fa fa-gear" type="bg-purple" :url="'surat_master/pengaturan'" />
         </div>
-        {!! form_open(null, 'id="mainform" name="mainform"') !!}
+        <form id="mainform" name="mainform" method="POST">
+        @csrf
         <div class="box-body">
             <div class="row mepet">
                 <div class="col-sm-2">
@@ -74,7 +75,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('surat_master.datatables') }}",
+                    url: "{{ route('surat_master.datatables') }}",
                     method: 'POST',
                     data: function(d) {
                         d.status = $('#status').val();

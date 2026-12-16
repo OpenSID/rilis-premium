@@ -38,6 +38,7 @@ class ResponseCacheStrategy implements ResponseCacheStrategyInterface
     private bool $isNotCacheableResponseEmbedded = false;
     private int $age = 0;
     private \DateTimeInterface|false|null $lastModified = null;
+    private array $vary = [];
     private array $flagDirectives = [
         'no-cache' => null,
         'no-store' => null,
@@ -57,6 +58,12 @@ class ResponseCacheStrategy implements ResponseCacheStrategyInterface
     public function add(Response $response): void
     {
         ++$this->embeddedResponses;
+
+        foreach ($response->getVary() as $name) {
+            if ('' !== $name) {
+                $this->vary += [strtolower($name) => $name];
+            }
+        }
 
         foreach (self::OVERRIDE_DIRECTIVES as $directive) {
             if ($response->headers->hasCacheControlDirective($directive)) {
@@ -122,9 +129,20 @@ class ResponseCacheStrategy implements ResponseCacheStrategyInterface
         // Remove Etag since it cannot be merged from embedded responses.
         $response->setEtag(null);
 
+        // Fields like CDN-Cache-Control may be less restrictive than the Cache-Control of the main response, but not than
+        // the embedded responses: check these before the main response is added.
+        $restrictTargetedFields = $this->isNotCacheableResponseEmbedded || $this->flagDirectives['private'];
+
         $this->add($response);
 
         $response->headers->set('Age', $this->age);
+
+        // The final response varies on every header that one of the embedded responses varies on.
+        if (isset($this->vary['*'])) {
+            $response->setVary('*');
+        } elseif ($vary = array_diff_key($this->vary, array_change_key_case(array_flip($response->getVary())))) {
+            $response->setVary(implode(', ', $vary), false);
+        }
 
         if ($this->isNotCacheableResponseEmbedded) {
             $response->setLastModified(null);
@@ -133,6 +151,10 @@ class ResponseCacheStrategy implements ResponseCacheStrategyInterface
                 $response->headers->set('Cache-Control', 'no-cache, no-store, must-revalidate');
             } else {
                 $response->headers->set('Cache-Control', 'no-cache, must-revalidate');
+            }
+
+            if ($restrictTargetedFields) {
+                $this->restrictTargetedFields($response);
             }
 
             return;
@@ -167,6 +189,26 @@ class ResponseCacheStrategy implements ResponseCacheStrategyInterface
             $date = clone $response->getDate();
             $date = $date->modify('+'.$maxAge.' seconds');
             $response->setExpires($date);
+        }
+
+        if ($restrictTargetedFields) {
+            $this->restrictTargetedFields($response);
+        }
+    }
+
+    /**
+     * Fields like CDN-Cache-Control replace Cache-Control for the caches they target (RFC 9213).
+     *
+     * They are overwritten instead of removed, so that a 304 also updates the copy a CDN may have stored before.
+     */
+    private function restrictTargetedFields(Response $response): void
+    {
+        $cacheControl = $response->headers->get('Cache-Control');
+
+        foreach (array_keys($response->headers->allPreserveCase()) as $name) {
+            if (str_ends_with(strtolower($name), '-cache-control')) {
+                $response->headers->set($name, $cacheControl);
+            }
         }
     }
 

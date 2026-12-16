@@ -6,14 +6,15 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">Impor Program Bantuan</h4>
                 </div>
-                <form id="mainform" action="{{ site_url('program_bantuan/impor') }}" method="POST" enctype="multipart/form-data">
+                <form id="mainform" action="{{ route('program_bantuan.impor') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="form-group">
                                     <label for="file" class="control-label">File Program Bantuan</label>
                                     <div class="input-group input-group-sm">
-                                        <input type="text" class="form-control" id="file_path" name="userfile" placeholder="Pilih file Excel..." required readonly>
+                                        <input type="text" class="form-control" id="file_path" name="userfile_path" placeholder="Pilih file Excel..." required readonly>
                                         <input type="file" class="hidden" id="file" name="userfile" accept=".xlsx,.xlsm">
                                         <span class="input-group-btn">
                                             <button type="button" class="btn btn-info btn-flat" id="file_browser">

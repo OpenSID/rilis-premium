@@ -15,7 +15,8 @@
 @section('content')
     @include('admin.layouts.components.notifikasi')
     <div class="box box-info">
-        {!! form_open(null, 'id="mainform" name="mainform"') !!}
+        <form id="mainform" name="mainform" method="POST">
+            @csrf
         <div class="box-body">
             <div class="row mepet">
                 <div class="col-sm-3">
@@ -59,7 +60,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('permohonan_surat_admin.datatables') }}",
+                    url: "{{ route('permohonan_surat_admin.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status = $('#status').val();

@@ -1,8 +1,9 @@
-<form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data">
+<form id="validasi" action="{{ $form_action }}" method="POST">
+    @csrf
     <div class="modal-body">
         <div class="form-group">
             <label for="keterangan">Keterangan</label>
-            <textarea class="form-control input-sm required" placeholder="Keterangan" name="keterangan" rows="5"><?= $main->keterangan ?></textarea>
+            <textarea class="form-control input-sm required" placeholder="Keterangan" name="keterangan" rows="5">{{ old('keterangan', html_entity_decode((string) $main->getRawOriginal('keterangan'))) }}</textarea>
         </div>
     </div>
     <div class="modal-footer">

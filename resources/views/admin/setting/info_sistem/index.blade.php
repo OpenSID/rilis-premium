@@ -230,7 +230,7 @@
                                 <div class="box-body no-padding">
                                     <ul class="nav nav-pills nav-stacked scroll">
                                         @if (empty($files))
-                                            <li><a href="#"><?= $file ?>File log tidak ditemukan</a></li>
+                                            <li><a href="#">File log tidak ditemukan</a></li>
                                         @else
                                             @foreach ($files as $file)
                                                 <li @if ($currentFile == $file) class="active" @endif><a href="?f={{ base64_encode($file) }}">

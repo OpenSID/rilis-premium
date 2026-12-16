@@ -30,10 +30,10 @@
                     <x-impor-button modal="true" judul="'Impor Program Bantuan'" :url="'program_bantuan/impor'" />
                     
                     @if (can('h'))
-                        <a href="{{ site_url('program_bantuan/bersihkan_data') }}" class="btn btn-social btn-danger btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Bersihkan Data Peserta Tidak Valid"><i class="fa fa-wrench"></i>Bersihkan Data
+                        <a href="{{ route('program_bantuan.bersihkan_data') }}" class="btn btn-social btn-danger btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Bersihkan Data Peserta Tidak Valid"><i class="fa fa-wrench"></i>Bersihkan Data
                             Peserta Tidak Valid</a>
                     @endif
-                    @if ($tampil != 0)
+                    @if (($tampil ?? 0) != 0)
                         <x-kembali-button judul="Kembali ke Daftar Program Bantuan" :url="'/program_bantuan'" />
                     @endif
                 </div>
@@ -83,7 +83,7 @@
     </div>
 
     @include('admin.layouts.components.konfirmasi_hapus')
-    @include('admin.layouts.components.konfirmasi')
+    @include('admin.layouts.components.konfirmasi', ['periksa_data' => false])
     @include('admin.layouts.components.program_bantuan.impor')
 @endsection
 
@@ -98,7 +98,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('program_bantuan.datatables') }}",
+                    url: "{{ route('program_bantuan.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.status = $('#status').val();

@@ -14,7 +14,11 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection as BaseCollection;
 
+use function count;
+use function func_num_args;
 use function Illuminate\Support\enum_value;
+use function is_array;
+use function is_null;
 
 /**
  * @template TRelatedModel of \Illuminate\Database\Eloquent\Model
@@ -126,7 +130,7 @@ abstract class HasOneOrManyThrough extends Relation
         $query->join($this->throughParent->getTable(), $this->getQualifiedParentKeyName(), '=', $farKey);
 
         if ($this->throughParentSoftDeletes()) {
-            $query->withGlobalScope('SoftDeletableHasManyThrough', function ($query) {
+            $query->withGlobalScope('SoftDeletableHasManyThrough', function ($query): void {
                 $query->whereNull($this->throughParent->getQualifiedDeletedAtColumn());
             });
         }
@@ -222,8 +226,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Get the first related model record matching the attributes or instantiate it.
      *
-     * @param  array  $attributes
-     * @param  array  $values
      * @return TRelatedModel
      */
     public function firstOrNew(array $attributes = [], array $values = [])
@@ -238,7 +240,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Get the first record matching the attributes. If the record is not found, create it.
      *
-     * @param  array  $attributes
      * @param  (\Closure(): array)|array  $values
      * @return TRelatedModel
      */
@@ -254,7 +255,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Attempt to create the record. If a unique constraint violation occurs, attempt to find the matching record.
      *
-     * @param  array  $attributes
      * @param  (\Closure(): array)|array  $values
      * @return TRelatedModel
      *
@@ -272,7 +272,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Get the first record matching the attributes, including trashed records, and restore it. If the record is not found, create it.
      *
-     * @param  array  $attributes
      * @param  (\Closure(): array)|array  $values
      * @return TRelatedModel
      */
@@ -280,7 +279,7 @@ abstract class HasOneOrManyThrough extends Relation
     {
         $this->withTrashed();
 
-        return tap($this->firstOrCreate($attributes, $values), function ($instance) {
+        return tap($this->firstOrCreate($attributes, $values), function ($instance): void {
             $instance->restore();
         });
     }
@@ -288,7 +287,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Attempt to create the record. If a unique constraint violation occurs, find the matching record, including trashed records, and restore it.
      *
-     * @param  array  $attributes
      * @param  (\Closure(): array)|array  $values
      * @return TRelatedModel
      *
@@ -298,7 +296,7 @@ abstract class HasOneOrManyThrough extends Relation
     {
         $this->withTrashed();
 
-        return tap($this->createOrFirst($attributes, $values), function ($instance) {
+        return tap($this->createOrFirst($attributes, $values), function ($instance): void {
             $instance->restore();
         });
     }
@@ -306,13 +304,11 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Create or update a related record matching the attributes, and fill it with values.
      *
-     * @param  array  $attributes
-     * @param  array  $values
      * @return TRelatedModel
      */
     public function updateOrCreate(array $attributes, array $values = [])
     {
-        return tap($this->firstOrCreate($attributes, $values), function ($instance) use ($values) {
+        return tap($this->firstOrCreate($attributes, $values), function ($instance) use ($values): void {
             if (! $instance->wasRecentlyCreated) {
                 $instance->fill($values)->save();
             }
@@ -322,29 +318,25 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Qualify the given attribute keys with the related model's table.
      *
-     * @param  array  $attributes
      * @return array
      */
     protected function qualifyRelatedAttributes(array $attributes)
     {
         return (new BaseCollection($attributes))
-            ->mapWithKeys(fn ($value, $key) => [$this->related->qualifyColumn($key) => $value])
+            ->mapWithKeys(fn ($value, $key): array => [$this->related->qualifyColumn($key) => $value])
             ->all();
     }
 
     /**
      * Create a related record matching the attributes, or increment the existing record.
      *
-     * @param  array  $attributes
-     * @param  string  $column
      * @param  int|float  $default
      * @param  int|float  $step
-     * @param  array  $extra
      * @return TRelatedModel
      */
     public function incrementOrCreate(array $attributes, string $column = 'count', $default = 1, $step = 1, array $extra = [])
     {
-        return tap($this->firstOrCreate($attributes, array_merge($extra, [$column => $default])), function ($instance) use ($column, $step, $extra) {
+        return tap($this->firstOrCreate($attributes, array_merge($extra, [$column => $default])), function ($instance) use ($column, $step, $extra): void {
             if (! $instance->wasRecentlyCreated) {
                 $instance->increment($column, $step, $extra);
             }
@@ -362,6 +354,10 @@ abstract class HasOneOrManyThrough extends Relation
      */
     public function firstWhere($column, $operator = null, $value = null, $boolean = 'and')
     {
+        if (func_num_args() === 2) {
+            [$value, $operator] = [$operator, '='];
+        }
+
         return $this->where($column, $operator, $value, $boolean)->first();
     }
 
@@ -392,7 +388,7 @@ abstract class HasOneOrManyThrough extends Relation
             return $model;
         }
 
-        throw (new ModelNotFoundException)->setModel(get_class($this->related));
+        throw (new ModelNotFoundException)->setModel($this->related::class);
     }
 
     /**
@@ -499,7 +495,7 @@ abstract class HasOneOrManyThrough extends Relation
             return $result;
         }
 
-        throw (new ModelNotFoundException)->setModel(get_class($this->related), $id);
+        throw (new ModelNotFoundException)->setModel($this->related::class, $id);
     }
 
     /**
@@ -611,7 +607,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Set the select clause for the relation query.
      *
-     * @param  array  $columns
      * @return array
      */
     protected function shouldSelect(array $columns = ['*'])
@@ -661,7 +656,6 @@ abstract class HasOneOrManyThrough extends Relation
      * Chunk the results of the query.
      *
      * @param  int  $count
-     * @param  callable  $callback
      * @return bool
      */
     public function chunk($count, callable $callback)
@@ -673,7 +667,6 @@ abstract class HasOneOrManyThrough extends Relation
      * Chunk the results of a query by comparing numeric IDs.
      *
      * @param  int  $count
-     * @param  callable  $callback
      * @param  string|null  $column
      * @param  string|null  $alias
      * @return bool
@@ -691,7 +684,6 @@ abstract class HasOneOrManyThrough extends Relation
      * Chunk the results of a query by comparing IDs in descending order.
      *
      * @param  int  $count
-     * @param  callable  $callback
      * @param  string|null  $column
      * @param  string|null  $alias
      * @return bool
@@ -708,7 +700,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Execute a callback over each item while chunking by ID.
      *
-     * @param  callable  $callback
      * @param  int  $count
      * @param  string|null  $column
      * @param  string|null  $alias
@@ -736,7 +727,6 @@ abstract class HasOneOrManyThrough extends Relation
     /**
      * Execute a callback over each item while chunking.
      *
-     * @param  callable  $callback
      * @param  int  $count
      * @return bool
      */
@@ -764,8 +754,8 @@ abstract class HasOneOrManyThrough extends Relation
     {
         $collection = new BaseCollection;
 
-        $this->chunk($count, function ($items) use ($collection, $callback) {
-            $items->each(function ($item) use ($collection, $callback) {
+        $this->chunk($count, function ($items) use ($collection, $callback): void {
+            $items->each(function ($item) use ($collection, $callback): void {
                 $collection->push($callback($item));
             });
         });

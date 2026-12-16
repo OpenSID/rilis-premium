@@ -1,8 +1,9 @@
 <form id="validasi" action="{{ $form_action }}" method="POST">
+    @csrf
     <div class="modal-body">
         <div class="form-group">
             <label for="alasan">Alasan</label>
-            <textarea class="form-control input-sm required" placeholder="alasan" name="alasan" rows="5"></textarea>
+            <textarea class="form-control input-sm required" placeholder="alasan" name="alasan" rows="5">{{ old('alasan') }}</textarea>
         </div>
     </div>
     <div class="modal-footer">

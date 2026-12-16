@@ -138,7 +138,7 @@
                             </td>
                         <?php endfor; ?>
                         <td colspan="2">Orang</td>
-                        <td colspan="2"></td>
+                        <td colspan="1"></td>
                     </tr>
                     <tr>
                         <td>7.</td>
@@ -306,7 +306,7 @@
                             </td>
                         <?php endfor; ?>
                         <td colspan="10">Orang</td>
-                        <td colspan="2"></td>
+                        <td colspan="1"></td>
                     </tr>
                     <tr>
                         <td>7.</td>
@@ -627,7 +627,7 @@
                                 <td class="tengah <?= $class ?>"><?= $anggota[$i]['akta_perceraian'] ? '2' : '1' ?></td>
                                 <td class="tengah <?= $class ?>"><?= $anggota[$i]['akta_perceraian'] ?></td>
                                 <td class="tengah <?= $class ?>"><?= tgl_indo_out($anggota[$i]['tanggalperceraian']) ?: '' ?></td>
-                                <td class="tengah <?= $class ?>"><?= $anggota[$i]['hubungan_id'] ?></td>
+                                <td class="tengah <?= $class ?>"><?= $anggota[$i]['hubungan_id'] ?? $anggota[$i]['kk_level'] ?? '' ?></td>
                                 <td class="tengah <?= $class ?>"><?= $anggota[$i]['cacat'] ? '2' : '1' ?></td>
                                 <td class="tengah <?= $class ?>"><?= $anggota[$i]['cacat'] ?: '-' ?></td>
                                 <td class="tengah <?= $class ?>"><?= $anggota[$i]['pendidikan_kk_id'] ?></td>
@@ -725,7 +725,7 @@
                         <td>&nbsp;</td>
                     </tr>
                     <tr>
-                        <td colspan="7" style="height: 25px;">&nbsp;</td>
+                        <td colspan="5" style="height: 25px;">&nbsp;</td>
                     </tr>
                     <tr>
                         <td>&nbsp;</td>

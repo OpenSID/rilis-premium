@@ -77,7 +77,7 @@
                                    
                                     ${item.attributes.kehadiran == 1 ? `
 									<span class="label label-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'}" style="color:#fff;border-radius:4px;">
-										${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : item.attributes.status_kehadiran}
+										${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : (item.attributes.status_kehadiran.charAt(0).toUpperCase() + item.attributes.status_kehadiran.slice(1))}
 									</span>` : ''}
                                     <div class="flex-center media-sosial">
                                         ${mediaSosial}

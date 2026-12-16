@@ -9,6 +9,8 @@ use Illuminate\Pagination\AbstractCursorPaginator;
 use Illuminate\Pagination\AbstractPaginator;
 use IteratorAggregate;
 
+use function is_null;
+
 class ResourceCollection extends JsonResource implements Countable, IteratorAggregate
 {
     use CollectsResources;
@@ -68,7 +70,6 @@ class ResourceCollection extends JsonResource implements Countable, IteratorAggr
     /**
      * Specify the query string parameters that should be present on pagination links.
      *
-     * @param  array  $query
      * @return $this
      */
     public function withQuery(array $query)
@@ -82,8 +83,6 @@ class ResourceCollection extends JsonResource implements Countable, IteratorAggr
 
     /**
      * Return the count of items in the resource collection.
-     *
-     * @return int
      */
     public function count(): int
     {

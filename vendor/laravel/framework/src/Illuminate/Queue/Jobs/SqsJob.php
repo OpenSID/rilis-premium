@@ -7,6 +7,9 @@ use Illuminate\Container\Container;
 use Illuminate\Contracts\Queue\Job as JobContract;
 use Illuminate\Support\Arr;
 
+use function is_array;
+use function is_string;
+
 class SqsJob extends Job implements JobContract
 {
     /**
@@ -40,12 +43,8 @@ class SqsJob extends Job implements JobContract
     /**
      * Create a new job instance.
      *
-     * @param  \Illuminate\Container\Container  $container
-     * @param  \Aws\Sqs\SqsClient  $sqs
-     * @param  array  $job
      * @param  string  $connectionName
      * @param  string  $queue
-     * @param  array  $overflowStorage
      */
     public function __construct(Container $container, SqsClient $sqs, array $job, $connectionName, $queue, array $overflowStorage = [])
     {

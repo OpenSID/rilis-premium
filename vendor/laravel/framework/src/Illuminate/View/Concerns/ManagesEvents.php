@@ -6,6 +6,9 @@ use Closure;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Str;
 
+use function func_get_args;
+use function is_string;
+
 trait ManagesEvents
 {
     /**
@@ -29,7 +32,6 @@ trait ManagesEvents
     /**
      * Register multiple view composers via an array.
      *
-     * @param  array  $composers
      * @return array
      */
     public function composers(array $composers)

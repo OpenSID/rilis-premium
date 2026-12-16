@@ -104,30 +104,15 @@
 @push('scripts')
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        function downloadFile(base64Data, fileName) {
-            const mimeTypeMatch = base64Data.match(/^data:([^;]+);base64,/);
-            const mimeType = mimeTypeMatch ? mimeTypeMatch[1] : 'application/octet-stream';
-            const extension = mimeType.split('/')[1] || 'bin';
-            const finalFileName = `${fileName}.${extension}`;
-            
-            const base64WithoutPrefix = base64Data.split(',')[1];
-            const byteCharacters = atob(base64WithoutPrefix);
-            const byteNumbers = new Array(byteCharacters.length);
-            for (let i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
-            }
-            const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], { type: mimeType });
-            const blobUrl = URL.createObjectURL(blob);
-            
+        // The API sends a file URL, and the server names the download after the original file, so its extension is kept.
+        function downloadFile(fileUrl, fileName) {
             const link = document.createElement('a');
-            link.href = blobUrl;
-            link.download = finalFileName;
-            
+            link.href = fileUrl;
+            link.download = fileName;
+
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(blobUrl);
+            link.remove();
         }
 
         $.get('{{ route('api.tahun-produk-hukum') }}', function(data) {
@@ -199,10 +184,10 @@
         });
         
         $('#tabel-produk-hukum tbody').on('click', '.unduh-dokumen', function() {
-            const base64 = $(this).data('file');
+            const file = $(this).data('file');
             const fileName = $(this).data('nama');
-            if (base64) {
-                downloadFile(base64, fileName);
+            if (file) {
+                downloadFile(file, fileName);
             } else {
                 alert('File tidak tersedia untuk diunduh.');
             }

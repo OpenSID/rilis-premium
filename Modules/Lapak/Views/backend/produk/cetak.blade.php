@@ -45,7 +45,7 @@
                                 <th>{{ $data->kategori->kategori }}</th>
                                 <th class="text-right">{{ rupiah2($data->harga) }}</th>
                                 <th class="padat">{{ $data->satuan }}</th>
-                                <th class="text-right">{{ $data->tipe == 1 ? $data->potongan . '%' : rupiah2($data->potongan) }}</th>
+                                <th class="text-right">{{ $data->tipe_potongan == 1 ? $data->potongan . '%' : rupiah2($data->potongan) }}</th>
                                 <th>{{ $data->deskripsi }}</th>
                             </tr>
                         @empty

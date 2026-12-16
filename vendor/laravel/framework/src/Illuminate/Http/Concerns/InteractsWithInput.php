@@ -11,6 +11,10 @@ use Illuminate\Support\Traits\InteractsWithData;
 use SplFileInfo;
 use Symfony\Component\HttpFoundation\InputBag;
 
+use function func_get_args;
+use function is_array;
+use function is_null;
+
 trait InteractsWithInput
 {
     use Dumpable, InteractsWithData;
@@ -150,7 +154,6 @@ trait InteractsWithInput
      * Retrieve input from the request as a Fluent object instance.
      *
      * @param  array|string|null  $key
-     * @param  array  $default
      * @return \Illuminate\Support\Fluent
      */
     public function fluent($key = null, array $default = [])

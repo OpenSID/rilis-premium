@@ -25,9 +25,9 @@
         }
 
         /* Pesan validasi token (Swal.showValidationMessage) di form Ganti Token
-           -- bawaan SweetAlert2 abu-abu pucat & kecil, gampang tak terlihat.
-           Dipertegas memakai warna "danger" AdminLTE agar konsisten dengan
-           gerbang error lain di halaman ini. */
+                       -- bawaan SweetAlert2 abu-abu pucat & kecil, gampang tak terlihat.
+                       Dipertegas memakai warna "danger" AdminLTE agar konsisten dengan
+                       gerbang error lain di halaman ini. */
         .swal2-popup .pesan-validasi-gagal {
             background-color: #dd4b39 !important;
             color: #fff !important;
@@ -66,7 +66,8 @@
                         <h5>Fitur ini khusus untuk pelanggan Layanan {{ config_item('nama_lembaga') }} (hosting, Fitur Premium, dll) untuk menampilkan status langganan.</h5>
                         <li>Periksan koneksi anda, pastikan sudah terhubung dengan jaringan internet.</li>
                         <li>Periksa logs error terakhir di menu <strong><a href="{{ site_url('info_sistem#log_viewer') }}" style="text-decoration:none;">Pengaturan > Info Sistem > Logs</a></strong></li>
-                        <li>Belum berlangganan Layanan {{ config_item('nama_lembaga') }}? Pesan layanan secara mandiri melalui <a href="{{ config_item('server_layanan') }}/pendaftaran-layanan" style="text-decoration:none;" target="_blank" rel="noopener noreferrer"><strong>Pendaftaran Layanan</strong></a>.</li>
+                        <li>Belum berlangganan Layanan {{ config_item('nama_lembaga') }}? Pesan layanan secara mandiri melalui <a href="{{ config_item('server_layanan') }}/pendaftaran-layanan" style="text-decoration:none;" target="_blank" rel="noopener noreferrer"><strong>Pendaftaran
+                                    Layanan</strong></a>.</li>
                         <li>Sudah punya Token pelanggan? Masukkan di [Layanan {{ config_item('nama_lembaga') }} Token] lewat <a href="#" style="text-decoration:none;" class="atur-token"><strong>Pengaturan Pelanggan&nbsp;(<i class="fa fa-gear"></i>)</strong></a></li>
                         <li>Jika masih mengalami masalah harap menghubungi pelaksana masing-masing.
                     </div>
@@ -150,11 +151,10 @@
 
                 @php
                     // Filter layanan non-premium (kategori_id != 4)
-                    $pemesananBukanPremium = collect($pemesanan->layanan ?? [])
-                        ->filter(static fn($q) => $q->kategori_id != 4);
+                    $pemesananBukanPremium = collect($pemesanan->layanan ?? [])->filter(static fn($q) => $q->kategori_id != 4);
 
                     // Filter layanan yang memiliki tanggal akhir valid dan tidak unlimited
-                    $semuaLayanan = $pemesananBukanPremium->filter(function($layanan) {
+                    $semuaLayanan = $pemesananBukanPremium->filter(function ($layanan) {
                         // Skip layanan tanpa tanggal akhir atau dengan tanggal unlimited
                         if (!isset($layanan->tanggal_akhir) || $layanan->tanggal_akhir == '9999-12-31') {
                             return false;
@@ -170,10 +170,10 @@
                     });
 
                     // Transformasi data layanan dengan perhitungan sisa hari
-                    $layananDiproses = $semuaLayanan->map(function($layanan) use ($pemesanan) {
+                    $layananDiproses = $semuaLayanan->map(function ($layanan) use ($pemesanan) {
                         $today = \Illuminate\Support\Carbon::now()->startOfDay();
                         $tanggalAkhir = \Illuminate\Support\Carbon::parse($layanan->tanggal_akhir)->startOfDay();
-                        $sisaHari = (int) $today->diffInDays($tanggalAkhir, false); 
+                        $sisaHari = (int) $today->diffInDays($tanggalAkhir, false);
 
                         return [
                             'layanan' => $layanan,
@@ -181,7 +181,7 @@
                             'sisa_hari' => $sisaHari,
                             'tanggal_akhir' => $tanggalAkhir,
                             'sudah_kadaluarsa' => $sisaHari < 0,
-                            'tanggal_akhir_value' => strtotime($layanan->tanggal_akhir)
+                            'tanggal_akhir_value' => strtotime($layanan->tanggal_akhir),
                         ];
                     });
 
@@ -210,7 +210,7 @@
                     $notifikasiLayanan = collect($dedupMap);
 
                     // Filter notifikasi yang akan ditampilkan berdasarkan rentang waktu 30 hari
-                    $notifikasiLayanan = $notifikasiLayanan->filter(function($item) use ($hariNotifikasi) {
+                    $notifikasiLayanan = $notifikasiLayanan->filter(function ($item) use ($hariNotifikasi) {
                         // Tampilkan notifikasi hanya jika layanan dalam rentang 30 hari sebelum dan sesudah kadaluarsa
                         return $item['sisa_hari'] > -$hariNotifikasi && $item['sisa_hari'] <= $hariNotifikasi;
                     });
@@ -218,8 +218,8 @@
             @endphp
 
             {{-- Tampilkan Notifikasi --}}
-            @if($notifikasiLayanan->isNotEmpty())
-                @foreach($notifikasiLayanan->sortBy('sisa_hari') as $notif)
+            @if ($notifikasiLayanan->isNotEmpty())
+                @foreach ($notifikasiLayanan->sortBy('sisa_hari') as $notif)
                     @php
                         $layanan = $notif['layanan'];
                         $pemesanan = $notif['pemesanan'];
@@ -275,7 +275,7 @@
                                     <tr>
                                         <td><i class="fa fa-info-circle"></i> Info Perpanjangan</td>
                                         <td>:
-                                            @if(($layanan->kategori_id ?? null) == 9 || ($layanan->nama_kategori ?? '') === 'Dasbor SiapPakai')
+                                            @if (($layanan->kategori_id ?? null) == 9 || ($layanan->nama_kategori ?? '') === 'Dasbor SiapPakai')
                                                 <em>Hubungi Pelaksana Layanan SiapPakai untuk informasi perpanjangan.</em>
                                             @else
                                                 <em>Hubungi pelaksana layanan untuk informasi biaya.</em>
@@ -286,8 +286,7 @@
                             </div>
                             <div style="margin-top: 15px;">
                                 <i class="fa fa-info-circle"></i> <strong>Segera melakukan perpanjangan pemesanan.</strong>
-                                <a href="{{ site_url('pelanggan/perpanjang_layanan?pemesanan_id=' . $pemesanan->id . '&server=' . $server . '&invoice=' . $pemesanan->faktur . '&token=' . $token) }}"
-                                class="btn btn-success btn-sm pull-right">
+                                <a href="{{ site_url('pelanggan/perpanjang_layanan?pemesanan_id=' . $pemesanan->id . '&server=' . $server . '&invoice=' . $pemesanan->faktur . '&token=' . $token) }}" class="btn btn-success btn-sm pull-right">
                                     <i class="fa fa-refresh"></i> Perpanjang Sekarang
                                 </a>
                                 <div class="clearfix"></div>
@@ -466,10 +465,10 @@
                                     <td class="padat">{{ $counter }}</td>
                                     <td class="aksi">
                                         @if (($pemesanan->status_pembayaran == 1 && $response->body->status_langganan === 'terdaftar') || $response->body->status_langganan === 'menunggu verifikasi pendaftaran' || $response->body->status_langganan === 'email telah terverifikasi')
-                                            @if(($pemesanan->tampilkan_faktur ?? 1) && empty($pemesanan->mitra_id))
-                                            <a target="_blank" href="{{ "{$server}/api/v1/pelanggan/pemesanan/faktur?invoice={$pemesanan->faktur}&token={$token}" }}" class="btn btn-social bg-purple btn-sm" title="Cetak Nota Faktur">
-                                                <i class="fa fa-print"></i> Cetak Nota Faktur
-                                            </a>
+                                            @if (($pemesanan->tampilkan_faktur ?? 1) && empty($pemesanan->mitra_id))
+                                                <a target="_blank" href="{{ "{$server}/api/v1/pelanggan/pemesanan/faktur?invoice={$pemesanan->faktur}&token={$token}" }}" class="btn btn-social bg-purple btn-sm" title="Cetak Nota Faktur">
+                                                    <i class="fa fa-print"></i> Cetak Nota Faktur
+                                                </a>
                                             @endif
                                         @endif
                                         @if ($perluPerpanjangPremium)
@@ -487,9 +486,17 @@
                                     @foreach ($pemesanan->layanan as $layanan)
                                         @if ($layanan->kategori_id == 4)
                                             @php
-                                                $namaLayanan = '<a href="#" data-parent="#layanan" data-target="#layanan' . $layanan->id . '" data-toggle="modal"
-                                                    class="mt-5 btn btn-social btn-info btn-sm" title="Klik untuk melihat ketentuan ' . e($layanan->nama) . '">
-                                                    <i class="fa fa-info"></i> ' . e($layanan->nama) . e($layanan->number) . '
+                                                $namaLayanan =
+                                                    '<a href="#" data-parent="#layanan" data-target="#layanan' .
+                                                    $layanan->id .
+                                                    '" data-toggle="modal"
+                                                    class="mt-5 btn btn-social btn-info btn-sm" title="Klik untuk melihat ketentuan ' .
+                                                    e($layanan->nama) .
+                                                    '">
+                                                    <i class="fa fa-info"></i> ' .
+                                                    e($layanan->nama) .
+                                                    e($layanan->number) .
+                                                    '
                                                 </a><br>';
                                                 $tanggalMulaiPremium = tgl_indo($layanan->tanggal_mulai);
                                                 $tanggalAkhirPremium = tgl_indo($layanan->tanggal_akhir);
@@ -569,10 +576,10 @@
                                                 <td rowspan="{{ $totalLayanan }}" class="padat">{{ $index }}</td>
                                                 <td rowspan="{{ $totalLayanan }}" class="aksi">
                                                     @if (($pemesanan->status_pembayaran == 1 && $response->body->status_langganan === 'terdaftar') || $response->body->status_langganan === 'menunggu verifikasi pendaftaran' || $response->body->status_langganan === 'email telah terverifikasi')
-                                                        @if(($pemesanan->tampilkan_faktur ?? 1) && empty($pemesanan->mitra_id))
-                                                        <a target="_blank" href="{{ "{$server}/api/v1/pelanggan/pemesanan/faktur?invoice={$pemesanan->faktur}&token={$token}" }}" class="btn btn-social bg-purple btn-sm" title="Cetak Nota Faktur">
-                                                            <i class="fa fa-print"></i> Cetak Nota Faktur
-                                                        </a>
+                                                        @if (($pemesanan->tampilkan_faktur ?? 1) && empty($pemesanan->mitra_id))
+                                                            <a target="_blank" href="{{ "{$server}/api/v1/pelanggan/pemesanan/faktur?invoice={$pemesanan->faktur}&token={$token}" }}" class="btn btn-social bg-purple btn-sm" title="Cetak Nota Faktur">
+                                                                <i class="fa fa-print"></i> Cetak Nota Faktur
+                                                            </a>
                                                         @endif
                                                     @endif
                                                     @if ($perluPerpanjangLainnya)
@@ -591,9 +598,7 @@
                                             <td class="padat">{{ tgl_indo($layanan->tanggal_akhir) }}</td>
                                             <td class="padat">
                                                 @php
-                                                    $sisaHariLayanan = isset($layanan->tanggal_akhir) && $layanan->tanggal_akhir !== '9999-12-31'
-                                                        ? round((strtotime($layanan->tanggal_akhir) - time()) / 86400)
-                                                        : null;
+                                                    $sisaHariLayanan = isset($layanan->tanggal_akhir) && $layanan->tanggal_akhir !== '9999-12-31' ? round((strtotime($layanan->tanggal_akhir) - time()) / 86400) : null;
                                                 @endphp
                                                 @if ($sisaHariLayanan !== null && $sisaHariLayanan >= 0 && $sisaHariLayanan <= 30)
                                                     <span class="label label-warning">perlu diperpanjang</span>
@@ -642,9 +647,9 @@
                                         <div class="box-header with-border">
                                             <div class="text-center">
                                                 <b>Ketentuan {{ $layanan->nama }}
-                                                @if(($pemesanan->tampilkan_faktur ?? 1) && empty($pemesanan->mitra_id))
-                                                    ( {{ rupiah($layanan->harga) }} )
-                                                @endif
+                                                    @if (($pemesanan->tampilkan_faktur ?? 1) && empty($pemesanan->mitra_id))
+                                                        ({{ rupiah($layanan->harga) }})
+                                                    @endif
                                                 </b>
                                             </div>
                                         </div>

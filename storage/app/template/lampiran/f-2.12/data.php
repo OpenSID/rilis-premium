@@ -61,12 +61,12 @@ if (count($individu) > 1) {
     $input['pendidikan_pria']      = $individu['pendidikan'];
     $input['agama_pria']           = $individu['agama'];
     $input['anak_ke_pria']         = str_pad($individu['kelahiran_anak_ke'], 2, '0', STR_PAD_LEFT);
-    $input['dokumen_pasport_pria'] = $input['paspor'];
-    $input['telepon_pria']         = $input['telepon'];
-    $input['penghayat_pria']       = $input['nama_organisasi_penghayat_kepercayaan'];
-    $input['kawin_ke_pria']        = $input['perkawinan_ke'];
-    $input['istri_ke_bagi_pria']   = $input['jika_beristri,_istri_ke'];
-    $input['bangsa_pria']          = $input['kebangsaan_(bagi_wna)'];
+    $input['dokumen_pasport_pria'] = $input['paspor'] ?? '';
+    $input['telepon_pria']         = $input['telepon'] ?? '';
+    $input['penghayat_pria']       = $input['nama_organisasi_penghayat_kepercayaan'] ?? '';
+    $input['kawin_ke_pria']        = $input['perkawinan_ke'] ?? '';
+    $input['istri_ke_bagi_pria']   = $input['jika_beristri,_istri_ke'] ?? '';
+    $input['bangsa_pria']          = $input['kebangsaan_(bagi_wna)'] ?? '';
 } else {
     // pengantian pria penduduk luar desa
     $input['nik_pria']             = $input['individu']['nik'];
@@ -96,7 +96,7 @@ if (count($individu) > 1) {
     $input['bangsa_pria']          = $input['kebangsaan_(bagi_wna)'];
 }
 
-if ($input['id_pend_cpw']) {
+if ($input['id_pend_cpw'] ?? null) {
     // pengantian wanita penduduk desa
     $wanita = (new PendudukSaja())->dataSurat($input['id_pend_cpw']);
 
@@ -154,7 +154,7 @@ if ($input['id_pend_cpw']) {
     $input['bangsa_wanita']          = $input['kebangsaan_(bagi_wna)_cpw'];
 }
 
-if ($input['id_pend_dipp']) {
+if ($input['id_pend_dipp'] ?? null) {
     // ibu pengantian pria penduduk desa
     $ibu_pria = (new PendudukSaja())->dataSurat($input['id_pend_dipp']);
 
@@ -194,7 +194,7 @@ if ($input['id_pend_dipp']) {
     $input['penghayat_ibu_pria']     = $input['nama_organisasi_penghayat_kepercayaan_dipp'];
 }
 
-if ($input['id_pend_dapp']) {
+if ($input['id_pend_dapp'] ?? null) {
     // ayah pengantian pria penduduk desa
     $ayah_pria = (new PendudukSaja())->dataSurat($input['id_pend_dapp']);
 
@@ -234,7 +234,7 @@ if ($input['id_pend_dapp']) {
     $input['penghayat_ayah_pria']     = $input['nama_organisasi_penghayat_kepercayaan_dapp'];
 }
 
-if ($input['id_pend_dipw']) {
+if ($input['id_pend_dipw'] ?? null) {
     // ibu pengantian wanita penduduk desa
     $ibu_wanita = (new PendudukSaja())->dataSurat($input['id_pend_dipw']);
 
@@ -274,7 +274,7 @@ if ($input['id_pend_dipw']) {
     $input['penghayat_ibu_wanita']     = $input['nama_organisasi_penghayat_kepercayaan_dipw'];
 }
 
-if ($input['id_pend_dapw']) {
+if ($input['id_pend_dapw'] ?? null) {
     // ayah pengantian wanita penduduk desa
     $ayah_wanita = (new PendudukSaja())->dataSurat($input['id_pend_dapw']);
 
@@ -314,7 +314,7 @@ if ($input['id_pend_dapw']) {
     $input['penghayat_ayah_wanita']     = $input['nama_organisasi_penghayat_kepercayaan_dapw'];
 }
 
-if ($input['id_pend_saksi_i']) {
+if ($input['id_pend_saksi_i'] ?? null) {
     // Saksi 1
     $saksi1                        = (new PendudukSaja())->dataSurat($input['id_pend_saksi_i']);
     $input['nik_saksi1']           = get_nik($saksi1['nik']);
@@ -362,7 +362,7 @@ if ($input['id_pend_saksi_i']) {
     $input['penghayat_saksi1']       = $input['nama_organisasi_penghayat_kepercayaan_saksi_i'];
 }
 
-if ($input['id_pend_saksi_ii']) {
+if ($input['id_pend_saksi_ii'] ?? null) {
     // Saksi 2
     $saksi2                        = (new PendudukSaja())->dataSurat($input['id_pend_saksi_ii']);
     $input['nik_saksi2']           = get_nik($saksi2['nik']);

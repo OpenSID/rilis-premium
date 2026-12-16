@@ -157,7 +157,7 @@
                                     class="form-control input-sm required datepicker"
                                     name="tahun_mutasi"
                                     id="tahun_mutasi"
-                                    value="{{ old('tahun_mutasi', $main->tahun_mutasi) }}"
+                                    value="{{ old('tahun_mutasi', $main->tahun_mutasi ? date('d-m-Y', strtotime($main->tahun_mutasi)) : null) }}"
                                     @disabled($view_mark)
                                 />
                             </div>

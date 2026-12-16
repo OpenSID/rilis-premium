@@ -5,24 +5,24 @@
                 @php
                     // $nama = isset($keyname) ? underscore($item->nama, true, true) . '_' . $keyname : underscore($item->nama, true, true);
                     $nama = str_replace(['[form_', ']'], '', $item->kode);
-                    $class = buat_class($item->atribut, '', $item->required);
-                    $widthClass = $item->kolom ? 'col-sm-' . $item->kolom : 'col-sm-12';
+                    $class = buat_class(($item->atribut ?? ''), '', ($item->required ?? null));
+                    $widthClass = ($item->kolom ?? null) ? 'col-sm-' . ($item->kolom ?? null) : 'col-sm-12';
                     $dataKaitkan = strlen($item->kaitkan_kode ?? '') > 10 ? "data-kaitkan='" . $item->kaitkan_kode . "'" : '';
                 @endphp
                 @if ($item->tipe == 'select-manual')
                     <div class="{{ $widthClass }}">
                         <select name="{{ $nama }}" {!! $class !!} {!! $dataKaitkan !!}>
-                            <option value="">-- {{ $item->deskripsi }} --</option>
-                            @foreach ($item->pilihan as $key => $pilih)
+                            <option value="">-- {{ ($item->deskripsi ?? '') }} --</option>
+                            @foreach (($item->pilihan ?? []) as $key => $pilih)
                                 <option @selected(old($nama) == $pilih) value="{{ $pilih }}">{{ $pilih }}</option>
                             @endforeach
                         </select>
                     </div>
                 @elseif ($item->tipe == 'select-otomatis')
                     <div class="{{ $widthClass }}">
-                        <select name="{{ $nama }}" {!! $class !!} placeholder="{{ $item->deskripsi }}">
-                            <option value="">-- {{ $item->deskripsi }} --</option>
-                            @foreach (ref($item->refrensi) as $key => $pilih)
+                        <select name="{{ $nama }}" {!! $class !!} placeholder="{{ ($item->deskripsi ?? '') }}">
+                            <option value="">-- {{ ($item->deskripsi ?? '') }} --</option>
+                            @foreach (ref(($item->refrensi ?? '')) as $key => $pilih)
                                 <option @selected(old($nama) == $pilih->nama) value="{{ $pilih->nama }}">{{ $pilih->nama }}
                                 </option>
                             @endforeach
@@ -30,7 +30,7 @@
                     </div>
                 @elseif ($item->tipe == 'textarea')
                     <div class="{{ $widthClass }}">
-                        <textarea name="{{ $nama }}" {!! $class !!} placeholder="{{ $item->deskripsi }}">{{ old($nama) }}</textarea>
+                        <textarea name="{{ $nama }}" {!! $class !!} placeholder="{{ ($item->deskripsi ?? '') }}">{{ old($nama) }}</textarea>
                     </div>
                 @elseif ($item->tipe == 'date' || $item->tipe == 'hari' || $item->tipe == 'hari-tanggal')
                     <div class="{{ $widthClass }}">
@@ -38,7 +38,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input type="text" @if (strpos($item->atribut, 'datepicker') !== false) {!! buat_class($item->atribut, 'form-control input-sm', $item->required) !!} @else {!! buat_class($item->atribut, 'form-control input-sm tgl', $item->required) !!} @endif name="{{ $nama }}" placeholder="{{ $item->deskripsi }}" value="{{ old($nama) }}" />
+                            <input type="text" @if (strpos(($item->atribut ?? ''), 'datepicker') !== false) {!! buat_class(($item->atribut ?? ''), 'form-control input-sm', ($item->required ?? null)) !!} @else {!! buat_class(($item->atribut ?? ''), 'form-control input-sm tgl', ($item->required ?? null)) !!} @endif name="{{ $nama }}" placeholder="{{ ($item->deskripsi ?? '') }}" value="{{ old($nama) }}" />
                         </div>
                     </div>
                 @elseif ($item->tipe == 'time')
@@ -47,7 +47,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-clock-o"></i>
                             </div>
-                            <input type="text" {!! buat_class($item->atribut, 'form-control input-sm jam', $item->required) !!} name="{{ $nama }}" placeholder="{{ $item->deskripsi }}" value="{{ old($nama) }}" />
+                            <input type="text" {!! buat_class(($item->atribut ?? ''), 'form-control input-sm jam', ($item->required ?? null)) !!} name="{{ $nama }}" placeholder="{{ ($item->deskripsi ?? '') }}" value="{{ old($nama) }}" />
                         </div>
                     </div>
                 @elseif ($item->tipe == 'datetime')
@@ -56,12 +56,12 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input type="text" {!! buat_class($item->atribut, 'form-control input-sm tgl_jam', $item->required) !!} name="{{ $nama }}" placeholder="{{ $item->deskripsi }}" value="{{ old($nama) }}" />
+                            <input type="text" {!! buat_class(($item->atribut ?? ''), 'form-control input-sm tgl_jam', ($item->required ?? null)) !!} name="{{ $nama }}" placeholder="{{ ($item->deskripsi ?? '') }}" value="{{ old($nama) }}" />
                         </div>
                     </div>
                 @else
                     <div class="{{ $widthClass }}" {!! count($groupLabel) > 2 ? 'style="margin-bottom: 10px"' : '' !!}>
-                        <input type="{{ $item->tipe }}" {!! $class !!} name="{{ $nama }}" placeholder="{{ $item->deskripsi }}" value="{{ old($nama) }}" />
+                        <input type="{{ $item->tipe }}" {!! $class !!} name="{{ $nama }}" placeholder="{{ ($item->deskripsi ?? '') }}" value="{{ old($nama) }}" />
                     </div>
                 @endif
             @endforeach

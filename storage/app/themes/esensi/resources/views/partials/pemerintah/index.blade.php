@@ -71,8 +71,8 @@
                                     }
                                     ${
                                         item.attributes.kehadiran == 1
-                                            ? `<span class="btn btn-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'} w-auto mx-auto inline-block">${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : item.attributes.status_kehadiran}</span>`
-                                            : item.attributes.hari_libur == false ? `<span class="btn btn-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'} w-auto mx-auto inline-block">${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : item.attributes.status_kehadiran}</span>` : ''
+                                            ? `<span class="btn btn-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'} w-auto mx-auto inline-block">${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : (item.attributes.status_kehadiran.charAt(0).toUpperCase() + item.attributes.status_kehadiran.slice(1))}</span>`
+                                            : item.attributes.hari_libur == false ? `<span class="btn btn-${item.attributes.status_kehadiran === 'hadir' ? 'primary' : 'danger'} w-auto mx-auto inline-block">${item.attributes.status_kehadiran === 'hadir' ? 'Hadir' : (item.attributes.status_kehadiran.charAt(0).toUpperCase() + item.attributes.status_kehadiran.slice(1))}</span>` : ''
                                     }
                                     <div>${mediaSosial}</div>
                                 </div>

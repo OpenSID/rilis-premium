@@ -31,7 +31,7 @@
         $('document').ready(function() {
             $('#nik').select2({
                 ajax: {
-                    url: '{{ ci_route('rtm.apipendudukrtm') }}',
+                    url: '{{ route('rtm.apipendudukrtm') }}',
                     dataType: 'json',
                     data: function(params) {
                         return {
@@ -73,7 +73,7 @@
                 paging: false,
                 info: false,
                 ajax: {
-                    url: `{{ ci_route('rtm.datables_anggota') }}/${e.params.data.id}`,
+                    url: `{{ route('rtm.datables_anggota') }}/${e.params.data.id}`,
                     method: 'POST',
                     dataSrc: function(data) {
                         if (data.data == null) {

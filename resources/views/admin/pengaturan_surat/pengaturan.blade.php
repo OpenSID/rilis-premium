@@ -4,16 +4,17 @@
 @section('title')
     <h1>
         Daftar Surat
-        <small>{{ $action }} Pengaturan Surat</small>
+        <small>{{ $action ?? '' }} Pengaturan Surat</small>
     </h1>
 @endsection
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('surat_master') }}">Daftar Surat</a></li>
-    <li class="active">{{ $action }} Pengaturan Surat</li>
+    <li class="breadcrumb-item"><a href="{{ route('surat_master.index') }}">Daftar Surat</a></li>
+    <li class="active">{{ $action ?? '' }} Pengaturan Surat</li>
 @endsection
 @section('content')
     @include('admin.layouts.components.notifikasi')
-    {!! form_open($formAksi, ['id' => 'validasi', 'enctype' => 'multipart/form-data']) !!}
+    <form action="{{ $formAksi }}" id="validasi" method="POST" enctype="multipart/form-data">
+    @csrf
     <div class="nav-tabs-custom">
         <ul class="nav nav-tabs">
             <li class="active"><a href="#header" data-toggle="tab">Header</a></li>

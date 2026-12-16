@@ -11,7 +11,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
     <li class="active">Tambah Program Bantuan</li>
 @endsection
 
@@ -22,8 +22,9 @@
             <x-kembali-button judul="Kembali ke Daftar Program Bantuan" :url="'program_bantuan'" />
         </div>
         <form id="validasi" action="{{ $form_action }}" method="POST" class="form-horizontal">
+            @csrf
             <div class="box-body">
-                @php $cid = $_REQUEST['cid']; @endphp
+                @php $cid = old('cid', request('cid')); @endphp
                 <div class="form-group">
                     <label class="col-sm-3 control-label">Sasaran Program</label>
                     <div class="col-sm-3">
@@ -36,12 +37,12 @@
                         </select>
                     </div>
                 </div>
-                <div class="form-group" style="display: none;" id="penerima">
+                <div class="form-group" style="{{ $cid == '2' ? '' : 'display: none;' }}" id="penerima">
                     <label class="col-sm-3 control-label" for="penerima">Penerima</label>
                     <div class="col-sm-9">
                         <select class="form-control input-sm select2 required" name="kk_level[]" multiple="multiple">
                             @foreach ($kk_level as $key => $value)
-                                <option value="{{ $key }}">{{ $value }}</option>
+                                <option value="{{ $key }}" @selected(in_array($key, old('kk_level', [])))>{{ $value }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -49,13 +50,13 @@
                 <div class="form-group">
                     <label class="control-label col-sm-3" for="nama">Nama Program</label>
                     <div class="col-sm-8">
-                        <input name="nama" class="form-control input-sm nomor_sk required" maxlength="100" placeholder="Nama Program" type="text"></input>
+                        <input name="nama" class="form-control input-sm nomor_sk required" maxlength="100" placeholder="Nama Program" type="text" value="{{ old('nama') }}"></input>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="ndesc">Keterangan</label>
                     <div class="col-sm-8">
-                        <textarea id="ndesc" name="ndesc" class="form-control input-sm required" placeholder="Isi Keterangan" rows="8"></textarea>
+                        <textarea id="ndesc" name="ndesc" class="form-control input-sm required" placeholder="Isi Keterangan" rows="8">{{ old('ndesc') }}</textarea>
                     </div>
                 </div>
                 <div class="form-group">
@@ -64,7 +65,7 @@
                         <select class="form-control input-sm required" name="asaldana" id="asaldana">
                             <option value="">Asal Dana</option>
                             @foreach ($asaldana as $ad)
-                                <option value="{{ $ad }}">{{ $ad }}</option>
+                                <option value="{{ $ad }}" @selected(old('asaldana') == $ad)>{{ $ad }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -76,7 +77,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input class="form-control input-sm pull-right required" value="{{ date('d-m-Y') }}" id="tgl_mulai" name="sdate" placeholder="Tgl. Mulai" type="text">
+                            <input class="form-control input-sm pull-right required" value="{{ old('sdate', date('d-m-Y')) }}" id="tgl_mulai" name="sdate" placeholder="Tgl. Mulai" type="text">
                         </div>
                     </div>
                     <div class="col-sm-4">
@@ -84,7 +85,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input class="form-control input-sm pull-right required" value="{{ date('d-m-Y') }}" id="tgl_akhir" name="edate" placeholder="Tgl. Akhir" type="text">
+                            <input class="form-control input-sm pull-right required" value="{{ old('edate', date('d-m-Y')) }}" id="tgl_akhir" name="edate" placeholder="Tgl. Akhir" type="text">
                         </div>
                     </div>
                 </div>
@@ -93,8 +94,8 @@
                     <div class="col-sm-3">
                         <select class="form-control input-sm required" name="publikasi" id="publikasi">
                             <option value="">Pilih Publikasi</option>
-                            <option value="{{ \App\Enums\StatusEnum::YA }}">Aktif</option>
-                            <option value="{{ \App\Enums\StatusEnum::TIDAK }}">Tidak Aktif</option>
+                            <option value="{{ \App\Enums\StatusEnum::YA }}" @selected(old('publikasi') === (string) \App\Enums\StatusEnum::YA)>Aktif</option>
+                            <option value="{{ \App\Enums\StatusEnum::TIDAK }}" @selected(old('publikasi') === (string) \App\Enums\StatusEnum::TIDAK)>Tidak Aktif</option>
                         </select>
                     </div>
                 </div>

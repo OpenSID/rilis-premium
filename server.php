@@ -7,7 +7,6 @@
  * fisik diteruskan ke front controller, dan PHP selain index.php di root
  * ditolak (premium#7420).
  */
-
 $publicPath = getcwd();
 
 $uri = urldecode(

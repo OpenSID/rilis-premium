@@ -56,12 +56,12 @@
             </td>
         </tr>
         <tr>
-            <td colspan='6'>
+            <td colspan="8">
                 <hr class="garis">
             </td>
         </tr>
         <tr>
-            <td colspan='6' class="text-center">
+            <td colspan="8" class="text-center">
                 <h4><u>Laporan Hasil Analisis {{ $asubjek }}</u></h4>
             </td>
         </tr>
@@ -91,7 +91,6 @@
                 <td align="center" width="2">{{ $loop->iteration }}</td>
                 <td class="textx">{{ $data[$judul['kolom']['0']['data']] }}</td>
                 @if (in_array($analisis_master['subjek_tipe'], [Modules\Analisis\Enums\AnalisisRefSubjekEnum::PENDUDUK, Modules\Analisis\Enums\AnalisisRefSubjekEnum::KELUARGA, Modules\Analisis\Enums\AnalisisRefSubjekEnum::RUMAH_TANGGA]))
-                    <td class="textx">{{ $data['kk'] }}</td>
                     <td class="textx">{{ $data['kk'] }}</td>
                 @endif
                 <td>{{ $data[$judul['kolom'][1]['data']] }}</td>

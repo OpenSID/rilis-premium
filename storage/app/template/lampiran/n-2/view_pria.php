@@ -58,31 +58,31 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Calon Suami</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma]</strong></td>
+            <td colspan="26"><strong>[NAma]</strong></td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Calon Istri</td>
             <td>: </td>
-            <td colspan="27"><strong>[NAma_dcpw]</strong></td>
+            <td colspan="26"><strong>[NAma_dcpw]</strong></td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Hari/tanggal/jam</td>
             <td>: </td>
-            <td colspan="27">[Form_hari_dpN] / [Form_tanggal_dpN] / [Form_jam_dpN] WIB</td>
+            <td colspan="26">[Form_hari_dpN] / [Form_tanggal_dpN] / [Form_jam_dpN] WIB</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Tempat akad nikah</td>
             <td>: </td>
-            <td colspan="27">[Form_tempat_dpN]</td>
+            <td colspan="26">[Form_tempat_dpN]</td>
         </tr>
         <tr>
             <td colspan="1">&nbsp;</td>
             <td colspan="20">Maskawin</td>
             <td>: </td>
-            <td colspan="27">[Form_maskawin_dpN]</td>
+            <td colspan="26">[Form_maskawin_dpN]</td>
         </tr>
 
     </table>

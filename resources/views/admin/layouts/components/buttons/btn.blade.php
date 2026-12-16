@@ -1,6 +1,6 @@
 @if ($modal)
     @if($buttonOnly)
-        <a href="{{$url}}" class="btn {{ $type }} btn-sm" @if ($onclick) onclick="{{ $onclick }}" @endif @if($dataHref) data-href="{{ $dataHref }}" @endif  @if($dataBody) data-body="{{ $dataBody }}" @endif {{ $attribut }} data-remote="false" data-toggle="modal" data-target="#{{ $modalTarget ?? 'modalBox' }}" data-title="{{ $judul }}" title="{{ $judul }}"><i class="{{ $icon }}"></i>{{ $withJudul ? ' '.$withJudul : '' }}</a>
+        <a href="{{$url}}" class="btn {{ $type }} btn-sm" @if ($onclick) onclick="{{ $onclick }}" @endif @if($dataHref ?? null) data-href="{{ $dataHref }}" @endif  @if($dataBody ?? null) data-body="{{ $dataBody }}" @endif {{ $attribut }} data-remote="false" data-toggle="modal" data-target="#{{ $modalTarget ?? 'modalBox' }}" data-title="{{ $judul }}" title="{{ $judul }}"><i class="{{ $icon }}"></i>{{ ($withJudul ?? null) ? ' '.$withJudul : '' }}</a>
     @elseif($confirm)
         <a href="#{{ $confirmTarget ?? 'confirm-delete' }}"
         onclick="{{ $onclick }}"

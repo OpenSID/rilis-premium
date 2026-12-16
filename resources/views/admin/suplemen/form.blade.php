@@ -8,7 +8,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('suplemen') }}">{{ $module_name }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('suplemen.index') }}">{{ $module_name }}</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
@@ -17,18 +17,19 @@
 
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('suplemen'), 'label' => "Daftar {$module_name}"])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('suplemen.index'), 'label' => "Daftar {$module_name}"])
         </div>
-        {!! form_open($form_action, 'class="form-horizontal" id="validasi"') !!}
+        <form action="{{ $form_action }}" method="POST" class="form-horizontal" id="validasi">
+        @csrf
         <div class="box-body">
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nama">Sasaran Data</label>
                 <div class="col-sm-9">
-                    <select class="form-control input-sm required" {{ $suplemen->sasaran && $suplemen->terdata->count() > 0 ? 'disabled' : '' }} required name="sasaran">
+                    <select class="form-control input-sm required" {{ $suplemen?->sasaran && $suplemen->terdata->count() > 0 ? 'disabled' : '' }} required name="sasaran">
                         <option value="">Pilih Sasaran</option>
                         @foreach ($list_sasaran as $key => $sasaran)
                             @if (in_array($key, ['1', '2']))
-                                <option value="{{ $key }}" {{ selected($key, $suplemen->sasaran) }}>{{ $sasaran }}</option>
+                                <option value="{{ $key }}" @selected(old('sasaran', $suplemen?->sasaran) == $key)>{{ $sasaran }}</option>
                             @endif
                         @endforeach
                     </select>
@@ -37,13 +38,14 @@
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="nama">Nama {{ $module_name }}</label>
                 <div class="col-sm-9">
-                    <input class="form-control input-sm required" placeholder="Nama Data Suplemen" type="text" name="nama" value="{{ $suplemen->nama }}">
+                    <input class="form-control input-sm required" placeholder="Nama Data Suplemen" type="text" name="nama" value="{{ old('nama', $suplemen?->nama) }}" maxlength="100">
                 </div>
             </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="keterangan">Keterangan</label>
                 <div class="col-sm-9">
-                    <textarea name="keterangan" class="form-control input-sm" maxlength="300" placeholder="Keterangan" rows="3" style="resize:none;">{{ $suplemen->keterangan }}</textarea>
+                    <textarea name="keterangan" class="form-control input-sm" maxlength="300" placeholder="Keterangan" rows="3" style="resize:none;">{{ old('keterangan', $suplemen?->keterangan) }}</textarea>
+                    @include('admin.suplemen.batas_karakter', ['max' => 300])
                 </div>
             </div>
         </div>

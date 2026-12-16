@@ -9,7 +9,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('identitas_desa') }}">{{ SebutanDesa('Identitas [Desa]') }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('identitas_desa.index') }}">{{ SebutanDesa('Identitas [Desa]') }}</a></li>
     <li class="active">Ubah Data</li>
 @endsection
 
@@ -17,7 +17,8 @@
     @include('admin.layouts.components.notifikasi')
     @include('admin.identitas_desa.info_kades')
 
-    {!! form_open_multipart($form_action, 'class="form-horizontal" id="validasi"') !!}
+    <form action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal" id="validasi">
+        @csrf
     <div class="row">
         <div class="col-md-3">
             <div class="box box-primary">
@@ -101,15 +102,14 @@
             }
             var koneksi = "{{ cek_koneksi_internet() }}";
             var koneksi_pantau = {{ $status_pantau }}
-            var demo = "{{ config_item('demo') }}";
 
             tampil_kode_desa();
 
             if (koneksi && koneksi_pantau) {
                 $("#nama_desa").attr('type', 'hidden');
 
-                var server_pantau = "{{ config_item('server_pantau') }}";
-                var token_pantau = "{{ config_item('token_pantau') }}";
+                var server_pantau = "{{ config('services.opendesa.server_pantau') }}";
+                var token_pantau = "{{ config('services.opendesa.token_pantau') }}";
 
                 // Ambil Nama dan Kode Wilayah dari Pantau > Wilayah
                 $('[name="pilih_desa"]').change(function() {

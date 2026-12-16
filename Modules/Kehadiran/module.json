@@ -9,5 +9,10 @@
     "requires_entitlement": false,
     "removable": false,
     "marketplace": false,
-    "menu_slug": "kehadiran"
+    "menu_slug": "kehadiran",
+    "query_parameters": {
+        "controllers": {
+            "FrontEnd/PerangkatController": ["mac_address"]
+        }
+    }
 }

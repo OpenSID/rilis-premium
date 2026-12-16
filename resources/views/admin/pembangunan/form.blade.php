@@ -137,9 +137,9 @@
                                     <input
                                         id="sumber_biaya_pemerintah"
                                         name="sumber_biaya_pemerintah"
-                                        onkeyup="cek()"
+                                        oninput="cek()"
                                         class="form-control input-sm required bilangan"
-                                        maxlength="12"
+                                        maxlength="15"
                                         type="text"
                                         placeholder="Sumber Biaya Dana Desa"
                                         value="{{ old('sumber_biaya_pemerintah', $main?->sumber_biaya_pemerintah) }}"
@@ -154,9 +154,9 @@
                                     <input
                                         id="sumber_biaya_provinsi"
                                         name="sumber_biaya_provinsi"
-                                        onkeyup="cek()"
+                                        oninput="cek()"
                                         class="form-control input-sm required bilangan"
-                                        maxlength="12"
+                                        maxlength="15"
                                         type="text"
                                         placeholder="Sumber Biaya Provinsi"
                                         value="{{ old('sumber_biaya_provinsi', $main?->sumber_biaya_provinsi) }}"
@@ -174,8 +174,8 @@
                                         id="sumber_biaya_kab_kota"
                                         name="sumber_biaya_kab_kota"
                                         class="form-control input-sm required bilangan"
-                                        maxlength="12"
-                                        onkeyup="cek()"
+                                        maxlength="15"
+                                        oninput="cek()"
                                         type="text"
                                         placeholder="Sumber Biaya Kab / Kota"
                                         value="{{ old('sumber_biaya_kab_kota', $main?->sumber_biaya_kab_kota) }}"
@@ -191,9 +191,9 @@
                                         id="sumber_biaya_swadaya"
                                         name="sumber_biaya_swadaya"
                                         class="form-control input-sm required bilangan"
-                                        maxlength="12"
+                                        maxlength="15"
                                         type="text"
-                                        onkeyup="cek()"
+                                        oninput="cek()"
                                         placeholder="Sumber Biaya Swadaya"
                                         value="{{ old('sumber_biaya_swadaya', $main?->sumber_biaya_swadaya) }}"
                                     >
@@ -210,8 +210,8 @@
                                         id="realisasi_anggaran"
                                         name="realisasi_anggaran"
                                         class="form-control input-sm bilangan"
-                                        maxlength="12"
-                                        onkeyup="cek()"
+                                        maxlength="15"
+                                        oninput="cek()"
                                         type="text"
                                         placeholder="Realisasi Anggaran"
                                         value="{{ old('realisasi_anggaran', $main?->realisasi_anggaran) }}"
@@ -227,7 +227,6 @@
                                         id="silpa"
                                         name="silpa"
                                         class="form-control input-sm bilangan"
-                                        maxlength="12"
                                         type="text"
                                         placeholder="SILPA (Sisa Lebih Pembiayaan Anggaran)"
                                         value="{{ old('silpa', $main?->silpa) }}"
@@ -402,6 +401,13 @@
         $(document).ready(function() {
             var pilih = $('input[name="jenis_lokasi"]:checked').val();
             pilih_lokasi(pilih);
+
+            $('#anggaran').rules('add', {
+                min: 1,
+                messages: {
+                    min: 'Pagu anggaran harus lebih dari 0.'
+                }
+            });
         });
 
         $('input[name="jenis_lokasi"]').change(function() {

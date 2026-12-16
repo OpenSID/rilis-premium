@@ -142,11 +142,11 @@
 
         $(document).on('click', '.lihat-dokumen', function() {
             var nama = $(this).data('nama');
-            var base64 = $(this).data('file');
+            var file = $(this).data('file');
 
             nama = nama.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 
-            if (!base64) {
+            if (!file) {
                 Swal.fire('Error', 'File tidak ditemukan.', 'error');
                 return;
             }
@@ -155,8 +155,8 @@
                 title: '<h4 style="margin-bottom: 10px;">Lihat</h4>',
                 html: `
                     <div style="display: flex; flex-direction: column; align-items: center; width: 100%; gap: 15px;">
-                        <iframe src="${base64}" style="width: 100%; height: 500px; border: 1px solid #ddd; border-radius: 5px;"></iframe>
-                        <button class="btn btn-primary btn-sm unduh-dokumen" data-nama="${nama}" data-base64="${base64}"
+                        <iframe src="${file}" style="width: 100%; height: 500px; border: 1px solid #ddd; border-radius: 5px;"></iframe>
+                        <button class="btn btn-primary btn-sm unduh-dokumen" data-nama="${nama}" data-file="${file}"
                             style="padding: 8px 20px; font-size: 14px; border-radius: 5px; cursor: pointer;">
                             Unduh File
                         </button>
@@ -171,36 +171,22 @@
         });
 
         $(document).on('click', '.unduh-dokumen', function() {
-            const base64 = $(this).data('base64');
+            const file = $(this).data('file');
             const fileName = $(this).data('nama');
 
-            downloadFile(base64, fileName);
+            downloadFile(file, fileName);
         });
 
         // TODO:: Pindahkan ke file terpisah
-        function downloadFile(base64Data, fileName) {
-            const mimeTypeMatch = base64Data.match(/^data:([^;]+);base64,/);
-            const mimeType = mimeTypeMatch ? mimeTypeMatch[1] : 'application/octet-stream';
-
-            const base64WithoutPrefix = base64Data.split(',')[1];
-
-            const byteCharacters = atob(base64WithoutPrefix);
-            const byteNumbers = new Array(byteCharacters.length);
-            for (let i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
-            }
-            const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], { type: mimeType });
-
-            const blobUrl = URL.createObjectURL(blob);
-
+        // The API sends a file URL, and the server names the download after the original file, so its extension is kept.
+        function downloadFile(fileUrl, fileName) {
             const link = document.createElement('a');
-            link.href = blobUrl;
+            link.href = fileUrl;
             link.download = fileName;
 
+            document.body.appendChild(link);
             link.click();
-
-            URL.revokeObjectURL(blobUrl);
+            link.remove();
         }
     });
 </script>

@@ -51,8 +51,7 @@ class ImporEksporGrupButton extends Component
         public string $impor,
         public string $ekspor,
         public string $target
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

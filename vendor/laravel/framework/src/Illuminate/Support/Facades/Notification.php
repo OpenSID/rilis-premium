@@ -56,7 +56,7 @@ class Notification extends Facade
      */
     public static function fake()
     {
-        return tap(new NotificationFake, function ($fake) {
+        return tap(new NotificationFake, function ($fake): void {
             static::swap($fake);
         });
     }
@@ -64,7 +64,6 @@ class Notification extends Facade
     /**
      * Begin sending a notification to an anonymous notifiable on the given channels.
      *
-     * @param  array  $channels
      * @return \Illuminate\Notifications\AnonymousNotifiable
      */
     public static function routes(array $channels)

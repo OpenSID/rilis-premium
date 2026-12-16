@@ -95,30 +95,15 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        function downloadFile(base64Data, fileName) {
-            const mimeTypeMatch = base64Data.match(/^data:([^;]+);base64,/);
-            const mimeType = mimeTypeMatch ? mimeTypeMatch[1] : 'application/octet-stream';
-            const extension = mimeType.split('/')[1] || 'bin';
-            const finalFileName = `${fileName}.${extension}`;
-            
-            const base64WithoutPrefix = base64Data.split(',')[1];
-            const byteCharacters = atob(base64WithoutPrefix);
-            const byteNumbers = new Array(byteCharacters.length);
-            for (let i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
-            }
-            const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], { type: mimeType });
-            const blobUrl = URL.createObjectURL(blob);
-            
+        // The API sends a file URL, and the server names the download after the original file, so its extension is kept.
+        function downloadFile(fileUrl, fileName) {
             const link = document.createElement('a');
-            link.href = blobUrl;
-            link.download = finalFileName;
-            
+            link.href = fileUrl;
+            link.download = fileName;
+
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(blobUrl);
+            link.remove();
         }
 
         const tabelData = $('#tabel-informasi-publik').DataTable({
@@ -169,9 +154,9 @@
 
         $('#tabel-informasi-publik tbody').on('click', '.lihat-dokumen', function() {
             const nama = $(this).data('nama');
-            const base64 = $(this).data('file');
+            const file = $(this).data('file');
 
-            if (!base64) {
+            if (!file) {
                 Swal.fire('Gagal', 'File tidak ditemukan atau korup.', 'error');
                 return;
             }
@@ -180,7 +165,7 @@
                 title: 'Pratinjau Dokumen',
                 html: `
                     <div class="space-y-4">
-                        <iframe src="${base64}" class="w-full h-96 border"></iframe>
+                        <iframe src="${file}" class="w-full h-96 border"></iframe>
                         <button id="swal-unduh-dokumen" class="btn btn-primary w-full">
                             <i class="fas fa-download mr-2"></i>Unduh Dokumen
                         </button>
@@ -190,7 +175,7 @@
                 showConfirmButton: false,
                 didOpen: () => {
                     document.getElementById('swal-unduh-dokumen').addEventListener('click', () => {
-                        downloadFile(base64, nama);
+                        downloadFile(file, nama);
                     });
                 }
             });

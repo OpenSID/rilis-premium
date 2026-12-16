@@ -17,7 +17,7 @@
         <div class="box-header with-border">
             <div class="row">
                 <div class="col-sm-12">
-                    @if (can('h') && data_lengkap())
+                    @if (can('u') && data_lengkap())
                         <x-btn-button
                         url=""
                         judul="Kembalikan Status Terpilih"
@@ -26,7 +26,7 @@
                         modal="true"
                         confirm="true"
                         confirmTarget="confirm-delete"
-                        onclick="aksiBorongan('mainform', '{{ ci_route('penduduk_log.kembalikan_status_all') }}')"
+                        onclick="aksiBorongan('mainform', '{{ route('penduduk_log.kembalikan_status_all') }}')"
                     />
                     @endif
                     @php
@@ -110,7 +110,7 @@
                     <select class="form-control input-sm select2" id="kode_peristiwa">
                         <option value="">Pilih Jenis Peristiwa</option>
                         @foreach ($list_jenis_peristiwa as $key => $val)
-                            <option value="{{ $key }}" @selected($defaultFilter['kode_peristiwa'] == $key)>{{ set_ucwords($val) }}</option>
+                            <option value="{{ $key }}" @selected(($defaultFilter['kode_peristiwa'] ?? null) == $key)>{{ set_ucwords($val) }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -118,7 +118,7 @@
                     <select class="form-control input-sm select2" id="tahun" width="100%">
                         <option value="">Pilih Tahun</option>
                         @for ($t = date('Y'); $t >= $tahun_log_pertama; $t--)
-                            <option value={{ $t }} @selected($defaultFilter['tahun'] == $t)>{{ $t }}</option>
+                            <option value={{ $t }} @selected(($defaultFilter['tahun'] ?? null) == $t)>{{ $t }}</option>
                         @endfor
                     </select>
                 </div>
@@ -126,7 +126,7 @@
                     <select class="form-control input-sm select2" id="bulan" width="100%">
                         <option value="">Pilih Bulan</option>
                         @foreach (bulan() as $no_bulan => $nama_bulan)
-                            <option value="{{ $no_bulan }}" @selected($defaultFilter['bulan'] == $no_bulan)>{{ $nama_bulan }}</option>
+                            <option value="{{ $no_bulan }}" @selected(($defaultFilter['bulan'] ?? null) == $no_bulan)>{{ $nama_bulan }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -134,7 +134,7 @@
                     <select class="form-control input-sm select2" id="jenis_kelamin">
                         <option value="">Pilih Jenis Kelamin</option>
                         @foreach ($list_sex as $key => $val)
-                            <option value="{{ $key }}" @selected($defaultFilter['sex'] == $key)>{{ set_ucwords($val) }}</option>
+                            <option value="{{ $key }}" @selected(($defaultFilter['sex'] ?? null) == $key)>{{ set_ucwords($val) }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -151,12 +151,13 @@
                 @include('admin.layouts.components.wilayah')
             </div>
             <hr class="batas">
-            {!! form_open(null, 'id="mainform" id="mainform"') !!}
+            <form id="mainform" name="mainform" method="POST">
+            @csrf
             @if ($judul_statistik)
                 <h5 id="judul-statistik" class="box-title text-center"><b>{{ $judul_statistik }}</b></h5>
             @endif
             <div class="table-responsive">
-                <table class="table table-bordered table-hover" id="tabeldata" data-statistikfilter='{!! json_encode($statistikFilter) !!}'>
+                <table class="table table-bordered table-hover" id="tabeldata" data-statistikfilter="{{ json_encode($statistikFilter) }}">
                     <thead>
                         <tr>
                             <th nowrap><input type="checkbox" id="checkall"></th>
@@ -189,13 +190,13 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            let filterColumn = {!! json_encode($filterColumn) !!}
+            let filterColumn = @json($filterColumn);
             var TableData = $('#tabeldata').DataTable({
                 responsive: true,
                 processing: true,
                 serverSide: true,
                 ajax: {
-                    url: "{{ ci_route('penduduk_log.datatables') }}",
+                    url: "{{ route('penduduk_log.datatables') }}",
                     method: 'POST',
                     data: function(req) {
                         req.kode_peristiwa = $('#kode_peristiwa').val();
@@ -238,7 +239,7 @@
                         data: 'penduduk.nik',
                         name: 'penduduk.nik',
                         render: function(item, data, row) {
-                            return `<a href='{{ ci_route('penduduk.detail') }}/${row.penduduk.id}'>${item}</a>`
+                            return `<a href='{{ url('penduduk/detail') }}/${row.penduduk.id}'>${item}</a>`
                         },
                         searchable: true,
                         orderable: true,
@@ -248,7 +249,7 @@
                         data: 'penduduk.nama',
                         name: 'penduduk.nama',
                         render: function(item, data, row) {
-                            return `<a href='{{ ci_route('penduduk.detail') }}/${row.penduduk.id}'>${item.toUpperCase()}</a>`
+                            return `<a href='{{ url('penduduk/detail') }}/${row.penduduk.id}'>${item.toUpperCase()}</a>`
                         },
                         searchable: true,
                         orderable: true,
@@ -259,7 +260,7 @@
                         name: 'keluarga.no_kk',
                         render: function(item, data, row) {
                             return !item ? '' :
-                                `<a href='{{ ci_route('keluarga.kartu_keluarga') }}/${row.penduduk.id_kk}'>${item}</a><br>${row.kepala_keluarga.toUpperCase()}`
+                                `<a href='{{ url('keluarga/kartu_keluarga') }}/${row.penduduk.id_kk}'>${item}</a><br>${row.kepala_keluarga.toUpperCase()}`
                         },
                         searchable: true,
                         orderable: true,
@@ -332,7 +333,7 @@
                 ],
             });
 
-            if (hapus == 0) {
+            if (ubah == 0) {
                 TableData.column(0).visible(false);
             }
             if (ubah == 0) {

@@ -10,7 +10,7 @@
     <h1>Ubah Program Bantuan {{ $nama_excerpt }}</h1>
 @endsection
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
     <li class="active">Ubah Program Bantuan {{ $nama_excerpt }}</li>
 @endsection
 
@@ -21,8 +21,9 @@
             <x-kembali-button judul="Kembali ke Daftar Program Bantuan" :url="'program_bantuan'" />
         </div>
         <form id="validasi" action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal">
+            @csrf
             <div class="box-body">
-                @php $cid = $program['sasaran'] @endphp
+                @php $cid = old('cid', $program['sasaran']) @endphp
                 <div class="form-group">
                     <label class="col-sm-3 control-label">Sasaran Program</label>
                     <div class="col-sm-3">
@@ -39,12 +40,12 @@
                         </select>
                     </div>
                 </div>
-                <div class="form-group" id="penerima" style="{{ $program['sasaran'] == '2' ? '' : 'display: none;' }}">
+                <div class="form-group" id="penerima" style="{{ $cid == '2' ? '' : 'display: none;' }}">
                     <label class="col-sm-3 control-label" for="penerima">Penerima</label>
                     <div class="col-sm-9">
                         <select class="form-control input-sm select2 required" name="kk_level[]" multiple="multiple" {{ $program['peserta_count'] != 0 ? 'disabled' : '' }}>
                             @foreach ($kk_level as $key => $value)
-                                <option value="{{ $key }}" {{ in_array($key, json_decode($program['kk_level'], true) ?? []) ? 'selected' : '' }}>{{ $value }}</option>
+                                <option value="{{ $key }}" {{ in_array($key, old('kk_level', json_decode((string) $program['kk_level'], true) ?? [])) ? 'selected' : '' }}>{{ $value }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -52,13 +53,13 @@
                 <div class="form-group">
                     <label class="control-label col-sm-3" for="nama">Nama Program</label>
                     <div class="col-sm-8">
-                        <input name="nama" class="form-control input-sm nomor_sk required" maxlength="100" placeholder="Nama Program" type="text" value="{{ $program['nama'] }}"></input>
+                        <input name="nama" class="form-control input-sm nomor_sk required" maxlength="100" placeholder="Nama Program" type="text" value="{{ old('nama', $program['nama']) }}"></input>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="ndesc">Keterangan</label>
                     <div class="col-sm-8">
-                        <textarea id="ndesc" name="ndesc" class="form-control input-sm required" placeholder="Isi Keterangan" maxlength="500" rows="8">{{ $program['ndesc'] }}</textarea>
+                        <textarea id="ndesc" name="ndesc" class="form-control input-sm required" placeholder="Isi Keterangan" maxlength="500" rows="8">{{ old('ndesc', html_entity_decode((string) $program['ndesc'])) }}</textarea>
                     </div>
                 </div>
                 <div class="form-group">
@@ -67,7 +68,7 @@
                         <select class="form-control input-sm required" name="asaldana" id="asaldana">
                             <option value="">Sumber Dana</option>
                             @foreach ($asaldana as $ad)
-                                <option value="{{ $ad }}" @selected($program['asaldana'] == $ad)>
+                                <option value="{{ $ad }}" @selected(old('asaldana', $program['asaldana']) == $ad)>
                                     {{ $ad }}
                                 </option>
                             @endforeach
@@ -81,7 +82,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input class="form-control input-sm pull-right" id="tgl_mulai" name="sdate" placeholder="Tgl. Mulai" type="text" value="{{ date('d-m-Y', strtotime($program['sdate'])) }}">
+                            <input class="form-control input-sm pull-right" id="tgl_mulai" name="sdate" placeholder="Tgl. Mulai" type="text" value="{{ old('sdate', date('d-m-Y', strtotime($program['sdate']))) }}">
                         </div>
                     </div>
                     <div class="col-sm-4">
@@ -89,7 +90,7 @@
                             <div class="input-group-addon">
                                 <i class="fa fa-calendar"></i>
                             </div>
-                            <input class="form-control input-sm pull-right" id="tgl_akhir" name="edate" placeholder="Tgl. Akhir" type="text" value="{{ date('d-m-Y', strtotime($program['edate'])) }}">
+                            <input class="form-control input-sm pull-right" id="tgl_akhir" name="edate" placeholder="Tgl. Akhir" type="text" value="{{ old('edate', date('d-m-Y', strtotime($program['edate']))) }}">
                         </div>
                     </div>
                 </div>
@@ -98,8 +99,8 @@
                     <div class="col-sm-3">
                         <select class="form-control input-sm required" name="publikasi" id="publikasi">
                             <option value="">Pilih Publikasi</option>
-                            <option value="{{ \App\Enums\StatusEnum::YA }}" @selected($program['publikasi'] == \App\Enums\StatusEnum::YA)>Aktif</option>
-                            <option value="{{ \App\Enums\StatusEnum::TIDAK }}" @selected($program['publikasi'] == \App\Enums\StatusEnum::TIDAK)>Tidak Aktif</option>
+                            <option value="{{ \App\Enums\StatusEnum::YA }}" @selected(old('publikasi', $program['publikasi']) == \App\Enums\StatusEnum::YA)>Aktif</option>
+                            <option value="{{ \App\Enums\StatusEnum::TIDAK }}" @selected(old('publikasi', $program['publikasi']) == \App\Enums\StatusEnum::TIDAK)>Tidak Aktif</option>
                         </select>
                     </div>
                 </div>

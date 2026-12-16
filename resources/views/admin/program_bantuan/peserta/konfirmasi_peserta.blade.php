@@ -1,7 +1,7 @@
 <div class="form-group">
     <label class="col-sm-4 col-lg-5 control-label">{{ $individu['judul_nik'] }}</label>
     <div class="col-sm-7">
-        <input class="form-control input-sm" type="text" disabled value="{{ $individu['nik'] }}">
+        <input class="form-control input-sm" type="text" disabled value="{{ $individu['nama_kelompok'] ?? $individu['nik'] }}">
     </div>
 </div>
 <div class="form-group">
@@ -69,9 +69,9 @@
 <div class="form-group">
     <label class="col-sm-4 col-lg-5 control-label">Bantuan {{ $individu['judul'] }} Yang Sedang Diterima</label>
     <div class="col-sm-7">
-        @foreach ($individu['program']['programkerja'] as $item)
+        @foreach ($individu['program']['programkerja'] ?? [] as $item)
             @if ($item->status == '1')
-                {!! anchor("peserta_bantuan/data_peserta/{$item->peserta_id}/{$item->id}", '<span class="label label-success">' . $item->nama . '</span>&nbsp;', 'target="_blank"') !!}
+                <a href="{{ route('peserta_bantuan.data_peserta', [$item->peserta_id, $item->id]) }}" target="_blank"><span class="label label-success">{{ $item->nama }}</span>&nbsp;</a>
             @endif
         @endforeach
     </div>

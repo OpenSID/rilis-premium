@@ -27,6 +27,8 @@ use ReflectionException;
 use RuntimeException;
 
 use function Illuminate\Support\enum_value;
+use function is_array;
+use function is_string;
 
 /**
  * @mixin \Illuminate\Contracts\Filesystem\Filesystem
@@ -35,13 +37,6 @@ use function Illuminate\Support\enum_value;
 class FilesystemManager implements FactoryContract
 {
     use RebindsCallbacksToSelf;
-
-    /**
-     * The application instance.
-     *
-     * @var \Illuminate\Contracts\Foundation\Application
-     */
-    protected $app;
 
     /**
      * The array of resolved filesystem drivers.
@@ -60,11 +55,10 @@ class FilesystemManager implements FactoryContract
     /**
      * Create a new filesystem manager instance.
      *
-     * @param  \Illuminate\Contracts\Foundation\Application  $app
+     * @param  \Illuminate\Contracts\Foundation\Application  $app  The application instance.
      */
-    public function __construct($app)
+    public function __construct(protected $app)
     {
-        $this->app = $app;
     }
 
     /**
@@ -163,7 +157,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Call a custom driver creator.
      *
-     * @param  array  $config
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      */
     protected function callCustomCreator(array $config)
@@ -174,8 +167,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Create an instance of the local driver.
      *
-     * @param  array  $config
-     * @param  string  $name
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      */
     public function createLocalDriver(array $config, string $name = 'local')
@@ -207,14 +198,11 @@ class FilesystemManager implements FactoryContract
     /**
      * Create an instance of the ftp driver.
      *
-     * @param  array  $config
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      */
     public function createFtpDriver(array $config)
     {
-        if (! isset($config['root'])) {
-            $config['root'] = '';
-        }
+        $config['root'] ??= '';
 
         $adapter = new FtpAdapter(
             FtpConnectionOptions::fromArray($config),
@@ -227,7 +215,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Create an instance of the sftp driver.
      *
-     * @param  array  $config
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      */
     public function createSftpDriver(array $config)
@@ -253,7 +240,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Create an instance of the Amazon S3 driver.
      *
-     * @param  array  $config
      * @return \Illuminate\Contracts\Filesystem\Cloud
      */
     public function createS3Driver(array $config)
@@ -280,8 +266,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Create a read-through filesystem driver.
      *
-     * @param  array  $config
-     * @param  string  $name
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      */
     public function createReadThroughDriver(array $config, string $name = 'read-through')
@@ -323,7 +307,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Format the given S3 configuration with the default options.
      *
-     * @param  array  $config
      * @return array
      *
      * @throws \InvalidArgumentException
@@ -364,7 +347,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Create a scoped driver.
      *
-     * @param  array  $config
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      *
      * @throws \InvalidArgumentException
@@ -379,7 +361,7 @@ class FilesystemManager implements FactoryContract
 
         return $this->build(tap(
             is_string($config['disk']) ? $this->getConfig($config['disk']) : $config['disk'],
-            function (&$parent) use ($config) {
+            function (&$parent) use ($config): void {
                 if (empty($parent['prefix'])) {
                     $parent['prefix'] = $config['prefix'];
                 } else {
@@ -405,8 +387,6 @@ class FilesystemManager implements FactoryContract
     /**
      * Create a Flysystem instance with the given adapter.
      *
-     * @param  \League\Flysystem\FilesystemAdapter  $adapter
-     * @param  array  $config
      * @return \League\Flysystem\FilesystemOperator
      */
     protected function createFlysystem(FlysystemAdapter $adapter, array $config)
@@ -510,7 +490,6 @@ class FilesystemManager implements FactoryContract
      * Register a custom driver creator Closure.
      *
      * @param  string  $driver
-     * @param  \Closure  $callback
      *
      * @param-closure-this  $this  $callback
      *

@@ -6,7 +6,8 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">Impor Pengelompokan Data Rumah Tangga</h4>
                 </div>
-                <form id="mainform" action="{{ ci_route('rtm.impor') }}" method="POST" enctype="multipart/form-data">
+                <form id="mainform" action="{{ route('rtm.impor') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-sm-12">
@@ -25,13 +26,12 @@
                         <div class="form-group">
                             <label for="file" class="control-label">File .xlsx untuk diimpor : </label>
                             <div class="input-group input-group-sm">
-                                <input type="text" class="form-control" id="file_path" name="userfile" required>
+                                <input type="text" class="form-control" id="file_path" name="nama_berkas" required>
                                 <input type="file" class="hidden" id="file" name="userfile" accept=".xlsx,.xlsm">
                                 <span class="input-group-btn">
                                     <button type="button" class="btn btn-info" id="file_browser"><i class="fa fa-search"></i> Browse</button>
                                 </span>
                             </div>
-                            <input type="hidden" id="id_suplemen" name="id_suplemen">
                             <label>Data dengan NIK sama akan ditimpa</label>
                             <br />
                             <br />

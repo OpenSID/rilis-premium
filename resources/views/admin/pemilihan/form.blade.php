@@ -9,8 +9,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li class="breadcrumb-item"><a href="{{ ci_route('dpt') }}">Data {{ $module_name }}</a></li>
-    <li class="breadcrumb-item"><a href="{{ ci_route('pemilihan') }}">Data Pemilihan</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('dpt.index') }}">Data {{ $module_name }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('pemilihan.index') }}">Data Pemilihan</a></li>
     <li class="active">{{ $action }} Data</li>
 @endsection
 
@@ -18,29 +18,30 @@
     @include('admin.layouts.components.notifikasi')
     <div class="box box-info">
         <div class="box-header with-border">
-            @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('pemilihan'), 'label' => "Daftar {$module_name}"])
+            @include('admin.layouts.components.tombol_kembali', ['url' => route('pemilihan.index'), 'label' => "Daftar {$module_name}"])
 
         </div>
         <div class="box-body">
-            {!! form_open($form_action, 'id="validasi"') !!}
+            <form id="validasi" action="{{ $form_action }}" method="POST">
+                @csrf
             <div class="box-body">
                 <div class="row">
                     <div class="col-sm-9">
                         <div class="form-group">
                             <label class="control-label">Judul</label>
-                            <input type="text" class="form-control input-sm nama_terbatas required" id="judul" name="judul" placeholder="Judul" value="{{ $pemilihan->judul }}" />
+                            <input type="text" class="form-control input-sm nama_terbatas required" id="judul" name="judul" placeholder="Judul" value="{{ old('judul', $pemilihan?->judul) }}" />
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label class="control-label">Tanggal </label>
-                            <input type="date" class="form-control input-sm required" name="tanggal" placeholder="Tanggal" value="{{ $pemilihan->tanggal }}" />
+                            <input type="date" class="form-control input-sm required" name="tanggal" placeholder="Tanggal" value="{{ old('tanggal', $pemilihan?->tanggal) }}" />
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label">Keterangan</label>
-                    <textarea name="keterangan" class="form-control input-sm editor" rows="5" placeholder="Keterangan">{{ $pemilihan->keterangan }}</textarea>
+                    <textarea name="keterangan" class="form-control input-sm editor" rows="5" placeholder="Keterangan">{{ old('keterangan', $pemilihan?->keterangan) }}</textarea>
                 </div>
             </div>
             <div class="box-footer">

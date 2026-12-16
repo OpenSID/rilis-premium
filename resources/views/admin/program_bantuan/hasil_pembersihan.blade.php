@@ -9,7 +9,7 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ site_url('program_bantuan') }}"> Daftar Program Bantuan</a></li>
+    <li><a href="{{ route('program_bantuan.index') }}"> Daftar Program Bantuan</a></li>
     <li class="active">Pembersihan Data Peserta Program Bantuan</li>
 @endsection
 
@@ -18,18 +18,19 @@
     <div class="row">
         <div class="col-md-12">
             <form id="mainform" name="mainform" method="post">
+                @csrf
                 <div class="box box-info">
                     <div class="box-header with-border">
                         <x-kembali-button judul="Kembali ke Daftar Program Bantuan" :url="'program_bantuan'" />
                         @if (can('h'))
-                            <a href="#confirm-delete" title="Hapus Data" onclick="deleteAllBox('mainform','<?= site_url('program_bantuan/bersihkan_data_peserta') ?>')"
+                            <a href="#confirm-delete" title="Hapus Data" onclick="deleteAllBox('mainform','{{ route('program_bantuan.bersihkan_data_peserta') }}')"
                                 class="btn btn-social	btn-danger btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block hapus-terpilih"
                             ><i class='fa fa-trash-o'></i> Hapus Data Terpilih</a>
                         @endif
                     </div>
                     <div class="box-body">
                         <h4>Data Peserta Tidak Valid</h4>
-                        <p>Sasaran (penduduk, keluarga, rumah tangga, kelompok) peserta tidak valid berikut telah dihapus dari program bantuannya.</p>
+                        <p>Sasaran (penduduk, keluarga, rumah tangga, kelompok) peserta berikut sudah tidak ditemukan. Pilih data yang akan dihapus dari program bantuannya, lalu klik <strong>Hapus Data Terpilih</strong>.</p>
                         <div class="table-responsive">
                             <table class="table table-bordered  table-striped table-hover tabel-rincian">
                                 <tbody>
@@ -46,7 +47,7 @@
                                             <td class="padat"><input type="checkbox" name="id_cb[]" value="{{ $peserta->id }}"></td>
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $peserta->nama }}</td>
-                                            <td>{{ $ref_sasaran[$peserta->sasaran] }}</td>
+                                            <td>{{ $ref_sasaran[$peserta->sasaran] ?? '' }}</td>
                                             <td>{{ $peserta->peserta }}</td>
                                             <td>{{ $peserta->kartu_nama }}</td>
                                         </tr>
@@ -59,12 +60,12 @@
                             </table>
                         </div>
                         <h4>Data Peserta Duplikat</h4>
-                        <p>Peserta duplikat berikut telah dihapus dari program bantuannya.</p>
+                        <p>Peserta berikut terdaftar lebih dari sekali pada program yang sama. Pilih data yang akan dihapus, lalu klik <strong>Hapus Data Terpilih</strong>.</p>
                         <div class="table-responsive">
                             <table class="table table-bordered  table-striped table-hover tabel-rincian">
                                 <tbody>
                                     <tr>
-                                        <th><input type="checkbox" id="checkall" /></th>
+                                        <th><input type="checkbox" id="checkall-duplikat" /></th>
                                         <th>No.</td>
                                         <th>Program Bantuan</td>
                                         <th>Sasaran</td>
@@ -77,7 +78,7 @@
                                             <td class="padat"><input type="checkbox" name="id_cb[]" value="{{ $peserta->id }}"></td>
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $peserta->nama }}</td>
-                                            <td>{{ $ref_sasaran[$peserta->sasaran] }}</td>
+                                            <td>{{ $ref_sasaran[$peserta->sasaran] ?? '' }}</td>
                                             <td>{{ $peserta->peserta }}</td>
                                             <td>{{ $peserta->kartu_nama }}</td>
                                             <td>{{ $peserta->jumlah }}</td>
@@ -96,5 +97,13 @@
         </div>
     </div>
     @include('admin.layouts.components.konfirmasi_hapus')
-    @include('admin.layouts.components.konfirmasi')
+    @include('admin.layouts.components.konfirmasi', ['periksa_data' => false])
 @endsection
+
+@push('scripts')
+    <script>
+        $(function() {
+            checkAll('#checkall-duplikat');
+        });
+    </script>
+@endpush

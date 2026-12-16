@@ -53,8 +53,7 @@ class EditHubunganButton extends Component
         public string $icon = 'fa fa-link',
         public string $judul = 'Ubah Hubungan Keluarga',
         public string $modalTarget = 'modalBox'
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

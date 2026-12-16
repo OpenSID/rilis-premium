@@ -52,6 +52,7 @@ $(document).ready(function() {
 				url: $("#url_remote").val(),
 				type: "POST",
 				data: {
+					_token: () => $("#validasi input[name='_token']").val(),
 					url: () => $("#url_surat").val()
 				}
 			},
@@ -341,9 +342,9 @@ $(document).ready(function() {
 	}, "Username hanya boleh berisi karakter alpha, numerik dan terdiri dari 4 hingga 30 karakter");
 
 	jQuery.validator.addMethod("email", function(value, element) {
-		valid = /^[a-zA-Z0-9@._\\-]{4,100}$/.test(value);
+		valid = /^(?=.{1,100}$)[a-zA-Z0-9._\-]+@[a-zA-Z0-9\-]+(\.[a-zA-Z0-9\-]+)+$/.test(value);
 		return this.optional(element) || valid;
-	}, "Email hanya boleh berisi karakter alpha, numeric, titik, strip, garis bawah, dan terdiri dari 4 hingga 100 karakter");
+	}, "Email harus berformat nama@domain.com, hanya boleh berisi karakter alpha, numerik, titik, strip, garis bawah, dan maksimal 100 karakter");
 
 	jQuery.validator.addMethod("telegram", function(value, element) {
 		valid = /^@[a-zA-Z0-9\_]{5,100}$/.test(value);

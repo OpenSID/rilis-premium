@@ -52,8 +52,7 @@ class KembaliButton extends Component
         public string $onclick = '',
         public string $url = '',
         public string $judul = 'Kembali',
-    ) {
-    }
+    ) {}
 
     /**
      * Get the view / contents that represent the component.

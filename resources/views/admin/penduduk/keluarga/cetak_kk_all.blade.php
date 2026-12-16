@@ -2,15 +2,22 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-    <title>{{ ucwords($file) }}</title>
+    <title>{{ ucwords($file ?? '') }}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link href="{{ base_url('assets/css/report.css') }}" rel="stylesheet">
-    @include('admin.layouts.components.headjs')
+    <link href="{{ asset('css/report.css') }}" rel="stylesheet">
+    {{-- The family card is a landscape document with a wide member table. --}}
+    <style>
+        @page {
+            size: A4 landscape;
+        }
+    </style>
+    @include('admin.layouts.components.headjs', ['is_landscape' => true])
+    @include('admin.layouts.components.print_landscape')
     @stack('css')
     @stack('scripts')
 </head>
 
-<body>
+<body class="landscape">
     <div id="container">
         <link href="{{ asset('css/report.css') }}" rel="stylesheet" type="text/css">
         @foreach ($all_kk as $kk)

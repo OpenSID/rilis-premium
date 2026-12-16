@@ -21,6 +21,8 @@ use Illuminate\Queue\Attributes\Tries;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Carbon;
 
+use function is_null;
+
 class SendQueuedMailable
 {
     use InteractsWithQueue, Queueable, ReadsQueueAttributes;
@@ -168,7 +170,7 @@ class SendQueuedMailable
      */
     public function displayName()
     {
-        return get_class($this->mailable);
+        return $this->mailable::class;
     }
 
     /**

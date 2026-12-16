@@ -55,8 +55,8 @@
                                 <tr>
                                     <td align="center">{{ $loop->iteration }}</td>
                                     <td>{{ $data['nama'] }}</td>
-                                    <td>{{ $data['ketua']['nama'] }}</td>
-                                    <td>{{ $data['kelompok_master']['kelompok'] }}</td>
+                                    <td>{{ $data['ketua']['nama'] ?? '' }}</td>
+                                    <td>{{ $data['kelompok_master']['kelompok'] ?? '' }}</td>
                                     <td align="center">{{ $data['jml_anggota'] }}</td>
                                 </tr>
                             @endforeach

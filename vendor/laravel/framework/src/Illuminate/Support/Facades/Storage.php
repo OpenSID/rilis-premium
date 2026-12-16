@@ -100,7 +100,6 @@ class Storage extends Facade
      * Replace the given disk with a local testing disk.
      *
      * @param  \UnitEnum|string|null  $disk
-     * @param  array  $config
      * @return \Illuminate\Filesystem\LocalFilesystemAdapter
      */
     public static function fake($disk = null, array $config = [])
@@ -117,12 +116,12 @@ class Storage extends Facade
             self::buildDiskConfiguration($disk, $config, root: $root)
         ));
 
-        return tap($fake, function ($fake) {
+        return tap($fake, function ($fake): void {
             $fake->buildTemporaryUrlsUsing(function ($path, $expiration) {
                 return URL::to($path.'?expiration='.$expiration->getTimestamp());
             });
 
-            $fake->buildTemporaryUploadUrlsUsing(function ($path, $expiration) {
+            $fake->buildTemporaryUploadUrlsUsing(function ($path, $expiration): array {
                 return ['url' => URL::to($path.'?expiration='.$expiration->getTimestamp()), 'headers' => []];
             });
         });
@@ -132,7 +131,6 @@ class Storage extends Facade
      * Replace the given disk with a persistent local testing disk.
      *
      * @param  \UnitEnum|string|null  $disk
-     * @param  array  $config
      * @return \Illuminate\Filesystem\LocalFilesystemAdapter
      */
     public static function persistentFake($disk = null, array $config = [])
@@ -148,9 +146,6 @@ class Storage extends Facade
 
     /**
      * Get the root path of the given disk.
-     *
-     * @param  string  $disk
-     * @return string
      */
     protected static function getRootPath(string $disk): string
     {
@@ -159,11 +154,6 @@ class Storage extends Facade
 
     /**
      * Assemble the configuration of the given disk.
-     *
-     * @param  string  $disk
-     * @param  array  $config
-     * @param  string  $root
-     * @return array
      */
     protected static function buildDiskConfiguration(string $disk, array $config, string $root): array
     {

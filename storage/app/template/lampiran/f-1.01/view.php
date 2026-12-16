@@ -104,7 +104,7 @@
                 </td>
             <?php endfor; ?>
             <td colspan="2">Orang</td>
-            <td colspan="2"></td>
+            <td colspan="1"></td>
         </tr>
         <tr>
             <td>7.</td>
@@ -268,7 +268,7 @@
                 </td>
             <?php endfor; ?>
             <td colspan="10">Orang</td>
-            <td colspan="2"></td>
+            <td colspan="1"></td>
         </tr>
         <tr>
             <td>7.</td>
@@ -666,7 +666,7 @@
             <td>&nbsp;</td>
             <td>&nbsp;</td>
         </tr>
-        <tr><td colspan="7" style="height: 20px;">&nbsp;</td></tr>
+        <tr><td colspan="5" style="height: 20px;">&nbsp;</td></tr>
         <tr>
             <td>&nbsp;</td>
             <td class="center"><div><?= str_pad('', 390, '&nbsp;')?></div></td>

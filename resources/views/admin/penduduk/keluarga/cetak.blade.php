@@ -42,14 +42,14 @@
             <tr>
                 <td>{{ ++$start }}</td>
                 <td>{{ $privasi_kk ? sensor_nik_kk($data->no_kk) : $data->no_kk }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->nama) }}</td>
-                <td>{{ $privasi_kk ? sensor_nik_kk($data->kepalaKeluarga->nik) : $data->kepalaKeluarga->nik }}</td>
+                <td>{{ strtoupper($data->kepalaKeluarga?->nama) }}</td>
+                <td>{{ $privasi_kk ? sensor_nik_kk($data->kepalaKeluarga?->nik) : $data->kepalaKeluarga?->nik }}</td>
                 <td>{{ $data->anggota->count() }}</td>
-                <td>{{ $data->kepalaKeluarga->jenis_kelamin }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->alamat_wilayah) }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->wilayah->dusun) }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->wilayah->rw) }}</td>
-                <td>{{ strtoupper($data->kepalaKeluarga->wilayah->rt) }}</td>
+                <td>{{ $data->kepalaKeluarga?->jenis_kelamin }}</td>
+                <td>{{ strtoupper($data->kepalaKeluarga?->alamat_wilayah) }}</td>
+                <td>{{ strtoupper($data->kepalaKeluarga?->wilayah?->dusun) }}</td>
+                <td>{{ strtoupper($data->kepalaKeluarga?->wilayah?->rw) }}</td>
+                <td>{{ strtoupper($data->kepalaKeluarga?->wilayah?->rt) }}</td>
                 <td>{{ tgl_indo($data->tgl_daftar) }}</td>
                 <td>{{ tgl_indo($data->tgl_cetak_kk) }}</td>
             </tr>

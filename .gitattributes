@@ -29,7 +29,7 @@
 /.editorconfig                             export-ignore
 /*.cache                                   export-ignore
 /*.log.php                                 export-ignore
-/.php-cs-fixer.php                         export-ignore
+/pint.json                                 export-ignore
 /.prettierrc.json                          export-ignore
 /umum_obfuscate.php                        export-ignore
 /package-lock.json                         export-ignore
@@ -53,6 +53,7 @@
 /node_modules                              export-ignore
 /test-results                              export-ignore
 /phpstan-baseline.neon                     export-ignore
+/phpstan-baseline-codeigniter.neon         export-ignore
 /phpstan-security.neon                     export-ignore
 /phpstan-bootstrap.php                     export-ignore
 /phpstan.neon.dist                         export-ignore

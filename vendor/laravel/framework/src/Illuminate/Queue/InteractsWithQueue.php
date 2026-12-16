@@ -11,6 +11,9 @@ use PHPUnit\Framework\Assert as PHPUnit;
 use RuntimeException;
 use Throwable;
 
+use function is_null;
+use function is_string;
+
 trait InteractsWithQueue
 {
     use InteractsWithTime;
@@ -183,7 +186,7 @@ trait InteractsWithQueue
             PHPUnit::assertInstanceOf(
                 $exception,
                 $this->job->failedWith,
-                'Expected job to be manually failed with ['.$exception.'] but job failed with ['.get_class($this->job->failedWith).'].'
+                'Expected job to be manually failed with ['.$exception.'] but job failed with ['.$this->job->failedWith::class.'].'
             );
 
             return $this;
@@ -195,9 +198,9 @@ trait InteractsWithQueue
 
         if ($exception instanceof Throwable) {
             PHPUnit::assertInstanceOf(
-                get_class($exception),
+                $exception::class,
                 $this->job->failedWith,
-                'Expected job to be manually failed with ['.get_class($exception).'] but job failed with ['.get_class($this->job->failedWith).'].'
+                'Expected job to be manually failed with ['.$exception::class.'] but job failed with ['.$this->job->failedWith::class.'].'
             );
 
             PHPUnit::assertEquals(

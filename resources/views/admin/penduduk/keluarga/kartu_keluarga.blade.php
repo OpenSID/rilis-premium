@@ -7,8 +7,8 @@
 @endsection
 
 @section('breadcrumb')
-    <li><a href="{{ ci_route('keluarga') }}"> Data {{ $module_name }}</a></li>
-    <li><a href="{{ ci_route('keluarga.anggota', $id_kk) }}"> Data Anggota {{ $module_name }}</a></li>
+    <li><a href="{{ route('keluarga.index') }}"> Data {{ $module_name }}</a></li>
+    <li><a href="{{ route('keluarga.anggota', $id_kk) }}"> Data Anggota {{ $module_name }}</a></li>
     <li class="active">Kartu {{ $module_name }}</li>
 @endsection
 
@@ -19,12 +19,14 @@
             <div class="col-md-12">
                 <div class="box box-info">
                     <div class="box-header with-border">
-                        <a href="{{ ci_route('keluarga.cetak_kk', $id_kk) }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-print "></i> Cetak</a>
-                        <a href="{{ ci_route('keluarga.doc_kk', $id_kk) }}" class="btn btn-social bg-navy btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-download"></i> Unduh</a>
-                        <a href="{{ site_url("keluarga/doc_kk/{$id_kk}?format=F1.09") }}" class="btn btn-social bg-navy btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-download"></i> Unduh F1.09</a>
-                        @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('keluarga.anggota', $id_kk), 'label' => 'Daftar Anggota Keluarga'])
+                        @if ($kepala_kk)
+                            <a href="{{ route('keluarga.cetak_kk', $id_kk) }}" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-print "></i> Cetak</a>
+                            <a href="{{ route('keluarga.doc_kk', $id_kk) }}" class="btn btn-social bg-navy btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-download"></i> Unduh</a>
+                            <a href="{{ route('keluarga.doc_kk', ['id' => $id_kk, 'format' => 'F1.09']) }}" class="btn btn-social bg-navy btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-download"></i> Unduh F1.09</a>
+                        @endif
+                        @include('admin.layouts.components.tombol_kembali', ['url' => route('keluarga.anggota', $id_kk), 'label' => 'Daftar Anggota Keluarga'])
 
-                        @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('keluarga'), 'label' => 'Daftar Keluarga'])
+                        @include('admin.layouts.components.tombol_kembali', ['url' => route('keluarga.index'), 'label' => 'Daftar Keluarga'])
 
                     </div>
                     <div class="box-header">
@@ -37,13 +39,13 @@
                                 <div class="form-group">
                                     <label class="col-sm-3 control-label">ALAMAT</label>
                                     <div class="col-sm-8">
-                                        <p class="text-muted">: {{ strtoupper($kepala_kk['alamat_wilayah_kartu_keluarga']) }}</p>
+                                        <p class="text-muted">: {{ strtoupper($kepala_kk['alamat_wilayah_kartu_keluarga'] ?? '') }}</p>
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="col-sm-3 control-label">RT/RW</label>
                                     <div class="col-sm-9">
-                                        <p class="text-muted">: {{ $kepala_kk['keluarga']['wilayah']['rt'] }} / {{ $kepala_kk['keluarga']['wilayah']['rw'] }}</p>
+                                        <p class="text-muted">: {{ $kepala_kk['keluarga']['wilayah']['rt'] ?? '' }} / {{ $kepala_kk['keluarga']['wilayah']['rw'] ?? '' }}</p>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -198,7 +200,7 @@
                                                 <td>&nbsp;</td>
                                             </tr>
                                             <tr>
-                                                <td class="text-center">{{ strtoupper($kepala_kk['nama']) }}</td>
+                                                <td class="text-center">{{ strtoupper($kepala_kk['nama'] ?? '') }}</td>
                                                 <td width="50%">&nbsp;</td>
                                                 <td class="text-center">{{ strtoupper($desa['nama_kepala_desa']) }}</td>
                                             </tr>
