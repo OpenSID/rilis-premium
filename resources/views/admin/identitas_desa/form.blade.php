@@ -15,7 +15,6 @@
 
 @section('content')
     @include('admin.layouts.components.notifikasi')
-    @include('admin.identitas_desa.info_kades')
 
     <form action="{{ $form_action }}" method="POST" enctype="multipart/form-data" class="form-horizontal" id="validasi">
         @csrf
