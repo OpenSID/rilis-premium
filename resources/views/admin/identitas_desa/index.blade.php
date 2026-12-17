@@ -41,7 +41,6 @@
 
 @section('content')
 @include('admin.layouts.components.notifikasi')
-@include('admin.identitas_desa.info_kades')
 
 <div class="box box-info">
     @if (can('u'))
