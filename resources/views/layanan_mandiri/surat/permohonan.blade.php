@@ -20,12 +20,26 @@
             <h4><b>DAFTAR PERMOHONAN SURAT</b></h4>
         </div>
         <div class="box-body">
+            @include('layanan_mandiri.layouts.components.notifikasi')
+            @if (session('kode_permohonan'))
+                {{-- Kept on screen (no auto-hide like #notifikasi) so the resident has time to note the code. --}}
+                <div class="callout callout-success" role="status">
+                    <h4><i class="icon fa fa-check"></i> Permohonan surat berhasil dikirim</h4>
+                    <p>Kode Permohonan Anda: <b style="font-size: 1.4em;">{{ session('kode_permohonan') }}</b></p>
+                    @if ($lacakLayananAktif)
+                        <p>Simpan kode ini. Status permohonan dapat dicek tanpa masuk Layanan Mandiri di halaman <a href="{{ $lacakLayananUrl }}" target="_blank" rel="noopener">Lacak Layanan</a> dengan kode ini dan 4 angka terakhir nomor HP yang Anda isi.</p>
+                    @else
+                        <p>Simpan kode ini dan sebutkan saat menanyakan permohonan ke kantor {{ strtolower(setting('sebutan_desa')) }}.</p>
+                    @endif
+                </div>
+            @endif
             <div class="table-responsive">
                 <table class="table table-bordered table-hover table-data" id="tabeldata">
                     <thead>
                         <tr>
                             <th>No</th>
                             <th>Aksi</th>
+                            <th>Kode Permohonan</th>
                             <th>No Antrean</th>
                             <th>Jenis Surat</th>
                             <th>Tanggal Kirim</th>
@@ -50,7 +64,7 @@
                     method: 'POST',
                 },
                 'order': [
-                    [4, 'desc']
+                    [5, 'desc']
                 ],
                 'columnDefs': [{
                         'searchable': false,
@@ -68,6 +82,10 @@
                     {
                         data: 'aksi',
                         class: 'aksi',
+                    },
+                    {
+                        data: 'kode_lacak',
+                        class: 'padat',
                     },
                     {
                         data: 'no_antrian',

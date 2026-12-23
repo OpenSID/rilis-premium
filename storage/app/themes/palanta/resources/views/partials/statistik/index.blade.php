@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <div class="c-flex" style="margin-bottom: 10px;">
+    <div class="c-flex" style="margin-bottom: 10px; flex-wrap: wrap; row-gap: 6px;">
       <a class="btn {{ ($tipe == 1) ? 'btn-primary' : 'btn-primary' }} btn-sm" onclick="switchType();"
         style="margin:0 3px;">Bar Graph</a>
       <a class="btn {{ ($tipe == 0) ? 'btn-success' : 'btn-success' }} btn-sm" onclick="switchType();"

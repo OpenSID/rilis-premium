@@ -105,7 +105,10 @@
                         <span class="pk-icon pk-icon-warning tw-mx-auto tw-h-14 tw-w-14 tw-text-2xl"><i class="fa fa-lock"></i></span>
                         <h1 class="tw-m-0 tw-text-xl tw-font-semibold tw-text-slate-800">Akses terbatas</h1>
                         <p class="tw-m-0 tw-text-sm tw-text-slate-500">Periksa database hanya diperbolehkan untuk Super Admin.</p>
-                        <a href="{{ url('siteman/logout') }}" class="pk-btn pk-btn-danger"><i class="fa fa-sign-out"></i> Kembali</a>
+                        <form action="{{ route('periksa.logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="pk-btn pk-btn-danger"><i class="fa fa-sign-out"></i> Kembali</button>
+                        </form>
                     </div>
                 </div>
             @else
@@ -178,7 +181,10 @@
                                 <h2 class="tw-m-0 tw-text-lg tw-font-semibold tw-text-slate-800">Tidak ada masalah terdeteksi</h2>
                                 <p class="tw-mx-auto tw-m-0 tw-max-w-lg tw-text-sm tw-text-slate-500">Database desa Anda dalam kondisi baik.</p>
                             @endif
-                            <a href="{{ url('siteman') }}" class="pk-btn pk-btn-primary"><i class="fa fa-sign-in"></i> Masuk ke Admin</a>
+                            <form action="{{ route('periksa.logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="pk-btn pk-btn-primary"><i class="fa fa-sign-in"></i> Masuk ke Admin</button>
+                            </form>
                         </div>
                     </div>
                 @else

@@ -116,7 +116,7 @@
             <td>&nbsp;</td>
             <td colspan="16" class="left"><strong>PERMOHONAN KTP</strong></td>
             <td class="tengah">:</td>
-            <td colspan="5" class="kotak tengah abu">C</td>
+            <td colspan="5" class="kotak tengah abu"><?= $input['jenis_permohonan_ktp'] ?? ''; ?></td>
             <td>&nbsp;</td>
             <td colspan="7" class="kotak tengah">A. Baru</td>
             <td colspan="9" class="kotak tengah">B. Perpanjangan</td>

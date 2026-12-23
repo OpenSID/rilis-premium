@@ -64,6 +64,21 @@
             });
 
         function form(response) {
+            @if (!can('u'))
+                // Form pendaftaran butuh hak akses ubah; route form menolak pengguna baca saja.
+                loading.close()
+                $('.content-wrapper').html(`
+                    <section class="content-header">
+                        <h1>Pendaftaran Kerjasama</h1>
+                    </section>
+                    <section class="content">
+                        <div class="callout callout-warning">
+                            Desa belum terdaftar kerjasama. Pendaftaran hanya dapat dilakukan oleh pengguna dengan hak akses ubah.
+                        </div>
+                    </section>
+                `)
+                return
+            @endif
             $.ajax({
                     url: `${SITE_URL}pendaftaran_kerjasama/form`,
                     type: 'Post',

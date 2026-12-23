@@ -50,7 +50,6 @@
 			<div class="box-body" id="stunting-list"></div>
 		</div>
 		
-		@include('theme::partials.modulepage')
 		@include('theme::partials.footer')
 	</div>	
 @endsection
@@ -84,9 +83,6 @@
                         stuntingList.innerHTML = `@include('theme::commons.loading')`
                     },
                     dataType: 'json',
-                    data: {
-
-                    },
                     success: function(data) {
                         stuntingList.innerHTML = ''
                         const widgets = data.data[0]['attributes']['widgets']

@@ -22,21 +22,21 @@
             <td class="tengah">1.</td>
             <td colspan="18">NAMA LENGKAP</td>
             <td class="kanan"> : </td>
-            <td colspan="27" class="kotak"><?= $input['nama_pelapor'] ?></td>
+            <td colspan="27" class="kotak"><?= $input['nama_pelapor'] ?? '' ?></td>
         </tr>
         <tr>
             <td>&nbsp;</td>
             <td class="tengah">2.</td>
             <td colspan="18">No. Induk Kependudukan</td>
             <td class="kanan"> : </td>
-            <td colspan="27" class="kotak"><?= $input['nik_pelapor'] ?></td>
+            <td colspan="27" class="kotak"><?= $input['nik_pelapor'] ?? '' ?></td>
         </tr>
         <tr>
             <td>&nbsp;</td>
             <td class="tengah">3.</td>
             <td colspan="18">Nomor Kartu Keluarga</td>
             <td class="kanan"> : </td>
-            <td colspan="27" class="kotak"><?= $input['no_kk_pelapor'] ?></td>
+            <td colspan="27" class="kotak"><?= $input['no_kk_pelapor'] ?? '' ?></td>
         </tr>
 
         <tr><td>&nbsp;</td></tr>
@@ -290,7 +290,7 @@
             <tr style="height: 18px;">
                 <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= str_pad('.', 50, '.', STR_PAD_LEFT); ?>)</strong></td>
                 <td style="width: 40%; height: 18px;"> </td>
-                <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= padded_string_center(strtoupper($input['nama_pelapor']), 30) ?>)</strong></td>
+                <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= padded_string_center(strtoupper($input['nama_pelapor'] ?? ''), 30) ?>)</strong></td>
             </tr>
             <tr style="height: 18px;">
                 <td style="width: 30%; height: 18px;"> </td>

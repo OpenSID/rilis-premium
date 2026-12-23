@@ -76,7 +76,7 @@ $(document).ready(function() {
         processing: true,
         serverSide: true,
         ajax: {
-            url: "{{ ci_route('kehadiran_pengajuan_izin.datatables') }}",
+            url: "{{ route('kehadiran_pengajuan_izin.datatables') }}",
             method: 'POST',
             data: function(d) {
                 d.status = $('#filter_status').val();
@@ -108,7 +108,7 @@ $(document).ready(function() {
                 data: 'pamong_jabatan', 
                 name: 'pamong.jabatan.nama',
                 searchable: true,
-                orderable: true
+                orderable: false
             },
             { 
                 data: 'jenis_izin', 
@@ -138,7 +138,7 @@ $(document).ready(function() {
                 data: 'durasi_hari', 
                 name: 'durasi_hari',
                 searchable: false,
-                orderable: true
+                orderable: false
             },
             { 
                 data: 'status_approval', 
@@ -153,7 +153,7 @@ $(document).ready(function() {
                 orderable: true
             }
         ],
-        order: [[ 8, "desc" ]],
+        order: [[ 10, "desc" ]], // Order by tanggal pengajuan desc
     });
 
     // Filter change events

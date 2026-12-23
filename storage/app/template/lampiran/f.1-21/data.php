@@ -62,5 +62,14 @@
             break;
     }
 
+    // include data kode
+    include STORAGEPATH . 'app/template/lampiran/kode.php';
+
+    $kodeJenisPermohonanKtp = array_search(
+        strtolower(trim((string) ($input['jenis_permohonan_ktp'] ?? ''))),
+        array_map('strtolower', $data['kode']['jenis_permohonan_ktp'])
+    );
+    $input['jenis_permohonan_ktp'] = $kodeJenisPermohonanKtp === false ? '' : $kodeJenisPermohonanKtp;
+
     // include data F101
     include STORAGEPATH . 'app/template/lampiran/f-1.01/data.php';

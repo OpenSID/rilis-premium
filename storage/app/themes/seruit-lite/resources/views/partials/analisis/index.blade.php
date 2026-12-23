@@ -1,20 +1,10 @@
-<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
-
 @extends('theme::layouts.full-content')
-
-@push('styles')
-<style>
-    .pagination-link { @apply py-2 px-3 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white disabled:opacity-50 disabled:cursor-not-allowed; border-radius: 0 !important; }
-    .pagination-link.active { @apply z-10 text-blue-600 border-blue-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-700 dark:text-white; }
-    .pagination-link.dots { @apply cursor-default; }
-</style>
-@endpush
 
 @section('content')
 <div x-data="analisisData()" class="bg-[var(--bg-color-card)] p-6 shadow-xl border border-[var(--border-color)] -mt-16 relative z-10">
     <nav role="navigation" aria-label="navigation" class="breadcrumb text-sm mb-4">
         <ol class="flex items-center justify-center space-x-2 text-gray-500 dark:text-gray-400">
-            <li><a href="{{ site_url() }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
+            <li><a href="{{ url('/') }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
             <li><span class="mx-2">/</span></li>
             <li aria-current="page" class="font-medium text-gray-700 dark:text-gray-300">Data Analisis Desa</li>
         </ol>
@@ -60,14 +50,17 @@
                 </tr>
                 <template x-for="(item, index) in indikatorList" :key="item.id">
                     <tr class="border-b dark:border-gray-700">
-                        <td class="p-2 text-center border border-gray-300 dark:border-gray-600" x-text="index + 1"></td>
+                        <td class="p-2 text-center border border-gray-300 dark:border-gray-600" x-text="nomorAwal + index"></td>
                         <td class="p-2 whitespace-normal border border-gray-300 dark:border-gray-600">
-                            <a :href="`{{ site_url('jawaban_analisis') }}?filter[id_indikator]=${item.id}&filter[subjek_tipe]=${item.attributes.subjek_tipe}&filter[id_periode]=${item.attributes.id_periode}`" 
+                            <a :href="`{{ route('web.analisis.jawaban') }}?filter[id_indikator]=${item.id}&filter[subjek_tipe]=${item.attributes.subjek_tipe}&filter[id_periode]=${item.attributes.id_periode}`" 
                                class="font-semibold text-blue-600 hover:underline" x-text="item.attributes.indikator"></a>
                         </td>
                     </tr>
                 </template>
-                <tr x-show="!isLoading && indikatorList.length === 0">
+                <tr x-show="!isLoading && errorMessage">
+                    <td colspan="2" class="p-4 text-center text-red-500 border border-gray-300 dark:border-gray-600" x-text="errorMessage"></td>
+                </tr>
+                <tr x-show="!isLoading && !errorMessage && indikatorList.length === 0">
                     <td colspan="2" class="p-4 text-center text-gray-500 border border-gray-300 dark:border-gray-600">Pilih salah satu analisis untuk menampilkan indikator.</td>
                 </tr>
             </tbody>
@@ -78,11 +71,14 @@
 @endsection
 
 @push('scripts')
+@include('theme::commons.pagination-api')
 <script type="text/javascript">
     function analisisData() {
         return {
             masterList: [],
             indikatorList: [],
+            nomorAwal: 1,
+            errorMessage: '',
             selectedMaster: null,
             detailMaster: {},
             isLoading: false,
@@ -104,12 +100,22 @@
             loadIndikator(page) {
                 if (!this.selectedMaster) return;
                 this.isLoading = true;
+                this.errorMessage = '';
                 this.updateDetail();
                 fetch(`{{ route('api.analisis.indikator') }}?filter[id_master]=${this.selectedMaster}&page[number]=${page}&page[size]=10`)
                     .then(res => res.json())
                     .then(data => {
                         this.indikatorList = data.data;
-                        document.getElementById('pagination-container').innerHTML = data.links;
+                        const meta = data.meta.pagination;
+                        this.nomorAwal = (meta.current_page - 1) * meta.per_page + 1;
+                        renderApiPagination(document.getElementById('pagination-container'), meta, page => this.loadIndikator(page));
+                        this.isLoading = false;
+                    })
+                    .catch(error => {
+                        console.error('Error fetching indikator:', error);
+                        this.indikatorList = [];
+                        this.errorMessage = 'Gagal memuat data indikator.';
+                        document.getElementById('pagination-container').innerHTML = '';
                         this.isLoading = false;
                     });
             },
@@ -119,13 +125,5 @@
             }
         };
     }
-    document.addEventListener('DOMContentLoaded', function() {
-        $('body').on('click', '.pagination a', function(e) {
-            e.preventDefault();
-            const page = new URL($(this).attr('href')).searchParams.get('page[number]');
-            const alpine = document.querySelector('[x-data]').__x;
-            alpine.$data.loadIndikator(page);
-        });
-    });
 </script>
 @endpush

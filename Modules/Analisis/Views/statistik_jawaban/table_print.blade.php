@@ -44,7 +44,7 @@
                 <tbody>
                     @foreach ($main as $data)
                         <tr>
-                            <td align="center" width="2">{{ $loop->iteration }}</td>
+                            <td align="center" width="2">{{ $start + $loop->iteration }}</td>
                             <td>{{ $data['pertanyaan'] }}</a></td>
                             <td align="right">{{ $data['bobot'] }}</td>
                             <td>{{ $data['nomor'] }}</td>

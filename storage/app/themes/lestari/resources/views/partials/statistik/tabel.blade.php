@@ -1,4 +1,4 @@
-{{-- Tabel rincian statistik (dipakai tampilan Modern & Klasik); isinya diisi script di statistik/index --}}
+{{-- Tabel rincian statistik (dipakai tampilan Modern); isinya diisi script di statistik/index --}}
 <table class="table table-striped" id="table-statistik">
 	<thead>
 		<tr>

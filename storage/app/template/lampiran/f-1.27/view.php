@@ -69,7 +69,7 @@
 <page orientation="portrait" format="210x330" style="font-size: 10pt">
 	<table align="right" style="padding: 5px 20px; border: solid 1px black;">
 		<tr>
-			<td><strong><?= $input['kode_format'] ?></strong></td>
+			<td><strong><?= $input['kode_format'] ?? '' ?></strong></td>
 		</tr>
 	</table>
 	<table style="margin-top: 10px;" class="disdukcapil">
@@ -147,7 +147,7 @@
 	</table>
 	<p style="text-align: center;">
 		<strong style="font-size: 12pt;">FORMULIR PERMOHONAN PINDAH DATANG WNI</strong><br>
-		<strong><?= $input['judul_format'] ?></strong><br>
+		<strong><?= $input['judul_format'] ?? '' ?></strong><br>
 		No. <?= $format_surat ?? '' ?>
 	</p>
 
@@ -238,7 +238,7 @@
 			<?php for ($i = 0; $i < 12; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['telepon_pemohon'][$i])) : ?>
-						<?= trim($input['telepon_pemohon'][$i]); ?>
+						<?= trim($input['telepon_pemohon'][$i] ?? ''); ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -277,7 +277,7 @@
 		<tr>
 			<td>1.</td>
 			<td>Status Nomor KK <br> Bagi Yang Pindah</td>
-			<td class="kotak satu"><?= $input['status_kk_bagi_yang_pindah']; ?></td>
+			<td class="kotak satu"><?= $input['status_kk_bagi_yang_pindah'] ?? ''; ?></td>
 			<td colspan=5 class="padat">1. Numpang KK</td>
 			<td colspan=6 class="padat">2. Membuat KK Baru</td>
 			<td colspan=7 class="padat">3. Nomor KK Tetap</td>
@@ -289,7 +289,7 @@
 			<?php for ($i = 0; $i < 16; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['no_kk_baru'][$i])) : ?>
-						<?= $input['no_kk_baru'][$i]; ?>
+						<?= $input['no_kk_baru'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -304,7 +304,7 @@
 			<?php for ($i = 0; $i < 16; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['nik_kk_baru'][$i])) : ?>
-						<?= $input['nik_kk_baru'][$i]; ?>
+						<?= $input['nik_kk_baru'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -316,17 +316,17 @@
 		<tr>
 			<td>4.</td>
 			<td>Nama Kepala Keluarga</td>
-			<td colspan=22 class="kotak"><?= $input['nama_kk_baru']; ?></td>
+			<td colspan=22 class="kotak"><?= $input['nama_kk_baru'] ?? ''; ?></td>
 		</tr>
 
 		<tr>
 			<td>5.</td>
 			<td>Tanggal Kedatangan</td>
-			<!-- <td colspan=22 class="kotak"><?= $input['tanggal_pindah']; ?></td> -->
+			<!-- <td colspan=22 class="kotak"><?= $input['tanggal_pindah'] ?? ''; ?></td> -->
 			<?php for ($i = 0; $i < 2; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['tanggal_pindah'][$i])) : ?>
-						<?= $input['tanggal_pindah'][$i]; ?>
+						<?= $input['tanggal_pindah'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -336,7 +336,7 @@
 			<?php for ($i = 3; $i < 5; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['tanggal_pindah'][$i])) : ?>
-						<?= $input['tanggal_pindah'][$i]; ?>
+						<?= $input['tanggal_pindah'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -346,7 +346,7 @@
 			<?php for ($i = 6; $i < 10; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['tanggal_pindah'][$i])) : ?>
-						<?= $input['tanggal_pindah'][$i]; ?>
+						<?= $input['tanggal_pindah'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -357,12 +357,12 @@
 		<tr>
 			<td>6.</td>
 			<td>Alamat</td>
-			<td colspan=12 class="kotak"><?= $input['alamat_tujuan']; ?></td>
+			<td colspan=12 class="kotak"><?= $input['alamat_tujuan'] ?? ''; ?></td>
 			<td colspan=2 style="text-align: center;">RT</td>
 			<?php for ($i = 0; $i < 3; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['rt_tujuan'][$i])) : ?>
-						<?= $input['rt_tujuan'][$i]; ?>
+						<?= $input['rt_tujuan'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -372,7 +372,7 @@
 			<?php for ($i = 0; $i < 3; $i++) : ?>
 				<td class="kotak satu">
 					<?php if (isset($input['rw_tujuan'][$i])) : ?>
-						<?= $input['rw_tujuan'][$i]; ?>
+						<?= $input['rw_tujuan'][$i] ?? ''; ?>
 					<?php else : ?>
 						&nbsp;
 					<?php endif; ?>
@@ -383,22 +383,22 @@
 		<tr>
 			<td colspan=2>&nbsp;</td>
 			<td colspan=7>Dusun/Dukuh/Kampung</td>
-			<td colspan=15 class="kotak"><?= $input['dusun_tujuan']; ?></td>
+			<td colspan=15 class="kotak"><?= $input['dusun_tujuan'] ?? ''; ?></td>
 		</tr>
 
 		<tr>
 			<td>&nbsp;</td>
 			<td>a. Desa/Kelurahan</td>
-			<td colspan=8 class="kotak"><?= $input['desa_atau_kelurahan_tujuan']; ?></td>
+			<td colspan=8 class="kotak"><?= $input['desa_atau_kelurahan_tujuan'] ?? ''; ?></td>
 			<td colspan=4>c. Kab/Kota</td>
-			<td colspan=10 class="kotak"><?= $input['kabupaten_tujuan']; ?></td>
+			<td colspan=10 class="kotak"><?= $input['kabupaten_tujuan'] ?? ''; ?></td>
 		</tr>
 		<tr>
 			<td>&nbsp;</td>
 			<td>b. Kecamatan</td>
-			<td colspan=8 class="kotak"><?= $input['kecamatan_tujuan']; ?></td>
+			<td colspan=8 class="kotak"><?= $input['kecamatan_tujuan'] ?? ''; ?></td>
 			<td colspan=4>d. Provinsi</td>
-			<td colspan=10 class="kotak"><?= $input['provinsi_tujuan']; ?></td>
+			<td colspan=10 class="kotak"><?= $input['provinsi_tujuan'] ?? ''; ?></td>
 		</tr>
 		<tr>
 			<td>7.</td>
@@ -420,7 +420,7 @@
         for ($i = 0; $i < MAX_PINDAH; $i++) :
             $nomor = $i + 1;
             if ($i < count($input['id_pengikut_pindah'] ?? [])) :
-                $id       = trim($input['id_pengikut_pindah'][$i], "'");
+                $id       = trim($input['id_pengikut_pindah'][$i] ?? '', "'");
                 $penduduk = App\Models\PendudukSaja::find($id); ?>
 
 				<tr>
@@ -436,8 +436,8 @@
 					<?php endfor; ?>
 					<td><?= $penduduk['nama']; ?></td>
 					<td>
-						<?php if ($input['ktp_berlaku'][$i]) : ?>
-							<?= $input['ktp_berlaku'][$i]; ?>
+						<?php if ($input['ktp_berlaku'][$i] ?? '') : ?>
+							<?= $input['ktp_berlaku'][$i] ?? ''; ?>
 						<?php else : ?>
 							&nbsp;
 						<?php endif; ?>
@@ -461,7 +461,7 @@
 
 	</table>
 
-	<?php if ($input['kode_format'] == 'F-1.31') : ?>
+	<?php if (($input['kode_format'] ?? '') == 'F-1.31') : ?>
 		<table class="ttd">
 			<col style="width:35%">
 			<col style="width:30%">
@@ -503,7 +503,7 @@
 		<p> - Untuk klasifikasi 3 (antar kecamatan dalam satu Kabupaten/Kota) selain ditandatangani oleh Pemohon juga diketahui oleh Kepala Desa/Lurah</p>
 		</p>
 	<?php endif; ?>
-	<?php if ($input['kode_format'] == 'F-1.27') : ?>
+	<?php if (($input['kode_format'] ?? '') == 'F-1.27') : ?>
 		<table class="ttd">
 			<col style="width:35%">
 			<col style="width:30%">
@@ -544,7 +544,7 @@
 			*) Diisi Oleh Petugas
 		</p>
 	<?php endif; ?>
-	<?php if ($input['kode_format'] == 'F-1.39') : ?>
+	<?php if (($input['kode_format'] ?? '') == 'F-1.39') : ?>
 		<table class="ttd">
 			<col style="width:35%">
 			<col style="width:30%">

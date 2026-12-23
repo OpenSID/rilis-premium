@@ -20,7 +20,9 @@
             <x-hapus-button confirmDelete="true" selectData="true" :url="'surat_master/delete'" method="DELETE" />
             <x-impor-ekspor-grup-button :impor="route('surat_master.impor')" :ekspor="route('surat_master.ekspor')" target="impor-surat" />
 
-            <x-btn-button judul="Pengaturan" icon="fa fa-gear" type="bg-purple" :url="'surat_master/pengaturan'" />
+            @can('pengaturan-surat:ubah')
+                <x-btn-button judul="Pengaturan" icon="fa fa-gear" type="bg-purple" :url="'surat_master/pengaturan'" />
+            @endcan
         </div>
         <form id="mainform" name="mainform" method="POST">
         @csrf

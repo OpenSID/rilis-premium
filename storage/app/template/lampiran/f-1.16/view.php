@@ -360,7 +360,7 @@
 			<?php for ($i = 0; $i < 1; $i++): ?>
 				<td class="kotak padat tengah">
 					<?php if (isset($input['alasan_permohonan'])): ?>
-						<?= $input['alasan_permohonan']; ?>
+						<?= $input['alasan_permohonan'] ?? ''; ?>
 					<?php else: ?>
 						&nbsp;
 					<?php endif; ?>
@@ -375,7 +375,7 @@
 		<tr>
 			<td colspan="12">&nbsp;</td>
 			<td colspan=6>3. Lainnya :</td>
-			<td colspan=18 style="border-bottom:1px solid #000"><?= $input['alasan_lainnya']; ?></td>
+			<td colspan=18 style="border-bottom:1px solid #000"><?= $input['alasan_lainnya'] ?? ''; ?></td>
 		<td colspan=6> </td>
 			<td colspan=6></td>
 		</tr>

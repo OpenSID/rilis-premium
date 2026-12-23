@@ -7,7 +7,6 @@
     }
 
     $pengumumanJumlah = count($pengumumanPopup['data']);
-    $pengumumanModern = theme_config('tampilan_beranda', 'modern') !== 'klasik';
 @endphp
 
 @if ($pengumumanJumlah > 0)
@@ -300,7 +299,7 @@
         }
     </style>
 
-    <div id="pengumuman-popup" class="{{ $pengumumanModern ? 'pengumuman-popup--modern' : '' }}" data-kunci="{{ $pengumumanPopup['kunci'] }}" role="dialog" aria-modal="true" aria-labelledby="pengumuman-judul-0" hidden>
+    <div id="pengumuman-popup" class="pengumuman-popup--modern" data-kunci="{{ $pengumumanPopup['kunci'] }}" role="dialog" aria-modal="true" aria-labelledby="pengumuman-judul-0" hidden>
         <div class="pengumuman-latar" data-tutup></div>
         <div class="pengumuman-kotak">
             <button type="button" class="pengumuman-tutup" data-tutup aria-label="Tutup pengumuman" title="Tutup">&times;</button>
@@ -435,8 +434,18 @@
                 hentikanOtomatis();
                 document.body.classList.remove('pengumuman-terbuka');
                 document.removeEventListener('keydown', tekanTombol);
-                if (fokusSebelumnya && typeof fokusSebelumnya.focus === 'function' && document.contains(fokusSebelumnya)) {
+                if (fokusSebelumnya && fokusSebelumnya !== document.body && typeof fokusSebelumnya.focus === 'function' && document.contains(fokusSebelumnya)) {
                     fokusSebelumnya.focus();
+                } else {
+                    // The popup opens on page load, before anything has focus. Focusing <body> alone
+                    // leaves the browser's Tab starting point at the popup, deep in the page, so the
+                    // next Tab would skip the header. Making <body> focusable for a moment moves that
+                    // starting point back to the top of the page.
+                    document.body.setAttribute('tabindex', '-1');
+                    document.body.focus({
+                        preventScroll: true
+                    });
+                    document.body.removeAttribute('tabindex');
                 }
             }
 
@@ -471,7 +480,8 @@
                     return;
                 }
                 timerOtomatis = setInterval(function() {
-                    if (!dijeda && !popup.hidden) {
+                    // The accessibility panel can pause motion at any time, so check on every tick.
+                    if (!dijeda && !popup.hidden && !document.documentElement.classList.contains('a11y-pause-animations')) {
                         tampilkan(aktif + 1);
                     }
                 }, 6000);

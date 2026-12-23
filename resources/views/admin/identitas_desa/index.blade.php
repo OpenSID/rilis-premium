@@ -223,7 +223,7 @@
                             <tr>
                                 <th colspan="3" class="subtitle_head"><strong>EKOLOGI</strong></th>
                             </tr>
-                            @foreach($profil_desa['ekologi'] as $item)
+                            @foreach($profil_desa->get('ekologi', []) as $item)
                             <tr>
                                 <td width="300">{{ $item->judul }}</td>
                                 <td width="1">:</td>
@@ -235,7 +235,7 @@
                             <tr>
                                 <th colspan="3" class="subtitle_head"><strong>INTERNET</strong></th>
                             </tr>
-                            @foreach($profil_desa['internet'] as $item)
+                            @foreach($profil_desa->get('internet', []) as $item)
                             <tr>
                                 <td>{{ $item->judul }}</td>
                                 <td>:</td>
@@ -247,7 +247,7 @@
                             <tr>
                                 <th colspan="3" class="subtitle_head"><strong>ADAT</strong></th>
                             </tr>
-                            @foreach($profil_desa['adat'] as $item)
+                            @foreach($profil_desa->get('adat', []) as $item)
                                 <tr>
                                     <td>{{ SebutanDesa($item->judul) }}</td>
                                     <td>:</td>
@@ -261,7 +261,7 @@
                                 </tr>
                             @endforeach
 
-                            @foreach($profil_desa['lainnya'] as $item)
+                            @foreach($profil_desa->get('lainnya', []) as $item)
                                 <tr>
                                     <td>{{ SebutanDesa($item->judul) }}</td>
                                     <td>:</td>

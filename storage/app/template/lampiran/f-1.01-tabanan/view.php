@@ -111,7 +111,7 @@
         <tr>
             <td colspan="13" class="left">NAMA KEPALA KELUARGA</td>
             <td>:</td>
-            <td colspan="16"><?= $kepala_keluarga['nama']; ?></td>
+            <td colspan="16"><?= $kepala_keluarga['nama'] ?? ''; ?></td>
             <td colspan="10" class="left">KABUPATEN</td>
             <td>:</td>
             <td colspan="7"><?= $config['nama_kabupaten']; ?></td>
@@ -119,7 +119,7 @@
         <tr>
             <td colspan="13" class="left">ALAMAT</td>
             <td>:</td>
-            <td colspan="16"><?= $kepala_keluarga['alamat_wilayah_kartu_keluarga']; ?></td>
+            <td colspan="16"><?= $kepala_keluarga['alamat_wilayah_kartu_keluarga'] ?? ''; ?></td>
             <td colspan="10" class="left">KECAMATAN</td>
             <td>:</td>
             <td colspan="7"><?= $config['nama_kecamatan']; ?></td>
@@ -129,11 +129,11 @@
             <td colspan="1">&nbsp;</td>
             <td colspan="2" class="left">RT</td>
             <td>:</td>
-            <td colspan="2"><?= $kepala_keluarga['wilayah']['rt'] ?: '-'; ?></td>
+            <td colspan="2"><?= ($kepala_keluarga['wilayah']['rt'] ?? null) ?: '-'; ?></td>
             <td colspan="2">&nbsp;</td>
             <td colspan="2" class="left">RW</td>
             <td>:</td>
-            <td colspan="2"><?= $kepala_keluarga['wilayah']['rw'] ?: '-'; ?></td>
+            <td colspan="2"><?= ($kepala_keluarga['wilayah']['rw'] ?? null) ?: '-'; ?></td>
             <td colspan="4">&nbsp;</td>
             <td colspan="10" class="left">DESA/KELURAHAN</td>
             <td>:</td>
@@ -345,7 +345,7 @@
                 <?= isset($kepala_dusun) && $kepala_dusun ? "( {$kepala_dusun->nama} )" : '(.........................................................)'; ?>
             </td>
             <td class="center"><?= isset($penandatangan['nama']) && $penandatangan['nama'] ? "( {$penandatangan['nama']} )" : '(.........................................................)'; ?></td>
-            <td class="center"><?= "( {$kepala_keluarga['nama']} )" ?></td>
+            <td class="center"><?= '( '.($kepala_keluarga['nama'] ?? '').' )' ?></td>
         </tr>
     </table>
 

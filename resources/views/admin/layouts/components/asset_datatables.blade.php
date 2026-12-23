@@ -1,11 +1,15 @@
-@push('css')
+@pushOnce('css', 'datatables-css')
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="{{ asset('bootstrap/css/dataTables.bootstrap.min.css') }}">
-@endpush
+@endPushOnce
 
-@push('scripts')
+{{-- Shares its key with asset_validasi, because loading the core twice drops the Indonesian defaults and Bootstrap styling. --}}
+@pushOnce('scripts', 'datatables-core')
     <!-- DataTables JS-->
     <script src="{{ asset('bootstrap/js/jquery.dataTables.min.js') }}"></script>
+@endPushOnce
+
+@pushOnce('scripts', 'datatables-defaults')
     <script src="{{ asset('bootstrap/js/dataTables.bootstrap.min.js') }}"></script>
     <script>
         $.extend($.fn.dataTable.defaults, {
@@ -69,4 +73,4 @@
             }
         });
     </script>
-@endpush
+@endPushOnce

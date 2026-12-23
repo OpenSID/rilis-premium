@@ -1,51 +1,6 @@
 @extends('theme::layouts.right-sidebar')
 @include('theme::commons.asset_sweetalert')
 
-@if (theme_config('tampilan_beranda', 'modern') !== 'modern')
-    {{-- The classic layout does not load lestari-modern.css, so the rules this page needs are repeated here for it. --}}
-    @push('styles')
-        <style>
-            .contentpage .lv-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 12px; }
-            .contentpage .lv-filter__field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-            .contentpage .lv-filter__field label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted, #5c6577); }
-            .contentpage .lv-filter__field select.form-control { margin: 0; }
-            .contentpage .lv-filter__reset { min-height: 40px; padding: 0 14px; }
-            .contentpage .lv-filter__reset:disabled { opacity: .5; cursor: not-allowed; }
-            @media (max-width: 560px) {
-              .contentpage .lv-filter__field { flex: 1 1 calc(50% - 8px); }
-              .contentpage .lv-filter__field select.form-control { width: 100% !important; }
-              .contentpage .lv-filter__reset { flex: 1 1 100%; }
-            }
-            .contentpage .dataTables_wrapper .lv-bilah { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 12px; }
-            .contentpage .dataTables_wrapper .lv-bilah__filter, .contentpage .dataTables_wrapper .lv-bilah__kontrol { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; min-width: 0; }
-            .contentpage .dataTables_wrapper .lv-bilah__filter .lv-filter { margin: 0; }
-            .contentpage .dataTables_wrapper .lv-bilah .dataTables_length, .contentpage .dataTables_wrapper .lv-bilah .dataTables_filter { padding: 0; }
-            .contentpage .dataTables_wrapper .lv-bilah .dataTables_length label, .contentpage .dataTables_wrapper .lv-bilah .dataTables_filter label { margin: 0; }
-            @media (max-width: 760px) {
-              .contentpage .dataTables_wrapper .lv-bilah, .contentpage .dataTables_wrapper .lv-bilah__kontrol { flex-direction: column; align-items: stretch; }
-              .contentpage .dataTables_wrapper .lv-bilah__filter { width: 100%; }
-              .contentpage .dataTables_wrapper .lv-bilah__filter .lv-filter { width: 100%; }
-            }
-            .contentpage .lv-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
-            .contentpage .lv-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-            .contentpage .lv-status--ok { color: var(--ok, #1e8e3e); }
-            .contentpage .lv-status--off { color: var(--danger, #c62828); }
-            .contentpage .lv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-            .contentpage .lv-tabel-dokumen .table > tbody > tr > td:nth-child(2) { white-space: normal; min-width: 260px; overflow-wrap: break-word; line-height: 1.5; }
-            .contentpage .lv-pengantar { max-width: 75ch; margin-left: auto; margin-right: auto; line-height: 1.6; text-align: center; }
-            .contentpage .lv-tautan-terkait { line-height: 1.6; }
-            .contentpage .lv-aksi-tengah { text-align: center; }
-            .contentpage .lv-tak-putus { white-space: nowrap; }
-            @media (max-width: 560px) { .contentpage .lv-pengantar { text-align: left; } }
-            .contentpage .lv-tautan-terkait li + li { margin-top: 4px; }
-            .contentpage .lv-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
-            .contentpage .lv-catatan { margin-left: 8px; }
-            .contentpage .lv-filter__field select.form-control { width: auto; }
-            /* The modern button height (40px) is taller than the Bootstrap input-sm selects of this layout; the btn-sm height matches them. */
-            .contentpage .lv-filter__reset { min-height: 0; padding: 5px 10px; }
-        </style>
-    @endpush
-@endif
 
 @section('content')
     @include('theme::partials.header')
@@ -133,7 +88,6 @@
                 </ul>
             </div>
         </div>
-        @include('theme::partials.modulepage')
         @include('theme::partials.footer')
     </div>
 @endsection

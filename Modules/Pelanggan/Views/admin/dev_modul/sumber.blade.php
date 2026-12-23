@@ -98,7 +98,7 @@
                     <i class="fa fa-magic"></i> Isi data langganan simulasi
                 </button>
                 {!! form_close() !!}
-                @if ($langganan_aktif)
+                @if ($langganan_aktif && can('h'))
                     {!! form_open($form_langganan_kosong, 'style="display:inline"') !!}
                     <button type="submit" class="btn btn-social btn-default btn-sm">
                         <i class="fa fa-eraser"></i> Kosongkan
@@ -221,6 +221,8 @@
                                         <i class="fa fa-refresh"></i> Perbarui
                                     </button>
                                     {!! form_close() !!}
+                                @endif
+                                @if (can('h'))
                                     {!! form_open($form_batal, 'style="display:inline" onsubmit="return confirm(\'Keluarkan paket ' . $m['name'] . ' dari bursa paket lokal?\')"') !!}
                                     <input type="hidden" name="name" value="{{ $m['name'] }}">
                                     <button type="submit" class="btn btn-danger btn-xs">
@@ -426,6 +428,8 @@
                                     <i class="fa fa-refresh"></i> Perbarui
                                 </button>
                                 {!! form_close() !!}
+                            @endif
+                            @if (can('h'))
                                 {!! form_open($form_batal_tema, 'style="display:inline" onsubmit="return confirm(\'Keluarkan tema ' . $t['alias'] . ' dari gudang lokal?\')"') !!}
                                 <button type="submit" name="alias" value="{{ $t['alias'] }}" class="btn btn-danger btn-xs">
                                     <i class="fa fa-times"></i> Keluarkan

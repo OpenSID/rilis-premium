@@ -65,6 +65,12 @@ $data["kode"]["jenis_permohonan"] = array(
 	5 => "Bagi Orang Asing Tinggal Terbatas",
 );
 
+$data["kode"]["jenis_permohonan_ktp"] = array(
+	'A' => "Baru",
+	'B' => "Perpanjangan",
+	'C' => "Pergantian",
+);
+
 $data["kode"]["tipe_sponsor"] = array(
 	1 => "Organisasi Internasional",
 	2 => "Perorangan",

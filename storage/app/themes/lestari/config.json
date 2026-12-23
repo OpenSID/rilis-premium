@@ -52,21 +52,6 @@
         "link": true
     },
     {
-        "judul": "Tampilan Tema",
-        "key": "tampilan_beranda",
-        "value": "modern",
-        "type": "select",
-        "keterangan": "Modern: tampilan baru. Klasik: tampilan lama, disediakan sebagai cadangan.",
-        "options": {
-            "modern": "Modern",
-            "klasik": "Klasik (tampilan lama)"
-        },
-        "attributes": {
-            "class": "select2"
-        },
-        "readonly": false
-    },
-    {
         "judul": "Gaya Hero Beranda",
         "key": "gaya_hero",
         "value": "slider",
@@ -536,6 +521,21 @@
         "type": "input-text",
         "keterangan": "Kosongkan untuk memakai nomor telepon desa. Contoh 6281234567890",
         "options": null,
+        "readonly": false
+    },
+    {
+        "judul": "Tampilkan Panel Aksesibilitas",
+        "key": "tampilkan_aksesibilitas",
+        "value": "1",
+        "type": "select",
+        "keterangan": "Tombol pengaturan tampilan bagi pengunjung disabilitas (kontras, teks besar, font mudah baca, dan lainnya) di pojok kiri bawah",
+        "options": {
+            "1": "Ya",
+            "0": "Tidak"
+        },
+        "attributes": {
+            "class": "select2"
+        },
         "readonly": false
     }
 ]

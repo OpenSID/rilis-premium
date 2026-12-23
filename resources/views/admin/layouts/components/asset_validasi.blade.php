@@ -3,8 +3,12 @@
     <link rel="stylesheet" href="{{ asset('bootstrap/css/jquery-ui.min.css') }}" />
 @endpush
 
-@push('scripts')
+{{-- Shares its key with asset_datatables, because loading the core twice drops the Indonesian defaults and Bootstrap styling. --}}
+@pushOnce('scripts', 'datatables-core')
     <script src="{{ asset('bootstrap/js/jquery.dataTables.min.js') }}"></script>
+@endPushOnce
+
+@push('scripts')
     <!-- Validasi -->
     <script src="{{ asset('js/validasi.js') }}"></script>
     <script src="{{ asset('js/localization/messages_id.js') }}"></script>

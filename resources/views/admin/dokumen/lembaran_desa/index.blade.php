@@ -93,6 +93,9 @@
                 ajax: {
                     url: "{{ route('buku-umum.lembaran_desa.datatables') }}",
                     method: 'POST',
+                    data: function(req) {
+                        req.jenis_peraturan = $('#jenis_peraturan').val();
+                    }
                 },
                 columns: [{
                         data: 'DT_RowIndex',
@@ -151,7 +154,7 @@
             })
 
             $('#jenis_peraturan').change(function() {
-                TableData.column(4).search($(this).val()).draw()
+                TableData.draw()
             })
 
             $('#tahun').change(function() {

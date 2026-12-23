@@ -3,7 +3,7 @@
         <td align="center"></td>
     </tr>
     <tr>
-        @if ($wilayah == $nama_wilayah)
+        @if (filled($nama_wilayah) && $wilayah == $nama_wilayah)
             <td align="center"><img src="{{ gambar_desa($wil_atas['logo']) }}" alt="logo" class="logo_mandiri"></td>
         @elseif (in_array($wilayah, [ucwords(setting('sebutan_dusun')), 'RW', 'RT']))
             <td align="center"><img src="{{ gambar_desa($logo['logo']) }}" alt="logo" class="logo_mandiri"></td>
@@ -13,7 +13,7 @@
     </tr>
     <tr>
         <td>
-            @if ($wilayah == $nama_wilayah)
+            @if (filled($nama_wilayah) && $wilayah == $nama_wilayah)
                 <h5 class="title text-center">PEMERINTAH {{ strtoupper(setting('sebutan_kabupaten')) }}</h5>
                 <h5 class="title text-center">{{ strtoupper($wil_atas['nama_kabupaten']) }}</h5>
                 <h5 class="title text-center">{{ strtoupper(setting('sebutan_kecamatan')) }}</h5>
@@ -35,7 +35,7 @@
     </tr>
     <tr>
         <td>
-            @if ($wilayah == $nama_wilayah)
+            @if (filled($nama_wilayah) && $wilayah == $nama_wilayah)
                 <h3 class="title text-center">PETA WILAYAH</h3>
                 <h3 class="title text-center">{{ strtoupper(setting('sebutan_desa')) }}</h3>
                 <h3 class="title text-center">{{ strtoupper($wil_atas['nama_desa']) }}</h3>

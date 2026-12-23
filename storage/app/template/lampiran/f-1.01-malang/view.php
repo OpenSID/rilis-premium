@@ -79,7 +79,7 @@
                         <td>1.</td>
                         <td colspan="16">Nama Kepala Keluarga/<i>Name of Head of Family</i></td>
                         <td class="kanan"> : </td>
-                        <td colspan="28" class="kotak"><?= $kepala_keluarga['nama'] ?></td>
+                        <td colspan="28" class="kotak"><?= $kepala_keluarga['nama'] ?? '' ?></td>
                         <td colspan="2"></td>
                     </tr>
                     <tr>
@@ -159,7 +159,7 @@
                         <td>8.</td>
                         <td colspan="16">Email</td>
                         <td class="kanan"> : </td>
-                        <td colspan="17" class="kotak"><?= $kepala_keluarga['email'] ?></td>
+                        <td colspan="17" class="kotak"><?= $kepala_keluarga['email'] ?? '' ?></td>
                         <td colspan="13"></td>
                     </tr>
 
@@ -733,7 +733,7 @@
                             <div><?= str_pad('', 390, '&nbsp;') ?></div>
                         </td>
                         <td>&nbsp;</td>
-                        <td class="center"><?= $kepala_keluarga['nama'] ?></td>
+                        <td class="center"><?= $kepala_keluarga['nama'] ?? '' ?></td>
                         <td>&nbsp;</td>
                     </tr>
                     <tr>

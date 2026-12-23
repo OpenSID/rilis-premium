@@ -400,7 +400,11 @@
         var jalan = function () {
             if (hemat || slides.length < 2) return;
             clearInterval(timer);
-            timer = setInterval(function () { tampil(aktif + 1); }, 6000);
+            timer = setInterval(function () {
+                // The accessibility panel can pause motion at any time, so check on every tick.
+                if (document.documentElement.classList.contains('a11y-pause-animations')) return;
+                tampil(aktif + 1);
+            }, 6000);
         };
         $('[data-lv-next]', slider).addEventListener('click', function () { tampil(aktif + 1); jalan(); });
         $('[data-lv-prev]', slider).addEventListener('click', function () { tampil(aktif - 1); jalan(); });
@@ -1420,6 +1424,15 @@
                 // Tombol bagikan (server) dipindah ke kolom samping setelah isi tampil
                 var bagikan = $('[data-lv-pemb-bagikan]', bagian);
                 if (bagikan) { bagikan.hidden = false; $('.lv-pemb-detail__samping', el).appendChild(bagikan); }
+                // Tautan bagikan dilengkapi judul kegiatan (judul baru tersedia setelah data dimuat)
+                if (bagikan) {
+                    var tautanBagikan = $('[data-lv-salin]', bagikan).getAttribute('data-lv-salin');
+                    var ubahBagikan = function (kunci, href) { var tombol = $('[data-lv-bagikan="' + kunci + '"]', bagikan); if (tombol) tombol.href = href; };
+                    ubahBagikan('wa', 'https://api.whatsapp.com/send?text=' + encodeURIComponent(p.judul + '\n' + tautanBagikan));
+                    ubahBagikan('tg', 'https://telegram.me/share/url?url=' + encodeURIComponent(tautanBagikan) + '&text=' + encodeURIComponent(p.judul));
+                    ubahBagikan('x', 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(tautanBagikan) + '&text=' + encodeURIComponent(p.judul));
+                    ubahBagikan('mail', 'mailto:?subject=' + encodeURIComponent(p.judul) + '&body=' + encodeURIComponent(tautanBagikan));
+                }
 
                 // Peta lokasi: dasar peta & ikon mengikuti pengaturan inti (peta.js)
                 var petaEl = document.getElementById('lv-pemb-peta');

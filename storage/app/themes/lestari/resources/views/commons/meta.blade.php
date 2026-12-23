@@ -36,6 +36,15 @@
 <link rel="stylesheet" href="{{ asset('bootstrap/css/dataTables.bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ theme_asset('css/mobile.css') }}">
 @stack('styles')
+@if (theme_config('tampilkan_aksesibilitas', '1') == '1')
+    @php
+        // Each feature keeps its own assets in assets/fitur/<feature>/. The file time in the URL makes browsers fetch a fresh copy after an update.
+        $a11yAsset = static fn(string $file): string => theme_asset("fitur/aksesibilitas/{$file}", ['v' => @filemtime(theme_full_path() . "/assets/fitur/aksesibilitas/{$file}") ?: VERSION]);
+    @endphp
+    {{-- Loaded in <head>, the script without defer, so saved settings apply before the first paint. --}}
+    <link rel="stylesheet" href="{{ $a11yAsset('aksesibilitas.css') }}">
+    <script src="{{ $a11yAsset('aksesibilitas.js') }}"></script>
+@endif
 @if (isset($single_artikel))
     <meta property="og:title" content="{{ htmlspecialchars($single_artikel['judul']) }}" />
     <meta property="og:url" content="{{ site_url('artikel/' . buat_slug($single_artikel)) }}" />

@@ -198,6 +198,15 @@ $(document).ready(function() {
 		return this.optional(element) || luas_valid;
 	}, "Harus Berisi Angka dan untuk koma gunakan \"titik\"");
 
+	jQuery.validator.addMethod("luas_desimal", function(value, element) {
+		valid = /^(?=.*\d)\d{0,10}(\.\d{1,2})?$/.test(value);
+		return this.optional(element) || valid;
+	}, "Harus berupa angka, gunakan titik untuk pecahan dengan paling banyak 2 angka di belakang titik");
+
+	jQuery.validator.addClassRules("luas_desimal", {
+		luas_desimal: true,
+	});
+
 	jQuery.validator.addMethod("nama_baru_lahir", function (value, element) {
 		var valid = /^[a-zA-Z .,\-]+$/.test(value);
 		return this.optional(element) || valid;

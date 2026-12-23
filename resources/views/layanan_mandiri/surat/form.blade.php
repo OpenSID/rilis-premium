@@ -16,6 +16,13 @@
             <h4 class="box-title">Surat</h4>
         </div>
 
+        @if ($mandiri)
+            {{-- Batal only clears the form, so this is the way back to the request list. --}}
+            <div class="box-body box-line">
+                <a href="{{ ci_route('layanan-mandiri.permohonan-surat') }}" class="btn btn-social btn-info btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-arrow-circle-left"></i> Kembali ke Permohonan Surat</a>
+            </div>
+        @endif
+
         {{-- Mulai form --}}
         <form id="validasi" action="{{ $form_action }}" method="POST" class="form-surat form-horizontal">
             <input type="hidden" id="url_surat" name="url_surat" value="{{ $url }}">
@@ -49,7 +56,7 @@
                         </div>
                     </div>
 
-                    @include('admin.surat.nomor_surat')
+                    @include('admin.surat.nomor_surat', ['url_format_nomor' => url('layanan-mandiri/format_nomor_surat')])
                     @include('layanan_mandiri.surat.form_kode_isian')
                     @include('layanan_mandiri.surat.form_tgl_berlaku')
                     @include('layanan_mandiri.surat.form_pamong')
@@ -61,7 +68,7 @@
             {{-- Box footer masih dalam form --}}
             <div class="box-footer">
                 @if ($mandiri)
-                    <button type="reset" onclick="window.history.back();" class="btn btn-social btn-danger btn-sm">
+                    <button type="reset" class="btn btn-social btn-danger btn-sm">
                         <i class="fa fa-times"></i> Batal
                     </button>
                 @elseif ($periksa)
@@ -124,6 +131,12 @@
                     }
                     tombol.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengirim...');
                 }, 0);
+            });
+
+            // Batal restores the initial number without a change event, so the preview is restored too.
+            var formatNomorAwal = $('#format_nomor').text();
+            $('#validasi').on('reset', function() {
+                $('#format_nomor').text(formatNomorAwal);
             });
 
             if ($('#isian_form').val()) {

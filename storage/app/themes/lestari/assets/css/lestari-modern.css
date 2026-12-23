@@ -347,7 +347,7 @@
 .lv2 .lv-stat { margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, .18); }
 .lv2 .lv-stat__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
 .lv2 .lv-stat__nav { flex-direction: column; align-items: flex-start; }
-.lv2 .lv-stat__grup { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.lv2 .lv-stat__grup { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
 .lv2 .lv-stat__grup button { min-height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; color: var(--on-dark); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .lv2 .lv-stat__grup button[aria-selected="true"] { background: #fff; color: var(--ink); font-weight: 700; }
 .lv2 .lv-stat__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1341,6 +1341,208 @@
 .lv-shell ~ .contentpage .lv-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
 .lv-shell ~ .contentpage .lv-catatan { margin-left: 8px; }
 
+/* Lacak Layanan: cek status permohonan surat tanpa masuk Layanan Mandiri */
+.lv-shell ~ .contentpage .lv-lacak { max-width: 1000px; margin-left: auto; margin-right: auto; margin-top: 24px; color: var(--body); }
+.lv-shell ~ .contentpage .lv-lacak [hidden] { display: none !important; }
+.lv-shell ~ .contentpage .lv-lacak__formulir { max-width: 560px; margin: 0 auto; }
+.lv-shell ~ .contentpage .lv-lacak__form-utama { min-width: 0; padding: 32px; }
+.lv-shell ~ .contentpage .lv-lacak__baris { display: grid; gap: 20px; }
+.lv-shell ~ .contentpage .lv-lacak__bantu { display: none; }
+.lv-shell ~ .contentpage .lv-lacak__pengantar { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: var(--body); }
+.lv-shell ~ .contentpage .lv-lacak__isian label { display: block; margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.lv-shell ~ .contentpage .lv-lacak__bantuan { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-lacak__input { display: block; width: 100%; min-height: 52px; padding: 10px 14px; border: 1.5px solid #c5cedc; border-radius: var(--radius-sm); background: #fff; color: var(--ink); font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+.lv-shell ~ .contentpage .lv-lacak__input:focus { outline: none; border-color: var(--c1); box-shadow: 0 0 0 3px var(--c1-100); }
+.lv-shell ~ .contentpage .lv-lacak__input--angka { font-variant-numeric: tabular-nums; letter-spacing: .06em; font-size: 18px; font-weight: 600; }
+.lv-shell ~ .contentpage .lv-lacak__input--hp { max-width: 200px; }
+.lv-shell ~ .contentpage .lv-lacak__input--captcha { font-size: 18px; letter-spacing: .12em; font-weight: 600; }
+.lv-shell ~ .contentpage .lv-lacak__galat-isian { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 8px; font-size: 15px; font-weight: 600; line-height: 1.4; color: #b42318; }
+.lv-shell ~ .contentpage .lv-lacak__galat-isian svg { flex: none; margin-top: 1px; }
+.lv-shell ~ .contentpage .lv-lacak__panduan { margin: 2px 0 -10px; }
+.lv-shell ~ .contentpage .lv-lacak__panduan summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--c1-700); font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+.lv-shell ~ .contentpage .lv-lacak__panduan summary::-webkit-details-marker { display: none; }
+.lv-shell ~ .contentpage .lv-lacak__panduan summary::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+.lv-shell ~ .contentpage .lv-lacak__panduan[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.lv-shell ~ .contentpage .lv-lacak__panduan[open] { margin-bottom: 0; }
+.lv-shell ~ .contentpage .lv-lacak__panduan summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lv-shell ~ .contentpage .lv-lacak__panduan summary:focus-visible { outline: 3px solid var(--c1-100); outline-offset: 2px; border-radius: 4px; }
+.lv-shell ~ .contentpage .lv-lacak__panduan-isi { padding: 16px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--c1) 7%, white); }
+.lv-shell ~ .contentpage .lv-lacak__panduan-catatan { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--body); }
+.lv-shell ~ .contentpage .lv-lacak__captcha { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-shell ~ .contentpage .lv-lacak__captcha .lv-lacak__input--captcha { flex: 1 1 100%; }
+.lv-shell ~ .contentpage .lv-lacak__captcha img { display: block; width: auto; height: 52px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+.lv-shell ~ .contentpage .lv-lacak__ganti { display: inline-flex; align-items: center; gap: 6px; height: 52px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }
+.lv-shell ~ .contentpage .lv-lacak__ganti:hover { border-color: var(--c1); color: var(--c1-700); }
+.lv-shell ~ .contentpage .lv-lacak__ganti:focus-visible { outline: 3px solid var(--c1-100); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-lacak__kirim { width: 100%; min-height: 52px; margin-top: 4px; padding: 0 28px; border: 0; border-radius: var(--radius-sm); background: var(--c1); color: #fff; font-weight: 600; font-size: 17px; cursor: pointer; transition: background-color .15s; }
+.lv-shell ~ .contentpage .lv-lacak__galat { margin: 0 0 24px; padding: 12px 16px; border-left: 4px solid var(--danger); border-radius: 8px; background: #fdf1f1; color: var(--ink); line-height: 1.5; }
+.lv-shell ~ .contentpage .lv-lacak__galat[data-nada="perhatian"] { border-left-color: var(--warn); background: var(--c2-50); }
+.lv-shell ~ .contentpage .lv-lacak__galat ul { margin: 0; padding-left: 20px; }
+.lv-shell ~ .contentpage .lv-lacak__galat[data-nada="perhatian"] ul { padding-left: 0; list-style: none; }
+.lv-shell ~ .contentpage .lv-lacak__hubungi { margin: 16px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-lacak__hubungi a { display: inline-block; padding: 13px 4px; margin: -13px -4px; color: var(--c1-700); font-weight: 600; white-space: nowrap; }
+@media (max-width: 480px) {
+  .lv-shell ~ .contentpage .lv-lacak__form-utama { padding: 20px; }
+}
+/* Wide screens: form and help side by side, code and phone on one row, the captcha on one row, and the hints moved
+   under the inputs so boxes on the same row stay level. */
+@media (min-width: 992px) {
+  .lv-shell ~ .contentpage .lv-lacak__formulir { max-width: 960px; }
+  .lv-shell ~ .contentpage .lv-lacak__kartu--form { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+  .lv-shell ~ .contentpage .lv-lacak__bantu { display: block; padding: 32px 28px; border-left: 1px solid var(--line); background: #fbfcfd; }
+  .lv-shell ~ .contentpage .lv-lacak__bantu-kontak { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .lv-shell ~ .contentpage .lv-lacak__bantu-kontak p { margin: 0 0 2px; font-size: 14px; color: var(--muted); }
+  .lv-shell ~ .contentpage .lv-lacak__bantu-kontak a { display: inline-block; padding: 4px 0; color: var(--c1-700); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lv-shell ~ .contentpage .lv-lacak__panduan, .lv-shell ~ .contentpage .lv-lacak__hubungi { display: none; }
+  .lv-shell ~ .contentpage .lv-lacak__baris { grid-template-columns: minmax(0, 1fr) 180px; column-gap: 16px; row-gap: 0; }
+  .lv-shell ~ .contentpage .lv-lacak__baris > .lv-lacak__isian { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+  .lv-shell ~ .contentpage .lv-lacak__baris > .lv-lacak__isian > label { grid-row: 1; align-self: end; }
+  .lv-shell ~ .contentpage .lv-lacak__baris > .lv-lacak__isian > .lv-lacak__input { grid-row: 2; }
+  .lv-shell ~ .contentpage .lv-lacak__baris > .lv-lacak__isian > .lv-lacak__galat-isian, .lv-shell ~ .contentpage .lv-lacak__baris > .lv-lacak__isian > .lv-lacak__bantuan { grid-row: 3; }
+  .lv-shell ~ .contentpage .lv-lacak__isian { display: flex; flex-direction: column; }
+  .lv-shell ~ .contentpage .lv-lacak__isian > label { margin-bottom: 8px; }
+  .lv-shell ~ .contentpage .lv-lacak__isian > .lv-lacak__galat-isian { order: 2; margin: 6px 0 0; }
+  .lv-shell ~ .contentpage .lv-lacak__isian > .lv-lacak__bantuan { order: 3; margin: 6px 0 0; }
+  .lv-shell ~ .contentpage .lv-lacak__input--hp { max-width: none; }
+  .lv-shell ~ .contentpage .lv-lacak__captcha { flex-wrap: nowrap; }
+  .lv-shell ~ .contentpage .lv-lacak__captcha .lv-lacak__input--captcha { flex: 1 1 auto; min-width: 0; }
+}
+.lv-shell ~ .contentpage .lv-lacak__form { display: grid; gap: 20px; }
+.lv-shell ~ .contentpage .lv-lacak__input[aria-invalid="true"] { border-color: var(--danger); }
+.lv-shell ~ .contentpage .lv-lacak__input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px #fbd5d5; }
+.lv-shell ~ .contentpage .lv-lacak__kirim:hover { background: var(--c1-700); }
+.lv-shell ~ .contentpage .lv-lacak__kirim:focus-visible, .lv-shell ~ .contentpage .lv-lacak__kedua:focus-visible { outline: 3px solid var(--c1-100); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-lacak__kirim[disabled] { cursor: progress; opacity: .75; }
+.lv-shell ~ .contentpage .lv-lacak__galat:focus { outline: none; }
+.lv-shell ~ .contentpage .lv-lacak__galat-judul { margin: 0 0 4px; font-weight: 700; line-height: 1.4; }
+.lv-shell ~ .contentpage .lv-lacak__galat li { line-height: 1.4; }
+.lv-shell ~ .contentpage .lv-lacak__galat li + li { margin-top: 4px; }
+.lv-shell ~ .contentpage .lv-lacak__galat a { color: #a11f1f; text-decoration: underline; }
+.lv-shell ~ .contentpage .lv-lacak__subjudul { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--ink); }
+.lv-shell ~ .contentpage .lv-lacak__langkah { margin: 0; padding: 0; list-style: none; counter-reset: langkah; display: grid; gap: 12px; }
+.lv-shell ~ .contentpage .lv-lacak__langkah li { counter-increment: langkah; display: grid; grid-template-columns: 28px 1fr; gap: 10px; line-height: 1.5; }
+.lv-shell ~ .contentpage .lv-lacak__langkah li::before { content: counter(langkah); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--c1-100); color: var(--c1-700); font-weight: 700; font-size: 14px; }
+.lv-shell ~ .contentpage .lv-lacak__langkah a { color: var(--c1-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* The script scrolls to the result or the error. The margin keeps its first lines clear of the sticky header. */
+.lv-shell ~ .contentpage .lv-lacak__hasil, .lv-shell ~ .contentpage .lv-lacak__galat { scroll-margin-top: 88px; }
+.lv-shell ~ .contentpage .lv-lacak__hasil:focus { outline: none; }
+.lv-shell ~ .contentpage .lv-lacak__hasil-kepala { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.lv-shell ~ .contentpage .lv-lacak__kode { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lv-shell ~ .contentpage .lv-lacak__kode span { color: var(--ink); font-weight: 700; letter-spacing: .04em; }
+.lv-shell ~ .contentpage .lv-lacak__status { margin: 0; padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--c1-50); color: var(--c1-700); }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="warn"] .lv-lacak__status { background: var(--c2-50); color: var(--c2-800); }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="ok"] .lv-lacak__status { background: #e6f4ea; color: #17692e; }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="selesai"] .lv-lacak__status { background: var(--surface); color: var(--body); }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="batal"] .lv-lacak__status { background: #fdecec; color: #a11f1f; }
+.lv-shell ~ .contentpage .lv-lacak__surat { margin: 12px 0 20px; font-size: clamp(20px, 3vw, 24px); line-height: 1.3; font-weight: 800; color: var(--ink); overflow-wrap: break-word; }
+.lv-shell ~ .contentpage .lv-lacak__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lv-shell ~ .contentpage .lv-lacak__lanjut { margin: 0 0 24px; padding: 16px 18px; border-radius: var(--radius-sm); background: var(--surface); line-height: 1.6; }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="ok"] .lv-lacak__lanjut { background: #eef8f1; }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="warn"] .lv-lacak__lanjut { background: var(--c2-50); }
+.lv-shell ~ .contentpage .lv-lacak__hasil[data-nada="batal"] .lv-lacak__lanjut { background: #fdf1f1; }
+.lv-shell ~ .contentpage .lv-lacak__lanjut p { margin: 0; color: var(--ink); }
+.lv-shell ~ .contentpage .lv-lacak__kantor { display: grid; gap: 6px; margin-top: 12px; }
+.lv-shell ~ .contentpage .lv-lacak__kantor p { display: flex; gap: 8px; align-items: flex-start; color: var(--body); overflow-wrap: break-word; }
+.lv-shell ~ .contentpage .lv-lacak__kantor svg { flex: none; margin-top: 3px; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-lacak__kantor a { color: var(--c1-700); font-weight: 600; }
+.lv-shell ~ .contentpage .lv-lacak__lanjut .lv-lacak__aksi { margin-top: 14px; }
+.lv-shell ~ .contentpage .lv-lacak__tautan-aksi { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--c1); color: #fff !important; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.lv-shell ~ .contentpage .lv-lacak__tautan-aksi:hover { background: var(--c1-700); }
+.lv-shell ~ .contentpage .lv-lacak__tautan-aksi:focus-visible { outline: 3px solid var(--c1-100); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-lacak__kedua { min-height: 48px; padding: 0 20px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.lv-shell ~ .contentpage .lv-lacak__kedua:hover { border-color: var(--c1); color: var(--c1-700); }
+.lv-shell ~ .contentpage .lv-lacak__kartu { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+/* The result replaces the form in one narrow column on every screen, read from the top: what to do next first,
+   then the steps and dates. */
+.lv-shell ~ .contentpage .lv-lacak__hasil { max-width: 560px; margin: 0 auto; padding: 32px; }
+.lv-shell ~ .contentpage .lv-lacak__hasil .lv-lacak__kedua { margin-top: 24px; }
+.lv-shell ~ .contentpage .lv-lacak__tahap { margin: 0; padding: 0; list-style: none; }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 15px; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 32px; bottom: -8px; width: 2px; background: var(--line); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="selesai"]:not(:last-child)::after { background: var(--c1); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-titik { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #c5cedc; background: #fff; }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="selesai"] .lv-lacak__tahap-titik { border-color: var(--c1); background: var(--c1); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="selesai"] .lv-lacak__tahap-titik::after { content: ""; width: 9px; height: 5px; margin-top: -2px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="sekarang"] .lv-lacak__tahap-titik { border-color: var(--c1); box-shadow: 0 0 0 4px var(--c1-100); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="sekarang"] .lv-lacak__tahap-titik::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c1); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="perhatian"] .lv-lacak__tahap-titik { border-color: var(--warn); background: var(--warn); box-shadow: 0 0 0 4px var(--c2-100); }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="perhatian"] .lv-lacak__tahap-titik::after { content: "!"; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+.lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="selesai"], .lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="sekarang"], .lv-shell ~ .contentpage .lv-lacak__tahap-item[data-keadaan="perhatian"] { color: var(--ink); }
+.lv-shell ~ .contentpage .lv-lacak__waktu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px 24px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.lv-shell ~ .contentpage [data-lv-lacak-tahap][hidden] + .lv-lacak__waktu { margin-top: 0; padding-top: 0; border-top: 0; }
+.lv-shell ~ .contentpage .lv-lacak__waktu dt { font-size: 14px; font-weight: 600; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-lacak__waktu dd { margin: 2px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .lv-shell ~ .contentpage .lv-lacak__hasil { padding: 20px; }
+  .lv-shell ~ .contentpage .lv-lacak__kedua { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-shell ~ .contentpage .lv-lacak__input, .lv-shell ~ .contentpage .lv-lacak__kirim, .lv-shell ~ .contentpage .lv-lacak__panduan summary::before { transition: none; }
+}
+
+/* ---------- Community directory: groups and institutions in two tabs ---------- */
+/* The shell tab style only applies inside .lv2, so the inner page repeats it here. */
+.lv-shell ~ .contentpage .lv-direktori .lv-tabs { display: flex; gap: 4px; max-width: 480px; margin: 0; background: var(--band); padding: 4px; border-radius: 10px; }
+.lv-shell ~ .contentpage .lv-direktori .lv-tabs button { flex: 1; min-height: 44px; padding: 0 8px; white-space: nowrap; border: 0; border-radius: 8px; background: transparent; font-weight: 600; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-direktori .lv-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.lv-shell ~ .contentpage .lv-direktori .lv-tabs button:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-direktori__jumlah { display: inline-block; min-width: 24px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--c1-50); color: var(--c1-700); font-size: 13px; line-height: 22px; }
+/* Tabs and search share one row when the content column is wide enough. A container query is used
+   because the column width depends on the sidebar, not only on the screen width. */
+.lv-shell ~ .contentpage .lv-direktori { container-type: inline-size; }
+.lv-shell ~ .contentpage .lv-direktori__kontrol { display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; }
+@container (min-width: 640px) {
+  .lv-shell ~ .contentpage .lv-direktori__kontrol { flex-direction: row; align-items: center; justify-content: space-between; }
+  .lv-shell ~ .contentpage .lv-direktori__kontrol .lv-tabs { flex: 1 1 auto; }
+  .lv-shell ~ .contentpage .lv-direktori__cari { flex: 0 1 320px; }
+}
+.lv-shell ~ .contentpage .lv-direktori__cari { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 52px; padding: 0 14px; border: 1.5px solid #c5cedc; border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.lv-shell ~ .contentpage .lv-direktori__cari:focus-within { border-color: var(--c1); box-shadow: 0 0 0 3px var(--c1-100); }
+.lv-shell ~ .contentpage .lv-direktori__ikon { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+/* 16px keeps mobile browsers from zooming in when the field gets focus. */
+.lv-shell ~ .contentpage .lv-direktori__cari input { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
+.lv-shell ~ .contentpage .lv-direktori__cari[hidden], .lv-shell ~ .contentpage .lv-direktori__kartu[hidden] { display: none; }
+.lv-shell ~ .contentpage .lv-direktori__lagi { margin-top: 20px; text-align: center; }
+.lv-shell ~ .contentpage .lv-direktori__lagi[hidden] { display: none; }
+.lv-shell ~ .contentpage .lv-direktori__lagi p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+/* A card without a detail link receives focus itself after "show more", so it needs a visible ring too. */
+.lv-shell ~ .contentpage .lv-direktori__kartu:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-direktori__pindah { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--c1-700); border-radius: 10px; background: transparent; color: var(--c1-700); font-weight: 600; }
+.lv-shell ~ .contentpage .lv-direktori__pindah:hover { background: var(--c1-50); }
+.lv-shell ~ .contentpage .lv-direktori__pindah:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-direktori__daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(352px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+/* Long names move to the next line whole and are hyphenated only when a single word is wider than the card. */
+/* Cards are at least 352px wide so a three-word institution name fits in two lines next to the logo. */
+/* The whole card is clickable through the name link, so the card shows the hover and focus state. */
+.lv-shell ~ .contentpage .lv-direktori__kartu { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); transition: border-color .15s, box-shadow .15s; }
+.lv-shell ~ .contentpage .lv-direktori__kartu:hover { border-color: var(--c1-100); box-shadow: var(--shadow); }
+/* Ring only for keyboard focus, matching the home page (.lv2 uses --c2); a mouse click leaves no ring. */
+.lv-shell ~ .contentpage .lv-direktori__kartu:has(a:focus-visible) { outline: 3px solid var(--c2); outline-offset: 2px; }
+.lv-shell ~ .contentpage .lv-direktori__logo { flex: none; width: 64px; height: 64px; object-fit: contain; border-radius: 10px; background: var(--surface); }
+.lv-shell ~ .contentpage .lv-direktori__isi { min-width: 0; }
+.lv-shell ~ .contentpage .lv-direktori__nama { margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--ink); overflow-wrap: break-word; hyphens: auto; }
+.lv-shell ~ .contentpage .lv-direktori__nama a { color: inherit; text-decoration: none; }
+.lv-shell ~ .contentpage .lv-direktori__nama a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+/* style.css (classic) forces a:focus { color: var(--color2) !important }; the home page cancels it under .lv2, inner pages do not. */
+.lv-shell ~ .contentpage .lv-direktori__nama a:focus { outline: none; color: inherit !important; }
+.lv-shell ~ .contentpage .lv-direktori__kartu:hover .lv-direktori__nama a { color: var(--c1-700) !important; }
+.lv-shell ~ .contentpage .lv-direktori__kategori, .lv-shell ~ .contentpage .lv-direktori__ketua { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-direktori__kosong { padding: 32px 12px; text-align: center; color: var(--muted); line-height: 1.6; }
+.lv-shell ~ .contentpage .lv-direktori__memuat { padding: 32px 12px; text-align: center; color: var(--muted); }
+.lv-shell ~ .contentpage .lv-direktori__kosong > .lv-direktori__pindah { margin-top: 12px; }
+.lv-shell ~ .contentpage .lv-direktori[aria-busy="true"] .lv-direktori__daftar { opacity: .55; transition: opacity .15s; }
+.lv-shell ~ .contentpage .lv-direktori__kosong p { margin: 0; }
+.lv-shell ~ .contentpage .lv-direktori__kosong p + p { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .lv-shell ~ .contentpage .lv-direktori__kartu { transition: none; } }
+/* Chrome has no Indonesian hyphenation dictionary, so on a 320px phone a long word such as
+   "PERMUSYAWARATAN" (176px at 17px) would be split without a hyphen. A smaller logo and name size
+   leave the name 174px for a 166px word. */
+@media (max-width: 400px) {
+  .lv-shell ~ .contentpage .lv-direktori__kartu { gap: 12px; padding: 14px; }
+  .lv-shell ~ .contentpage .lv-direktori__logo { width: 44px; height: 44px; }
+  .lv-shell ~ .contentpage .lv-direktori__nama { font-size: 16px; }
+}
+
 /* ---------- Responsif ---------- */
 @media (max-width: 1100px) {
   .lv2 .lv-nav { display: none; }
@@ -1397,4 +1599,29 @@
   .lv2 .lv-wa { padding: 0; width: 56px; justify-content: center; }
   .lv2 .lv-wa span { display: none; }
   .lv2 .lv-footer__grid { gap: 28px; padding-top: 48px; }
+}
+
+/* ==========================================================================
+   Aksesibilitas papan ketik
+   ========================================================================== */
+
+/* Bilah atas menempel di atas halaman (tinggi 128px di desktop, 75px ke bawah); jarak ini
+   mencegah elemen yang difokuskan atau dituju tautan jangkar tertutup olehnya (WCAG 2.4.11). */
+html { scroll-padding-top: 144px; }
+@media (max-width: 1100px) { html { scroll-padding-top: 88px; } }
+
+/* Tautan "Lompat ke konten utama": tersembunyi sampai mendapat fokus papan ketik. */
+.lv2 .lv-lompat { position: absolute; left: 16px; top: -100px; z-index: 1060; padding: 12px 18px; border-radius: 0 0 10px 10px; background: var(--c3); color: #fff; font-weight: 700; text-decoration: none; }
+/* style.css lama memaksa warna tautan yang difokuskan dengan !important. */
+.lv2 .lv-lompat:focus { top: 0; color: #fff !important; }
+.lv2 .lv-konten-utama { display: block; height: 0; outline: none; }
+
+/* Garis fokus dua warna (teknik WCAG C40): cincin terang di dalam dan gelap di luar, sehingga
+   tetap terlihat di latar terang maupun gelap. Hanya untuk fokus papan ketik (:focus-visible);
+   kolom isian yang sudah punya penanda fokus sendiri tidak diubah. */
+.lv2 :is(a, button, summary, [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"]):focus-visible,
+.lv-shell ~ .contentpage :is(a, button, summary, [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 6px #1b2333 !important;
 }

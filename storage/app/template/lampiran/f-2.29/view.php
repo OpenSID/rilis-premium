@@ -244,7 +244,7 @@
             <td class="pl-5">11.</td>
             <td colspan="12">Pukul </td>
             <td class="kanan">:</td>
-            <?= kotak($input['jam_kematian'], 5); ?>
+            <?= kotak($input['jam_kematian'] ?? '', 5); ?>
         </tr>
         <tr>
             <td class="pl-5">12.</td>
@@ -253,7 +253,7 @@
 			<?php for ($i = 0; $i < 1; $i++): ?>
 				<td class="kotak padat tengah">
 					<?php if (isset($input['sebab_kematian'])): ?>
-						<?= $input['sebab_kematian']; ?>
+						<?= $input['sebab_kematian'] ?? ''; ?>
 					<?php else: ?>
 						&nbsp;
 					<?php endif; ?>
@@ -273,7 +273,7 @@
             <td class="pl-5">13.</td>
             <td colspan="12">Tempat kematian</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['tempat_kematian']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['tempat_kematian'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">14.</td>
@@ -282,7 +282,7 @@
             <?php for ($i = 0; $i < 1; $i++): ?>
 				<td class="kotak padat tengah">
 					<?php if (isset($input['penolong_kematian'])): ?>
-						<?= $input['penolong_kematian']; ?>
+						<?= $input['penolong_kematian'] ?? ''; ?>
 					<?php else: ?>
 						&nbsp;
 					<?php endif; ?>
@@ -304,13 +304,13 @@
             <td class="pl-5">1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah'], 16); ?>
+            <?= kotak($input['nik_ayah'] ?? '', 16); ?>
         </tr>
         <tr>
             <td class="pl-5">2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['nama_ayah']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['nama_ayah'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">3.</td>
@@ -327,19 +327,19 @@
             <?= kotak(! empty($input['tanggal_lahir_ayah']) ? date('Y', strtotime($input['tanggal_lahir_ayah'])) : '', 4); ?>
             <td>Umur</td>
             <td class="kanan"></td>
-            <?= kotak($input['umur_ayah'], 3); ?>
+            <?= kotak($input['umur_ayah'] ?? '', 3); ?>
         </tr>
         <tr>
             <td class="pl-5">4.</td>
             <td colspan="12">Pekerjaan</td>
             <td class="kanan">:</td>
-            <td colspan="10" class="kotak"><?= $input['pekerjaanayah']; ?></td>
+            <td colspan="10" class="kotak"><?= $input['pekerjaanayah'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">5.</td>
             <td colspan="12">Alamat</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['alamat_ayah']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['alamat_ayah'] ?? ''; ?></td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>
@@ -370,13 +370,13 @@
             <td class="pl-5">1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu'], 16); ?>
+            <?= kotak($input['nik_ibu'] ?? '', 16); ?>
         </tr>
         <tr>
             <td class="pl-5">2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['nama_ibu']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['nama_ibu'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">3.</td>
@@ -393,19 +393,19 @@
             <?= kotak(! empty($input['tanggal_lahir_ibu']) ? date('Y', strtotime($input['tanggal_lahir_ibu'])) : '', 4); ?>
             <td>Umur</td>
             <td class="kanan"></td>
-            <?= kotak($input['umur_ibu'], 3); ?>
+            <?= kotak($input['umur_ibu'] ?? '', 3); ?>
         </tr>
         <tr>
             <td class="pl-5">4.</td>
             <td colspan="12">Pekerjaan</td>
             <td class="kanan">:</td>
-            <td colspan="10" class="kotak"><?= $input['pekerjaanibu']; ?></td>
+            <td colspan="10" class="kotak"><?= $input['pekerjaanibu'] ?? ''; ?></td>
         </tr>
         <tr>
             <td>5.</td>
             <td colspan="12">Alamat</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['alamat_ibu']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['alamat_ibu'] ?? ''; ?></td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>
@@ -436,13 +436,13 @@
             <td class="pl-5">1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_pelapor'], 16); ?>
+            <?= kotak($input['nik_pelapor'] ?? '', 16); ?>
         </tr>
         <tr>
             <td class="pl-5">2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['nama_pelapor']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['nama_pelapor'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">3.</td>
@@ -459,19 +459,19 @@
             <?= kotak(! empty($input['tanggal_lahir_pelapor']) ? date('Y', strtotime($input['tanggal_lahir_pelapor'])) : '', 4); ?>
             <td>Umur</td>
             <td class="kanan"></td>
-            <?= kotak($input['umur_pelapor'], 3); ?>
+            <?= kotak($input['umur_pelapor'] ?? '', 3); ?>
         </tr>
         <tr>
             <td class="pl-5">4.</td>
             <td colspan="12">Pekerjaan</td>
             <td class="kanan">:</td>
-            <td colspan="10" class="kotak"><?= $input['pekerjaanpelapor']; ?></td>
+            <td colspan="10" class="kotak"><?= $input['pekerjaanpelapor'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">5.</td>
             <td colspan="12">Alamat</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['alamat_pelapor']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['alamat_pelapor'] ?? ''; ?></td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>
@@ -502,13 +502,13 @@
             <td class="pl-5">1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_saksi1'], 16); ?>
+            <?= kotak($input['nik_saksi1'] ?? '', 16); ?>
         </tr>
         <tr>
             <td class="pl-5">2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['nama_saksi1']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['nama_saksi1'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">3.</td>
@@ -525,19 +525,19 @@
             <?= kotak(! empty($input['tanggal_lahir_saksi1']) ? date('Y', strtotime($input['tanggal_lahir_saksi1'])) : '', 4); ?>
             <td>Umur</td>
             <td class="kanan"></td>
-            <?= kotak($input['umur_saksi1'], 3); ?>
+            <?= kotak($input['umur_saksi1'] ?? '', 3); ?>
         </tr>
         <tr>
             <td class="pl-5">4.</td>
             <td colspan="12">Pekerjaan</td>
             <td class="kanan">:</td>
-            <td colspan="10" class="kotak"><?= $input['pekerjaansaksi1']; ?></td>
+            <td colspan="10" class="kotak"><?= $input['pekerjaansaksi1'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">5.</td>
             <td colspan="12">Alamat</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['alamat_saksi1']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['alamat_saksi1'] ?? ''; ?></td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>
@@ -568,13 +568,13 @@
             <td class="pl-5">1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_saksi2'], 16); ?>
+            <?= kotak($input['nik_saksi2'] ?? '', 16); ?>
         </tr>
         <tr>
             <td class="pl-5">2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['nama_saksi2']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['nama_saksi2'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">3.</td>
@@ -591,19 +591,19 @@
             <?= kotak(! empty($input['tanggal_lahir_saksi2']) ? date('Y', strtotime($input['tanggal_lahir_saksi2'])) : '', 4); ?>
             <td>Umur</td>
             <td class="kanan"></td>
-            <?= kotak($input['umur_saksi2'], 3); ?>
+            <?= kotak($input['umur_saksi2'] ?? '', 3); ?>
         </tr>
         <tr>
             <td class="pl-5">4.</td>
             <td colspan="12">Pekerjaan</td>
             <td class="kanan">:</td>
-            <td colspan="10" class="kotak"><?= $input['pekerjaansaksi2']; ?></td>
+            <td colspan="10" class="kotak"><?= $input['pekerjaansaksi2'] ?? ''; ?></td>
         </tr>
         <tr>
             <td class="pl-5">5.</td>
             <td colspan="12">Alamat</td>
             <td class="kanan">:</td>
-            <td colspan="34" class="kotak"><?= $input['alamat_saksi2']; ?></td>
+            <td colspan="34" class="kotak"><?= $input['alamat_saksi2'] ?? ''; ?></td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>

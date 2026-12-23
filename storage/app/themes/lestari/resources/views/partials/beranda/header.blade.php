@@ -122,3 +122,6 @@
         </nav>
     </div>
 </div>
+
+{{-- Target of the "Lompat ke konten utama" link: the first content after the menu. tabindex lets it take focus so the next Tab continues from here. --}}
+<span id="konten-utama" class="lv-konten-utama" tabindex="-1"></span>

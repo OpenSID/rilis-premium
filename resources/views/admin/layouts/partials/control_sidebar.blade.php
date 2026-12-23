@@ -1,3 +1,12 @@
+@php
+    // Umum ships without EULA.md and TERMS.md (see pipeline/01-hapus.sh), so only list documents that exist.
+    $dokumenLisensi = array_filter([
+        'modal-lisensi'   => ['judul' => 'Lisensi Komersial', 'berkas' => 'LICENSE'],
+        'modal-eula'      => ['judul' => 'Perjanjian Lisensi Pengguna Akhir (EULA)', 'berkas' => 'EULA.md'],
+        'modal-ketentuan' => ['judul' => 'Ketentuan Layanan & Langganan', 'berkas' => 'TERMS.md'],
+    ], static fn (array $dokumen): bool => is_file(base_path($dokumen['berkas'])));
+@endphp
+
 <aside class="control-sidebar control-sidebar-light">
     <div class="box-body">
         <div class="box-group" id="accordion">
@@ -159,9 +168,9 @@
                         <p align="justify"><?= config('opensid.nama_aplikasi') ?> Premium bukan perangkat lunak sumber
                             terbuka dan tidak berlisensi GPL v3. Penggunaannya tunduk pada:</p>
                         <ul>
-                            <li><a href="#" data-toggle="modal" data-target="#modal-lisensi">Lisensi Komersial</a></li>
-                            <li><a href="#" data-toggle="modal" data-target="#modal-eula">Perjanjian Lisensi Pengguna Akhir (EULA)</a></li>
-                            <li><a href="#" data-toggle="modal" data-target="#modal-ketentuan">Ketentuan Layanan &amp; Langganan</a></li>
+                            @foreach ($dokumenLisensi as $id => $dokumen)
+                                <li><a href="#" data-toggle="modal" data-target="#{{ $id }}">{{ $dokumen['judul'] }}</a></li>
+                            @endforeach
                         </ul>
                         <p align="justify">Aplikasi Sistem Informasi Desa (SID) pada awalnya dibangun dan dikembangkan oleh
                             COMBINE Resource Institution sejak tahun 2009.</p>
@@ -221,11 +230,7 @@
 </aside>
 
 {{-- The modals sit outside the aside because its z-index would place them behind the Bootstrap backdrop. --}}
-@foreach ([
-    'modal-lisensi'   => ['judul' => 'Lisensi Komersial', 'isi' => '<pre style="white-space: pre-wrap;">' . e(file_get_contents(base_path('LICENSE'))) . '</pre>'],
-    'modal-eula'      => ['judul' => 'Perjanjian Lisensi Pengguna Akhir (EULA)', 'isi' => parsedown('EULA.md')],
-    'modal-ketentuan' => ['judul' => 'Ketentuan Layanan & Langganan', 'isi' => parsedown('TERMS.md')],
-] as $id => $dokumen)
+@foreach ($dokumenLisensi as $id => $dokumen)
     <div class="modal fade" id="{{ $id }}" tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-judul">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -234,7 +239,11 @@
                     <h4 class="modal-title" id="{{ $id }}-judul">{{ $dokumen['judul'] }}</h4>
                 </div>
                 <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
-                    {!! $dokumen['isi'] !!}
+                    @if ($dokumen['berkas'] === 'LICENSE')
+                        <pre style="white-space: pre-wrap;">{{ file_get_contents(base_path($dokumen['berkas'])) }}</pre>
+                    @else
+                        {!! parsedown($dokumen['berkas']) !!}
+                    @endif
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-social btn-danger btn-sm" data-dismiss="modal"><i class="fa fa-sign-out"></i> Tutup</button>

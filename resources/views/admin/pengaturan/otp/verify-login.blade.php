@@ -17,6 +17,7 @@
         </div>
 
         <form id="validasi" class="login-form" action="{{ $form_action }}" method="POST">
+            @csrf
             <div class="form-group text-center">
                 <div class="otp-container">
                     <input type="text" class="form-control otp-input" maxlength="1" data-index="0">
@@ -45,7 +46,7 @@
 
         <hr />
 
-        <a href="{{ site_url('siteman') }}" class="btn">
+        <a href="{{ route('siteman.index') }}" class="btn">
             <i class="fa fa-mobile"></i> Kembali ke Login Password
         </a>
 @endsection
@@ -165,7 +166,7 @@
                         title: 'Waktu Habis',
                         text: 'Kode OTP telah kedaluwarsa. Silakan minta kode baru.',
                         showConfirmButton: true
-                    }).then(() => window.location.href = '{{ ci_route('siteman.otp.form_login_otp') }}');
+                    }).then(() => window.location.href = '{{ route('siteman.otp.form_login_otp') }}');
                 }
             }, 1000);
 
@@ -176,7 +177,7 @@
                 $(this).prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengirim...');
 
                 $.ajax({
-                    url: '{{ ci_route('siteman.otp.resend') }}',
+                    url: '{{ route('siteman.otp.resend_otp') }}',
                     method: 'POST',
                     data: {
                         '{{ $token_name }}': '{{ $token_value }}',
@@ -229,7 +230,7 @@
             $('.otp-input[data-index="0"]').focus();
 
             // Hapus localStorage saat form disubmit atau kembali
-            $('a[href="{{ site_url('siteman') }}"]').on('click', function() {
+            $('a[href="{{ route('siteman.index') }}"]').on('click', function() {
                 localStorage.removeItem('otpLoginExpiry');
             });
 

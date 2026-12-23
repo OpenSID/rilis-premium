@@ -1,4 +1,4 @@
-{{-- Komentar artikel. Nama field, rute kirim, captcha & validasi sama dengan tampilan lama (partials/artikel/comment). --}}
+{{-- Komentar artikel. Nama field, rute kirim, captcha & validasi sama dengan form komentar sebelumnya. --}}
 @php $notif = session('notif'); @endphp
 
 @if (!empty($komentar) && count($komentar))

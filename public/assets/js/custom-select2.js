@@ -252,7 +252,7 @@ $(document).ready(function()
 	$('.select2-infinite').select2({
 		ajax: {
 			url: function () {
-				return SITE_URL + $(this).data('url');
+				return $(this).data('url');
 			},
 			dataType: 'json',
 			data: function(params) {

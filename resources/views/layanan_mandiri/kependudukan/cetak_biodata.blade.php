@@ -36,8 +36,8 @@
                     <td width="2%">:</td>
                     <td>{{ strtoupper($penduduk['nama']) }}</td>
                     <td rowspan="18" style="vertical-align: top;">
-                        @if ($penduduk['foto'])
-                            <img class="pas_foto" src="{{ AmbilFoto($penduduk['foto'], '', $penduduk['id_sex']) }}" alt="{{ $penduduk['foto'] }}" style="width: 100%; max-width: 150px; height: auto; border: solid 2px black;" />
+                        @if ($penduduk['foto'] && Storage::disk('desa')->exists('upload/user_pict/' . $penduduk['foto']))
+                            <img class="pas_foto" src="{{ AmbilFoto($penduduk['foto'], '', $penduduk['sex']) }}" alt="{{ $penduduk['foto'] }}" style="width: 100%; max-width: 150px; height: auto; border: solid 2px black;" />
                         @endif
                     </td>
                 </tr>

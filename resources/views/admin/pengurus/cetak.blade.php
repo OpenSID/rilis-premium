@@ -76,7 +76,7 @@
                     <td>{{ $data->pamong_tempatlahir . ', ' . tgl_indo_out($data->pamong_tanggallahir) }}</td>
                     <td>{{ $data->pamong_agama }}</td>
                     <td>{{ $data->pamong_pangkat }}</td>
-                    <td>{{ $data->jabatan->nama }}</td>
+                    <td>{{ $data->jabatan?->nama }}</td>
                     <td>{{ App\Enums\PendidikanKKEnum::valueOf($data->pamong_pendidikan) }}</td>
                     <td>{{ $data->pamong_nosk . ', ' . tgl_indo_out($data->pamong_tglsk) }}</td>
                     <td>{{ $data->pamong_nohenti . ', ' . tgl_indo_out($data->pamong_tglhenti) }}</td>

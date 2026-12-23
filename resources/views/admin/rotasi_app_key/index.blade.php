@@ -237,7 +237,7 @@
                     <div id="rotasi-error" class="alert alert-danger" style="display:none;"></div>
                 </div>
                 <div class="modal-footer" id="modal-rotasi-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                    <button type="button" id="btn-rotasi-batal" class="btn btn-social btn-danger btn-sm pull-left"><i class="fa fa-times"></i> Batal</button>
                     <button type="button" id="btn-rotasi-lanjut" class="btn btn-warning" disabled>
                         <i class="fa fa-key"></i> Mulai Rotasi
                     </button>
@@ -305,6 +305,14 @@
                 if (otpInput) { otpInput.addEventListener('input', refreshLanjut); }
                 konfInput.addEventListener('input', refreshLanjut);
                 refreshLanjut();
+
+                // Batal only clears the fields, the modal is closed with the X button.
+                document.getElementById('btn-rotasi-batal').addEventListener('click', function () {
+                    if (otpInput) { otpInput.value = ''; }
+                    konfInput.value = '';
+                    errorBox.style.display = 'none';
+                    refreshLanjut();
+                });
 
                 if (btnKirim) btnKirim.addEventListener('click', function () {
                     var method = document.querySelector('input[name="otp-method"]:checked').value;

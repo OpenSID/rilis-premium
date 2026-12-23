@@ -65,6 +65,14 @@
             $('#indikator').hide();
         });
 
+        // The agreement text links to the EULA modal. Bootstrap 3 removes body.modal-open when any modal closes,
+        // which would leave the agreement modal that is still open unable to scroll.
+        $('#modal-eula').on('hidden.bs.modal', function() {
+            if ($('#pengumuman').hasClass('in')) {
+                $('body').addClass('modal-open');
+            }
+        });
+
         function tampilkanProses(proses) {
             $('#isi').toggle(! proses);
             $('#m_footer').toggle(! proses);
@@ -103,12 +111,17 @@
             return false;
         });
 
-        // Menolak persetujuan yang berujung keluar aplikasi langsung membuka
-        // halaman logout. Aksi lain mengubah data sehingga dikirim lewat POST.
+        // Refusing an agreement that ends in leaving the application submits the logout form.
+        // Other actions change data, so they are sent through an AJAX POST.
         $('#btnTidak').on('click', function() {
             var link = "{{ url($aksi_tidak) }}";
             if ($('#jenis').val() == 'persetujuan' && @json($aksi_tidak === 'siteman/logout')) {
-                location.href = link;
+                // Logout is served by Laravel, so its token is written here even on CodeIgniter pages.
+                $('<form method="POST" style="display:none"></form>')
+                    .attr('action', link)
+                    .append($('<input type="hidden" name="_token">').val('{{ csrf_token() }}'))
+                    .appendTo('body')
+                    .trigger('submit');
 
                 return false;
             }

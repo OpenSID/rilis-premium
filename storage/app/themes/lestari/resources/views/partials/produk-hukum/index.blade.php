@@ -2,7 +2,6 @@
 @include('theme::commons.asset_sweetalert')
 
 @section('content')
-    @php($lvModern = theme_config('tampilan_beranda', 'modern') === 'modern')
     @include('theme::partials.header')
     <div class="contentpage">
 		<div class="margin-page">
@@ -10,45 +9,24 @@
 				<h1>Produk Hukum</h1>
 			</div>
 			<div class="box-body mt-20">
-				@if ($lvModern)
-				<div class="lv-filter" role="group" aria-label="Saring produk hukum">
-					<div class="lv-filter__field">
-						<label for="list_tahun">Tahun</label>
-						<select class="form-control input-sm" id="list_tahun" name="tahun">
-							<option selected value="">Semua</option>
-						</select>
-					</div>
-					<div class="lv-filter__field">
-						<label for="list_kategori">Kategori</label>
-						<select class="form-control input-sm" id="list_kategori" name="kategori">
-							<option selected value="">Semua</option>
-						</select>
-					</div>
-					<button type="button" class="btn btn-default btn-sm lv-filter__reset" id="reset-filter" disabled>
-						<i class="fa fa-undo" aria-hidden="true"></i> Reset
-					</button>
+			<div class="lv-filter" role="group" aria-label="Saring produk hukum">
+				<div class="lv-filter__field">
+					<label for="list_tahun">Tahun</label>
+					<select class="form-control input-sm" id="list_tahun" name="tahun">
+						<option selected value="">Semua</option>
+					</select>
 				</div>
-				@else
-				<div class="default-width mb-20">
-				<div class="small-width">
-					<div class="row">
-						<div class="col-lg-6 col-sm-12 align-center">
-							<label for="tahun">Tahun</label>
-							<select class="form-control input-sm" id="list_tahun" name="tahun">
-								<option selected value="">Semua</option>
-							</select>
-						</div>
-						<div class="col-lg-6 col-sm-12 align-center">
-							<label for="tahun">Kategori</label>
-							<select class="form-control input-sm" id="list_kategori" name="kategori">
-								<option selected value="">Semua</option>
-							</select>
-						</div>
-					</div>
+				<div class="lv-filter__field">
+					<label for="list_kategori">Kategori</label>
+					<select class="form-control input-sm" id="list_kategori" name="kategori">
+						<option selected value="">Semua</option>
+					</select>
 				</div>
-				</div>
-				@endif
-				<div @class(['table-responsive' => ! $lvModern])>
+				<button type="button" class="btn btn-default btn-sm lv-filter__reset" id="reset-filter" disabled>
+					<i class="fa fa-undo" aria-hidden="true"></i> Reset
+				</button>
+			</div>
+				<div>
 					<table class="table table-striped table-bordered" id="tabelData">
 						<thead>
 							<tr>
@@ -63,7 +41,6 @@
 				</div>
 			</div>
 		</div>
-		@include('theme::partials.modulepage')
 		@include('theme::partials.footer')
 	</div>
 @endsection
@@ -93,14 +70,10 @@
                 });
             });
 
-            // Mode modern: filter, Reset, jumlah baris, dan pencarian dalam satu bilah; hanya tabel yang bisa digeser di HP.
+            // Filter, Reset, jumlah baris, dan pencarian dalam satu bilah; hanya tabel yang bisa digeser di HP.
             // Filter dipindah ke bilah itu begitu DataTables selesai menyusun tampilannya.
-            var lvModern = @json($lvModern);
-            if (lvModern) {
-                $('#tabelData').on('preInit.dt', function() { $('.lv-bilah__filter').append($('.lv-filter')); });
-            }
+            $('#tabelData').on('preInit.dt', function() { $('.lv-bilah__filter').append($('.lv-filter')); });
 
-            // Kunci `dom` hanya boleh ada di mode modern: bernilai undefined pun membuat DataTables 1.13 gagal menyusun diri.
             var tabelData = $('#tabelData').DataTable($.extend({
                 // ?cari= dari pencarian menyeluruh langsung menyaring tabel
                 search: { search: (new URLSearchParams(location.search).get('cari') || '').slice(0, 50) },
@@ -205,7 +178,7 @@
                         cell.innerHTML = api.page.info().start + i + 1;
                     });
                 }
-            }, lvModern ? { dom: "<'lv-bilah'<'lv-bilah__filter'><'lv-bilah__kontrol'lf>><'table-responsive'rt><'row'<'col-sm-5'i><'col-sm-7'p>>" } : {}));
+            }, { dom: "<'lv-bilah'<'lv-bilah__filter'><'lv-bilah__kontrol'lf>><'table-responsive'rt><'row'<'col-sm-5'i><'col-sm-7'p>>" }));
 
             // Isi awal Tahun dan Kategori dari alamat (mis. saat kembali dari halaman detail).
             $.when(reqTahun, reqKategori).always(function() {

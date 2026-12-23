@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'opendesa/opensid',
-        'pretty_version' => 'dev-bug-fix',
-        'version' => 'dev-bug-fix',
-        'reference' => 'ae1eae09f5a6320f93b5b0cb5df6607d627c5160',
+        'pretty_version' => 'dev-rilis-dev',
+        'version' => 'dev-rilis-dev',
+        'reference' => 'cf5ef9cbc5991e5b8baf2dfcf40c2d57b357b537',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -806,9 +806,9 @@
             'dev_requirement' => false,
         ),
         'opendesa/opensid' => array(
-            'pretty_version' => 'dev-bug-fix',
-            'version' => 'dev-bug-fix',
-            'reference' => 'ae1eae09f5a6320f93b5b0cb5df6607d627c5160',
+            'pretty_version' => 'dev-rilis-dev',
+            'version' => 'dev-rilis-dev',
+            'reference' => 'cf5ef9cbc5991e5b8baf2dfcf40c2d57b357b537',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

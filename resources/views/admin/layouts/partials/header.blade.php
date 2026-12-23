@@ -120,7 +120,10 @@
                                 <a href="{{ url('pengguna') }}" class="btn bg-maroon btn-sm">Profil</a>
                             </div>
                             <div class="pull-right">
-                                <a href="{{ url('siteman/logout') }}" class="btn bg-maroon btn-sm">Keluar</a>
+                                <form action="{{ route('siteman.logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn bg-maroon btn-sm">Keluar</button>
+                                </form>
                             </div>
                         </li>
                     </ul>

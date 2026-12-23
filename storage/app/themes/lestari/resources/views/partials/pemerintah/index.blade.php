@@ -19,7 +19,6 @@
 			</div>
 		</div>
 		
-		@include('theme::partials.modulepage')
 		@include('theme::partials.footer')
 	</div>
 @endsection

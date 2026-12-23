@@ -147,6 +147,10 @@
 @endphp
 
 <div class="lv2 {{ $kerangkaKelas ?? '' }}" @if (!empty($kerangkaId)) id="{{ $kerangkaId }}" @endif data-lv-foto-kosong="{{ $lvFotoKosong }}">
+    {{-- Only the frame that renders the header carries the skip link, so it is the first focusable element and its target exists. --}}
+    @if (collect($bagian)->contains(static fn ($item) => ((array) $item)[0] === 'header'))
+        <a class="lv-lompat" href="#konten-utama">Lompat ke konten utama</a>
+    @endif
     @foreach ($bagian as $item)
         @php
             [$lvNamaBagian, $lvSakelar, $lvSyarat] = array_pad((array) $item, 3, true);

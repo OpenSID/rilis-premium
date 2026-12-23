@@ -34,11 +34,12 @@
                     <div class="modal-body btn-info">
                         Anda akan di arahkan untuk melakukan login kembali! </div>
                     <div class="modal-footer">
-                        <a class="btn-ok" href="{{ url('siteman/logout') }}">
-                            <button type="button" class="btn btn-social btn-flat btn-success btn-sm" id="ok-delete">
+                        <form action="{{ route('siteman.logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-social btn-flat btn-success btn-sm" id="ok-delete">
                                 <i class="fa fa-sign-out"></i> Keluar
                             </button>
-                        </a>
+                        </form>
                     </div>
                 </div>
             </div>

@@ -46,8 +46,18 @@
                             @if ($moduls)
                             @foreach ($moduls as $key => $modulActive)
                             @php
+                            // A grouping submenu (one with no page or action of its own, such as
+                            // "Data Tahun Berjalan") is flattened here, so its children (DDK,
+                            // Potensi, Perkembangan) show as direct rows under Prodeskel, the same
+                            // as before they were grouped. The grouping submenu itself never has a
+                            // page or action to permission, so it gets no checkbox row of its own;
+                            // SimpanGrupAction grants it read access on save instead, based on
+                            // which of its children end up checked.
+                            $daftarSubmodul = $modulActive->children->flatMap(
+                                fn ($item) => $item->children->isNotEmpty() ? $item->children : collect([$item])
+                            );
                             $aksesParent = $grup_akses[$modulActive->id]->akses ?? 0;
-                            $modulActive->children->each(function ($item) use (&$aksesParent, $grup_akses) {
+                            $daftarSubmodul->each(function ($item) use (&$aksesParent, $grup_akses) {
                             $aksesParent += $grup_akses[$item->id]->akses ?? 0;
                             });
                             @endphp
@@ -56,7 +66,7 @@
                                         value="{{ $modulActive->id }}" @checked($aksesParent) /></td>
                                 <td class="padat" colspan="2">{{ $key + 1 }}</td>
                                 <td>{{ SebutanDesa($modulActive->modul) }}</td>
-                                @if ($modulActive->children->isEmpty())
+                                @if ($daftarSubmodul->isEmpty())
                                 <td class="padat">
                                     <input class="m{{ $key + 1 }}" type="checkbox"
                                         name="modul[akses_baca][{{ $modulActive->id }}]" value="1"
@@ -87,7 +97,7 @@
                                 </td>
                                 @endif
                             </tr>
-                            @foreach ($modulActive->children as $subkey => $submodul)
+                            @foreach ($daftarSubmodul as $subkey => $submodul)
                             <tr>
                                 <td class="padat">
                                     <input id="m{{ $key + 1 . '.' . ($subkey + 1) }}" class="m{{ $key + 1 }}"
@@ -295,7 +305,12 @@
 
             // Inisialisasi checkall saat halaman dimuat
             @foreach ($moduls as $key => $modulActive)
-                @if (!$modulActive->children->isEmpty())
+                @php
+                    $daftarSubmodulInit = $modulActive->children->flatMap(
+                        fn ($item) => $item->children->isNotEmpty() ? $item->children : collect([$item])
+                    );
+                @endphp
+                @if (!$daftarSubmodulInit->isEmpty())
                     updateCheckAll('m{{ $key + 1 }}');
                 @endif
             @endforeach

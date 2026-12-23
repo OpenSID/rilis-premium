@@ -152,15 +152,22 @@
                     }
                 });
 
+                {{-- The chart keeps its export width as a minimum, so on narrow screens it is not squeezed
+                     past the screen edge. The figure scrolls sideways instead and starts at the chart centre.
+                     min-width: 0 overrides the 360px minimum from bagan.css, which would make the figure wider
+                     than its box, and the box hides overflow, so the right end of the chart could not be reached. --}}
                 $sotkList.html(`
                     <center>
-                        <figure class="highcharts-figure" style="max-width: 100%;">
-                            <div id="container-sotk" style="max-width: 100%;"></div>
+                        <figure class="highcharts-figure" style="min-width: 0; max-width: 100%; overflow-x: auto;">
+                            <div id="container-sotk" style="min-width: 800px;"></div>
                         </figure>
                     </center>
                 `);
 
                 loadHighcharts(strukturPemerintah, strukturSotk);
+
+                const figure = $sotkList.find('figure').get(0);
+                figure.scrollLeft = (figure.scrollWidth - figure.clientWidth) / 2;
             });
         }
 

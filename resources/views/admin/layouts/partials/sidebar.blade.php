@@ -50,12 +50,41 @@
                         </a>
                         <ul @class(['treeview-menu', 'active' => $modul_ini == $mod['slug']])>
                             @foreach ($mod['childrens'] as $submod)
-                                <li @class(['active' => $sub_modul_ini == $submod['slug']])>
-                                    <a href="{{ url($submod['url']) }}">
-                                        <i @class(['fa', $submod['ikon'] ?? 'fa-circle-o', 'text-red' => $sub_modul_ini == $submod['slug']])></i>
-                                        {{ $submod['modul'] }}
-                                    </a>
-                                </li>
+                                @php
+                                    // For a three-level submenu (such as Prodeskel > "Data Tahun
+                                    // Berjalan" > DDK/Potensi/Perkembangan), the grandparent row
+                                    // is marked active/open not only by its own slug, but also
+                                    // when the currently open page is one of its children.
+                                    $adaCucu     = ! empty($submod['childrens']) && is_array($submod['childrens']);
+                                    $cucuAktif   = $adaCucu && collect($submod['childrens'])->contains('slug', $sub_modul_ini);
+                                    $submodAktif = $sub_modul_ini == $submod['slug'] || $cucuAktif;
+                                @endphp
+                                @if ($adaCucu)
+                                    <li @class(['treeview', 'active' => $submodAktif])>
+                                        <a href="{{ ! empty($submod['url']) ? url($submod['url']) : '#' }}">
+                                            <i @class(['fa', $submod['ikon'] ?? 'fa-circle-o', 'text-red' => $submodAktif])></i>
+                                            {{ $submod['modul'] }}
+                                            <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                                        </a>
+                                        <ul @class(['treeview-menu', 'active' => $submodAktif])>
+                                            @foreach ($submod['childrens'] as $cucu)
+                                                <li @class(['active' => $sub_modul_ini == $cucu['slug']])>
+                                                    <a href="{{ url($cucu['url']) }}">
+                                                        <i @class(['fa', $cucu['ikon'] ?? 'fa-circle-o', 'text-red' => $sub_modul_ini == $cucu['slug']])></i>
+                                                        {{ $cucu['modul'] }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </li>
+                                @else
+                                    <li @class(['active' => $submodAktif])>
+                                        <a href="{{ url($submod['url']) }}">
+                                            <i @class(['fa', $submod['ikon'] ?? 'fa-circle-o', 'text-red' => $submodAktif])></i>
+                                            {{ $submod['modul'] }}
+                                        </a>
+                                    </li>
+                                @endif
                             @endforeach
                         </ul>
                     </li>

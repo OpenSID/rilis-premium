@@ -9,6 +9,7 @@
         </div>
 
         <form id="validasi" class="login-form" action="{{ $form_action }}" method="POST">
+            @csrf
             <div class="form-group">
                 <input
                     id="identifier"
@@ -28,7 +29,7 @@
 
         </form>
 
-        <a href="{{ site_url('siteman') }}" class="btn">
+        <a href="{{ route('siteman.index') }}" class="btn">
             <i class="fa fa-mobile"></i> Kembali ke Login Password
         </a>
 @endsection

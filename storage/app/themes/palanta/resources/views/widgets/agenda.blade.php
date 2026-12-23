@@ -19,7 +19,7 @@
 							@foreach ($hari_ini as $agenda)
 								<table width="100%" class="tableagenda">
 									<tr>
-										<th colspan="3" style="padding:10px 0 3px !important;"><a href="{{ $agenda['url_slug'] }}">{{ $agenda['judul'] }}</a></th>
+										<th colspan="3" style="padding:10px 0 3px !important;"><a href="{{ url('artikel/'.buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></th>
 									</tr>
 									<tr>
 										<td>Waktu</td><td width="20px">:</td><td>{{ tgl_indo2($agenda['tgl_agenda'])}}</td>
@@ -37,7 +37,7 @@
 							@foreach ($yad as $agenda)
 								<table width="100%" class="tableagenda">
 									<tr>
-										<th colspan="3" style="padding:10px 0 3px !important;"><a href="{{ ci_route('artikel/'.buat_slug($agenda))}}">{{ $agenda['judul'] }}</a></th>
+										<th colspan="3" style="padding:10px 0 3px !important;"><a href="{{ url('artikel/'.buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></th>
 									</tr>
 									<tr>
 										<td>Waktu</td><td width="20px">:</td><td>{{ tgl_indo2($agenda['tgl_agenda'])}}</td>
@@ -60,7 +60,7 @@
 						@foreach ($lama as $agenda)
 							<table width="100%" class="tableagenda">
 								<tr>
-									<th colspan="3" style="padding:10px 0 3px !important;"><a href="{{ $agenda['url_slug'] }}">{{ $agenda['judul'] }}</a></th>
+									<th colspan="3" style="padding:10px 0 3px !important;"><a href="{{ url('artikel/'.buat_slug($agenda)) }}">{{ $agenda['judul'] }}</a></th>
 								</tr>
 								<tr>
 									<td>Waktu</td><td width="20px">:</td><td>{{ tgl_indo2($agenda['tgl_agenda'])}}</td>

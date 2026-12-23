@@ -133,13 +133,21 @@
                     strukturSotk.push(['BPD', 'LPM']);
                 @endif
 
+                // An empty column makes Highcharts shrink every node to an unlabelled circle, so the levels in
+                // use are mapped onto consecutive columns. Column 0 stays reserved for BPD and LPM when they are drawn.
+                const firstColumn = {{ $ada_bpd ? 1 : 0 }};
+                const tingkatList = [...new Set(
+                    pemerintah.map(item => parseInt(item.attributes.bagan_tingkat)).filter(tingkat => tingkat > 0)
+                )].sort((a, b) => a - b);
+
                 pemerintah.forEach(item => {
+                    const tingkat = parseInt(item.attributes.bagan_tingkat);
                     const data = {
                         id: parseInt(item.id),
                         title: item.attributes.nama_jabatan,
                         name: item.attributes.nama,
                         image: item.attributes.foto,
-                        column: item.attributes.bagan_tingkat || undefined,
+                        column: tingkat > 0 ? firstColumn + tingkatList.indexOf(tingkat) : undefined,
                         offset: item.attributes.bagan_offset || undefined,
                         layout: item.attributes.bagan_layout || undefined,
                         color: item.attributes.bagan_warna || undefined,

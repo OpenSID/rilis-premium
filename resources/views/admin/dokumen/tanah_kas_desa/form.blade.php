@@ -62,7 +62,7 @@
                                     type="text"
                                     onkeyup="isi_luas()"
                                     min="0"
-                                    class="form-control input-sm number autoselect required"
+                                    class="form-control input-sm number luas_desimal autoselect required"
                                     value="{{ old('luas', $main?->luas ?: 0) }}"
                                     id="luas"
                                     name="luas"
@@ -100,7 +100,7 @@
                                             onkeyup="dinamic_perolehan()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('asli_milik_desa', $main?->asli_milik_desa ?: 0) }}"
                                             id="asli_milik_desa"
                                             name="asli_milik_desa"
@@ -119,7 +119,7 @@
                                             onkeyup="dinamic_perolehan()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('pemerintah', $main?->pemerintah ?: 0) }}"
                                             id="pemerintah"
                                             name="pemerintah"
@@ -138,7 +138,7 @@
                                             onkeyup="dinamic_perolehan()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('provinsi', $main?->provinsi ?: 0) }}"
                                             id="provinsi"
                                             name="provinsi"
@@ -158,7 +158,7 @@
                                             onkeyup="dinamic_perolehan()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('kabupaten_kota', $main?->kabupaten_kota ?: 0) }}"
                                             id="kabupaten_kota"
                                             name="kabupaten_kota"
@@ -177,7 +177,7 @@
                                             onkeyup="dinamic_perolehan()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('lain_lain', $main?->lain_lain ?: 0) }}"
                                             id="lain_lain"
                                             name="lain_lain"
@@ -215,7 +215,7 @@
                                             onkeyup="dinamic_jenis_tkd()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('sawah', $main?->sawah ?: 0) }}"
                                             id="sawah"
                                             name="sawah"
@@ -234,7 +234,7 @@
                                             onkeyup="dinamic_jenis_tkd()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('tegal', $main?->tegal ?: 0) }}"
                                             id="tegal"
                                             name="tegal"
@@ -253,7 +253,7 @@
                                             onkeyup="dinamic_jenis_tkd()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('kebun', $main?->kebun ?: 0) }}"
                                             id="kebun"
                                             name="kebun"
@@ -272,7 +272,7 @@
                                             onkeyup="dinamic_jenis_tkd()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('tambak_kolam', $main?->tambak_kolam ?: 0) }}"
                                             id="tambak_kolam"
                                             name="tambak_kolam"
@@ -292,7 +292,7 @@
                                             onkeyup="dinamic_jenis_tkd()"
                                             type="text"
                                             min="0"
-                                            class="form-control input-sm number autoselect required"
+                                            class="form-control input-sm number luas_desimal autoselect required"
                                             value="{{ old('tanah_kering_darat', $main?->tanah_kering_darat ?: 0) }}"
                                             id="tanah_kering_darat"
                                             name="tanah_kering_darat"
@@ -316,7 +316,7 @@
                                     Batas</label>
                                 <div class="col-sm-12">
                                     <div class="input-group">
-                                        <input type="text" min="0" class="form-control input-sm number autoselect required" value="{{ old('ada_patok', $main?->ada_patok ?: 0) }}" id="ada_patok" name="ada_patok" />
+                                        <input type="text" min="0" class="form-control input-sm number luas_desimal autoselect required" value="{{ old('ada_patok', $main?->ada_patok ?: 0) }}" id="ada_patok" name="ada_patok" />
                                         <span class="input-group-addon input-sm" id="koefisien_dasar_bangunan-addon">M<sup>2</sup></span>
                                     </div>
                                 </div>
@@ -328,7 +328,7 @@
                                     Tanda Batas</label>
                                 <div class="col-sm-12">
                                     <div class="input-group">
-                                        <input type="text" min="0" class="form-control input-sm number autoselect required" value="{{ old('tidak_ada_patok', $main?->tidak_ada_patok ?: 0) }}" id="tidak_ada_patok" name="tidak_ada_patok" />
+                                        <input type="text" min="0" class="form-control input-sm number luas_desimal autoselect required" value="{{ old('tidak_ada_patok', $main?->tidak_ada_patok ?: 0) }}" id="tidak_ada_patok" name="tidak_ada_patok" />
                                         <span class="input-group-addon input-sm" id="koefisien_dasar_bangunan-addon">M<sup>2</sup></span>
                                     </div>
                                 </div>
@@ -345,7 +345,7 @@
                                     Nama</label>
                                 <div class="col-sm-12">
                                     <div class="input-group">
-                                        <input type="text" min="0" class="form-control input-sm number autoselect required" value="{{ old('ada_papan_nama', $main?->ada_papan_nama ?: 0) }}" id="ada_papan_nama" name="ada_papan_nama" />
+                                        <input type="text" min="0" class="form-control input-sm number luas_desimal autoselect required" value="{{ old('ada_papan_nama', $main?->ada_papan_nama ?: 0) }}" id="ada_papan_nama" name="ada_papan_nama" />
                                         <span class="input-group-addon input-sm" id="koefisien_dasar_bangunan-addon">M<sup>2</sup></span>
                                     </div>
                                 </div>
@@ -357,7 +357,7 @@
                                     Papan Nama</label>
                                 <div class="col-sm-12">
                                     <div class="input-group">
-                                        <input type="text" min="0" class="form-control input-sm number autoselect required" value="{{ old('tidak_ada_papan_nama', $main?->tidak_ada_papan_nama ?: 0) }}" id="tidak_ada_papan_nama" name="tidak_ada_papan_nama" />
+                                        <input type="text" min="0" class="form-control input-sm number luas_desimal autoselect required" value="{{ old('tidak_ada_papan_nama', $main?->tidak_ada_papan_nama ?: 0) }}" id="tidak_ada_papan_nama" name="tidak_ada_papan_nama" />
                                         <span class="input-group-addon input-sm" id="koefisien_dasar_bangunan-addon">M<sup>2</sup></span>
                                     </div>
                                 </div>
@@ -414,6 +414,7 @@
             var view = "{{ $view_mark }}";
 
             if (1 == view) {
+                tampilkan_asal_tanah($('#pemilik_asal').val());
                 $("#pemilik_asal").attr("disabled", true);
                 $("#letter_c_persil").attr("disabled", true);
                 $("#kelas").attr("disabled", true);
@@ -438,9 +439,8 @@
                 $("#mutasi").attr("disabled", true);
                 $("#keterangan").attr("disabled", true);
                 $('#form_footer').hide();
-                pilih_asal_tanah($('#pemilik_asal').val());
             } else if (view == 2) {
-                pilih_asal_tanah($('#pemilik_asal').val());
+                tampilkan_asal_tanah($('#pemilik_asal').val());
             } else {
                 $("#view_asli_milik_desa").hide();
                 $("#view_pemerintah").hide();
@@ -450,10 +450,15 @@
             }
         });
 
+        // Binary floating point turns 0.1 + 0.2 into 0.30000000000000004, so totals are rounded to the two decimals that are stored.
+        function bulatkan_luas(luas) {
+            return Math.round(luas * 100) / 100;
+        }
+
         function isi_luas() {
             var luas = $('#luas').val();
 
-            if (parseInt(luas) >= 0 && $('#pemilik_asal').val()) {
+            if (parseFloat(luas) >= 0 && $('#pemilik_asal').val()) {
                 $('#input_luas').show();
             } else {
                 $('#input_luas').hide();
@@ -473,7 +478,7 @@
                 parseFloat($('#kabupaten_kota').val()) +
                 parseFloat($('#lain_lain').val());
 
-            return res;
+            return bulatkan_luas(res);
         }
 
         function dinamic_jenis_tkd() {
@@ -484,23 +489,16 @@
                 parseFloat($('#tambak_kolam').val()) +
                 parseFloat($('#tanah_kering_darat').val());
 
-            return res;
-        }
-
-        function reset_hide_section(param) {
-            $("#luas").val(0);
-            var field = param.substring(5, param.length);
-            $("#" + field).val(0);
-            $("#" + param).hide();
-        }
-
-        function reset_show_section(param) {
-            var field = param.substring(5, param.length);
-            $("#" + field).val(0);
-            $("#" + param).show();
+            return bulatkan_luas(res);
         }
 
         function reset_field() {
+            $('#luas').val(0)
+            $('#asli_milik_desa').val(0)
+            $('#pemerintah').val(0)
+            $('#provinsi').val(0)
+            $('#kabupaten_kota').val(0)
+            $('#lain_lain').val(0)
             $('#sawah').val(0)
             $('#tegal').val(0)
             $('#kebun').val(0)
@@ -513,55 +511,53 @@
         }
 
         function pilih_asal_tanah(param) {
+            reset_field();
+            tampilkan_asal_tanah(param);
+        }
+
+        // Opening a saved record only shows its sections. The areas are cleared when the operator picks another land origin.
+        function tampilkan_asal_tanah(param) {
             if (1 == param) {
                 $("#view_label_asal_tanah").hide();
                 $("#luas").attr('disabled', false);
                 var hideView = ["view_pemerintah", "view_provinsi", "view_kabupaten_kota", "view_lain_lain"];
-                hideView.forEach(reset_hide_section);
+                $('#' + hideView.join(', #')).hide();
                 var showView = ["view_asli_milik_desa"];
-                showView.forEach(reset_show_section);
+                $('#' + showView.join(', #')).show();
                 $("#catatan_perolehan_tkd").text('Catatan : Luas Tanah Total = Asli Milik Desa');
                 $("#catatan_jenis_tkd").text('Catatan : Luas Tanah Total = sawah + Tegal + Kebun + Tambak / Kolam + Tanah Kering / Darat');
-
-                reset_field();
             } else if (2 == param) {
                 $("#view_label_asal_tanah").hide();
                 $("#luas").attr('disabled', false);
                 var hideView = ["view_asli_milik_desa", "view_lain_lain"];
-                hideView.forEach(reset_hide_section);
+                $('#' + hideView.join(', #')).hide();
                 var showView = ["view_pemerintah", "view_provinsi", "view_kabupaten_kota"];
-                showView.forEach(reset_show_section);
+                $('#' + showView.join(', #')).show();
                 $("#catatan_perolehan_tkd").text('Catatan : Luas Tanah Total = Bantuan Pemerintah + Bantuan Provinsi + Bantuan Kabupaten / Kota');
                 $("#catatan_jenis_tkd").text('Catatan : Luas Tanah Total = sawah + Tegal + Kebun + Tambak / Kolam + Tanah Kering / Darat');
-
-                reset_field();
             } else if (3 == param) {
                 $("#view_label_asal_tanah").hide();
                 $("#luas").attr('disabled', false);
                 var hideView = ["view_asli_milik_desa", "view_pemerintah", "view_provinsi", "view_kabupaten_kota"];
-                hideView.forEach(reset_hide_section);
+                $('#' + hideView.join(', #')).hide();
                 var showView = ["view_lain_lain"];
-                showView.forEach(reset_show_section);
+                $('#' + showView.join(', #')).show();
                 $("#catatan_perolehan_tkd").text('Catatan : Luas Tanah Total = Lain - lain');
                 $("#catatan_jenis_tkd").text('Catatan : Luas Tanah Total = sawah + Tegal + Kebun + Tambak / Kolam + Tanah Kering / Darat');
-
-                reset_field();
             } else {
                 $("#view_label_asal_tanah").show();
                 $("#luas").attr('disabled', true);
                 var hideView = ["view_asli_milik_desa", "view_pemerintah", "view_provinsi", "view_kabupaten_kota", "view_lain_lain"];
-                hideView.forEach(reset_hide_section);
+                $('#' + hideView.join(', #')).hide();
                 $("#catatan_perolehan_tkd").text('');
                 $("#catatan_jenis_tkd").text('');
-
-                reset_field();
             }
 
             isi_luas();
         }
 
         function submit_form() {
-            var luas = $('#luas').val();
+            var luas = parseFloat($('#luas').val());
             var dinLuas = dinamic_perolehan();
             var dinTKD = dinamic_jenis_tkd();
             $("#notification").remove();

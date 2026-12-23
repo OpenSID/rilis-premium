@@ -2,8 +2,6 @@
 
 @push('styles')
 <style>
-    .pagination-link { @apply py-2 px-3 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white disabled:opacity-50 disabled:cursor-not-allowed; border-radius: 0 !important; }
-    .pagination-link.active { @apply z-10 text-blue-600 border-blue-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-700 dark:text-white; }
     .swiper-container { z-index: 0; } 
     .swiper-button-next, .swiper-button-prev { color: white !important; transform: scale(0.7); text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 </style>
@@ -13,7 +11,7 @@
 <div x-data="lapakData()" x-init="init()" class="bg-[var(--bg-color-card)] p-6 shadow-xl border border-[var(--border-color)] -mt-16 relative z-10">
     <nav role="navigation" aria-label="navigation" class="breadcrumb text-sm mb-4">
         <ol class="flex items-center justify-center space-x-2 text-gray-500 dark:text-gray-400">
-            <li><a href="{{ site_url() }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
+            <li><a href="{{ url('/') }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
             <li><span class="mx-2">/</span></li>
             <li aria-current="page" class="font-medium text-gray-700 dark:text-gray-300">Lapak</li>
         </ol>
@@ -114,12 +112,13 @@
 @endsection
 
 @push('scripts')
+@include('theme::commons.pagination-api')
 <script>
     function lapakData() {
         return {
             produkList: [], kategoriList: [], isLoading: true, errorMessage: '',
             modalPetaOpen: false, modalPetaTitle: '', mapPelapak: null,
-            filterKategori: '', filterSearch: '', pagination: {},
+            filterKategori: '', filterSearch: '',
             init() { 
                 this.loadKategori(); 
                 this.loadProduk(1); 
@@ -150,13 +149,14 @@
                     })
                     .then(data => {
                         this.produkList = data.data;
-                        this.pagination = { links: data.links, meta: data.meta.pagination };
-                        this.$nextTick(() => { this.initSwipers(); this.renderPagination(); });
+                        this.$nextTick(() => this.initSwipers());
+                        renderApiPagination(document.getElementById('pagination-container'), data.meta.pagination, page => this.loadProduk(page));
                         this.isLoading = false;
                     })
                     .catch(error => {
                         console.error('Error fetching lapak:', error);
                         this.errorMessage = 'Gagal memuat data dari server. Kemungkinan ada kesalahan pada data produk di database.';
+                        document.getElementById('pagination-container').innerHTML = '';
                         this.isLoading = false;
                     });
             },
@@ -190,21 +190,6 @@
                         mapContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-gray-500 bg-gray-100">Lokasi tidak tersedia.</div>';
                     }
                 });
-            },
-            renderPagination() {
-                const container = document.getElementById('pagination-container');
-                const { links, meta } = this.pagination;
-                if (!links || !meta || meta.total_pages <= 1) { container.innerHTML = ''; return; }
-                let html = `<nav class="flex items-center justify-between"><div class="hidden sm:block"><p class="text-sm text-gray-700 dark:text-gray-400">Menampilkan <span class="font-medium">${meta.from}</span> sampai <span class="font-medium">${meta.to}</span> dari <span class="font-medium">${meta.total}</span> hasil</p></div><div class="flex-1 flex justify-between sm:justify-end"><ul class="inline-flex items-center -space-x-px">`;
-                html += `<li><button @click="loadProduk(${meta.current_page - 1})" ${meta.current_page === 1 ? 'disabled' : ''} class="pagination-link rounded-l-md">Sebelumnya</button></li>`;
-                for (let i = 1; i <= meta.last_page; i++) {
-                    if (i === meta.current_page) { html += `<li><button class="pagination-link active">${i}</button></li>`; } 
-                    else if (i === 1 || i === meta.last_page || Math.abs(i - meta.current_page) < 2) { html += `<li><button @click="loadProduk(${i})" class="pagination-link">${i}</button></li>`; } 
-                    else if (Math.abs(i - meta.current_page) === 2) { html += `<li><span class="pagination-link dots">...</span></li>`; }
-                }
-                html += `<li><button @click="loadProduk(${meta.current_page + 1})" ${meta.current_page === meta.last_page ? 'disabled' : ''} class="pagination-link rounded-r-md">Berikutnya</button></li>`;
-                html += `</ul></div></nav>`;
-                container.innerHTML = html;
             }
         };
     }

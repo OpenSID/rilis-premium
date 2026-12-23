@@ -23,14 +23,11 @@
         <div class="col-md-8 col-lg-9">
             <div class="box box-info">
                 <div class="box-header with-border">
-                    <form id="validasi" action="{{ ci_route('analisis_statistik_jawaban.' . $analisis_master['id'] . '.cetak') }}" method="POST" target="_blank">
-                        <button name="tipe" value="cetak" type="submit" class="btn btn-social bg-purple btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-print"></i> Cetak</button>
-                        <button name="tipe" value="unduh" type="submit" class="btn btn-social bg-navy btn-sm btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" target="_blank"><i class="fa fa-download"></i> Unduh</button>
-                        <input type="hidden" name="params">
-                        @include('admin.layouts.components.tombol_kembali', ['url' => ci_route('analisis_master.menu', $analisis_master['id']), 'label' => $analisis_master['nama']])
-
-                    </form>
-
+                    @include('admin.layouts.components.tombol_cetak_unduh', [
+                        'cetak' => route('analisis_statistik_jawaban.ajax_cetak', ['master' => $analisis_master['id'], 'aksi' => 'cetak']),
+                        'unduh' => route('analisis_statistik_jawaban.ajax_cetak', ['master' => $analisis_master['id'], 'aksi' => 'unduh']),
+                    ])
+                    @include('admin.layouts.components.tombol_kembali', ['url' => route('analisis_master.menu', ['id' => $analisis_master['id']]), 'label' => $analisis_master['nama']])
                 </div>
                 <div class="box-header with-border">
                     <h5>Analisis Statistik Jawaban - <a href="{{ ci_route("analisis_master.menu.{$analisis_master['id']}") }}">{{ $analisis_master['nama'] }}</a>
@@ -209,16 +206,6 @@
             })
             $('select[name=act_analisis]').change(function() {
                 TableData.column(9).search($(this).val()).draw();
-            })
-
-            $(document).ready(function() {
-                $('form#validasi').submit(function() {
-                    refreshFormCsrf()
-                    let _objParams = $('#tabeldata').DataTable().ajax.params()
-                    delete(_objParams.draw)
-                    delete(_objParams.search)
-                    $('form#validasi').find(`input[name=params])`).val(JSON.stringify(_objParams))
-                })
             })
         });
     </script>

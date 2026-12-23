@@ -1,4 +1,4 @@
-{{-- Lestari memakai posisi absolute/fixed pada .mainarea, .homepage, dan header, jadi widget tidak dirender di sini, melainkan oleh partials/widget/bagian (di bawah menu, di beranda setelah hero, dan sebelum footer) serta kolom kiri di baris detail artikel. --}}
+{{-- Lestari memakai posisi absolute/fixed pada .mainarea, .homepage, dan header, jadi widget tidak dirender di sini, melainkan oleh partial beranda/widget_atas, widget_bawah, dan widget_posisi (di bawah menu, di beranda setelah hero, dan sebelum footer). --}}
 @yield('layout')
 @if (function_exists('widget_aktif'))
     <style>

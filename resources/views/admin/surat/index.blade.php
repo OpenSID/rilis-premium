@@ -116,9 +116,7 @@
                         orderable: true
                     }
                 ],
-                order: [
-                    [2, 'asc']
-                ],
+                order: [],
                 pageLength: 25,
                 createdRow: function(row, data, dataIndex) {
                     if (data.jenis == 2 || data.jenis == 4) {

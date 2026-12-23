@@ -4,7 +4,7 @@
 <div class="bg-[var(--bg-color-card)] p-6 shadow-xl border border-[var(--border-color)] -mt-16 relative z-10">
     <nav role="navigation" aria-label="navigation" class="breadcrumb text-sm mb-4">
         <ol class="flex items-center justify-center space-x-2 text-gray-500 dark:text-gray-400">
-            <li><a href="{{ site_url() }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
+            <li><a href="{{ url('/') }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
             <li><span class="mx-2">/</span></li>
             <li aria-current="page" class="font-medium text-gray-700 dark:text-gray-300">Pembangunan</li>
         </ol>
@@ -18,18 +18,17 @@
     <div id="pembangunan-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
     </div>
 
-    <div class="mt-8">
-        @include('theme::commons.paging')
-    </div>
+    <div id="pagination-container" class="mt-8"></div>
 </div>
 @endsection
 
 @push('scripts')
+@include('theme::commons.pagination-api')
 <script type="text/javascript">
     document.addEventListener("DOMContentLoaded", function () {
         const pembangunanList = document.getElementById('pembangunan-list');
-        const paginationContainer = document.querySelector('.pagination-container');
-        const apiPembangunan = '{{ ci_route('internal_api.pembangunan') }}';
+        const paginationContainer = document.getElementById('pagination-container');
+        const apiPembangunan = '{{ route('api.pembangunan') }}';
         const pageSize = 6;
 
         function formatRupiah(angka) {
@@ -48,7 +47,7 @@
                     pembangunanList.innerHTML = '';
                     if (!data.data || data.data.length === 0) {
                         pembangunanList.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">Tidak ada data pembangunan untuk ditampilkan.</div>`;
-                        if (paginationContainer) paginationContainer.innerHTML = '';
+                        paginationContainer.innerHTML = '';
                         return;
                     }
 
@@ -56,13 +55,12 @@
                         pembangunanList.insertAdjacentHTML('beforeend', createCard(item.attributes));
                     });
                     
-                    if (paginationContainer && data.links) {
-                        paginationContainer.innerHTML = data.links;
-                    }
+                    renderApiPagination(paginationContainer, data.meta.pagination, loadPembangunan);
                 })
                 .catch(error => {
                     console.error("Error fetching data:", error);
                     pembangunanList.innerHTML = `<div class="col-span-full text-center py-12 text-red-500">Terjadi kesalahan saat memuat data.</div>`;
+                    paginationContainer.innerHTML = '';
                 });
         }
 
@@ -101,13 +99,6 @@
         }
         
         loadPembangunan(1);
-
-        $('body').on('click', '.pagination a', function(e) {
-            e.preventDefault();
-            const url = new URL($(this).attr('href'));
-            const page = url.searchParams.get('page[number]');
-            loadPembangunan(page);
-        });
     });
 </script>
 @endpush

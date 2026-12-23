@@ -83,9 +83,7 @@
                         name: 'nama',
                     },
                 ],
-                order: [
-                    [3, 'asc']
-                ],
+                order: [],
                 pageLength: 10,
                 createdRow: function(row, data, dataIndex) {
                     if (data.jenis == 1 || data.jenis == 2) {

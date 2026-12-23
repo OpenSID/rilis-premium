@@ -87,10 +87,13 @@
         <script>
             function recaptchaErrorCallback() {
                 $.ajax({
-                    url: '{{ url('siteman/matikan-captcha') }}',
+                    url: '{{ route('siteman.matikan-captcha') }}',
                     type: 'post',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
                     success: function(response) {
-                        window.location.href = '{{ url('siteman') }}';
+                        window.location.href = '{{ route('siteman.index') }}';
                     },
                     error: function(xhr, status, error) {
                         console.error('Error in captcha disabling request:', error);

@@ -31,9 +31,13 @@
     <div class="lv-bagikan" aria-label="Bagikan kegiatan" data-lv-pemb-bagikan hidden>
         <span class="lv-bagikan__label">Bagikan</span>
         <a href="https://www.facebook.com/sharer.php?u={{ urlencode($lvTautan) }}" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke Facebook">{!! $svg('facebook') !!}</a>
-        <a href="https://api.whatsapp.com/send?text={{ urlencode($lvTautan) }}" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke WhatsApp">{!! $svg('wa') !!}</a>
-        <a href="https://telegram.me/share/url?url={{ urlencode($lvTautan) }}" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke Telegram">{!! $svg('send') !!}</a>
+        {{-- Tautan awal hanya memuat alamat halaman; judul kegiatan baru diketahui setelah data dimuat, lalu dilengkapi skrip (data-lv-bagikan) --}}
+        <a href="https://api.whatsapp.com/send?text={{ urlencode($lvTautan) }}" data-lv-bagikan="wa" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke WhatsApp">{!! $svg('wa') !!}</a>
+        <a href="https://telegram.me/share/url?url={{ urlencode($lvTautan) }}" data-lv-bagikan="tg" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke Telegram">{!! $svg('send') !!}</a>
+        <a href="https://twitter.com/intent/tweet?url={{ urlencode($lvTautan) }}" data-lv-bagikan="x" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke X (Twitter)">{!! $svg('twitter') !!}</a>
+        <a href="mailto:?subject={{ rawurlencode('Kegiatan pembangunan') }}&body={{ rawurlencode($lvTautan) }}" data-lv-bagikan="mail" aria-label="Kirim lewat email">{!! $svg('mail') !!}</a>
         <button type="button" data-lv-salin="{{ $lvTautan }}" aria-label="Salin tautan">{!! $svg('link') !!}</button>
+        <button type="button" data-lv-cetak aria-label="Cetak kegiatan">{!! $svg('print') !!}</button>
         <span class="lv-bagikan__info" data-lv-salin-info role="status" aria-live="polite"></span>
     </div>
 

@@ -745,7 +745,7 @@ foreach ([
             <td>16.</td>
             <td colspan="12">Kepercayaan </td>
             <td class="kanan">:</td>
-            <td class="kotak padat tengah"><?= $input['kepercayaan_perkawinan'] ?></td>
+            <td class="kotak padat tengah"><?= $input['kepercayaan_perkawinan'] ?? '' ?></td>
         </tr>
         <tr>
             <td>17.</td>
@@ -1115,13 +1115,13 @@ foreach ([
             <td>1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($surat->url_surat == 'surat-keterangan-kelahiran' ? '' : $input['nik_kematian'], 16); ?>
+            <?= kotak($surat->url_surat == 'surat-keterangan-kelahiran' ? '' : ($input['nik_kematian'] ?? ''), 16); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <?= kotak($surat->url_surat == 'surat-keterangan-kelahiran' ? '' : $input['nama_kematian'], 34); ?>
+            <?= kotak($surat->url_surat == 'surat-keterangan-kelahiran' ? '' : ($input['nama_kematian'] ?? ''), 34); ?>
         </tr>
         <tr>
             <td>3.</td>
@@ -2089,7 +2089,7 @@ foreach ([
             <tr style="height: 18px;">
                 <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= str_pad('.', 50, '.', STR_PAD_LEFT); ?>)</strong></td>
                 <td style="width: 40%; height: 18px;"> </td>
-                <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= padded_string_center(strtoupper($input['nama_pelapor']), 30) ?>)</strong></td>
+                <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= padded_string_center(strtoupper($input['nama_pelapor'] ?? ''), 30) ?>)</strong></td>
             </tr>
             <tr style="height: 18px;">
                 <td style="width: 30%; height: 18px;"> </td>

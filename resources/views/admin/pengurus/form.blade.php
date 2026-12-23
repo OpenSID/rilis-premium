@@ -2,7 +2,10 @@
 @include('admin.layouts.components.datetime_picker')
 @include('admin.layouts.components.asset_validasi')
 
-@php $pemerintah = 'Staf ' . ucwords(setting('sebutan_pemerintah_desa')) @endphp
+@php
+    $pemerintah = 'Staf ' . ucwords(setting('sebutan_pemerintah_desa'));
+    $tidakTerdata = empty($individu) && (session()->hasOldInput() || ! empty($pamong));
+@endphp
 @section('title')
     <h1>
         {{ $pemerintah }}
@@ -28,7 +31,7 @@
                     <div class="form-group">
                         <label class="col-xs-12 col-sm-4 col-lg-2 control-label" for="pengurus">Data Staf</label>
                         <div class="btn-group col-xs-12 col-sm-8" data-toggle="buttons">
-                            <label for="pengurus_1" class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 form-check-label @if (empty($pamong) || ! empty($individu)) active @endif">
+                            <label for="pengurus_1" class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 form-check-label @if (! $tidakTerdata) active @endif">
                                 <input
                                     id="pengurus_1"
                                     type="radio"
@@ -36,12 +39,12 @@
                                     class="form-check-input"
                                     type="radio"
                                     value="1"
-                                    @if (empty($pamong) || !empty($individu)) checked @endif
+                                    @if (! $tidakTerdata) checked @endif
                                     autocomplete="off"
                                     onchange="pengurus_asal(this.value);"
                                 > Dari Database Penduduk
                             </label>
-                            <label for="pengurus_2" class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 form-check-label @if (! empty($pamong) && empty($individu)) active @endif">
+                            <label for="pengurus_2" class="btn btn-info btn-sm col-xs-6 col-sm-5 col-lg-3 form-check-label @if ($tidakTerdata) active @endif">
                                 <input
                                     id="pengurus_2"
                                     type="radio"
@@ -49,7 +52,7 @@
                                     class="form-check-input"
                                     type="radio"
                                     value="2"
-                                    @if (!empty($pamong) && empty($individu)) checked @endif
+                                    @if ($tidakTerdata) checked @endif
                                     autocomplete="off"
                                     onchange="pengurus_asal(this.value);"
                                 > Tidak Terdata
@@ -302,7 +305,8 @@
                     <div class="form-group">
                         <label class="col-sm-4 control-label" for="pamong_masajab">Masa Jabatan (Usia/Periode)</label>
                         <div class="col-sm-7">
-                            <input name="pamong_masajab" class="form-control input-sm" type="text" placeholder="Contoh: 6 Tahun Periode Pertama (2015 s/d 2021)" value="{{ old('pamong_masajab', $pamong?->pamong_masajab) }}" />
+                            <input name="pamong_masajab" class="form-control input-sm" type="text" placeholder="Contoh: 6 Tahun Periode Pertama (2015 s/d 2021)" maxlength="120" value="{{ old('pamong_masajab', $pamong?->pamong_masajab) }}" />
+                            <p class="help-block small">Maksimal 120 karakter.</p>
                         </div>
                     </div>
                     <div class="form-group">

@@ -36,6 +36,7 @@
                             <th class="padat">NO</th>
                             <th class="aksi">AKSI</th>
                             <th class="padat">NO ANTREAN</th>
+                            <th class="padat">KODE PERMOHONAN</th>
                             <th class="padat">NIK</th>
                             <th class="padat">NAMA PENDUDUK</th>
                             <th class="padat">NO HP AKTIF</th>
@@ -87,6 +88,12 @@
                         orderable: true
                     },
                     {
+                        data: 'kode_lacak',
+                        class: 'padat',
+                        searchable: true,
+                        orderable: false
+                    },
+                    {
                         data: 'penduduk.nik',
                         name: 'penduduk.nik',
                         class: 'padat',
@@ -127,7 +134,7 @@
                     },
                 ],
                 order: [
-                    [8, 'desc']
+                    [9, 'desc']
                 ],
                 pageLength: 25
             });

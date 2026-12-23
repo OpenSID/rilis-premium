@@ -12,7 +12,8 @@
     color: #333;
     font-weight: bold;
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .graph {
     padding-top: 4px;
@@ -183,131 +184,132 @@
       //Eksekusi chart dengan for loop
       chartData.forEach(function(subData, idx) {
         if (subData['nama']) {
-          if ((!subData['realisasi'] && !subData['anggaran'])) {
+          // Sums arrive as strings such as "0.00", which are truthy, so compare them as numbers.
+          var anggaran = parseFloat(subData['anggaran']) || 0;
+          var realisasi = parseFloat(subData['realisasi']) || 0;
+          if (!realisasi && !anggaran) {
             $("#grafik-container").append(
               "<div class='graph-sub' id='graph-sub-" + idx + "'>" + subData['nama'] + "</div><div id='graph-" + idx + "' class='graph-not-available'>Data tidak tersedia.</div>");
           } else {
-            if (!isNaN(subData['anggaran'])) {
-              var persentase = parseInt(subData['persen']);
-              
-              persentase = Math.round(persentase);
-              $("#grafik-container").append(
-                "<div class='graph-sub' id='graph-sub-" + idx + "'>" + subData['nama'] + "</div><div id='graph-" + idx + "' class='graph'></div>");
-              Highcharts.chart("graph-" + idx, {
-                chart: {
-                  type: 'bar',
-                  margin: 0,
-                  height: 20,
-                  backgroundColor: "rgba(0,0,0,0)",
-                  spacingBottom: 0,
+            var persentase = anggaran !== 0 ? Math.round(realisasi / anggaran * 100) : 0;
+            $("#grafik-container").append(
+              "<div class='graph-sub' id='graph-sub-" + idx + "'>" + subData['nama'] + "</div><div id='graph-" + idx + "' class='graph'></div>");
+            Highcharts.chart("graph-" + idx, {
+              chart: {
+                type: 'bar',
+                margin: 0,
+                height: 20,
+                backgroundColor: "rgba(0,0,0,0)",
+                spacingBottom: 0,
+              },
+
+              title: {
+                text: ''
+              },
+
+              subtitle: {
+                y: -2,
+                style: {
+                  "color": "#000"
+                },
+                text: '',
+              },
+
+              xAxis: {
+                visible: false,
+                categories: [''],
+              },
+
+              tooltip: {
+                valueSuffix: '',
+                backgroundColor: "#fff",
+                hideDelay: 0,
+                shape: "square",
+                outside: true,
+              },
+
+              plotOptions: {
+                bar: {
+                  dataLabels: {
+                    enabled: true
+                  },
                 },
 
-                title: {
-                  text: ''
+                series: {
+                  pointPadding: 0,
+                  groupPadding: 0,
+                  dataLabels: {
+                    align: 'right',
+                    inside: true,
+                    shadow: false,
+                    color: '#000',
+                  },
+                  grouping: false,
                 },
+              },
 
-                subtitle: {
-                  y: -2,
+              credits: {
+                enabled: false
+              },
+
+              yAxis: {
+                visible: false
+              },
+
+              exporting: {
+                enabled: false
+              },
+
+              legend: {
+                enabled: false
+              },
+
+              series: [{
+                name: 'Anggaran',
+                color: '#34b4eb',
+                data: [anggaran],
+                dataLabels: {
+                  formatter: function() {
+                    if (realisasi <= anggaran) {
+                      return "Rp. " + Highcharts.numberFormat(anggaran, '.', ',');
+                    } else {
+                      return "";
+                    }
+                  },
                   style: {
-                    "color": "#000"
+                    "textOutline": "1px contrast"
                   },
-                  text: '',
                 },
-
-                xAxis: {
-                  visible: false,
-                  categories: [''],
-                },
-
                 tooltip: {
-                  valueSuffix: '',
-                  backgroundColor: "#fff",
-                  hideDelay: 0,
-                  shape: "square",
-                  outside: true,
-                },
-
-                plotOptions: {
-                  bar: {
-                    dataLabels: {
-                      enabled: true
-                    },
-                  },
-
-                  series: {
-                    pointPadding: 0,
-                    groupPadding: 0,
-                    dataLabels: {
-                      align: 'right',
-                      inside: true,
-                      shadow: false,
-                      color: '#000',
-                    },
-                    grouping: false,
-                  },
-                },
-
-                credits: {
-                  enabled: false
-                },
-
-                yAxis: {
-                  visible: false
-                },
-
-                exporting: {
-                  enabled: false
-                },
-
-                legend: {
-                  enabled: false
-                },
-
-                series: [{
-                  name: 'Anggaran',
-                  color: '#34b4eb',
-                  data: [parseInt(subData['anggaran'])],
-                  dataLabels: {
-                    formatter: function() {
-                      if (parseInt(subData['realisasi']) <= parseInt(subData['anggaran'])) {
-                        return "Rp. " + Highcharts.numberFormat(subData['anggaran'], '.', ',');
-                      } else {
-                        return "";
-                      }
-                    },
-                    style: {
-                      "textOutline": "1px contrast"
-                    },
-                  },
-                  tooltip: {
-                    pointFormatter: function() {
-                      return 'Anggaran: <b>Rp. ' + Highcharts.numberFormat(this.y, '.', ',') + '</b>';
-                    }
+                  pointFormatter: function() {
+                    return 'Anggaran: <b>Rp. ' + Highcharts.numberFormat(this.y, '.', ',') + '</b>';
                   }
-                }, {
-                  name: 'Realisasi',
-                  color: '#b4eb34',
-                  data: [parseInt(subData['realisasi'])],
-                  dataLabels: {
-                    formatter: function() {
-                      if (parseInt(subData['realisasi']) > parseInt(subData['anggaran'])) {
-                        return "Rp. " + Highcharts.numberFormat(subData['realisasi'], '.', ',');
-                      } else {
-                        return "(" + persentase + "%)";
-                      }
-                    },
-                    style: {
-                      "textOutline": "1px contrast"
-                    },
-                  },
-                  tooltip: {
-                    pointFormatter: function() {
-                      return 'Realisasi: <b>Rp. ' + Highcharts.numberFormat(this.y, '.', ',') + '</b>';
+                }
+              }, {
+                name: 'Realisasi',
+                color: '#b4eb34',
+                data: [realisasi],
+                dataLabels: {
+                  // Left-aligned so the percentage is not hidden behind the budget label when both bars end together.
+                  align: 'left',
+                  formatter: function() {
+                    if (realisasi > anggaran) {
+                      return "Rp. " + Highcharts.numberFormat(realisasi, '.', ',');
+                    } else {
+                      return "(" + persentase + "%)";
                     }
+                  },
+                  style: {
+                    "textOutline": "1px contrast"
+                  },
+                },
+                tooltip: {
+                  pointFormatter: function() {
+                    return 'Realisasi: <b>Rp. ' + Highcharts.numberFormat(this.y, '.', ',') + '</b>';
                   }
-                }]
-              });
-            }
+                }
+              }]
+            });
           }
         }
       });

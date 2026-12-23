@@ -26,7 +26,7 @@
 <head>
     <title>{{ ucwords($file) }}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link href="{{ url('assets/css/report.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/report.css') }}" rel="stylesheet">
     @stack('css')
     @stack('scripts')
 </head>

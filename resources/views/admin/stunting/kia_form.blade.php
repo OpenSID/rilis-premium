@@ -168,11 +168,15 @@
                                     }));
                                 });
                             }
+                            // The child list was rebuilt without a selection, so the
+                            // estimated birth date field must follow it again.
+                            $('#anak').trigger('change');
                         }
                     });
                 } else {
                     $('#anak').empty();
                     $('#anak').prop('disabled', true);
+                    $('#anak').trigger('change');
                 }
             });
         });

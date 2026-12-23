@@ -1049,6 +1049,8 @@
                 format: 'DD-MM-YYYY',
                 locale: 'id',
                 maxDate: 'now',
+                // Opening an empty field would otherwise fill in the current time, which is always later than maxDate and raises dp.error.
+                useCurrent: false,
             }).on('dp.error', function(e) {
                 // The picker puts the previous date back without telling the user, so explain why the typed date is gone.
                 Swal.fire({

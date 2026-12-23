@@ -117,23 +117,20 @@
     <script>
         var viewOnly = "{{ $viewOnly }}";
 
-        $('#validasi').on('click', 'button[type=button]', function(e) {
+        // The desktop and mobile layouts each render a #preview button, so the handler is delegated to reach both.
+        // The editor content is copied to the textarea before validation, otherwise a new template is always empty.
+        $('#validasi').on('click', 'button#preview', function(e) {
             e.preventDefault();
             tinymce.triggerSave();
 
-            const clickedButton = $(document.activeElement).attr('id');
-
-            if (clickedButton === 'preview') {
-                if (viewOnly) {
-                    $('form :input').prop('required', false);
-                    $('form :input').removeClass('required');
-                }
-                if (!$(this).valid()) return false;
-
-                preview();
-
-                return;
+            if (viewOnly) {
+                $('form :input').prop('required', false);
+                $('form :input').removeClass('required');
             }
+
+            if (!$('#validasi').valid()) return;
+
+            preview();
         });
 
         $(document).ready(function() {
@@ -217,16 +214,6 @@
                             timer: 2500,
                         });
                     });
-            });
-
-            $('#preview').on('click', function(e) {
-                if (viewOnly) {
-                    $('form :input').prop('required', false);
-                    $('form :input').removeClass('required');
-                }
-
-                if (!$('#validasi').valid()) return false;
-                preview();
             });
 
             $('#validasi-template').on('click', function(e) {

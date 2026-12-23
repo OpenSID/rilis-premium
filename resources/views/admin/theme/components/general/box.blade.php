@@ -98,6 +98,14 @@
                 Versi baru <strong>v{{ ltrim($versi_terbaru, 'vV') }}</strong> tersedia
             </p>
         @endif
+        @php
+            // Penentu yang sama dengan aksi theme/aktifkan dan rute pengaturan
+            // tema. `$kategori` dari KatalogTemaAdmin sudah kategori efektif
+            // (theme_effective_category()); kategori kosong berarti tema buatan
+            // desa dan bebas diaktifkan, sama seperti di server. Tema aktif
+            // tidak pernah dikunci agar desa tetap bisa mengatur situsnya.
+            $berhakAktivasi = $marketplace || $status == 1 || \App\Actions\Theme\ActivateTheme::berhakAktivasi($kategori ?? null, $slug, $nama);
+        @endphp
         <div class="text-center">
             @if ($status == 1)
                 <a href="#" class="btn btn-social btn-success btn-sm" readonly><i class="fa fa-toggle-on"></i>Aktif</a>
@@ -125,14 +133,6 @@
                     <a href="{{ config('opensid.website') . '/tema-pro-opensid' }}" class="btn btn-social btn-warning btn-sm" target="_blank"><i class="fa fa-info"></i>Hubungi</a>
                 @endif
             @else
-                @php
-                    // Penentu yang sama dengan aksi theme/aktifkan (SiapPakai
-                    // dan instalasi mandiri): Tema Pro yang belum dipesan desa
-                    // ini tidak mendapat tombol "Aktifkan". `$kategori` dikirim
-                    // apa adanya -- kategori kosong berarti tema buatan desa
-                    // dan bebas diaktifkan, sama seperti di server.
-                    $berhakAktivasi = \App\Actions\Theme\ActivateTheme::berhakAktivasi($kategori ?? null, $slug, $nama);
-                @endphp
                 @if ($berhakAktivasi && can('u'))
                     <a href="#" onclick="submitPostRequest('{{ route('theme.aktifkan', $id) }}'); return false;" class="btn btn-info btn-sm" title="Aktifkan Tema"><i class="fa fa-toggle-off"></i></a>
                 @elseif (! $berhakAktivasi)
@@ -165,7 +165,9 @@
                 @endif
             @endif
             @if (!$marketplace && can('u'))
-                <a href="{{ route('theme.pengaturan', $id) }}" class="btn bg-navy btn-sm" title="Pengaturan Tema"><i class="fa fa-cog"></i></a>
+                @if ($berhakAktivasi)
+                    <a href="{{ route('theme.pengaturan', $id) }}" class="btn bg-navy btn-sm" title="Pengaturan Tema"><i class="fa fa-cog"></i></a>
+                @endif
                 <a href="#" class="btn btn-primary btn-sm" title="Detail Tema" data-toggle="modal" data-target="#{{ $detailModalId }}"><i class="fa fa-info-circle"></i></a>
             @endif
         </div>

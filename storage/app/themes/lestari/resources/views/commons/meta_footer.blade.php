@@ -15,6 +15,9 @@
         }
     });
 </script>
+@if (theme_config('tampilkan_aksesibilitas', '1') == '1')
+    @include('theme::commons.aksesibilitas')
+@endif
 @if (!setting('inspect_element'))
     <script src="{{ asset('js/disabled.min.js') }}"></script>
 @endif

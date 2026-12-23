@@ -228,7 +228,7 @@
                             },
                             title: 'TTE',
                             html: `
-                    @if (empty(setting('tte_api')) || rtrim((string) setting('tte_api'), '/') == url('/'))
+                    @if ($tte_demo)
                         <div class="alert alert-warning alert-dismissible">
                             <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
                             Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config('opensid.nama_aplikasi') }} dan Hanya berlaku untuk Surat yang Menggunakan TinyMCE

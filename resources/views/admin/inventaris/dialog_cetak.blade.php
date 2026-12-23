@@ -16,7 +16,7 @@
             <label for="pamong">Penandatangan</label>
             <select class="form-control input-sm select2 required" name="pamong">
                 @foreach ($pamong as $data)
-                    <option value="{{ $data['pamong_id'] }}" @selected($pamong_ketahui['pamong_id'] == $data['pamong_id'])>{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
+                    <option value="{{ $data['pamong_id'] }}" @selected(data_get($pamong_ketahui, 'pamong_id') == $data['pamong_id'])>{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
                 @endforeach
             </select>
         </div>

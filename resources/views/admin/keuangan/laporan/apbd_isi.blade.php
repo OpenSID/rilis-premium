@@ -140,14 +140,16 @@
                     <tr class='bold highlighted'>
                         <td colspan='5' align="center">SURPLUS / (DEFISIT)</td>
                         @php
-                            $surplus_anggaran = $laporan[0]['anggaran'] - $laporan[1]['anggaran'];
-                            $surplus_realisasi = $laporan[0]['realisasi'] - $laporan[1]['realisasi'];
-                            $surplus_selisih = $laporan[0]['selisih'] - $laporan[1]['selisih'];
+                            $pendapatan = collect($laporan)->firstWhere('kode_rekening', '4') ?? [];
+                            $belanja = collect($laporan)->firstWhere('kode_rekening', '5') ?? [];
+                            $surplus_anggaran = ($pendapatan['anggaran'] ?? 0) - ($belanja['anggaran'] ?? 0);
+                            $surplus_realisasi = ($pendapatan['realisasi'] ?? 0) - ($belanja['realisasi'] ?? 0);
+                            $surplus_selisih = ($pendapatan['selisih'] ?? 0) - ($belanja['selisih'] ?? 0);
                             $surplus_persentase = $surplus_anggaran != 0 ? ($surplus_realisasi / $surplus_anggaran) * 100 : 0;
                         @endphp
-                        <td align='right'>{{ rp($laporan[0]['anggaran'] - $laporan[1]['anggaran']) }}</td>
-                        <td align='right'>{{ rp($laporan[0]['realisasi'] - $laporan[1]['realisasi']) }}</td>
-                        <td align='right'>{{ rp($laporan[0]['selisih'] - $laporan[1]['selisih']) }}</td>
+                        <td align='right'>{{ rp($surplus_anggaran) }}</td>
+                        <td align='right'>{{ rp($surplus_realisasi) }}</td>
+                        <td align='right'>{{ rp($surplus_selisih) }}</td>
                         <td align='right'>-</td>
                         {{-- <td align='right'>{{ persen($surplus_persentase) }}</td> --}}
                     </tr>

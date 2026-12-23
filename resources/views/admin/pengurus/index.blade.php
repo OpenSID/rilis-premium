@@ -319,6 +319,13 @@
 
             // harus diletakkan didalam blok ini, jika tidak maka object TableData tidak dikenal
             @include('admin.layouts.components.draggable', ['urlDraggable' => route('buku-umum.pengurus.tukar')])
+
+            // Dragging saves the visible row order as `urut`, which is wrong while a column sort is active.
+            TableData.on('order.dt', function() {
+                var columnSorted = TableData.order().length > 0;
+                $('#dragable').sortable(columnSorted ? 'disable' : 'enable');
+                TableData.column(0).visible(!columnSorted && ubah != 0);
+            });
         });
     </script>
 @endpush

@@ -13,10 +13,13 @@
                     <div class="form-group">
                         <label for="tahun">Tahun</label>
                         <input
-                            type="text"
+                            type="number"
                             class="form-control input-sm required"
                             id="tahun"
                             name="tahun"
+                            min="1900"
+                            max="9999"
+                            step="1"
                             value="{{ old('tahun', date('Y')) }}"
                         >
                     </div>

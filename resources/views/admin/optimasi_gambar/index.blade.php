@@ -61,6 +61,16 @@
     </div>
 @endsection
 
+@push('css')
+    <style>
+        /* btn-social keeps its text on one line, which pushes the button out of the table on narrow screens. */
+        .btn-social.resize,
+        .btn-social.resize-all {
+            white-space: normal;
+        }
+    </style>
+@endpush
+
 @push('scripts')
     <script type="text/javascript">
         $(function() {

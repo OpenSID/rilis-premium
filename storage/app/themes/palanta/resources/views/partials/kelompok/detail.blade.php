@@ -74,8 +74,8 @@
                   <thead>
                     <tr>
                       <th style="width:50px;text-align:center;">No</th>
-                      <th>Nama</th>
                       <th>Jabatan</th>
+                      <th>Nama</th>
                       <th>Alamat</th>                      
                     </tr>
                   </thead>
@@ -158,7 +158,8 @@
               columns: [
                 { data: null, searchable: false, orderable: false },
                 { data: 'no_anggota', name: 'no_anggota', render: (data, type, row) => row.attributes.no_anggota },
-                { data: 'alamat', name: 'alamat', render: (data, type, row) => row.attributes.nama_penduduk },
+                { data: 'nama', name: 'nama', className: 'text-wrap', render: (data, type, row) => row.attributes.nama_penduduk },
+                { data: 'alamat', name: 'alamat', render: (data, type, row) => row.attributes.alamat_lengkap },
                 { data: 'jenis_kelamin', name: 'jenis_kelamin', render: (data, type, row) => row.attributes.sex },
               ],
               drawCallback: function(settings) {

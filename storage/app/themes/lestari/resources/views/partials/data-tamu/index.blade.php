@@ -29,7 +29,6 @@
                 <p class="mt-20" style="font-size: 12px;">Nama tamu disamarkan untuk melindungi data pribadi.</p>
             </div>
         </div>
-        @include('theme::partials.modulepage')
         @include('theme::partials.footer')
     </div>
 @endsection

@@ -89,8 +89,8 @@
                     autoWidth: false,
                     pageLength: 25,
                     order: [
-                        [5, "desc"]
-                    ], // Order by tanggal desc (index 5 after checkbox + rowindex)
+                        [3, "desc"]
+                    ], // Order by tanggal desc
                     ajax: {
                         url: "{{ route('kehadiran_approval_catatan.datatables') }}",
                         data: function(d) {
@@ -129,11 +129,13 @@
                         },
                         {
                             data: 'nama_pamong',
-                            name: 'nama_pamong'
+                            name: 'nama_pamong',
+                            orderable: false
                         },
                         {
                             data: 'jabatan',
-                            name: 'jabatan'
+                            name: 'jabatan',
+                            orderable: false
                         },
                         {
                             data: 'uraian_kegiatan',

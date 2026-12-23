@@ -4,222 +4,154 @@
 @section('content')
 	@include('theme::partials.header')
 	@php
-		$lvModern = theme_config('tampilan_beranda', 'modern') !== 'klasik';
 		$lvTahun = $selected_tahun ?? '';
 		$tipe_awal = ($default_chart_type ?? 'pie') === 'column' ? 'column' : 'pie';
 
 		// Daftar statistik untuk berpindah halaman: hanya yang menunya aktif (pola sidenav tema Esensi)
 		$lvGrup = [];
-		if ($lvModern) {
-			$lvNamaGrup = ['penduduk' => 'Penduduk', 'keluarga' => 'Keluarga', 'dtsen' => 'DTSEN', 'bantuan' => 'Bantuan', 'lainnya' => 'Lainnya'];
-			foreach (daftar_statistik() as $grup => $daftar) {
-				$isi = [];
-				foreach ($daftar as $item) {
-					$link = $grup === 'lainnya' ? $item['key'] : 'statistik/' . $item['key'];
-					if (! isset($statistik_aktif[$link])) {
-						continue;
-					}
-					$isi[] = [
-						'label' => $item['label'],
-						// Pakai url dari core: statistik bantuan hanya bisa dibuka lewat first/statistik/{key}
-						'url'   => site_url($item['url']),
-						'aktif' => (string) $item['key'] === (string) $key,
-					];
+		$lvNamaGrup = ['penduduk' => 'Penduduk', 'keluarga' => 'Keluarga', 'dtsen' => 'DTSEN', 'bantuan' => 'Bantuan', 'lainnya' => 'Lainnya'];
+		foreach (daftar_statistik() as $grup => $daftar) {
+			$isi = [];
+			foreach ($daftar as $item) {
+				$link = $grup === 'lainnya' ? $item['key'] : 'statistik/' . $item['key'];
+				if (! isset($statistik_aktif[$link])) {
+					continue;
 				}
-				if ($isi) {
-					$lvGrup[] = [
-						'label' => $lvNamaGrup[$grup] ?? ucfirst($grup),
-						'isi'   => $isi,
-						'aktif' => in_array(true, array_column($isi, 'aktif'), true),
-					];
-				}
+				$isi[] = [
+					'label' => $item['label'],
+					// Pakai url dari core: statistik bantuan hanya bisa dibuka lewat first/statistik/{key}
+					'url'   => site_url($item['url']),
+					'aktif' => (string) $item['key'] === (string) $key,
+				];
 			}
-			$lvGrupAktif = collect($lvGrup)->firstWhere('aktif', true)['label'] ?? null;
+			if ($isi) {
+				$lvGrup[] = [
+					'label' => $lvNamaGrup[$grup] ?? ucfirst($grup),
+					'isi'   => $isi,
+					'aktif' => in_array(true, array_column($isi, 'aktif'), true),
+				];
+			}
 		}
+		$lvGrupAktif = collect($lvGrup)->firstWhere('aktif', true)['label'] ?? null;
 	@endphp
 	<div class="contentpage">
-		@if ($lvModern)
-			<div class="margin-page">
-				<div class="lv2 lv-statistik">
-					<nav class="lv-crumb" aria-label="Lokasi halaman">
-						<a href="{{ site_url() }}">Beranda</a><span aria-hidden="true">›</span><span>Statistik</span>
-					</nav>
-					<div class="lv-statistik__grid {{ $lvGrup ? '' : 'lv-statistik__grid--penuh' }}">
-						@if ($lvGrup)
-							<aside class="lv-statistik__nav" aria-label="Daftar statistik">
-								<h2 class="lv-statistik__nav-judul">Jelajahi Statistik</h2>
-								@foreach ($lvGrup as $grup)
-									<details class="lv-statistik__grup" @if ($grup['aktif']) open @endif>
-										<summary>{{ $grup['label'] }} <span class="lv-statistik__jml">{{ count($grup['isi']) }}</span></summary>
-										<ul>
-											@foreach ($grup['isi'] as $item)
-												<li><a href="{{ $item['url'] }}" @if ($item['aktif']) aria-current="page" @endif>{{ $item['label'] }}</a></li>
-											@endforeach
-										</ul>
-									</details>
-								@endforeach
-							</aside>
-						@endif
-						<div class="lv-statistik__isi">
-							<div class="lv-statistik__kepala">
-								<div>
-									@if ($lvGrupAktif)
-										<p class="lv-chip">Statistik {{ $lvGrupAktif }}</p>
-									@endif
-									<h1 class="lv-statistik__judul">{{ $heading }}</h1>
-									<p class="lv-statistik__sub">{{ $judul }}</p>
-									<p class="lv-meta">Diperbarui {{ tgl_indo($last_update) }}</p>
-								</div>
-								<div class="lv-statistik__unduh">
-									<a class="lv-btn lv-btn--ghost" href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.cetak") }}?tahun={{ $lvTahun }}" target="_blank" rel="noopener"><i class="fa fa-print" aria-hidden="true"></i> Cetak</a>
-									<a class="lv-btn lv-btn--ghost" href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.unduh") }}?tahun={{ $lvTahun }}" target="_blank" rel="noopener"><i class="fa fa-download" aria-hidden="true"></i> Unduh</a>
-								</div>
-							</div>
-
-							@if ($lvGrup)
-								<label class="lv-statistik__pilih">
-									<span>Pilih statistik</span>
-									<select onchange="if (this.value) window.location.href = this.value;">
-										@foreach ($lvGrup as $grup)
-											<optgroup label="{{ $grup['label'] }}">
-												@foreach ($grup['isi'] as $item)
-													<option value="{{ $item['url'] }}" @selected($item['aktif'])>{{ $item['label'] }}</option>
-												@endforeach
-											</optgroup>
+		<div class="margin-page">
+			<div class="lv2 lv-statistik">
+				<nav class="lv-crumb" aria-label="Lokasi halaman">
+					<a href="{{ site_url() }}">Beranda</a><span aria-hidden="true">›</span><span>Statistik</span>
+				</nav>
+				<div class="lv-statistik__grid {{ $lvGrup ? '' : 'lv-statistik__grid--penuh' }}">
+					@if ($lvGrup)
+						<aside class="lv-statistik__nav" aria-label="Daftar statistik">
+							<h2 class="lv-statistik__nav-judul">Jelajahi Statistik</h2>
+							@foreach ($lvGrup as $grup)
+								<details class="lv-statistik__grup" @if ($grup['aktif']) open @endif>
+									<summary>{{ $grup['label'] }} <span class="lv-statistik__jml">{{ count($grup['isi']) }}</span></summary>
+									<ul>
+										@foreach ($grup['isi'] as $item)
+											<li><a href="{{ $item['url'] }}" @if ($item['aktif']) aria-current="page" @endif>{{ $item['label'] }}</a></li>
 										@endforeach
-									</select>
-								</label>
-							@endif
-
-							<div class="lv-statistik__ringkas" aria-live="polite">
-								<div class="lv-statistik__angka">
-									<span class="lv-statistik__label" data-lv-ringkas-label="888">Total</span>
-									<strong data-lv-ringkas="888">–</strong>
-									<span class="lv-statistik__ket" data-lv-ringkas-ket="888"></span>
-								</div>
-								<div class="lv-statistik__angka">
-									<span class="lv-statistik__label" data-lv-ringkas-label="666">Terdata</span>
-									<strong data-lv-ringkas="666">–</strong>
-									<span class="lv-statistik__ket" data-lv-ringkas-ket="666"></span>
-								</div>
-								<div class="lv-statistik__angka">
-									<span class="lv-statistik__label" data-lv-ringkas-label="777">Belum mengisi</span>
-									<strong data-lv-ringkas="777">–</strong>
-									<span class="lv-statistik__ket" data-lv-ringkas-ket="777"></span>
-								</div>
+									</ul>
+								</details>
+							@endforeach
+						</aside>
+					@endif
+					<div class="lv-statistik__isi">
+						<div class="lv-statistik__kepala">
+							<div>
+								@if ($lvGrupAktif)
+									<p class="lv-chip">Statistik {{ $lvGrupAktif }}</p>
+								@endif
+								<h1 class="lv-statistik__judul">{{ $heading }}</h1>
+								<p class="lv-statistik__sub">{{ $judul }}</p>
+								<p class="lv-meta">Diperbarui {{ tgl_indo($last_update) }}</p>
 							</div>
-
-							<section class="lv-card lv-statistik__kartu" aria-labelledby="lv-stat-grafik">
-								<div class="lv-statistik__alat">
-									<h2 class="lv-h3" id="lv-stat-grafik">Grafik</h2>
-									<div class="lv-statistik__kontrol">
-										@if (isset($list_tahun))
-											<label class="lv-statistik__tahun">
-												<span>Tahun</span>
-												<select id="tahun" name="tahun">
-													<option value="">Semua</option>
-													@foreach ($list_tahun as $item_tahun)
-														<option @selected($item_tahun == $lvTahun) value="{{ $item_tahun }}">{{ $item_tahun }}</option>
-													@endforeach
-												</select>
-											</label>
-										@endif
-										<div class="lv-tabs" role="group" aria-label="Jenis grafik">
-											<button type="button" class="btn-tipe-grafik" data-tipe="column" aria-pressed="{{ $tipe_awal === 'column' ? 'true' : 'false' }}" onclick="switchType(this);">Batang</button>
-											<button type="button" class="btn-tipe-grafik" data-tipe="pie" aria-pressed="{{ $tipe_awal === 'pie' ? 'true' : 'false' }}" onclick="switchType(this);">Lingkaran</button>
-										</div>
-									</div>
-								</div>
-								<div id="container" class="lv-statistik__grafik"></div>
-							</section>
-
-							<section class="lv-card lv-statistik__kartu" aria-labelledby="lv-stat-tabel">
-								<div class="lv-statistik__alat">
-									<h2 class="lv-h3" id="lv-stat-tabel">Rincian Data</h2>
-									<button type="button" id="tampilkan" class="lv-statistik__toggle" aria-pressed="false" onclick="toggle_tampilkan();">Tampilkan Nol</button>
-								</div>
-								<div class="lv-statistik__tabel">
-									@include('theme::partials.statistik.tabel')
-								</div>
-								<button type="button" class="lv-btn lv-btn--ghost lv-statistik__lagi" id="showData">Tampilkan semua kelompok</button>
-							</section>
-
-							@if (setting('daftar_penerima_bantuan') && $bantuan)
-								<section class="lv-card lv-statistik__kartu" aria-labelledby="lv-stat-penerima">
-									<div class="lv-statistik__alat">
-										<h2 class="lv-h3" id="lv-stat-penerima">Daftar {{ $heading }}</h2>
-									</div>
-									@include('theme::partials.statistik.penerima')
-								</section>
-							@endif
-						</div>
-					</div>
-				</div>
-			</div>
-		@else
-			<div class="margin-page">
-				<div class="head-module align-center mb-20">
-					<h1>Statistik</h1>
-				</div>
-			</div>
-			<div class="margin-page">
-				<div class="head-module align-center mb-20">
-					<h2>{{ $judul }}</h2>
-				</div>
-				@if (isset($list_tahun))
-					<div class="row" style="margin-bottom: 20px;">
-						<label style="padding-top: 5px;" class="col-sm-1 control-label">Tahun: </label>
-						<div class="col-sm-12 flex-center">
-							<select class="form-control input-sm" id="tahun" name="tahun">
-								<option selected="" value="">Semua</option>
-								@foreach ($list_tahun as $item_tahun)
-									<option @selected($item_tahun == $lvTahun) value="{{ $item_tahun }}">
-										{{ $item_tahun }}</option>
-								@endforeach
-							</select>
-						</div>
-					</div>
-				@endif
-				<div class="box-stats flex-center">
-					<button type="button" style="margin:10px 2px 0;" class="btn btn-sm btn-tipe-grafik {{ $tipe_awal === 'column' ? 'btn-primary' : 'btn-default' }}" data-tipe="column" aria-pressed="{{ $tipe_awal === 'column' ? 'true' : 'false' }}" onclick="switchType(this);"><i class="fa fa-bar-chart"></i> Bar Graph</button>
-					<button type="button" style="margin:10px 2px 0;" class="btn btn-sm btn-tipe-grafik {{ $tipe_awal === 'pie' ? 'btn-primary' : 'btn-default' }}" data-tipe="pie" aria-pressed="{{ $tipe_awal === 'pie' ? 'true' : 'false' }}" onclick="switchType(this);"><i class="fa fa-pie-chart"></i> Pie Chart</button>
-					<a style="margin:10px 2px 0;color:#fff!important;" href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.cetak") }}?tahun={{ $lvTahun }}" class="btn bggreen btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Cetak Laporan" target="_blank"><i class="fa fa-print "></i> Cetak</a>
-					<a style="margin:10px 2px 0;color:#fff!important;" href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.unduh") }}?tahun={{ $lvTahun }}" class="btn bgmagenta btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block" title="Unduh Laporan" target="_blank"><i class="fa fa-download"></i> Unduh</a>
-				</div>
-				<div class="box-body">
-					<div id="container" style="min-height: 400px;"></div>
-					<div id="contentpane">
-						<div class="ui-layout-north panel top"></div>
-					</div>
-				</div>
-				<div class="box-body">
-					<div class="table-responsive">
-						@include('theme::partials.statistik.tabel')
-						<div style="margin:10px 0;"><p>Diperbarui pada : {{ tgl_indo($last_update) }}</p></div>
-						<div class="aksi-statistik" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-							<button type="button" class="btn btn-default btn-sm" id="showData">Selengkapnya...</button>
-							<button type="button" id="tampilkan" style="margin-left:auto;" onclick="toggle_tampilkan();" class="btn btn-default btn-sm">Tampilkan Nol</button>
-						</div>
-					</div>
-				</div>
-
-				@if (setting('daftar_penerima_bantuan') && $bantuan)
-					<section class="content">
-						<div class="row">
-							<div class="col-md-12">
-								<div class="box box-info">
-									<div class="box-header with-border" style="margin-bottom: 15px;">
-										<h2 class="post_titile">Daftar {{ $heading }}</h2>
-									</div>
-									@include('theme::partials.statistik.penerima')
-								</div>
+							<div class="lv-statistik__unduh">
+								<a class="lv-btn lv-btn--ghost" href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.cetak") }}?tahun={{ $lvTahun }}" target="_blank" rel="noopener"><i class="fa fa-print" aria-hidden="true"></i> Cetak</a>
+								<a class="lv-btn lv-btn--ghost" href="{{ ci_route("data-statistik.{$slug_aktif}.cetak.unduh") }}?tahun={{ $lvTahun }}" target="_blank" rel="noopener"><i class="fa fa-download" aria-hidden="true"></i> Unduh</a>
 							</div>
 						</div>
-					</section>
-				@endif
+
+						@if ($lvGrup)
+							<label class="lv-statistik__pilih">
+								<span>Pilih statistik</span>
+								<select onchange="if (this.value) window.location.href = this.value;">
+									@foreach ($lvGrup as $grup)
+										<optgroup label="{{ $grup['label'] }}">
+											@foreach ($grup['isi'] as $item)
+												<option value="{{ $item['url'] }}" @selected($item['aktif'])>{{ $item['label'] }}</option>
+											@endforeach
+										</optgroup>
+									@endforeach
+								</select>
+							</label>
+						@endif
+
+						<div class="lv-statistik__ringkas" aria-live="polite">
+							<div class="lv-statistik__angka">
+								<span class="lv-statistik__label" data-lv-ringkas-label="888">Total</span>
+								<strong data-lv-ringkas="888">–</strong>
+								<span class="lv-statistik__ket" data-lv-ringkas-ket="888"></span>
+							</div>
+							<div class="lv-statistik__angka">
+								<span class="lv-statistik__label" data-lv-ringkas-label="666">Terdata</span>
+								<strong data-lv-ringkas="666">–</strong>
+								<span class="lv-statistik__ket" data-lv-ringkas-ket="666"></span>
+							</div>
+							<div class="lv-statistik__angka">
+								<span class="lv-statistik__label" data-lv-ringkas-label="777">Belum mengisi</span>
+								<strong data-lv-ringkas="777">–</strong>
+								<span class="lv-statistik__ket" data-lv-ringkas-ket="777"></span>
+							</div>
+						</div>
+
+						<section class="lv-card lv-statistik__kartu" aria-labelledby="lv-stat-grafik">
+							<div class="lv-statistik__alat">
+								<h2 class="lv-h3" id="lv-stat-grafik">Grafik</h2>
+								<div class="lv-statistik__kontrol">
+									@if (isset($list_tahun))
+										<label class="lv-statistik__tahun">
+											<span>Tahun</span>
+											<select id="tahun" name="tahun">
+												<option value="">Semua</option>
+												@foreach ($list_tahun as $item_tahun)
+													<option @selected($item_tahun == $lvTahun) value="{{ $item_tahun }}">{{ $item_tahun }}</option>
+												@endforeach
+											</select>
+										</label>
+									@endif
+									<div class="lv-tabs" role="group" aria-label="Jenis grafik">
+										<button type="button" class="btn-tipe-grafik" data-tipe="column" aria-pressed="{{ $tipe_awal === 'column' ? 'true' : 'false' }}" onclick="switchType(this);">Batang</button>
+										<button type="button" class="btn-tipe-grafik" data-tipe="pie" aria-pressed="{{ $tipe_awal === 'pie' ? 'true' : 'false' }}" onclick="switchType(this);">Lingkaran</button>
+									</div>
+								</div>
+							</div>
+							<div id="container" class="lv-statistik__grafik"></div>
+						</section>
+
+						<section class="lv-card lv-statistik__kartu" aria-labelledby="lv-stat-tabel">
+							<div class="lv-statistik__alat">
+								<h2 class="lv-h3" id="lv-stat-tabel">Rincian Data</h2>
+								<button type="button" id="tampilkan" class="lv-statistik__toggle" aria-pressed="false" onclick="toggle_tampilkan();">Tampilkan Nol</button>
+							</div>
+							<div class="lv-statistik__tabel">
+								@include('theme::partials.statistik.tabel')
+							</div>
+							<button type="button" class="lv-btn lv-btn--ghost lv-statistik__lagi" id="showData">Tampilkan semua kelompok</button>
+						</section>
+
+						@if (setting('daftar_penerima_bantuan') && $bantuan)
+							<section class="lv-card lv-statistik__kartu" aria-labelledby="lv-stat-penerima">
+								<div class="lv-statistik__alat">
+									<h2 class="lv-h3" id="lv-stat-penerima">Daftar {{ $heading }}</h2>
+								</div>
+								@include('theme::partials.statistik.penerima')
+							</section>
+						@endif
+					</div>
+				</div>
 			</div>
-		@endif
-		@include('theme::partials.modulepage')
+		</div>
 		@include('theme::partials.footer')
 	</div>
 

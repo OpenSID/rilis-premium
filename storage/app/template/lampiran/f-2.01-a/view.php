@@ -4,7 +4,7 @@
     <?php include PUBLICPATH . '/assets/css/lampiran-surat.css'; ?>
 </style>
 
-<page orientation="portrait" format="210x330" style="font-size: 7pt">
+<page orientation="portrait" format="210x330" style="font-size: 8pt">
 
     <!-- Header Dispenduk Capil (jika ada) -->
     <?php if (!empty($config['header_surat_dispenduk']) ?? ''): ?>
@@ -73,12 +73,12 @@
         <tr>
             <td colspan="13">Nama</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_pelapor'], 34); ?>
+            <?= kotak($input['nama_pelapor'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_pelapor'], 16); ?>
+            <?= kotak($input['nik_pelapor'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Dokumen Perjalanan RI*</td>
@@ -88,12 +88,12 @@
         <tr>
             <td colspan="13">Nomor Kartu Keluarga</td>
             <td class="kanan">:</td>
-            <?= kotak($input['no_kk_pelapor'], 16); ?>
+            <?= kotak($input['no_kk_pelapor'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_pelapor'], 34); ?>
+            <?= kotak($input['kewarganegaraan_pelapor'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -107,27 +107,27 @@
         <tr>
             <td colspan="13">Nama</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_akta1'], 34); ?>
+            <?= kotak($input['nama_akta1'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_akta1'], 16); ?>
+            <?= kotak($input['nik_akta1'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Dokumen Perjalanan RI*</td>
             <td class="kanan">:</td>
-            <?= kotak($input['dokumen_perjalanan_akta1'], 34); ?>
+            <?= kotak($input['dokumen_perjalanan_akta1'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Kartu Keluarga</td>
             <td class="kanan">:</td>
-            <?= kotak($input['no_kk_akta1'], 16); ?>
+            <?= kotak($input['no_kk_akta1'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_akta1'], 34); ?>
+            <?= kotak($input['kewarganegaraan_akta1'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -141,17 +141,17 @@
         <tr>
             <td colspan="13">Nama Ayah</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah'], 34); ?>
+            <?= kotak($input['nama_ayah'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK Ayah</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah'], 16); ?>
+            <?= kotak($input['nik_ayah'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Tempat Lahir Ayah</td>
             <td class="kanan">:</td>
-            <?= kotak($input['tempat_lahir_ayah'], 34); ?>
+            <?= kotak($input['tempat_lahir_ayah'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">Tanggal Lahir Ayah</td>
@@ -169,22 +169,22 @@
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ayah'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ayah'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">Nama Ibu</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu'], 34); ?>
+            <?= kotak($input['nama_ibu'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK Ibu</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu'], 16); ?>
+            <?= kotak($input['nik_ibu'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Tempat Lahir Ibu</td>
             <td class="kanan">:</td>
-            <?= kotak($input['tempat_lahir_ibu'], 34); ?>
+            <?= kotak($input['tempat_lahir_ibu'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">Tanggal Lahir Ibu</td>
@@ -202,7 +202,7 @@
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ibu'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ibu'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -216,27 +216,27 @@
         <tr>
             <td colspan="13">Nama</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_akta2'], 34); ?>
+            <?= kotak($input['nama_akta2'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_akta2'], 16); ?>
+            <?= kotak($input['nik_akta2'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Dokumen Perjalanan*</td>
             <td class="kanan">:</td>
-            <?= kotak($input['dokumen_perjalanan_akta2']); ?>
+            <?= kotak($input['dokumen_perjalanan_akta2'] ?? ''); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Kartu Keluarga</td>
             <td class="kanan">:</td>
-            <?= kotak($input['no_kk_akta2'], 16); ?>
+            <?= kotak($input['no_kk_akta2'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_akta2'], 34); ?>
+            <?= kotak($input['kewarganegaraan_akta2'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -250,22 +250,22 @@
         <tr>
             <td colspan="13">Nama</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_saksi1'], 34); ?>
+            <?= kotak($input['nama_saksi1'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_saksi1'], 16); ?>
+            <?= kotak($input['nik_saksi1'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Kartu Keluarga</td>
             <td class="kanan">:</td>
-            <?= kotak($input['no_kk_saksi1'], 16); ?>
+            <?= kotak($input['no_kk_saksi1'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_saksi1'], 34); ?>
+            <?= kotak($input['kewarganegaraan_saksi1'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="48"><strong><u>DATA SAKSI II</u></strong></td>
@@ -273,22 +273,22 @@
         <tr>
             <td colspan="13">Nama</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_saksi2'], 34); ?>
+            <?= kotak($input['nama_saksi2'] ?? '', 34); ?>
         </tr>
         <tr>
             <td colspan="13">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_saksi2'], 16); ?>
+            <?= kotak($input['nik_saksi2'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Nomor Kartu Keluarga</td>
             <td class="kanan">:</td>
-            <?= kotak($input['no_kk_saksi2'], 16); ?>
+            <?= kotak($input['no_kk_saksi2'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="13">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_saksi2'], 34); ?>
+            <?= kotak($input['kewarganegaraan_saksi2'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -419,7 +419,7 @@
     <!-- Akhir Halaman 1 -->
 </page>
 
-<page orientation="portrait" format="210x330" style="font-size: 7pt">
+<page orientation="portrait" format="210x330" style="font-size: 8pt">
     <!-- Awal Halaman 2 -->
     <?php if ($tampil_data_lahir_mati): ?>
     <table class="disdukcapil" style="margin-top: 5px;">
@@ -431,15 +431,15 @@
             <td>1.</td>
             <td colspan="12">Lamanya dalam kandungan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['lamanya_dalam_kandungan'], 34); ?>
+            <?= kotak($input['lamanya_dalam_kandungan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Jenis kelamin</td>
             <td class="kanan">:</td>
-            <?= checklist($input['sex'], 1); ?>
+            <?= checklist($input['sex'] ?? '', 1); ?>
             <td colspan="6">1. Laki-laki </td>
-            <?= checklist($input['sex'], 2); ?>
+            <?= checklist($input['sex'] ?? '', 2); ?>
             <td colspan="7">2. Perempuan </td>
             <td colspan="11">&nbsp;</td>
         </tr>
@@ -461,77 +461,77 @@
             <td>4.</td>
             <td colspan="12">Jenis kelahiran </td>
             <td class="kanan">:</td>
-            <?= checklist($input['jenis_kelahiran_lahir_mati'], 1); ?>
+            <?= checklist($input['jenis_kelahiran_lahir_mati'] ?? '', 1); ?>
             <td colspan="4">1. Tunggal</td>
-            <?= checklist($input['jenis_kelahiran_lahir_mati'], 2); ?>
+            <?= checklist($input['jenis_kelahiran_lahir_mati'] ?? '', 2); ?>
             <td colspan="4">2. Kembar 2 </td>
-            <?= checklist($input['jenis_kelahiran_lahir_mati'], 3); ?>
+            <?= checklist($input['jenis_kelahiran_lahir_mati'] ?? '', 3); ?>
             <td colspan="5">3. Kembar 3</td>
-            <?= checklist($input['jenis_kelahiran_lahir_mati'], 4); ?>
+            <?= checklist($input['jenis_kelahiran_lahir_mati'] ?? '', 4); ?>
             <td colspan="4">4. Kembar 4 </td>
-            <?= checklist($input['jenis_kelahiran_lahir_mati'], 5); ?>
+            <?= checklist($input['jenis_kelahiran_lahir_mati'] ?? '', 5); ?>
             <td colspan="4">5. Lainnya &nbsp; </td>
         </tr>
         <tr>
             <td>5.</td>
             <td colspan="12">Anak ke- </td>
             <td class="kanan">:</td>
-            <?= kotak($input['anak_ke_yg_lahir_mati'], 34); ?>
+            <?= kotak($input['anak_ke_yg_lahir_mati'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>6.</td>
             <td colspan="12">Tempat dilahirkan </td>
             <td class="kanan">:</td>
-            <?= checklist($input['tempat_dilahirkan_lahir_mati'], 1); ?>
+            <?= checklist($input['tempat_dilahirkan_lahir_mati'] ?? '', 1); ?>
             <td colspan="4">1. RS/SB</td>
-            <?= checklist($input['tempat_dilahirkan_lahir_mati'], 2); ?>
+            <?= checklist($input['tempat_dilahirkan_lahir_mati'] ?? '', 2); ?>
             <td colspan="5">2. Puskesmas </td>
-            <?= checklist($input['tempat_dilahirkan_lahir_mati'], 3); ?>
+            <?= checklist($input['tempat_dilahirkan_lahir_mati'] ?? '', 3); ?>
             <td colspan="4">3. Polindes</td>
-            <?= checklist($input['tempat_dilahirkan_lahir_mati'], 4); ?>
+            <?= checklist($input['tempat_dilahirkan_lahir_mati'] ?? '', 4); ?>
             <td colspan="4">4. Rumah </td>
-            <?= checklist($input['tempat_dilahirkan_lahir_mati'], 5); ?>
+            <?= checklist($input['tempat_dilahirkan_lahir_mati'] ?? '', 5); ?>
             <td colspan="4">5. Lainnya &nbsp; </td>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">Penolong kelahiran </td>
             <td class="kanan">:</td>
-            <?= checklist($input['penolong_kelahiran_lahir_mati'], 1); ?>
+            <?= checklist($input['penolong_kelahiran_lahir_mati'] ?? '', 1); ?>
             <td colspan="4">1. Dokter</td>
-            <?= checklist($input['penolong_kelahiran_lahir_mati'], 2); ?>
+            <?= checklist($input['penolong_kelahiran_lahir_mati'] ?? '', 2); ?>
             <td colspan="6">2. Bidan/Perawat</td>
-            <?= checklist($input['penolong_kelahiran_lahir_mati'], 3); ?>
+            <?= checklist($input['penolong_kelahiran_lahir_mati'] ?? '', 3); ?>
             <td colspan="4">3. Dukun</td>
-            <?= checklist($input['penolong_kelahiran_lahir_mati'], 4); ?>
+            <?= checklist($input['penolong_kelahiran_lahir_mati'] ?? '', 4); ?>
             <td colspan="4">4. Lainnya</td>
         </tr>
         <tr>
             <td>8.</td>
             <td colspan="12">Sebab lahir mati</td>
             <td class="kanan">:</td>
-            <?= kotak($input['sebab_lahir_mati'], 34); ?>
+            <?= kotak($input['sebab_lahir_mati'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>9.</td>
             <td colspan="12">Yang menentukan</td>
             <td class="kanan">:</td>
-            <?= checklist($input['penentu_kelahiran_lahir_mati'], 1); ?>
+            <?= checklist($input['penentu_kelahiran_lahir_mati'] ?? '', 1); ?>
             <td colspan="4">1. Dokter</td>
-            <?= checklist($input['penentu_kelahiran_lahir_mati'], 2); ?>
+            <?= checklist($input['penentu_kelahiran_lahir_mati'] ?? '', 2); ?>
             <td colspan="6">2. Bidan/Perawat</td>
-            <?= checklist($input['penentu_kelahiran_lahir_mati'], 3); ?>
+            <?= checklist($input['penentu_kelahiran_lahir_mati'] ?? '', 3); ?>
             <td colspan="8">3. Tenaga Kesehatan</td>
-            <?= checklist($input['penentu_kelahiran_lahir_mati'], 4); ?>
+            <?= checklist($input['penentu_kelahiran_lahir_mati'] ?? '', 4); ?>
             <td colspan="5">4. Kepolisian</td>
-            <?= checklist($input['penentu_kelahiran_lahir_mati'], 5); ?>
+            <?= checklist($input['penentu_kelahiran_lahir_mati'] ?? '', 5); ?>
             <td colspan="5">5. Lainnya</td>
         </tr>
         <tr>
             <td>10.</td>
             <td colspan="12">Tempat kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['tempat_kelahiran'], 34); ?>
+            <?= kotak($input['tempat_kelahiran'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -546,74 +546,74 @@
             <td>1.</td>
             <td colspan="12">NIK Ayah dari Suami</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_dari_suami'], 16); ?>
+            <?= kotak($input['nik_ayah_dari_suami'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nama Ayah dari Suami</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_dari_suami_perkawinan'], 34); ?>
+            <?= kotak($input['nama_ayah_dari_suami_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>3.</td>
             <td colspan="12">NIK Ibu dari Suami</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu_dari_suami'], 16); ?>
+            <?= kotak($input['nik_ibu_dari_suami'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>4.</td>
             <td colspan="12">Nama Ibu dari Suami</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu_dari_suami_perkawinan'], 34); ?>
+            <?= kotak($input['nama_ibu_dari_suami_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>5.</td>
             <td colspan="12">NIK Ayah dari Istri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_dari_istri'], 16); ?>
+            <?= kotak($input['nik_ayah_dari_istri'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>6.</td>
             <td colspan="12">Nama Ayah dari Istri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_dari_istri_perkawinan'], 34); ?>
+            <?= kotak($input['nama_ayah_dari_istri_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">NIK Ibu dari Istri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu_dari_istri'], 16); ?>
+            <?= kotak($input['nik_ibu_dari_istri'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>8.</td>
             <td colspan="12">Nama Ibu dari Istri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu_dari_istri_perkawinan'], 34); ?>
+            <?= kotak($input['nama_ibu_dari_istri_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>9.</td>
             <td colspan="12">Status Perkawinan Sebelum Kawin</td>
             <td class="kanan">:</td>
-            <?= checklist($input['perkawinan_status_kawin'], 1); ?>
+            <?= checklist($input['perkawinan_status_kawin'] ?? '', 1); ?>
             <td colspan="4">1. Kawin </td>
-            <?= checklist($input['perkawinan_status_kawin'], 2); ?>
+            <?= checklist($input['perkawinan_status_kawin'] ?? '', 2); ?>
             <td colspan="5">2. Belum Kawin </td>
-            <?= checklist($input['perkawinan_status_kawin'], 3); ?>
+            <?= checklist($input['perkawinan_status_kawin'] ?? '', 3); ?>
             <td colspan="5">3. Cerai Hidup </td>
-            <?= checklist($input['perkawinan_status_kawin'], 4); ?>
+            <?= checklist($input['perkawinan_status_kawin'] ?? '', 4); ?>
             <td colspan="5">4. Cerai Mati </td>
         </tr>
         <tr>
             <td>10.</td>
             <td colspan="12">Perkawinan yang ke-</td>
             <td class="kanan">:</td>
-            <?= kotak($input['perkawinan_anak_ke_perkawinan'], 1); ?>
+            <?= kotak($input['perkawinan_anak_ke_perkawinan'] ?? '', 1); ?>
         </tr>
         <tr>
             <td>11.</td>
             <td colspan="12">Istri yang ke-</td>
             <td class="kanan">:</td>
-            <?= kotak($input['istri_yg_ke_perkawinan'], 1); ?>
+            <?= kotak($input['istri_yg_ke_perkawinan'] ?? '', 1); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -655,36 +655,36 @@
             <td>14.</td>
             <td colspan="12">Jam Pelaporan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['waktu_perkwinan'], 5); ?>
+            <?= kotak($input['waktu_perkwinan'] ?? '', 5); ?>
         </tr>
         <tr>
             <td>15.</td>
             <td colspan="12">Agama</td>
             <td class="kanan">:</td>
-            <?= checklist($input['agama_perkawinan'], 1); ?>
+            <?= checklist($input['agama_perkawinan'] ?? '', 1); ?>
             <td colspan="4">1. Islam</td>
-            <?= checklist($input['agama_perkawinan'], 2); ?>
+            <?= checklist($input['agama_perkawinan'] ?? '', 2); ?>
             <td colspan="4">2. Kristen</td>
-            <?= checklist($input['agama_perkawinan'], 3); ?>
+            <?= checklist($input['agama_perkawinan'] ?? '', 3); ?>
             <td colspan="4">3. Katolik</td>
-            <?= checklist($input['agama_perkawinan'], 4); ?>
+            <?= checklist($input['agama_perkawinan'] ?? '', 4); ?>
             <td colspan="4">4. Hindu</td>
-            <?= checklist($input['agama_perkawinan'], 5); ?>
+            <?= checklist($input['agama_perkawinan'] ?? '', 5); ?>
             <td colspan="4">5. Budha</td>
-            <?= checklist($input['agama_perkawinan'], 6); ?>
+            <?= checklist($input['agama_perkawinan'] ?? '', 6); ?>
             <td colspan="5">6. Konghuchu</td>
         </tr>
         <tr>
             <td>16.</td>
             <td colspan="12">Kepercayaan </td>
             <td class="kanan">:</td>
-            <td class="kotak padat tengah"><?= $input['kepercayaan_perkawinan'] ?></td>
+            <td class="kotak padat tengah"><?= $input['kepercayaan_perkawinan'] ?? '' ?></td>
         </tr>
         <tr>
             <td>17.</td>
             <td colspan="12">Nama Organisasi</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_organisasi_perkawinan'], 34); ?>
+            <?= kotak($input['nama_organisasi_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -694,13 +694,13 @@
             <td>18.</td>
             <td colspan="12">Nama Pengadilan </td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_pengadilan_perkawinan'], 34); ?>
+            <?= kotak($input['nama_pengadilan_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>19.</td>
             <td colspan="12">Nomor Penetapan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_penetapan_perkawinan'], 34); ?>
+            <?= kotak($input['nomor_penetapan_perkawinan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -728,7 +728,7 @@
             <td>21.</td>
             <td colspan="12">Nama Pemuka Agama/</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_pemuka_agama'], 34); ?>
+            <?= kotak($input['nama_pemuka_agama'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -738,7 +738,7 @@
             <td>22.</td>
             <td colspan="12">Nomor Surat Izin</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_surat_izin'], 16); ?>
+            <?= kotak($input['nomor_surat_izin'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -748,13 +748,13 @@
             <td>23.</td>
             <td colspan="12">Nomor Pasport</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_pasport'], 16); ?>
+            <?= kotak($input['nomor_pasport'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>24.</td>
             <td colspan="12">Perjanjian Perkawinan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['perjanjian_perkawinan'], 16); ?>
+            <?= kotak($input['perjanjian_perkawinan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -764,7 +764,7 @@
             <td>25.</td>
             <td colspan="12">Nomor Akta Notaris</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_notaris'], 16); ?>
+            <?= kotak($input['nomor_akta_notaris'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>26.</td>
@@ -776,7 +776,7 @@
             <td>27.</td>
             <td colspan="12">Jumlah Anak (jika ada</td>
             <td class="kanan">:</td>
-            <?= kotak($input['jumlah_anak'], 16); ?>
+            <?= kotak($input['jumlah_anak'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -814,7 +814,7 @@
             <td>2.</td>
             <td colspan="12">Nomor Akta Perkawinan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_perkawinan'], 16); ?>
+            <?= kotak($input['nomor_akta_perkawinan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>3.</td>
@@ -834,13 +834,13 @@
             <td>4.</td>
             <td colspan="12">Nama Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_pengadilan'], 16); ?>
+            <?= kotak($input['nama_pengadilan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>5.</td>
             <td colspan="12">Nomor Putusan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_putusan_pengadilan'], 16); ?>
+            <?= kotak($input['nomor_putusan_pengadilan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>6.</td>
@@ -893,7 +893,7 @@
             <td>1.</td>
             <td colspan="12">Nomor Akta Perkawinan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_perkawinan'], 16); ?>
+            <?= kotak($input['nomor_akta_perkawinan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>2.</td>
@@ -927,7 +927,7 @@
             <td>4.</td>
             <td colspan="12">Nama Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_pengadilan'], 16); ?>
+            <?= kotak($input['nama_pengadilan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>5.</td>
@@ -947,13 +947,13 @@
             <td>6.</td>
             <td colspan="12">Nomor Putusan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_putusan_pengadilan'], 23); ?>
+            <?= kotak($input['nomor_putusan_pengadilan'] ?? '', 23); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">Nomor Surat Keterangan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_surat_keterangan_panitera_pengadilan'], 16); ?>
+            <?= kotak($input['nomor_surat_keterangan_panitera_pengadilan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1001,7 +1001,7 @@
             <td>1.</td>
             <td colspan="12">Nomor Akta Perceraian</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_perceraian'], 16); ?>
+            <?= kotak($input['nomor_akta_perceraian'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>2.</td>
@@ -1048,13 +1048,13 @@
             <td>1.</td>
             <td colspan="12">NIK</td>
             <td class="kanan">:</td>
-            <?= kotak($isi_data_kematian ? $input['nik_kematian'] : '', 16); ?>
+            <?= kotak($isi_data_kematian ? ($input['nik_kematian'] ?? '') : '', 16); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nama Lengkap</td>
             <td class="kanan">:</td>
-            <?= kotak($isi_data_kematian ? $input['nama_kematian'] : '', 34); ?>
+            <?= kotak($isi_data_kematian ? ($input['nama_kematian'] ?? '') : '', 34); ?>
         </tr>
         <tr>
             <td>3.</td>
@@ -1074,45 +1074,45 @@
             <td>4.</td>
             <td colspan="12">Pukul </td>
             <td class="kanan">:</td>
-            <?= kotak($isi_data_kematian ? $input['jam_kematian'] : '', 5); ?>
+            <?= kotak($isi_data_kematian ? ($input['jam_kematian'] ?? '') : '', 5); ?>
         </tr>
         <tr>
             <td>5.</td>
             <td colspan="12">Sebab kematian</td>
             <td class="kanan">:</td>
-            <?= checklist($isi_data_kematian ? $input['sebab_kematian'] : '', 1); ?>
+            <?= checklist($isi_data_kematian ? ($input['sebab_kematian'] ?? '') : '', 1); ?>
             <td colspan="7">1. Sakit biasa / tua</td>
-            <?= checklist($isi_data_kematian ? $input['sebab_kematian'] : '', 2); ?>
+            <?= checklist($isi_data_kematian ? ($input['sebab_kematian'] ?? '') : '', 2); ?>
             <td colspan="7">2. Wabah Penyakit</td>
-            <?= checklist($isi_data_kematian ? $input['sebab_kematian'] : '', 3); ?>
+            <?= checklist($isi_data_kematian ? ($input['sebab_kematian'] ?? '') : '', 3); ?>
             <td colspan="7">3. Kecelakaan</td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>
-            <?= checklist($isi_data_kematian ? $input['sebab_kematian'] : '', 4); ?>
+            <?= checklist($isi_data_kematian ? ($input['sebab_kematian'] ?? '') : '', 4); ?>
             <td colspan="7">4. Kriminalitas</td>
-            <?= checklist($isi_data_kematian ? $input['sebab_kematian'] : '', 5); ?>
+            <?= checklist($isi_data_kematian ? ($input['sebab_kematian'] ?? '') : '', 5); ?>
             <td colspan="7">5. Bunuh Diri</td>
-            <?= checklist($isi_data_kematian ? $input['sebab_kematian'] : '', 6); ?>
+            <?= checklist($isi_data_kematian ? ($input['sebab_kematian'] ?? '') : '', 6); ?>
             <td colspan="7">6. Lainnya</td>
         </tr>
         <tr>
             <td>6.</td>
             <td colspan="12">Tempat kematian</td>
             <td class="kanan">:</td>
-            <?= kotak($isi_data_kematian ? $input['tempat_kematian'] : '', 34); ?>
+            <?= kotak($isi_data_kematian ? ($input['tempat_kematian'] ?? '') : '', 34); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">Yang menerangkan</td>
             <td class="kanan">:</td>
-            <?= checklist($isi_data_kematian ? $input['penolong_kematian'] : '', 1); ?>
+            <?= checklist($isi_data_kematian ? ($input['penolong_kematian'] ?? '') : '', 1); ?>
             <td colspan="4">1. Dokter</td>
-            <?= checklist($isi_data_kematian ? $input['penolong_kematian'] : '', 2); ?>
+            <?= checklist($isi_data_kematian ? ($input['penolong_kematian'] ?? '') : '', 2); ?>
             <td colspan="8">2. Tenaga Kesehatan</td>
-            <?= checklist($isi_data_kematian ? $input['penolong_kematian'] : '', 3); ?>
+            <?= checklist($isi_data_kematian ? ($input['penolong_kematian'] ?? '') : '', 3); ?>
             <td colspan="5">3. Kepolisian</td>
-            <?= checklist($isi_data_kematian ? $input['penolong_kematian'] : '', 4); ?>
+            <?= checklist($isi_data_kematian ? ($input['penolong_kematian'] ?? '') : '', 4); ?>
             <td colspan="5">4. Lainnya</td>
         </tr>
     </table>
@@ -1130,13 +1130,13 @@
             <td>1.</td>
             <td colspan="12">Nama anak angkat</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_anak_angkat'], 34); ?>
+            <?= kotak($input['nama_anak_angkat'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nomor Akta Kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_kelahiran'], 17); ?>
+            <?= kotak($input['nomor_akta_kelahiran'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>3.</td>
@@ -1160,7 +1160,7 @@
             <td>4.</td>
             <td colspan="12">Dinas Kabupaten/Kota yang</td>
             <td class="kanan">:</td>
-            <?= kotak($input['penerbit_akta_kelahiran'], 34); ?>
+            <?= kotak($input['penerbit_akta_kelahiran'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1170,79 +1170,79 @@
             <td>5.</td>
             <td colspan="12">Nama Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu_kandung'], 34); ?>
+            <?= kotak($input['nama_ibu_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>6.</td>
             <td colspan="12">NIK Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu_kandung'], 16); ?>
+            <?= kotak($input['nik_ibu_kandung'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ibu_kandung'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ibu_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>8.</td>
             <td colspan="12">Nama Ayah</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_kandung'], 34); ?>
+            <?= kotak($input['nama_ayah_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>9.</td>
             <td colspan="12">NIK Ayah Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_kandung'], 16); ?>
+            <?= kotak($input['nik_ayah_kandung'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>10.</td>
             <td colspan="12">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ayah_kandung'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ayah_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>11.</td>
             <td colspan="12">Nama Ibu Angkat</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu_angkat'], 34); ?>
+            <?= kotak($input['nama_ibu_angkat'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>12.</td>
             <td colspan="12">NIK Ibu Angkat</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu_angkat'], 16); ?>
+            <?= kotak($input['nik_ibu_angkat'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>13.</td>
             <td colspan="12">Nomor Paspor</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_paspor_ibu'], 34); ?>
+            <?= kotak($input['nomor_paspor_ibu'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>14.</td>
             <td colspan="12">Nama Ayah Angkat</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_angkat'], 34); ?>
+            <?= kotak($input['nama_ayah_angkat'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>15.</td>
             <td colspan="12">NIK Ayah Angkat</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_angkat'], 16); ?>
+            <?= kotak($input['nik_ayah_angkat'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>16.</td>
             <td colspan="12">Nomor Paspor</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_paspor_ayah'], 34); ?>
+            <?= kotak($input['nomor_paspor_ayah'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>17.</td>
             <td colspan="12">Nama Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama+pengadilan'], 18); ?>
+            <?= kotak($input['nama+pengadilan'] ?? '', 18); ?>
         </tr>
         <tr>
             <td>18.</td>
@@ -1262,19 +1262,19 @@
             <td>19.</td>
             <td colspan="12">Nomor Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_penetapan_pengadilan'], 19); ?>
+            <?= kotak($input['nomor_penetapan_pengadilan'] ?? '', 19); ?>
         </tr>
         <tr>
             <td>20.</td>
             <td colspan="12">Nama lembaga Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lembaga_penetapan_pengadilan'], 16); ?>
+            <?= kotak($input['nama_lembaga_penetapan_pengadilan'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>21.</td>
             <td colspan="12">Tempat lembaga Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['tempat_lembaga_penetapan_pengadilan'], 16); ?>
+            <?= kotak($input['tempat_lembaga_penetapan_pengadilan'] ?? '', 16); ?>
         </tr>
 
     </table>
@@ -1290,7 +1290,7 @@
             <td>1.</td>
             <td colspan="12">Nomor Akta Kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_kelahiran'], 17); ?>
+            <?= kotak($input['nomor_akta_kelahiran'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>2.</td>
@@ -1314,7 +1314,7 @@
             <td>3.</td>
             <td colspan="12">Dinas Kabupaten/Kota yang</td>
             <td class="kanan">:</td>
-            <?= kotak($input['penerbit_akta_kelahiran']); ?>
+            <?= kotak($input['penerbit_akta_kelahiran'] ?? ''); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1360,37 +1360,37 @@
             <td>6.</td>
             <td colspan="12">Nama Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu_kandung'], 34); ?>
+            <?= kotak($input['nama_ibu_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">NIK Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu_kandung'], 16); ?>
+            <?= kotak($input['nik_ibu_kandung'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>8.</td>
             <td colspan="12">Kewarganegaraan Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ibu_kandung'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ibu_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>9.</td>
             <td colspan="12">Nama Ayah</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_kandung'], 34); ?>
+            <?= kotak($input['nama_ayah_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>10.</td>
             <td colspan="12">NIK Ayah Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_kandung'], 16); ?>
+            <?= kotak($input['nik_ayah_kandung'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>11.</td>
             <td colspan="12">Kewarganegaraan Ayah Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ayah_kandung'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ayah_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>12.</td>
@@ -1410,13 +1410,13 @@
             <td>13.</td>
             <td colspan="12">Nomor Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_penetapan_pengadilan'], 19); ?>
+            <?= kotak($input['nomor_penetapan_pengadilan'] ?? '', 19); ?>
         </tr>
         <tr>
             <td>14.</td>
             <td colspan="12">Nama lembaga Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lembaga_pengadilan'], 34); ?>
+            <?= kotak($input['nama_lembaga_pengadilan'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -1431,7 +1431,7 @@
             <td>1.</td>
             <td colspan="12">Nomor Akta Kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_kelahiran'], 17); ?>
+            <?= kotak($input['nomor_akta_kelahiran'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>2.</td>
@@ -1455,7 +1455,7 @@
             <td>3.</td>
             <td colspan="12">Dinas Kabupaten/Kota yang</td>
             <td class="kanan">:</td>
-            <?= kotak($input['penerbit_akta_kelahiran'], 34); ?>
+            <?= kotak($input['penerbit_akta_kelahiran'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1501,7 +1501,7 @@
             <td>6.</td>
             <td colspan="12">Nomor Tanggal/Bulan/Tahun</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_perkawinan_buku_nikah'], 34); ?>
+            <?= kotak($input['nomor_akta_perkawinan_buku_nikah'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1521,37 +1521,37 @@
             <td>7.</td>
             <td colspan="12">Nama Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ibu_kandung'], 34); ?>
+            <?= kotak($input['nama_ibu_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>8.</td>
             <td colspan="12">NIK Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ibu_kandung'], 16); ?>
+            <?= kotak($input['nik_ibu_kandung'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>9.</td>
             <td colspan="12">Kewarganegaraan Ibu Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ibu_kandung'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ibu_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>10.</td>
             <td colspan="12">Nama Ayah</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_kandung'], 34); ?>
+            <?= kotak($input['nama_ayah_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>11.</td>
             <td colspan="12">NIK Ayah Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_kandung'], 16); ?>
+            <?= kotak($input['nik_ayah_kandung'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>12.</td>
             <td colspan="12">Kewarganegaraan Ayah Kandung</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_ayah_kandung'], 34); ?>
+            <?= kotak($input['kewarganegaraan_ayah_kandung'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>13.</td>
@@ -1571,13 +1571,13 @@
             <td>14.</td>
             <td colspan="12">Nomor Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_penetapan_pengadilan'], 19); ?>
+            <?= kotak($input['nomor_penetapan_pengadilan'] ?? '', 19); ?>
         </tr>
         <tr>
             <td>15.</td>
             <td colspan="12">Nama lembaga Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lembaga_pengadilan'], 34); ?>
+            <?= kotak($input['nama_lembaga_pengadilan'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -1592,25 +1592,25 @@
             <td>1.</td>
             <td colspan="12">Nama Baru</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_baru'], 34); ?>
+            <?= kotak($input['nama_baru'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nama Lama</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lama'], 34); ?>
+            <?= kotak($input['nama_lama'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>3.</td>
             <td colspan="12">Nomor Akta Kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_kelahiran'], 17); ?>
+            <?= kotak($input['nomor_akta_kelahiran'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>4.</td>
             <td colspan="12">Nama Ayah/Ibu/Wali</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_ibu_wali'], 34); ?>
+            <?= kotak($input['nama_ayah_ibu_wali'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1620,19 +1620,19 @@
             <td>5.</td>
             <td colspan="12">NIK Nama Ayah/Ibu/Wali</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_ibu_wali'], 16); ?>
+            <?= kotak($input['nik_ayah_ibu_wali'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>6.</td>
             <td colspan="12">Kewarganegaraan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan'], 34); ?>
+            <?= kotak($input['kewarganegaraan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">Nomor Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_penetapan_pengadilan'], 19); ?>
+            <?= kotak($input['nomor_penetapan_pengadilan'] ?? '', 19); ?>
         </tr>
         <tr>
             <td>8.</td>
@@ -1652,7 +1652,7 @@
             <td>9.</td>
             <td colspan="12">Nama lembaga Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lembaga_pengadilan'], 34); ?>
+            <?= kotak($input['nama_lembaga_pengadilan'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -1669,49 +1669,49 @@
             <td>1.</td>
             <td colspan="12">Kewarganegaraan Baru</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kewarganegaraan_baru'], 17); ?>
+            <?= kotak($input['kewarganegaraan_baru'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nomor Akta Kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_kelahiran'], 17); ?>
+            <?= kotak($input['nomor_akta_kelahiran'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>3.</td>
             <td colspan="12">Nomor Akta Perkawinan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_perkawinan'], 17); ?>
+            <?= kotak($input['nomor_akta_perkawinan'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>4.</td>
             <td colspan="12">Nama Suami atau Istri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_suami_atau_istri'], 34); ?>
+            <?= kotak($input['nama_suami_atau_istri'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>5.</td>
             <td colspan="12">NIK Suami atau Istri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_suami_atau_istri'], 16); ?>
+            <?= kotak($input['nik_suami_atau_istri'] ?? '', 16); ?>
         </tr>
         <tr>
             <td>6.</td>
             <td colspan="12">Nomor Paspor</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_paspor'], 17); ?>
+            <?= kotak($input['nomor_paspor'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>7.</td>
             <td colspan="12">Nomor Affidavit</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_affidavit'], 17); ?>
+            <?= kotak($input['nomor_affidavit'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>8.</td>
             <td colspan="12">Nomor Keputusan Presiden</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_keputusan_presiden'], 17); ?>
+            <?= kotak($input['nomor_keputusan_presiden'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>9.</td>
@@ -1731,13 +1731,13 @@
             <td>10.</td>
             <td colspan="12">Nomor Berita Acara Sumpah/Janji Setia</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_berita_acara'], 17); ?>
+            <?= kotak($input['nomor_berita_acara'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>11.</td>
             <td colspan="12">Nama Jabatan yang menerbitkan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_jabatan'], 34); ?>
+            <?= kotak($input['nama_jabatan'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1761,7 +1761,7 @@
             <td>13.</td>
             <td colspan="12">Nomor Keputusan Menteri</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_keputusan_menteri'], 17); ?>
+            <?= kotak($input['nomor_keputusan_menteri'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1794,15 +1794,15 @@
             <td>1.</td>
             <td colspan="12">Nomor Akta Kelahiran</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_kelahiran'], 17); ?>
+            <?= kotak($input['nomor_akta_kelahiran'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Jenis kelamin Lama</td>
             <td class="kanan">:</td>
-            <?= checklist($input['sex_lama'], 1); ?>
+            <?= checklist($input['sex_lama'] ?? '', 1); ?>
             <td colspan="6">1. Laki-laki </td>
-            <?= checklist($input['sex_lama'], 2); ?>
+            <?= checklist($input['sex_lama'] ?? '', 2); ?>
             <td colspan="7">2. Perempuan </td>
             <td colspan="11">&nbsp;</td>
         </tr>
@@ -1810,9 +1810,9 @@
             <td>3.</td>
             <td colspan="12">Jenis kelamin Baru</td>
             <td class="kanan">:</td>
-            <?= checklist($input['sex_baru'], 1); ?>
+            <?= checklist($input['sex_baru'] ?? '', 1); ?>
             <td colspan="6">1. Laki-laki </td>
-            <?= checklist($input['sex_baru'], 2); ?>
+            <?= checklist($input['sex_baru'] ?? '', 2); ?>
             <td colspan="7">2. Perempuan </td>
             <td colspan="11">&nbsp;</td>
         </tr>
@@ -1820,7 +1820,7 @@
             <td>4.</td>
             <td colspan="12">Nomor Penetapan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_penetapan_pengadilan'], 19); ?>
+            <?= kotak($input['nomor_penetapan_pengadilan'] ?? '', 19); ?>
         </tr>
         <tr>
             <td>5.</td>
@@ -1840,7 +1840,7 @@
             <td>6.</td>
             <td colspan="12">Nama lembaga Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lembaga_pengadilan'], 34); ?>
+            <?= kotak($input['nama_lembaga_pengadilan'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -1855,7 +1855,7 @@
             <td>1.</td>
             <td colspan="12">Nomor Akta yang akan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta'], 17); ?>
+            <?= kotak($input['nomor_akta'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1865,7 +1865,7 @@
             <td>2.</td>
             <td colspan="12">Nama Ayah/Ibu/Wali</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_ayah_ibu_wali'], 34); ?>
+            <?= kotak($input['nama_ayah_ibu_wali'] ?? '', 34); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1875,7 +1875,7 @@
             <td>3.</td>
             <td colspan="12">NIK Nama Ayah/Ibu/Wali</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nik_ayah_ibu_wali'], 16); ?>
+            <?= kotak($input['nik_ayah_ibu_wali'] ?? '', 16); ?>
         </tr>
         <tr>
             <td colspan="48">&nbsp;</td>
@@ -1887,19 +1887,19 @@
             <td>1.</td>
             <td colspan="12">Akta yang dibatalkan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['akta_dibatalkan'], 17); ?>
+            <?= kotak($input['akta_dibatalkan'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>2.</td>
             <td colspan="12">Nomor Akta yang dibatalkan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_akta_dibatalkan'], 17); ?>
+            <?= kotak($input['nomor_akta_dibatalkan'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>3.</td>
             <td colspan="12">Nomor Putusan Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nomor_putusan_pengadilan'], 17); ?>
+            <?= kotak($input['nomor_putusan_pengadilan'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>4.</td>
@@ -1919,7 +1919,7 @@
             <td>5.</td>
             <td colspan="12">Nama lembaga Pengadilan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['nama_lembaga_pengadilan'], 34); ?>
+            <?= kotak($input['nama_lembaga_pengadilan'] ?? '', 34); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -1934,28 +1934,28 @@
             <td>E.</td>
             <td colspan="12">Jenis Peristiwa Penting</td>
             <td class="kanan">:</td>
-            <?= checklist($input['kelahiran'], 1); ?>
+            <?= checklist($input['kelahiran'] ?? '', 1); ?>
             <td colspan="5">1. Kelahiran</td>
-            <?= checklist($input['perkawinan'], 2); ?>
+            <?= checklist($input['perkawinan'] ?? '', 2); ?>
             <td colspan="5">2. Perkawinan</td>
-            <?= checklist($input['perceraian'], 3); ?>
+            <?= checklist($input['perceraian'] ?? '', 3); ?>
             <td colspan="5">3. Perceraian</td>
-            <?= checklist($input['kematian'], 4); ?>
+            <?= checklist($input['kematian'] ?? '', 4); ?>
             <td colspan="4">4. Kematian</td>
             <td class="kanan"></td>
-            <?= checklist($input['pengangkatan_anak'], 5); ?>
+            <?= checklist($input['pengangkatan_anak'] ?? '', 5); ?>
             <td colspan="8">5. Pengangkatan Anak</td>
         </tr>
         <tr>
             <td colspan="14">&nbsp;</td>
-            <?= checklist($input['pelepasan_kewarganeraan'], 6); ?>
+            <?= checklist($input['pelepasan_kewarganeraan'] ?? '', 6); ?>
             <td colspan="12">6. Pelepasan Kewarganeraan RI</td>
         </tr>
         <tr>
             <td>F.</td>
             <td colspan="12">Surat Nomor Keterangan Pelaporan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['surat_nomor_keterangan_pelaporan'], 17); ?>
+            <?= kotak($input['surat_nomor_keterangan_pelaporan'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1965,7 +1965,7 @@
             <td>G.</td>
             <td colspan="12">Tanggal Surat Keterangan Pelaporan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['tanggal_surat_keterangan_pelaporan'], 6); ?>
+            <?= kotak($input['tanggal_surat_keterangan_pelaporan'] ?? '', 6); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1975,7 +1975,7 @@
             <td>H.</td>
             <td colspan="12">Kantor Perwakilan yg melakukan</td>
             <td class="kanan">:</td>
-            <?= kotak($input['kantor_perwakilan_pencatatan_sipil'], 17); ?>
+            <?= kotak($input['kantor_perwakilan_pencatatan_sipil'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1985,7 +1985,7 @@
             <td>I.</td>
             <td colspan="12">Nomor Bukti Pencatatan Sipil dari</td>
             <td class="kanan">:</td>
-            <?= kotak($input['bukti_pencatatan_sipil'], 17); ?>
+            <?= kotak($input['bukti_pencatatan_sipil'] ?? '', 17); ?>
         </tr>
         <tr>
             <td>&nbsp;</td>
@@ -1995,7 +1995,7 @@
             <td>J.</td>
             <td colspan="12">Tanggal Penerbitan dari Negara Setempat</td>
             <td class="kanan">:</td>
-            <?= kotak($input['tanggal_penerbitan'], 6); ?>
+            <?= kotak($input['tanggal_penerbitan'] ?? '', 6); ?>
         </tr>
     </table>
     <?php endif ?>
@@ -2022,7 +2022,7 @@
             <tr style="height: 18px;">
                 <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= str_pad('.', 50, '.', STR_PAD_LEFT); ?>)</strong></td>
                 <td style="width: 40%; height: 18px;"> </td>
-                <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= padded_string_center(strtoupper($input['nama_pelapor']), 30) ?>)</strong></td>
+                <td style="width: 30%; text-align: center; height: 18px;"><strong>(<?= padded_string_center(strtoupper($input['nama_pelapor'] ?? ''), 30) ?>)</strong></td>
             </tr>
             <tr style="height: 18px;">
                 <td style="width: 30%; height: 18px;"> </td>

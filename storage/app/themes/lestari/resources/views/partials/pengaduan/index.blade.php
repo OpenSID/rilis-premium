@@ -38,7 +38,6 @@
 			</div>
 		</div>
 		
-		@include('theme::partials.modulepage')
 		@include('theme::partials.footer')
 	</div>
 	<div class="modal fade" id="pengaduan-detail" tabindex="-1" role="dialog" aria-labelledby="pengaduan-detail" aria-hidden="true">

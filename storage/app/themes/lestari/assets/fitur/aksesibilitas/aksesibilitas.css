@@ -1,0 +1,532 @@
+/*
+ * Accessibility panel for the Lestari theme (markup: resources/views/commons/aksesibilitas.blade.php,
+ * behaviour: aksesibilitas.js in this folder).
+ *
+ * - Feature classes sit on the html element, not body. A filter (contrast, grayscale) on body would make
+ *   it the containing block of position: fixed elements, so the panel button, WhatsApp button,
+ *   menu drawer and search overlay would scroll with the page. The root element is exempt.
+ * - Colors derive from --color1 and --color3, because Lestari variables such as --c1 and --ink
+ *   only exist inside .lv2 and the panel lives outside it.
+ * - Default position is bottom left, since bottom right holds the WhatsApp button (.lv-wa).
+ * - Stacking: the button sits above the WhatsApp button (1030). The open panel also covers the
+ *   sticky header (1040), otherwise its title and close button hide behind it, but stays below
+ *   the menu drawer (1045) and search overlay (1050).
+ */
+
+:root {
+    --a11y-primary: var(--color1, #005dfa);
+    --a11y-primary-dark: var(--color3, #003793);
+    --a11y-primary-50: #ebf2ff;
+    --a11y-ink: #1b2333;
+    --a11y-line: #e1e6ef;
+    --a11y-surface: #f5f7fb;
+}
+
+@supports (color: color-mix(in srgb, red 50%, white)) {
+    :root {
+        --a11y-primary-50: color-mix(in srgb, var(--a11y-primary) 8%, white);
+    }
+}
+
+.a11y-trigger {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 1032;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition:
+        transform 0.2s,
+        filter 0.2s;
+}
+
+/* On the right, the button sits above the WhatsApp button (56px tall plus a 16px gap). */
+.a11y-trigger.is-right {
+    left: auto;
+    right: 24px;
+    bottom: 96px;
+}
+
+.a11y-trigger:hover,
+.a11y-trigger:focus-visible {
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+}
+
+/* Two-tone focus ring, the same one the theme uses, so it shows on any background. */
+.a11y-trigger:focus-visible,
+.a11y-panel :is(button, input):focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px #1b2333;
+}
+
+.a11y-radio-label input[type="radio"]:focus-visible {
+    box-shadow: none;
+}
+
+/* The reading mask darkens the screen above and below a band that follows the pointer. It
+   sits above the page and the WhatsApp button but below the panel button and the panel, and
+   never catches clicks. */
+.a11y-mask {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 1031;
+    background: rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+
+.a11y-mask-top {
+    top: 0;
+    height: var(--a11y-mask-top, 40vh);
+}
+
+.a11y-mask-bottom {
+    bottom: 0;
+    height: var(--a11y-mask-bottom, 40vh);
+}
+
+html.a11y-reading-mask .a11y-mask {
+    display: block;
+}
+
+.a11y-trigger svg.a11y-trigger-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: block;
+}
+
+.a11y-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    animation: a11y-badge-pop 0.25s ease;
+}
+
+.a11y-badge[hidden] {
+    display: none !important;
+}
+
+@keyframes a11y-badge-pop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.a11y-panel {
+    position: fixed;
+    bottom: 88px;
+    left: 24px;
+    z-index: 1042;
+    width: 20em;
+    max-height: calc(100vh - 168px);
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--a11y-line);
+    border-radius: 14px;
+    box-shadow:
+        0 18px 40px rgba(0, 38, 107, 0.18),
+        0 2px 8px rgba(0, 38, 107, 0.08);
+    /* Panel text is sized in em from this base, so "Perbesar Teks" can enlarge the panel too.
+       Labels stay at 14px or larger for visitors with low vision. */
+    font-size: 16px;
+    font-family:
+        "Plus Jakarta Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    transform-origin: bottom left;
+    transform: scaleY(0.85) translateY(8px);
+    opacity: 0;
+    transition:
+        transform 0.22s ease,
+        opacity 0.22s ease;
+    pointer-events: none;
+}
+
+.a11y-panel.is-right {
+    left: auto;
+    right: 24px;
+    bottom: 160px;
+    max-height: calc(100vh - 240px);
+    transform-origin: bottom right;
+}
+
+.a11y-panel.is-open {
+    transform: scaleY(1) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.a11y-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: var(--a11y-primary);
+    color: #fff;
+    font-size: 0.9375em;
+    font-weight: 700;
+    gap: 8px;
+}
+
+.a11y-header kbd {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.75em;
+    font-family: monospace;
+    font-weight: 600;
+    margin-left: 6px;
+    box-shadow: none;
+}
+
+.a11y-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+}
+
+.a11y-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.a11y-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+}
+
+.a11y-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 8px;
+    border: 2px solid var(--a11y-line);
+    border-radius: 10px;
+    background: var(--a11y-surface);
+    cursor: pointer;
+    font-size: 0.875em;
+    font-weight: 600;
+    color: var(--a11y-ink);
+    text-align: center;
+    line-height: 1.3;
+    transition:
+        border-color 0.15s,
+        background 0.15s,
+        color 0.15s,
+        transform 0.1s;
+}
+
+.a11y-btn:hover {
+    border-color: var(--a11y-primary);
+    background: var(--a11y-primary-50);
+    color: var(--a11y-primary);
+    transform: translateY(-1px);
+}
+
+.a11y-btn[aria-pressed="true"] {
+    border-color: var(--a11y-primary);
+    background: var(--a11y-primary);
+    color: #fff;
+}
+
+.a11y-btn[aria-pressed="true"] svg {
+    stroke: #fff;
+    fill: #fff;
+}
+
+.a11y-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% - 24px);
+    margin: 0 12px 12px;
+    padding: 11px 16px;
+    background: var(--a11y-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9375em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.a11y-reset:hover {
+    background: var(--a11y-primary-dark);
+}
+
+.a11y-move-section {
+    padding: 0 12px 14px;
+}
+
+.a11y-move-toggle {
+    font-size: inherit;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--a11y-primary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.a11y-move-toggle:hover {
+    background: var(--a11y-primary-dark);
+}
+
+.a11y-move-label {
+    font-size: 0.9375em;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.a11y-move-caret {
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    stroke: #fff !important;
+}
+
+.a11y-move-toggle[aria-expanded="true"] .a11y-move-caret {
+    transform: rotate(180deg);
+}
+
+.a11y-move-options {
+    margin-top: 6px;
+    background: #fff;
+    border: 1.5px solid var(--a11y-line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.a11y-radio-label {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 0.9375em;
+    font-weight: 500;
+    color: var(--a11y-ink);
+    cursor: pointer;
+    border-bottom: 1px solid var(--a11y-line);
+    transition: background 0.12s;
+}
+
+.a11y-radio-label:last-child {
+    border-bottom: none;
+}
+
+.a11y-radio-label:hover {
+    background: var(--a11y-primary-50);
+}
+
+/* The native radio is only visually hidden so it stays reachable by keyboard. */
+.a11y-radio-label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.a11y-radio-text {
+    flex: 1;
+}
+
+.a11y-radio-custom {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #c5cdd9;
+    background: #fff;
+    flex-shrink: 0;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+}
+
+.a11y-radio-label input[type="radio"]:checked ~ .a11y-radio-custom {
+    border-color: var(--a11y-primary);
+    box-shadow: inset 0 0 0 5px var(--a11y-primary);
+}
+
+.a11y-radio-label input[type="radio"]:focus-visible ~ .a11y-radio-custom {
+    outline: 2px solid var(--a11y-primary-dark);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .a11y-trigger {
+        left: 16px;
+        bottom: 16px;
+    }
+
+    .a11y-trigger.is-right {
+        right: 16px;
+        bottom: 88px;
+    }
+
+    .a11y-panel {
+        left: 16px;
+        width: calc(100vw - 32px);
+        bottom: 76px;
+        max-height: calc(100vh - 156px);
+    }
+
+    .a11y-panel.is-right {
+        right: 16px;
+        bottom: 148px;
+        max-height: calc(100vh - 228px);
+    }
+
+    .a11y-trigger svg.a11y-trigger-icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media print {
+    .a11y-trigger,
+    .a11y-panel,
+    .a11y-mask {
+        display: none !important;
+    }
+}
+
+/* Feature effects. The classes sit on the html element, see the note at the top of this file. */
+html.a11y-contrast {
+    filter: contrast(1.6) brightness(0.9);
+}
+
+html.a11y-grayscale {
+    filter: grayscale(1);
+}
+
+html.a11y-contrast.a11y-grayscale {
+    filter: contrast(1.6) brightness(0.9) grayscale(1);
+}
+
+html.a11y-highlight-links a {
+    outline: 3px solid var(--a11y-primary) !important;
+    background: var(--a11y-primary-50) !important;
+}
+
+/* The light background would hide links styled with white text (the WhatsApp and Layanan
+   Mandiri buttons), so highlighted links and their text use the dark ink colour. */
+html.a11y-highlight-links a,
+html.a11y-highlight-links a * {
+    color: var(--a11y-ink) !important;
+    -webkit-text-fill-color: var(--a11y-ink) !important;
+}
+
+/* Lestari sets every font size in px, so a larger body font size has no effect. Zooming the
+   page wrapper scales text together with its spacing while auto widths still reflow. */
+html.a11y-bigger-text .mainarea > .lv2 {
+    zoom: 1.2;
+}
+
+html.a11y-bigger-text .a11y-panel {
+    font-size: 19.2px;
+}
+
+/* Letter, word and paragraph spacing use the WCAG 1.4.12 values. Line height has its own
+   button (Tinggi Baris). */
+html.a11y-text-spacing body * {
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+}
+
+html.a11y-text-spacing body p {
+    margin-bottom: 2em !important;
+}
+
+html.a11y-pause-animations *,
+html.a11y-pause-animations *::before,
+html.a11y-pause-animations *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.a11y-hide-images img,
+html.a11y-hide-images figure,
+html.a11y-hide-images video {
+    visibility: hidden !important;
+}
+
+/* Font Awesome icons are excluded so their glyphs do not turn into plain characters. */
+html.a11y-dyslexia body,
+html.a11y-dyslexia body *:not(.fa):not([class^="fa-"]):not([class*=" fa-"]) {
+    font-family: Arial, sans-serif !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.15em !important;
+}
+
+html.a11y-big-cursor,
+html.a11y-big-cursor * {
+    cursor:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 9-7 1-4 7z' fill='%23D97706' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E")
+            0 0,
+        auto !important;
+}
+
+html.a11y-line-height body * {
+    line-height: 2 !important;
+}
+
+html.a11y-text-align body * {
+    text-align: left !important;
+}
+
+html.a11y-readable-font body,
+html.a11y-readable-font
+    body
+    *:not(.fa):not([class^="fa-"]):not([class*=" fa-"]) {
+    font-family: Georgia, "Times New Roman", serif !important;
+}

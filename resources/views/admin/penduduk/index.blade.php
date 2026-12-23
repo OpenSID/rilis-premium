@@ -255,6 +255,14 @@
                         @endforeach
                     </select>
                 </div>
+                <div class="col-sm-2">
+                    <select class="form-control input-sm select2" id="status_dokumen" @disabled($disableFilter)>
+                        <option value="">Pilih Status Dokumen</option>
+                        @foreach ($list_status_dokumen as $key => $item)
+                            <option value="{{ $key }}">{{ $item }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 @include('admin.layouts.components.wilayah')
             </div>
             <hr class="batas">
@@ -274,6 +282,7 @@
                             <th nowrap>NIK</th>
                             <th nowrap>TAG ID CARD</th>
                             <th nowrap>NAMA</th>
+                            <th nowrap>DOKUMEN</th>
                             <th nowrap>NO. KK</th>
                             <th nowrap>NAMA AYAH</th>
                             <th nowrap>NAMA IBU</th>
@@ -334,6 +343,7 @@
                         req.status_penduduk = $('#status_penduduk').val();
                         req.status_dasar = $('#status_dasar').val();
                         req.jenis_kelamin = $('#jenis_kelamin').val();
+                        req.status_dokumen = $('#status_dokumen').val();
                         req.tahun = filterColumn['tahun'] ?? null;
                         req.dusun = $('#dusun').val();
                         req.rw = $('#rw').val();
@@ -393,6 +403,13 @@
                         class: 'col-nama',
                         searchable: true,
                         orderable: true,
+                        defaultContent: ''
+                    },
+                    {
+                        data: 'status_dokumen',
+                        name: 'status_dokumen',
+                        searchable: false,
+                        orderable: false,
                         defaultContent: ''
                     },
                     {
@@ -503,9 +520,7 @@
                     },
 
                 ],
-                order: [
-                    [4, 'asc']
-                ],
+                order: [],
                 createdRow: function(row, data, dataIndex) {
                     if (data.valid_kk) {
                         $(row).addClass(data.valid_kk);
@@ -517,7 +532,7 @@
                 TableData.column(0).visible(false);
             }
 
-            let filterSelector = '#status_dasar, #status_penduduk, #jenis_kelamin, #dusun, #rw, #rt';
+            let filterSelector = '#status_dasar, #status_penduduk, #jenis_kelamin, #status_dokumen, #dusun, #rw, #rt';
 
             // Saat user memilih dari Select2 hide judul statistik
             $(document).on('select2:select select2:clear', filterSelector, function (e) {

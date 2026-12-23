@@ -79,7 +79,7 @@ $(document).ready(function() {
         serverSide: true,
         autoWidth: false,
         pageLength: 25,
-        order: [[ 7, "desc" ]], // Order by tanggal pengajuan desc
+        order: [[ 8, "desc" ]], // Order by tanggal pengajuan desc
         ajax: {
             url: "{{ route('kehadiran_pengajuan_izin_pamong.datatables') }}",
             method: 'POST',

@@ -42,7 +42,9 @@ use App\Enums\StatusDasarEnum;
 defined('MAX_ANGGOTA_F116') || define('MAX_ANGGOTA_F116', 10);
 defined('MAX_ANGGOTA_F101') || define('MAX_ANGGOTA_F101', 10);
 
-$semuaAnggota = App\Models\Penduduk::where('id_kk', $individu['id_kk'])->hidup(StatusDasarEnum::HIDUP)->get();
+$semuaAnggota = filled($individu['id_kk'] ?? null)
+    ? App\Models\Penduduk::where('id_kk', $individu['id_kk'])->hidup(StatusDasarEnum::HIDUP)->get()
+    : collect();
 $anggota      = $semuaAnggota->toArray();
 
 // Ambil data Kepala Dusun dari wilayah

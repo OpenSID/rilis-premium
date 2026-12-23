@@ -41,7 +41,6 @@
 	@include('theme::partials.header')
     <div class="contentpage">
 		@php
-			$lvModern = theme_config('tampilan_beranda', 'modern') !== 'klasik';
 			$lvSebutan = ucwords(setting('sebutan_desa'));
 			$lvNama = $lvSebutan . ' ' . ucwords($desa['nama_desa']);
 			// Titik kantor & batas wilayah bisa digambar manual atau diisi modul Batas Wilayah (Pantau), dan bisa kosong sebagian
@@ -50,31 +49,25 @@
 			$lvAdaBatas = is_array($lvBatas) && isset($lvBatas[0]);
 		@endphp
 		<div class="margin-page">
-			@if ($lvModern)
-				<div class="lv2 lv-peta__kepala">
-					<div class="lv-head">
-						<div>
-							<h1 class="lv-h2">Peta {{ $lvNama }}</h1>
-							<p class="lv-peta__sub">Jelajahi batas wilayah, sarana, dan lokasi penting. Klik wilayah di peta untuk melihat statistiknya.</p>
-						</div>
-						@if ($lvAdaBatas || $lvAdaKantor)
-							<div class="lv-tabs" role="group" aria-label="Arahkan peta">
-								<button type="button" aria-pressed="{{ $lvAdaBatas ? 'false' : 'true' }}" data-lv-peta-fokus="awal">Tampilan Awal</button>
-								@if ($lvAdaBatas)
-									<button type="button" aria-pressed="true" data-lv-peta-fokus="wilayah">Wilayah {{ $lvSebutan }}</button>
-								@endif
-								@if ($lvAdaKantor)
-									<button type="button" aria-pressed="false" data-lv-peta-fokus="kantor">Kantor {{ $lvSebutan }}</button>
-								@endif
-							</div>
-						@endif
+			<div class="lv2 lv-peta__kepala">
+				<div class="lv-head">
+					<div>
+						<h1 class="lv-h2">Peta {{ $lvNama }}</h1>
+						<p class="lv-peta__sub">Jelajahi batas wilayah, sarana, dan lokasi penting. Klik wilayah di peta untuk melihat statistiknya.</p>
 					</div>
+					@if ($lvAdaBatas || $lvAdaKantor)
+						<div class="lv-tabs" role="group" aria-label="Arahkan peta">
+							<button type="button" aria-pressed="{{ $lvAdaBatas ? 'false' : 'true' }}" data-lv-peta-fokus="awal">Tampilan Awal</button>
+							@if ($lvAdaBatas)
+								<button type="button" aria-pressed="true" data-lv-peta-fokus="wilayah">Wilayah {{ $lvSebutan }}</button>
+							@endif
+							@if ($lvAdaKantor)
+								<button type="button" aria-pressed="false" data-lv-peta-fokus="kantor">Kantor {{ $lvSebutan }}</button>
+							@endif
+						</div>
+					@endif
 				</div>
-			@else
-				<div class="head-module align-center mb-20">
-					<h1>Peta {{ ucwords(setting('sebutan_desa')) }}</h1>
-				</div>
-			@endif
+			</div>
 		</div>
 		<div class="margin-page">
 			<div class="row">
@@ -105,28 +98,25 @@
 							</div>
 						</div>
 					</div>
-					@if ($lvModern)
-						<aside class="lv2 lv-peta__info" aria-label="Kantor {{ $lvNama }}" data-lv-peta-info>
-							<button type="button" class="lv-peta__tutup" aria-label="Sembunyikan info kantor" data-lv-peta-tutup>&times;</button>
-							<h2 class="lv-h3">Kantor {{ $lvNama }}</h2>
-							<p>{{ $desa['alamat_kantor'] }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}</p>
-							@if (!empty($desa['telepon']) || !empty($desa['email_desa']))
-								<p>
-									@if (!empty($desa['telepon']))<span>Telp. {{ $desa['telepon'] }}</span>@endif
-									@if (!empty($desa['email_desa']))<span>{{ $desa['email_desa'] }}</span>@endif
-								</p>
-							@endif
-							@if ($lvAdaKantor)
-								<a class="lv-btn" href="https://www.google.com/maps/dir/?api=1&destination={{ $desa['lat'] }},{{ $desa['lng'] }}" target="_blank" rel="noopener noreferrer">Petunjuk Arah</a>
-							@endif
-						</aside>
-					@endif
+					<aside class="lv2 lv-peta__info" aria-label="Kantor {{ $lvNama }}" data-lv-peta-info>
+						<button type="button" class="lv-peta__tutup" aria-label="Sembunyikan info kantor" data-lv-peta-tutup>&times;</button>
+						<h2 class="lv-h3">Kantor {{ $lvNama }}</h2>
+						<p>{{ $desa['alamat_kantor'] }}, {{ ucwords(setting('sebutan_kecamatan') . ' ' . $desa['nama_kecamatan']) }}, {{ ucwords(setting('sebutan_kabupaten') . ' ' . $desa['nama_kabupaten']) }}</p>
+						@if (!empty($desa['telepon']) || !empty($desa['email_desa']))
+							<p>
+								@if (!empty($desa['telepon']))<span>Telp. {{ $desa['telepon'] }}</span>@endif
+								@if (!empty($desa['email_desa']))<span>{{ $desa['email_desa'] }}</span>@endif
+							</p>
+						@endif
+						@if ($lvAdaKantor)
+							<a class="lv-btn" href="https://www.google.com/maps/dir/?api=1&destination={{ $desa['lat'] }},{{ $desa['lng'] }}" target="_blank" rel="noopener noreferrer">Petunjuk Arah</a>
+						@endif
+					</aside>
 					</div>
 				</div>
 			</div>
 		</div>
 		
-		@include('theme::partials.modulepage')
 		@include('theme::partials.footer')
 	</div>
 	<div class="modal fade" id="modalKecil" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" data-backdrop="false">
@@ -569,89 +559,87 @@
     <script src="{{ asset('js/leaflet.browser.print.sizes.js') }}"></script>
     <script src="{{ asset('js/dom-to-image.min.js') }}"></script>
     <script src="{{ asset('js/script.js') }}"></script>
-    @if (theme_config('tampilan_beranda', 'modern') !== 'klasik')
-        <script>
-            // Tampilan Modern: tombol arah peta (Tampilan Awal / Wilayah / Kantor) dan kartu info kantor
-            (function() {
-                // Tombol tutup kartu info dipasang segera, tidak menunggu data peta selesai dimuat
-                var pasangTutup = function() {
-                    var info = document.querySelector('[data-lv-peta-info]');
-                    var tutup = document.querySelector('[data-lv-peta-tutup]');
-                    if (tutup && info) tutup.addEventListener('click', function() { info.hidden = true; });
-                };
-                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangTutup);
-                else pasangTutup();
-            })();
-
-            window.lvPetaSiap = function(peta, desa, awal) {
-                var tombol = document.querySelectorAll('[data-lv-peta-fokus]');
+    <script>
+        // Tampilan Modern: tombol arah peta (Tampilan Awal / Wilayah / Kantor) dan kartu info kantor
+        (function() {
+            // Tombol tutup kartu info dipasang segera, tidak menunggu data peta selesai dimuat
+            var pasangTutup = function() {
                 var info = document.querySelector('[data-lv-peta-info]');
-
-                // Garis batas desa sendiri, karena lapisan "Peta Wilayah Desa" bisa saja dimatikan di pengaturan
-                var garisWilayah = null;
-                try {
-                    // path bisa berupa poligon atau multipoligon; L.polygon menangani keduanya
-                    if (desa.path) {
-                        garisWilayah = L.polygon(JSON.parse(desa.path), {
-                            color: desa.border || '#FF0000',
-                            weight: 3,
-                            opacity: 1,
-                            fillColor: desa.warna || '#8888dd',
-                            fillOpacity: 0.15,
-                            interactive: false
-                        });
-                    }
-                } catch (e) {}
-
-                var titikKantor = (desa.lat && desa.lng) ?
-                    L.marker([desa.lat, desa.lng], { title: 'Kantor {{ $lvNama }}' })
-                        .bindPopup('<strong>Kantor {{ $lvNama }}</strong>') :
-                    null;
-
-                var tampil = function(lapisan, ya) {
-                    if (!lapisan) return;
-                    if (ya && !peta.hasLayer(lapisan)) lapisan.addTo(peta);
-                    if (!ya && peta.hasLayer(lapisan)) peta.removeLayer(lapisan);
-                };
-
-                // Posisi peta saat halaman selesai dimuat, untuk tombol "Tampilan Awal"
-                var pusatAwal = peta.getCenter();
-                var zoomAwal = peta.getZoom();
-
-                var arah = {
-                    awal: function() {
-                        tampil(garisWilayah, false);
-                        tampil(titikKantor, false);
-                        peta.setView(pusatAwal, zoomAwal);
-                    },
-                    wilayah: function() {
-                        tampil(titikKantor, false);
-                        tampil(garisWilayah, true);
-                        if (garisWilayah) peta.fitBounds(garisWilayah.getBounds(), { padding: [24, 24] });
-                        else peta.setView(awal.posisi, awal.zoom);
-                    },
-                    kantor: function() {
-                        if (!titikKantor) return;
-                        tampil(garisWilayah, false);
-                        tampil(titikKantor, true);
-                        // Citra satelit umumnya kosong (hitam) di atas zoom 18
-                        peta.setView(titikKantor.getLatLng(), Math.min(17, peta.getMaxZoom()));
-                        if (info) info.hidden = false;
-                    }
-                };
-
-                var pilih = function(kunci) {
-                    tombol.forEach(function(b) { b.setAttribute('aria-pressed', b.getAttribute('data-lv-peta-fokus') === kunci ? 'true' : 'false'); });
-                    (arah[kunci] || arah.awal)();
-                };
-
-                tombol.forEach(function(btn) {
-                    btn.addEventListener('click', function() { pilih(btn.getAttribute('data-lv-peta-fokus')); });
-                });
-
-                // Saat dibuka, peta langsung menampilkan wilayah desa beserta garis batasnya
-                pilih(garisWilayah ? 'wilayah' : 'awal');
+                var tutup = document.querySelector('[data-lv-peta-tutup]');
+                if (tutup && info) tutup.addEventListener('click', function() { info.hidden = true; });
             };
-        </script>
-    @endif
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangTutup);
+            else pasangTutup();
+        })();
+
+        window.lvPetaSiap = function(peta, desa, awal) {
+            var tombol = document.querySelectorAll('[data-lv-peta-fokus]');
+            var info = document.querySelector('[data-lv-peta-info]');
+
+            // Garis batas desa sendiri, karena lapisan "Peta Wilayah Desa" bisa saja dimatikan di pengaturan
+            var garisWilayah = null;
+            try {
+                // path bisa berupa poligon atau multipoligon; L.polygon menangani keduanya
+                if (desa.path) {
+                    garisWilayah = L.polygon(JSON.parse(desa.path), {
+                        color: desa.border || '#FF0000',
+                        weight: 3,
+                        opacity: 1,
+                        fillColor: desa.warna || '#8888dd',
+                        fillOpacity: 0.15,
+                        interactive: false
+                    });
+                }
+            } catch (e) {}
+
+            var titikKantor = (desa.lat && desa.lng) ?
+                L.marker([desa.lat, desa.lng], { title: 'Kantor {{ $lvNama }}' })
+                    .bindPopup('<strong>Kantor {{ $lvNama }}</strong>') :
+                null;
+
+            var tampil = function(lapisan, ya) {
+                if (!lapisan) return;
+                if (ya && !peta.hasLayer(lapisan)) lapisan.addTo(peta);
+                if (!ya && peta.hasLayer(lapisan)) peta.removeLayer(lapisan);
+            };
+
+            // Posisi peta saat halaman selesai dimuat, untuk tombol "Tampilan Awal"
+            var pusatAwal = peta.getCenter();
+            var zoomAwal = peta.getZoom();
+
+            var arah = {
+                awal: function() {
+                    tampil(garisWilayah, false);
+                    tampil(titikKantor, false);
+                    peta.setView(pusatAwal, zoomAwal);
+                },
+                wilayah: function() {
+                    tampil(titikKantor, false);
+                    tampil(garisWilayah, true);
+                    if (garisWilayah) peta.fitBounds(garisWilayah.getBounds(), { padding: [24, 24] });
+                    else peta.setView(awal.posisi, awal.zoom);
+                },
+                kantor: function() {
+                    if (!titikKantor) return;
+                    tampil(garisWilayah, false);
+                    tampil(titikKantor, true);
+                    // Citra satelit umumnya kosong (hitam) di atas zoom 18
+                    peta.setView(titikKantor.getLatLng(), Math.min(17, peta.getMaxZoom()));
+                    if (info) info.hidden = false;
+                }
+            };
+
+            var pilih = function(kunci) {
+                tombol.forEach(function(b) { b.setAttribute('aria-pressed', b.getAttribute('data-lv-peta-fokus') === kunci ? 'true' : 'false'); });
+                (arah[kunci] || arah.awal)();
+            };
+
+            tombol.forEach(function(btn) {
+                btn.addEventListener('click', function() { pilih(btn.getAttribute('data-lv-peta-fokus')); });
+            });
+
+            // Saat dibuka, peta langsung menampilkan wilayah desa beserta garis batasnya
+            pilih(garisWilayah ? 'wilayah' : 'awal');
+        };
+    </script>
 @endpush

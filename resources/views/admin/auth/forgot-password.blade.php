@@ -11,14 +11,15 @@
             </p>
         </div>
     @else
-        <form id="validasi" class="login-form mt-4" action="<?= site_url('siteman/kirim_lupa_sandi') ?>" method="post">
+        <form id="validasi" class="login-form mt-4" action="{{ route('siteman.kirim_lupa_sandi') }}" method="post">
+            @csrf
             <div class="form-group">
-                <input name="email" type="text" placeholder="Email Pengguna" class="form-control required">
+                <input name="email" type="text" placeholder="Email Pengguna" value="{{ old('email') }}" class="form-control required">
             </div>
 
             <div class="form-group">
-                <a href="#" id="b-captcha" onclick="document.getElementById('captcha').src = '<?= site_url('captcha') ?>?' + Math.random();" style="color: #000;">
-                    <img id="captcha" src="<?= site_url('captcha') ?>" alt="CAPTCHA Image" />
+                <a href="#" id="b-captcha" onclick="document.getElementById('captcha').src = '{{ route('captcha') }}?' + Math.random();" style="color: #000;">
+                    <img id="captcha" src="{{ route('captcha') }}" alt="CAPTCHA Image" />
                 </a>
             </div>
 

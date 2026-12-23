@@ -113,6 +113,7 @@
                         req.kategori = kategori;
                         req.filter = $('#filter').val();
                         req.tahun = $('#tahun').val();
+                        req.jenis_peraturan = $('#jenis_peraturan').val();
                     }
                 },
                 columns: [{
@@ -241,7 +242,7 @@
                     return;
                 }
 
-                TableData.column(4).search($(this).val()).draw()
+                TableData.draw()
             })
 
             if (hapus == 0) {

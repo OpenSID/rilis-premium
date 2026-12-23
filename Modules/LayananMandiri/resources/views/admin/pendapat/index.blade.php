@@ -86,7 +86,7 @@
                                                     {{ $item['penduduk']['nama'] ?? '-' }}
                                                 </a>
                                             </td>
-                                            <td class="padat">
+                                            <td class="padat" data-order="{{ $item['tanggal'] }}">
                                                 {{ tgl_indo2($item['tanggal']) }}
                                             </td>
                                             <td class="padat">

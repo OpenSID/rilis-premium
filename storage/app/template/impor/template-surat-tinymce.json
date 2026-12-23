@@ -4721,7 +4721,7 @@
         "nama": "Keterangan Kematian",
         "url_surat": "sistem-surat-keterangan-kematian",
         "kode_surat": "S-21",
-        "lampiran": "F-2.01-KEMATIAN",
+        "lampiran": "F-2.01-A",
         "kunci": false,
         "favorit": false,
         "jenis": "3",
@@ -5631,7 +5631,7 @@
         "nama": "Keterangan Kelahiran",
         "url_surat": "sistem-surat-keterangan-kelahiran",
         "kode_surat": "S-17",
-        "lampiran": "F-2.01-KELAHIRAN",
+        "lampiran": "F-2.01-A,F-2.03",
         "kunci": false,
         "favorit": false,
         "jenis": 3,
@@ -5816,6 +5816,35 @@
                 "info": "",
                 "sebagai": 0,
                 "hubungan": ""
+            },
+            "penolong": {
+                "sumber": 1,
+                "data": [
+                    "1",
+                    "3"
+                ],
+                "sex": "",
+                "status_dasar": [
+                    "1"
+                ],
+                "kk_level": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11"
+                ],
+                "judul": "Penolong Kelahiran",
+                "label": "DATA PENOLONG KELAHIRAN",
+                "info": "",
+                "sebagai": 0,
+                "hubungan": ""
             }
         },
         "kode_isian": [
@@ -5832,6 +5861,22 @@
                 "kolom": "",
                 "label": "Hubungan Pelapor dengan Bayi",
                 "kaitkan_kode": ""
+            },
+            {
+                "tipe": "select-manual",
+                "kode": "[form_surat_keterangan_lahir]",
+                "nama": "Surat Keterangan Lahir",
+                "deskripsi": "Pilih Ketersediaan Surat Keterangan Lahir",
+                "required": "1",
+                "atribut": null,
+                "pilihan": [
+                    "Ada",
+                    "Tidak Ada"
+                ],
+                "refrensi": null,
+                "kolom": "",
+                "label": "Surat Keterangan Lahir",
+                "kaitkan_kode": "[{\"nilai_isian\":[\"Tidak Ada\"],\"kode_isian_terkait\":[],\"lampiran_terkait\":[\"F-2.03\"]}]"
             }
         ],
         "orientasi": "Potrait",
@@ -7460,6 +7505,67 @@
         "ukuran": "F4",
         "margin": "{\"kiri\":1.78,\"atas\":0.63,\"kanan\":1.78,\"bawah\":1.37}",
         "margin_global": 0,
+        "footer": 1,
+        "header": 1,
+        "format_nomor": "",
+        "format_nomor_global": 1,
+        "sumber_penduduk_berulang": 0
+    },
+    {
+        "nama": "Permohonan KTP",
+        "url_surat": "sistem-surat-permohonan-ktp",
+        "kode_surat": "S-52",
+        "lampiran": "F.1-21",
+        "kunci": false,
+        "favorit": false,
+        "jenis": 3,
+        "mandiri": false,
+        "masa_berlaku": 1,
+        "satuan_masa_berlaku": "M",
+        "qr_code": false,
+        "qr_code_tte": false,
+        "logo_garuda": false,
+        "kecamatan": 0,
+        "syarat_surat": null,
+        "template": "<h4 style=\"margin: 0; text-align: center;\"><span style=\"text-decoration: underline;\">[JUdul_surat]<\/span><\/h4>\r\n<p style=\"margin: 0; text-align: center;\">Nomor : [Format_nomor_suraT]<br><br><\/p>\r\n<p style=\"text-align: justify; text-indent: 30px;\">Yang bertanda tangan di bawah ini [JaBatan] [NaMa_desa], Kecamatan [NaMa_kecamatan], [SeButan_kabupaten] [NaMa_kabupaten], Provinsi [NaMa_provinsi] menerangkan dengan sebenarnya bahwa :<\/p>\r\n<table style=\"border-collapse: collapse; width: 100%; height: 211.6px;\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 22.4px; text-align: left;\">1.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Nama Lengkap<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 22.4px; text-align: justify;\"><strong>[NAma]<\/strong><\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 22.4px; text-align: left;\">2.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">NIK \/ No. KTP<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 22.4px; text-align: justify;\">[Nik]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 22.4px; text-align: left;\">3.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Tempat \/ Tanggal Lahir<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 22.4px; text-align: justify;\">[TtL]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 22.4px; text-align: left;\">4.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Jenis Kelamin<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 22.4px; text-align: justify;\">[Jenis_kelamin]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; text-align: left; height: 22.4px;\">5.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Agama<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; text-align: justify; height: 22.4px;\">[AgAma]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; text-align: left; height: 22.4px;\">6.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Status<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; text-align: justify; height: 22.4px;\">[Status_kawin]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 22.4px; text-align: left;\">7.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Pendidikan<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 22.4px; text-align: justify;\">[Pendidikan_kk]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 22.4px; text-align: left;\">8.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Pekerjaan<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 22.4px; text-align: justify;\">[PeKerjaan]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 22.4px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 22.4px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; text-align: left; height: 22.4px;\">9.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 22.4px;\">Kewarganegaraan<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 22.4px;\">:<\/td>\r\n<td style=\"width: 60.0524%; text-align: justify; height: 22.4px;\">[WArga_negara]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 10px;\">\r\n<td style=\"width: 4.3222%; text-align: center; height: 10px;\">&nbsp;<\/td>\r\n<td style=\"width: 3.92927%; height: 10px; text-align: left;\">10.<\/td>\r\n<td style=\"width: 30.5174%; text-align: left; height: 10px;\">Alamat \/ Tempat Tinggal<\/td>\r\n<td style=\"width: 1.24427%; text-align: center; height: 10px;\">:<\/td>\r\n<td style=\"width: 60.0524%; height: 10px; text-align: justify;\">[Alamat_lengkaP]<\/td>\r\n<\/tr>\r\n<\/tbody>\r\n<\/table>\r\n<p style=\"text-align: justify; text-indent: 30px;\">Orang tersebut di atas adalah benar warga [Sebutan_desa] [NaMa_desa] yang tercatat dengan No. KK : [No_kK] Kepala Keluarga : [Kepala_kK].<\/p>\n<p style=\"text-align: justify; text-indent: 30px;\">Surat ini dibuat untuk permohonan Kartu Tanda Penduduk dengan jenis permohonan : <strong>[Form_jenis_permohonan_ktp]<\/strong><\/p>\n<p style=\"text-align: justify; text-indent: 30px;\">Demikian surat keterangan ini dibuat dengan sebenarnya, untuk dipergunakan sebagaimana mestinya.<br><br><\/p>\r\n<table style=\"border-collapse: collapse; width: 100%; height: 144px;\" border=\"0\">\r\n<tbody>\r\n<tr style=\"height: 18px;\">\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 30%; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">[NaMa_desa], [TgL_surat]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 18px;\">\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 30%; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">[Atas_namA]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 130px;\">\r\n<td style=\"width: 35%; text-align: center; height: 130px;\">&nbsp;<\/td>\r\n<td style=\"width: 30%; height: 130px;\"><br><br><br><br><\/td>\r\n<td style=\"width: 35%; height: 130px; text-align: center;\"><span style=\"font-size: 12pt;\">[qr_bsre]<\/span><\/td>\r\n<\/tr>\r\n<tr style=\"height: 18px;\">\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 30%; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">[Nama_pamonG]<\/td>\r\n<\/tr>\r\n<tr style=\"height: 18px;\">\r\n<td style=\"width: 35%; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 30%; height: 18px;\">&nbsp;<\/td>\r\n<td style=\"width: 35%; text-align: center; height: 18px;\">[SEbutan_nip_desa] : [nip_pamong]<\/td>\r\n<\/tr>\r\n<\/tbody>\r\n<\/table>\r\n<div style=\"text-align: center;\"><br>[qr_code]<\/div>",
+        "template_desa": null,
+        "form_isian": {
+            "individu": {
+                "sumber": 1,
+                "data": [
+                    "1"
+                ],
+                "status_dasar": [
+                    "1"
+                ],
+                "judul": "Pemohon",
+                "label": "KETERANGAN PEMOHON",
+                "sebagai": 1
+            }
+        },
+        "kode_isian": [
+            {
+                "tipe": "select-manual",
+                "kode": "[form_jenis_permohonan_ktp]",
+                "nama": "Jenis Permohonan KTP",
+                "deskripsi": "Pilih Jenis Permohonan KTP",
+                "required": "1",
+                "atribut": null,
+                "pilihan": [
+                    "Baru",
+                    "Perpanjangan",
+                    "Pergantian"
+                ],
+                "refrensi": null,
+                "kolom": "",
+                "label": "Jenis Permohonan KTP",
+                "kaitkan_kode": ""
+            }
+        ],
+        "orientasi": "Potrait",
+        "ukuran": "F4",
+        "margin": "{\"kiri\":1.78,\"atas\":0.63,\"kanan\":1.78,\"bawah\":1.37}",
+        "margin_global": 1,
         "footer": 1,
         "header": 1,
         "format_nomor": "",

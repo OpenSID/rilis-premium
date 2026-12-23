@@ -265,7 +265,7 @@
                         for (let i in data) {
                             templateTmp = templateCard
                             disabledPaket = ''
-                            const installValue = `${data[i].name}___${data[i].url}___${data[i].version}`
+                            const installValue = `${data[i].name}___${data[i].url}___${data[i].version}___${data[i].signature ?? ''}`
                             paketInfo[data[i].name] = {
                                 requiresEntitlement: !!data[i].requires_entitlement,
                                 entitlement: data[i].entitlement || '',

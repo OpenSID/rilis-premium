@@ -26,7 +26,7 @@
                 <select class="form-control input-sm jenis_link select2 required" name="pamong_ttd">
                     <option value="">Pilih Staf Penandatangan</option>
                     @foreach ($pamong as $data)
-                        <option value="{{ $data['pamong_id'] }}" @selected($pamong_ttd['pamong_id'] == $data['pamong_id'])>
+                        <option value="{{ $data['pamong_id'] }}" @selected(data_get($pamong_ttd, 'pamong_id') == $data['pamong_id'])>
                             {{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})
                         </option>
                     @endforeach
@@ -37,7 +37,7 @@
                 <select class="form-control input-sm jenis_link select2 required" name="pamong_ketahui">
                     <option value="">Pilih Staf Mengetahui</option>
                     @foreach ($pamong as $data)
-                        <option value="{{ $data['pamong_id'] }}" @selected($pamong_ketahui['pamong_id'] == $data['pamong_id'])>
+                        <option value="{{ $data['pamong_id'] }}" @selected(data_get($pamong_ketahui, 'pamong_id') == $data['pamong_id'])>
                             {{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})
                         </option>
                     @endforeach

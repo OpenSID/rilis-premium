@@ -4,12 +4,12 @@
 <div class="bg-[var(--bg-color-card)] p-6 shadow-xl border border-[var(--border-color)] -mt-16 relative z-10">
     <nav role="navigation" aria-label="navigation" class="breadcrumb text-sm mb-4">
         <ol class="flex items-center justify-center space-x-2 text-gray-500 dark:text-gray-400">
-            <li><a href="{{ site_url() }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
+            <li><a href="{{ url('/') }}" class="hover:underline hover:text-blue-600">Beranda</a></li>
             <li><span class="mx-2">/</span></li>
-            @if ($is_detail)
-                <li><a href="{{ ci_route('galeri') }}" class="hover:underline hover:text-blue-600">Album Galeri</a></li>
+            @if ($parent)
+                <li><a href="{{ route('web.galeri.index') }}" class="hover:underline hover:text-blue-600">Album Galeri</a></li>
                 <li><span class="mx-2">/</span></li>
-                <li aria-current="page" class="font-medium text-gray-700 dark:text-gray-300">{{ $title_galeri }}</li>
+                <li aria-current="page" class="font-medium text-gray-700 dark:text-gray-300">{{ $title }}</li>
             @else
                 <li aria-current="page" class="font-medium text-gray-700 dark:text-gray-300">Album Galeri</li>
             @endif
@@ -17,30 +17,26 @@
     </nav>
     <div class="flex items-center mt-6">
         <div class="flex-grow border-t border-gray-300 dark:border-gray-700"></div>
-        <h1 class="flex-shrink px-4 text-2xl lg:text-3xl font-bold uppercase text-center">{{ $title_galeri }}</h1>
+        <h1 class="flex-shrink px-4 text-2xl lg:text-3xl font-bold uppercase text-center">{{ $parent ? $title : 'Album Galeri' }}</h1>
         <div class="flex-grow border-t border-gray-300 dark:border-gray-700"></div>
     </div>
     
     <div id="galeri-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
     </div>
 
-    <div class="mt-8">
-        @include('theme::commons.paging')
-    </div>
+    <div id="pagination-container" class="mt-8"></div>
 </div>
 @endsection
 
 @push('scripts')
+@include('theme::commons.pagination-api')
 <script type="text/javascript">
     document.addEventListener("DOMContentLoaded", function () {
         const isDetailView = {{ $parent ? 'true' : 'false' }};
-        const parentId = `{{ $parent }}`;
         const galleryList = document.getElementById('galeri-list');
-        const paginationContainer = document.querySelector('.pagination-container');
+        const paginationContainer = document.getElementById('pagination-container');
         
-        let apiRoute = isDetailView 
-            ? `{{ ci_route('internal_api.galeri') }}/${parentId}`
-            : `{{ ci_route('internal_api.galeri') }}`;
+        const apiRoute = '{{ $parent ? route('api.galeri.detail', $parent) : route('api.galeri') }}';
         
         const pageSize = isDetailView ? 12 : 8;
 
@@ -61,7 +57,7 @@
                     if (!data.data || data.data.length === 0) {
                         const message = isDetailView ? 'Belum ada foto di dalam album ini.' : 'Belum ada album galeri yang dapat ditampilkan.';
                         galleryList.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">${message}</div>`;
-                        if (paginationContainer) paginationContainer.innerHTML = '';
+                        paginationContainer.innerHTML = '';
                         return;
                     }
 
@@ -73,13 +69,12 @@
                         Fancybox.bind('[data-fancybox="gallery"]');
                     }
 
-                    if (paginationContainer && data.links) {
-                        paginationContainer.innerHTML = data.links;
-                    }
+                    renderApiPagination(paginationContainer, data.meta.pagination, loadGaleri);
                 })
                 .catch(error => {
                     console.error("Error fetching gallery data:", error);
                     galleryList.innerHTML = `<div class="col-span-full text-center py-12 text-red-500">Terjadi kesalahan saat memuat galeri.</div>`;
+                    paginationContainer.innerHTML = '';
                 });
         }
 
@@ -123,13 +118,6 @@
         }
         
         loadGaleri(1);
-
-        $('body').on('click', '.pagination a', function(e) {
-            e.preventDefault();
-            const url = new URL($(this).attr('href'));
-            const page = url.searchParams.get('page[number]');
-            loadGaleri(page);
-        });
     });
 </script>
 @endpush

@@ -38,7 +38,7 @@
             <select class="form-control input-sm select2 required" name="pamong_ttd">
                 <option value="">Pilih Staf {{ ucwords(setting('sebutan_pemerintah_desa')) }}</option>
                 @foreach ($pamong as $data)
-                    <option value="{{ $data['pamong_id'] }}" @selected($pamong_ttd['pamong_id'] == $data['pamong_id'])>{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
+                    <option value="{{ $data['pamong_id'] }}" @selected(data_get($pamong_ttd, 'pamong_id') == $data['pamong_id'])>{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
                 @endforeach
             </select>
         </div>
@@ -47,7 +47,7 @@
             <select class="form-control input-sm select2 required" name="pamong_ketahui">
                 <option value="">Pilih Staf {{ ucwords(setting('sebutan_pemerintah_desa')) }}</option>
                 @foreach ($pamong as $data)
-                    <option value="{{ $data['pamong_id'] }}" @selected($pamong_ketahui['pamong_id'] == $data['pamong_id'])>{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
+                    <option value="{{ $data['pamong_id'] }}" @selected(data_get($pamong_ketahui, 'pamong_id') == $data['pamong_id'])>{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
                 @endforeach
             </select>
         </div>

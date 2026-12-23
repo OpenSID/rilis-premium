@@ -13,7 +13,6 @@
 		<div class="single_page_area" id="kelompok-wrapper"></div>
 		</div>
 		
-		@include('theme::partials.modulepage')
 		@include('theme::partials.footer')
 	</div>	
 @endsection

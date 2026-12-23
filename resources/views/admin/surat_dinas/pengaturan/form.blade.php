@@ -163,7 +163,8 @@
                 $('div.identitas-surat h4 .judul-surat').text('Surat ' + $(this).val())
             })
 
-            $('#preview').click(function(e) {
+            // The desktop and mobile layouts each render a #preview button, so the handler is delegated to reach both.
+            $('#validasi').on('click', 'button#preview', function(e) {
                 e.preventDefault();
                 tinymce.triggerSave();
 

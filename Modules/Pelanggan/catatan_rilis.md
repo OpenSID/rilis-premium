@@ -1,4 +1,4 @@
-Rilis versi 2612.0.2 ini berisi perbaikan peringatan token pelanggan kosong atau tidak valid.
+Rilis versi 2612.1.0 ini berisi perbaikan peringatan token pelanggan kosong atau tidak valid.
 
 
 ### Bug
