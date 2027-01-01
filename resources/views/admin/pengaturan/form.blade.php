@@ -81,6 +81,10 @@
                     const triggerGroupHidden = $triggerField.closest('.form-group').is(':hidden');
                     const matched = !triggerGroupHidden && String(config.value) == String(currentValue);
 
+                    if ($targetInput.data('disabled-while-hidden')) {
+                        $targetInput.prop('disabled', false).removeData('disabled-while-hidden');
+                    }
+
                     if (matched) {
                         $formGroup.show();
                         const hasExistingPassword = $targetInput.data('password') == 1;
@@ -92,6 +96,12 @@
                     } else {
                         $formGroup.hide();
                         $targetInput.removeClass('required');
+
+                        // The browser refuses to submit an invalid hidden field without showing a message,
+                        // so the field is left out of the submission and its saved value is kept.
+                        if ($targetInput.length && !$targetInput[0].checkValidity()) {
+                            $targetInput.prop('disabled', true).data('disabled-while-hidden', true);
+                        }
                     }
 
                     // Propagasi ke field yang mungkin bergantung pada field ini (chaining)

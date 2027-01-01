@@ -35,7 +35,6 @@
  *
  */
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 $format_f201         = 3;
 $tampil_data_pelapor = true;

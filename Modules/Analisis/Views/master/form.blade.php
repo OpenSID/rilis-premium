@@ -106,7 +106,7 @@
                             <div class="col-sm-7">
                                 <input
                                     id="pembagi"
-                                    class="form-control input-sm bilangan_titik"
+                                    class="form-control input-sm required bilangan_titik lebih_dari_nol"
                                     maxlength="10"
                                     type="text"
                                     placeholder="Bilangan Pembagi"

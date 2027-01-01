@@ -53,7 +53,7 @@
                         </tr>
                         <tr>
                             <td width="13%"><strong>Ketua {{ ucwords($label) }}</strong></td>
-                            <td> : {{ $kelompok['nama_ketua'] }}</td>
+                            <td> : {{ $kelompok['nama_ketua'] ?? '-' }}</td>
                         </tr>
                         <tr>
                             <td width="13%"><strong>Kategori {{ ucwords($label) }}</strong></td>

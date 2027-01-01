@@ -39,7 +39,7 @@
                                 <option value="">-- Cari Nomor KIA --</option>
                                 @foreach ($kia as $data)
                                     <option value="{{ $data->id }}" @selected(old('id_kia', $ibuHamil->kia_id) == $data->id)>Nomor KIA :
-                                        {{ $data->no_kia . ' - ' . $data->ibu->nama }}</option>
+                                        {{ $data->no_kia . ' - ' . $data->ibu?->nama }}</option>
                                 @endforeach
                             </select>
                         </div>

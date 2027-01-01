@@ -37,7 +37,6 @@
 
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 $format_f201            = 1;
 $tampil_data_anak       = true;

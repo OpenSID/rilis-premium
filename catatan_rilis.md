@@ -1,4 +1,4 @@
-Rilis versi 2612.1.0 ini berisi penambahan lampiran baru F-2.01A untuk surat keterangan kelahiran dan kematian baru sesuai Permendagri no 6 tahun 2026 dan perbaikan lainnya yang diminta oleh komunitas SID.
+Rilis versi 2612.2.0 ini berisi penambahan lampiran baru F-2.01A untuk surat keterangan kelahiran dan kematian baru sesuai Permendagri no 6 tahun 2026 dan perbaikan lainnya yang diminta oleh komunitas SID.
 
 
 
@@ -13,6 +13,7 @@ Rilis versi 2612.1.0 ini berisi penambahan lampiran baru F-2.01A untuk surat ket
 5. [#7965](https://github.com/OpenSID/premium/issues/7965) Penambahan panel aksesibilitas untuk pengguna disabilitas pada tema Lestari.
 6. [#7967](https://github.com/OpenSID/premium/issues/7967) Penambahan halaman Lacak Layanan pada tema Lestari untuk cek status permohonan surat memakai kode permohonan.
 7. [#12103](https://github.com/OpenSID/OpenSID/issues/12103) Penambahan kode isian Jenis Permohonan KTP pada lampiran F-1.21.
+8. [#9741](https://github.com/OpenSID/OpenSID/issues/9741) Penambahan fitur Perangkat desa bisa rangkap 2 jabatan, jabatan utama dan PLT (jabatan sementara).
 
 
 
@@ -62,6 +63,9 @@ Rilis versi 2612.1.0 ini berisi penambahan lampiran baru F-2.01A untuk surat ket
 10. [#8318](https://github.com/OpenSID/premium/issues/8318) Validator tema, skema theme.json dan panduan pengembang tema.
 11. [#8286](https://github.com/OpenSID/premium/issues/8286) Perbaikan teks Persetujuan Penggunaan di versi Premium masih menyebut "gratis" dan Lisensi GPL V3.
 12. [#8336](https://github.com/OpenSID/premium/issues/8336) Penyeragaman tampilan admin di layar mobile (pemuatan DataTables, tombol Tinjau PDF versi HP, dan perilaku tombol Batal).
+13. [#8040](https://github.com/OpenSID/premium/issues/8040) Mock TTE untuk simulasi alur dan tampilan Tanda Tangan Elektronik di instalasi demo.
+14. [#86](https://github.com/OpenSID/tema-lestari/issues/86) Selaraskan versi dan thumbnail tema Lestari ke 2612.0.0.
+
 
 
 ### REFAKTOR LARAVEL

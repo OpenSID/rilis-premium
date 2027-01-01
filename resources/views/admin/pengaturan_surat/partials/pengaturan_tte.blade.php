@@ -7,12 +7,12 @@
             </div>
         @endif
         <div class="form-group">
-            @if ($tte_demo)
+            @if (tte_mode_demo())
                 <div class="alert alert-warning alert-dismissible">
-                    <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
+                    <h4><i class="icon fa fa-warning"></i> Mode Demo - Bukan Tanda Tangan Sah</h4>
                     Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di
                     {{ config('opensid.nama_aplikasi') }} dan hanya berlaku
-                    untuk surat yang menggunakan TinyMCE
+                    untuk surat yang menggunakan TinyMCE. Hasil tanda tangannya bukan tanda tangan yang sah secara hukum.
                 </div>
             @endif <label>Aktifkan Modul TTE</label>
             <div class="input-group col-xs-12 col-sm-8">

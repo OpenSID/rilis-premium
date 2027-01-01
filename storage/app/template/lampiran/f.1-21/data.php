@@ -35,7 +35,6 @@
  *
  */
 
-    defined('BASEPATH') || exit('No direct script access allowed');
 
     defined('MAX_ANGGOTA_F116') || define('MAX_ANGGOTA_F116', 10);
     defined('MAX_ANGGOTA_F101') || define('MAX_ANGGOTA_F101', 10);

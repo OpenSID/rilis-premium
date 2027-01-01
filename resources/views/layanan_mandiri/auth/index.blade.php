@@ -38,6 +38,7 @@
             background-image: url('{{ default_file(LATAR_LOGIN . setting('latar_login_mandiri'), DEFAULT_LATAR_KEHADIRAN) }}');
         }
     </style>
+    @stack('style')
 </head>
 
 <body class="login">

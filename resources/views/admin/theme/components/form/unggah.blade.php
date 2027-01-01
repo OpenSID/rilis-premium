@@ -18,7 +18,7 @@
             </span>
         </div>
         <div class="form-group" style="margin-top: 10px;">
-            <input type="text" class="form-control input-sm" name="opsi[url_{{ $value['key'] }}]" value="{{ old('opsi.url_' . $value['key'], theme_config('url_' . $value['key'])) }}" placeholder="URL" />
+            <input type="text" class="form-control input-sm" name="opsi[url_{{ $value['key'] }}]" value="{{ old('opsi.url_' . $value['key'], $tema->opsi['url_' . $value['key']] ?? '') }}" placeholder="URL" />
         </div>
     </div>
 </div>

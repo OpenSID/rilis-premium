@@ -60,7 +60,7 @@
                     <td>{{ $data->keluarga->wilayah->rt ?? $data->wilayah?->rt }}</td>
                     <td>{{ $data->tempatlahir }}</td>
                     <td>{{ tgl_indo($data->tanggallahir) }}</td>
-                    <td align="right">{{ usia($data->tanggallahir, $tglPemilihan, '%y') }}</td>
+                    <td align="right">{{ $data->getAttribute('tanggallahir') === null ? '' : usia($data->tanggallahir, $tglPemilihan, '%y') }}</td>
                     <td>{{ $data->agama }}</td>
                     <td>{{ $data->pendidikan_kk }}</td>
                     <td>{{ $data->pekerjaan }}</td>

@@ -1,5 +1,5 @@
 @php
-    $themeVersion = 'v2608.0.0';
+    $themeVersion = 'v2611.0.0';
 @endphp
 <!DOCTYPE html>
 <html lang="id">

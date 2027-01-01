@@ -80,7 +80,7 @@
                                 <td align="right">{{ Rupiah2($data->sumber_biaya_kab_kota) }}</td>
                                 <td align="right">{{ Rupiah2($data->sumber_biaya_swadaya) }}</td>
                                 <td align="right">{{ Rupiah2($data->sumber_biaya_jumlah) }}</td>
-                                <td>{{ $data->waktu . ' ' . $satuan_waktu[$data->satuan_waktu] }}</td>
+                                <td>{{ $data->waktu . ' ' . ($satuan_waktu[$data->satuan_waktu] ?? '') }}</td>
                                 <td>{!! $data->sifat_proyek == 'BARU' ? '&#10004' : '-' !!}</td>
                                 <td>{!! $data->sifat_proyek == 'LANJUTAN' ? '&#10004' : '-' !!}</td>
                                 <td>{{ $data->pelaksana_kegiatan }}</td>

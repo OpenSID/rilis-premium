@@ -24,7 +24,7 @@
             <div class="form-group">
                 <label class="control-label col-sm-4" for="kode">Kode</label>
                 <div class="col-sm-6">
-                    <input name="kode" class="form-control input-sm alfanumerik_titik required" type="text" placeholder="Kode" value="{{ old('kode', $data?->kode) }}">
+                    <input name="kode" class="form-control input-sm required" type="text" placeholder="Kode" value="{{ old('kode', $data?->kode) }}">
                 </div>
             </div>
             <div class="form-group">

@@ -30,10 +30,13 @@ $(document).ready(function() {
 		invalidHandler: function(form, validator) {
 			if (validator.errorList.length) {
 				const firstErrorElement = $(validator.errorList[0].element);
-				const tabPanel = firstErrorElement.closest('.tab-pane');
+				const tabPanels = firstErrorElement.parents('.tab-pane');
 
-				if (tabPanel.length) {
-					$(`a[data-toggle="tab"][href="#${tabPanel.attr('id')}"]`).click();
+				if (tabPanels.length) {
+					// Tabs can be nested, so every ancestor pane is opened, outermost first.
+					$(tabPanels.get().reverse()).each(function() {
+						$(`a[data-toggle="tab"][href="#${this.id}"]`).click();
+					});
 
 					$('html, body').animate({
 						scrollTop: firstErrorElement.offset().top - 100
@@ -301,6 +304,38 @@ $(document).ready(function() {
 		},
 		"Maksimal 150 karakter. Silakan menyingkat url menggunakan <a href='https://s.id/' target='_blank'>s.id</a> atau atau sejenisnya.",
 	);
+
+	jQuery.validator.addMethod("lebih_dari_nol", function(value, element) {
+		return this.optional(element) || Number(value) > 0;
+	}, "Harus berupa angka lebih besar dari 0");
+
+	jQuery.validator.addClassRules("lebih_dari_nol", {
+		lebih_dari_nol: true,
+	});
+
+	// The data-minimal attribute holds the selector of the field with the minimum value.
+	jQuery.validator.addMethod("nilai_minimal", function(value, element) {
+		var minimal = $($(element).data("minimal")).val();
+		return this.optional(element) || minimal === "" || Number(value) >= Number(minimal);
+	}, "Nilai Maksimal tidak boleh lebih kecil dari Nilai Minimal");
+
+	jQuery.validator.addClassRules("nilai_minimal", {
+		nilai_minimal: true,
+	});
+
+	// Date objects accept 31-02 and move it to March, so the parts are compared again.
+	jQuery.validator.addMethod("tanggal_kalender", function(value, element) {
+		var bagian = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(value.trim());
+		if (!bagian) {
+			return this.optional(element);
+		}
+		var tanggal = new Date(+bagian[3], bagian[2] - 1, +bagian[1]);
+		return tanggal.getMonth() === bagian[2] - 1 && tanggal.getDate() === +bagian[1];
+	}, "Tanggal tidak valid. Gunakan format hari-bulan-tahun, contoh: 17-08-2026");
+
+	jQuery.validator.addClassRules("tanggal_kalender", {
+		tanggal_kalender: true,
+	});
 
 	jQuery.validator.addClassRules("bilangan_titik", {
 		bilangan_titik: true,

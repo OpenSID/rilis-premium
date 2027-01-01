@@ -546,7 +546,7 @@
         
         // Load statistics data
         $.ajax({
-            url: `{{ ci_route('internal_api.statistik', $key) }}?filter[tahun]={{ $selected_tahun ?? '' }}`,
+            url: `{{ ci_route('internal_api.statistik', $key) }}?tahun={{ $selected_tahun ?? '' }}`,
             type: 'POST',
             data: {},
             beforeSend: function() {
@@ -586,11 +586,11 @@
                             { key: 'id', value: ['666', '777', '888'].includes(item['id']) ? '' : index + 1, class: 'text-center font-medium', label: 'No' },
                             { key: 'nama', value: item['nama'], class: 'text-left font-medium text-gray-900', label: 'Kelompok' },
                             { key: 'jumlah', value: item['jumlah'], class: 'text-right', label: 'Jumlah (n)' },
-                            { key: 'persen', value: item['persen'] + '%', class: 'text-right', label: 'Jumlah (%)' },
+                            { key: 'persen', value: item['persen'], class: 'text-right', label: 'Jumlah (%)' },
                             { key: 'laki', value: item['laki'], class: 'text-right', label: 'Laki-laki (n)' },
-                            { key: 'persen1', value: item['persen1'] + '%', class: 'text-right', label: 'Laki-laki (%)' },
+                            { key: 'persen1', value: item['persen1'], class: 'text-right', label: 'Laki-laki (%)' },
                             { key: 'perempuan', value: item['perempuan'], class: 'text-right', label: 'Perempuan (n)' },
-                            { key: 'persen2', value: item['persen2'] + '%', class: 'text-right', label: 'Perempuan (%)' }
+                            { key: 'persen2', value: item['persen2'], class: 'text-right', label: 'Perempuan (%)' }
                         ];
                         
                         cells.forEach(cellData => {
@@ -720,7 +720,7 @@
                 ],
                 order: [1, 'asc'],
                 language: {
-                    url: "{{ asset('assets/bootstrap/js/dataTables.indonesian.lang') }}"
+                    url: "{{ asset('bootstrap/js/dataTables.indonesian.lang') }}"
                 },
                 drawCallback: function() {
                     $('.dataTables_paginate > .pagination').addClass('pagination-sm no-margin');

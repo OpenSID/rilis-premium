@@ -25,7 +25,8 @@
             <div class="form-group">
                 <label class="col-sm-3 control-label" for="tanggal">Tanggal</label>
                 <div class="col-sm-7">
-                    <input class="form-control input-sm datepicker required" placeholder="Tanggal Hari Libur" type="text" name="tanggal" value="{{ $kehadiran_hari_libur->tanggal }}">
+                    {{-- Without this option the datepicker silently changes a date that does not exist into another date. --}}
+                    <input data-date-force-parse="false" class="form-control input-sm datepicker required tanggal_kalender" placeholder="Tanggal Hari Libur" type="text" name="tanggal" value="{{ $kehadiran_hari_libur->tanggal }}">
                 </div>
             </div>
             <div class="form-group">

@@ -964,7 +964,8 @@ function eximShp(layerpeta, multi = false) {
                 return L.circleMarker(latlng, { style: style });
               },
               onEachFeature: function (feature, layer) {
-                coords.push(feature.geometry.coordinates);
+                // A MultiPolygon feature is split, so the path is not nested one level too deep.
+                pushPolyCoords(feature.geometry, coords);
               },
             });
 
@@ -1448,7 +1449,10 @@ function showCurrentArea(wilayah, layerpeta, tampil_luas, nama_wilayah = 'Area')
   }
 
   var daerah_wilayah = wilayah;
-  daerah_wilayah[0].push(daerah_wilayah[0][0]);
+  // With several polygons, [0][0] is a whole ring instead of a point; copying it would add a hole that hides the fill.
+  if (!Array.isArray(daerah_wilayah[0][0]?.[0])) {
+    daerah_wilayah[0].push(daerah_wilayah[0][0]);
+  }
   var poligon_wilayah = L.polygon(wilayah, {
     showMeasurements: false,
     measurementOptions: { showSegmentLength: false },

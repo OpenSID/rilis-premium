@@ -127,6 +127,7 @@
                             name: 'penduduk.nik',
                             searchable: true,
                             orderable: true,
+                            defaultContent: ''
                         },
                         {
                             data: 'subjek',

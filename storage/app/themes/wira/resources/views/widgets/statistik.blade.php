@@ -1,4 +1,4 @@
-<?php
+@php
 // Calculate totals and percentages
 $total_population = 0;
 $gender_data = [];
@@ -15,7 +15,7 @@ foreach ($stat_widget as $data) {
 foreach ($gender_data as &$item) {
     $item['percentage'] = $data['jumlah'] > 0 ? round(($item['jumlah'] / $data['jumlah']) * 100, 1) : 0;
 }
-?>
+@endphp
 
 <div class="box box-primary box-solid items-center">
     <div class="bg-green-600 flex items-center justify-center py-3 px-6 mb-1">

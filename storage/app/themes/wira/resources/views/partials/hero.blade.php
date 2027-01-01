@@ -372,9 +372,24 @@
     }
 </style>
 
+@php
+    $workingHoursList = collect($jam_kerja ?? [])->map(function ($item) {
+        $raw = is_object($item) && method_exists($item, 'getAttributes')
+            ? $item->getAttributes()
+            : (array) $item;
+
+        return [
+            'nama_hari' => (string) ($raw['nama_hari'] ?? ''),
+            'status' => (bool) ($raw['status'] ?? false),
+            'jam_masuk' => (string) ($raw['jam_masuk'] ?? ''),
+            'jam_keluar' => (string) ($raw['jam_keluar'] ?? ''),
+        ];
+    })->values()->all();
+@endphp
+
 <script>
     // Working hours data from PHP
-    const workingHoursData = @json($jam_kerja ?? []);
+    const workingHoursData = @json($workingHoursList);
 
     function updateClock() {
         const now = new Date();

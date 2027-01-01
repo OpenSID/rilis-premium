@@ -3,7 +3,7 @@
 @section('content')
     <div class="box-header">
         <div class="p-4">
-            <h1 class="text-h3"><?= $title ?></h1>
+            <h1 class="text-h3">{{ $title }}</h1>
             <form class="form form-horizontal" action="" method="get">
                 <div class="flex space-x-2">
                     <div class="">

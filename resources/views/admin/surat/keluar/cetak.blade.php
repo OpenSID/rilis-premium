@@ -48,7 +48,11 @@
                                 <td class="textx">{{ $data->no_surat }} </td>
                                 <td class="textx">{{ $data->formatSurat->nama ?? '' }} </td>
                                 <td>
-                                    {!! $data->penduduk->nama ?? ($data->nama_non_warga ? '<strong>Non-warga: </strong>' . $data->nama_non_warga . '<br><strong>NIK: </strong>' . $data->nik_non_warga : '') !!}
+                                    @if (isset($data->penduduk->nama))
+                                        {{ $data->penduduk->nama }}
+                                    @elseif ($data->nama_non_warga)
+                                        <strong>Non-warga: </strong>{{ $data->nama_non_warga }}<br><strong>NIK: </strong>{{ $data->nik_non_warga }}
+                                    @endif
                                 </td>
                                 <td>{{ $data->keterangan }} </td>
                                 <td>{{ $data->nama_pamong }} </td>

@@ -134,7 +134,7 @@
                                     <div class="col-sm-4">
                                         <select name="tahun_pengadaan" id="tahun_pengadaan" class="form-control input-sm required" @disabled($view_mark)>
                                             @for ($i = date('Y'); $i >= 1945; $i--)
-                                                <option value="{{ $i }}" @selected(date('Y', strtotime($main?->tanggal_dokument)) == $i)>{{ $i }}</option>
+                                                <option value="{{ $i }}" @selected(date('Y', strtotime($main?->tanggal_dokument ?? 'now')) == $i)>{{ $i }}</option>
                                             @endfor
                                         </select>
                                     </div>

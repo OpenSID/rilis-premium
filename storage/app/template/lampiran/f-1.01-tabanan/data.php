@@ -35,7 +35,6 @@
  *
  */
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 use App\Enums\StatusDasarEnum;
 

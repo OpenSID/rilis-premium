@@ -866,7 +866,7 @@
                                             <tr data-kepala-keluarga-ganda="{{ $penduduk['id'] }}">
                                                 <td>{{ $penduduk['nama'] }}</td>
                                                 <td>{{ $penduduk['nik'] }}</td>
-                                                <td>{{ $penduduk['keluarga']['no_kk'] }}</td>
+                                                <td>{{ $penduduk['keluarga']['no_kk'] ?? '-' }}</td>
                                                 <td>
                                                     <button type="button" class="pk-btn pk-btn-ghost pk-btn-sm"
                                                         data-title="Ubah SHDK {{ $penduduk['nik'] }} / {{ $penduduk['nama'] }}"
@@ -895,18 +895,20 @@
                                     <tbody>
                                         @foreach ($keluarga_kepala_ganda as $item)
                                             <tr>
-                                                <td>{{ $item['kepala_keluarga']['nama'] }}</td>
-                                                <td>{{ $item['kepala_keluarga']['nik'] }}</td>
+                                                <td>{{ $item['kepala_keluarga']['nama'] ?? '-' }}</td>
+                                                <td>{{ $item['kepala_keluarga']['nik'] ?? '-' }}</td>
                                                 <td>{{ $item['no_kk'] }}</td>
                                                 <td>
-                                                    @if ($item['kepala_keluarga']['status_dasar'] != 1)
+                                                    @if ($item['kepala_keluarga'] === null)
+                                                        <span class="pk-badge pk-badge-danger">Tidak ada</span>
+                                                    @elseif ($item['kepala_keluarga']['status_dasar'] != 1)
                                                         <span class="pk-badge pk-badge-danger">Tidak aktif</span>
                                                     @else
                                                         <span class="pk-badge pk-badge-success">Aktif</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    @if ($item['kepala_keluarga']['status_dasar'] != 1)
+                                                    @if (($item['kepala_keluarga']['status_dasar'] ?? 1) != 1)
                                                         @include('periksa.partials.tombol', ['url' => route('periksa.lepas_kaitan_kk_lama', $item['id']), 'label' => 'Lepas Kaitan', 'ikon' => 'fa-unlink', 'warna' => 'warning', 'kecil' => true, 'pesan' => 'NIK kepala keluarga pada KK ' . $item['no_kk'] . ' akan dikosongkan. Lanjutkan?'])
                                                     @endif
                                                 </td>
@@ -923,13 +925,13 @@
 
                     @if (in_array('nik_kepala_bukan_kepala_keluarga', $masalah))
                         @component('periksa.partials.kartu', ['kode' => 'nik_kepala_bukan_kepala_keluarga', 'judul' => $judulMasalah['nik_kepala_bukan_kepala_keluarga'], 'jumlah' => count($nik_kepala_bukan_kepala_keluarga), 'ikon' => 'fa-user-circle', 'jenis' => 'otomatis'])
-                            <p>Penduduk berikut tercatat sebagai NIK kepala pada keluarganya, tetapi hubungan dalam keluarganya bukan kepala keluarga. Klik <b>Perbaiki Data</b> untuk mengubah SHDK-nya menjadi kepala keluarga.</p>
+                            <p>Penduduk berikut tercatat sebagai NIK kepala pada keluarganya, tetapi hubungan dalam keluarganya bukan kepala keluarga. Klik <b>Perbaiki Data</b>: anggota KK tersebut diubah SHDK-nya menjadi kepala keluarga, sedangkan NIK kepala pada KK yang bukan KK penduduk itu (penduduk tanpa KK atau sudah pindah) dikosongkan.</p>
                             <div class="pk-table-wrap">
                                 <table class="pk-table">
                                     <thead><tr><th>Nama</th><th>NIK</th><th>No KK</th></tr></thead>
                                     <tbody>
                                         @foreach ($nik_kepala_bukan_kepala_keluarga as $penduduk)
-                                            <tr><td>{{ $penduduk['nama'] }}</td><td>{{ $penduduk['nik'] }}</td><td>{{ $penduduk['keluarga']['no_kk'] }}</td></tr>
+                                            <tr><td>{{ $penduduk['nama'] }}</td><td>{{ $penduduk['nik'] }}</td><td>{{ $penduduk['keluarga']['no_kk'] ?? '-' }}</td></tr>
                                         @endforeach
                                     </tbody>
                                 </table>

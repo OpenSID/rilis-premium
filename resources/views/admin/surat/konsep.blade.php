@@ -1,4 +1,5 @@
 @include('admin.pengaturan_surat.asset_tinymce')
+@include('admin.layouts.components.pdf_error')
 @php filemanager_authorize('cetak-surat'); @endphp
 
 @extends('admin.layouts.index')
@@ -76,7 +77,7 @@
             <div class="box-footer text-center">
                 @include('admin.layouts.components.tombol_kembali', ['url' => $urlDaftar, 'label' => $cetak . ' Surat', 'id' => 'back'])
                 @if (($tolak ?? null) != '-1' && ! ($ubah ?? false))
-                    <a onclick="formAction('validasi', '{{ $aksi_konsep }}')" id="konsep" class="btn btn-social btn-warning btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-file-code-o"></i>
+                    <a onclick="saveDraft('{{ $aksi_konsep }}')" id="konsep" class="btn btn-social btn-warning btn-sm visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-file-code-o"></i>
                         Konsep
                     </a>
                 @endif
@@ -206,6 +207,7 @@
             $.ajax({
                     url: `{{ $aksi_cetak }}` + ubah,
                     method: 'POST',
+                    xhr: capturePdfXhr,
                     xhrFields: {
                         responseType: 'blob'
                     },
@@ -333,11 +335,7 @@
                             }
                         }
                     } else {
-                        Swal.fire({
-                            title: xhr.statusText || 'Gagal',
-                            icon: 'error',
-                            text: response.statusText || 'Gagal mencetak PDF.',
-                        });
+                        showPdfError(this.nativeXhr, 'Gagal mencetak PDF');
                     }
                 });
         }
@@ -373,6 +371,7 @@
                 $.ajax({
                     url: `{{ $aksi_cetak . '/true' }}` + ubah,
                     method: 'POST',
+                    xhr: capturePdfXhr,
                     xhrFields: {
                         responseType: 'blob'
                     },
@@ -416,13 +415,8 @@
                             alert(ex); // This is an error
                         }
                     }
-                }).fail(function(response, status, xhr) {
-
-                    Swal.fire({
-                        title: xhr.statusText,
-                        icon: 'error',
-                        text: response.statusText,
-                    })
+                }).fail(function() {
+                    showPdfError(this.nativeXhr, 'Pratinjau gagal dibuat');
                 })
             });
 

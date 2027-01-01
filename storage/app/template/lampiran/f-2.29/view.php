@@ -1,7 +1,6 @@
-<?php defined('BASEPATH') || exit('No direct script access allowed'); ?>
 
 <style type="text/css">
-    <?php include PUBLICPATH . '/assets/css/lampiran-surat.css'; ?>
+    <?php include public_path('assets/css/lampiran-surat.css'); ?>
 </style>
 
 <page orientation="portrait" format="210x330" style="font-size: 7pt">

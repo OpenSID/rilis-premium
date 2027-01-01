@@ -37,14 +37,14 @@
                                                                         <i class="fa fa-arrow-circle-down"></i> Pilih Aksi
                                                                     </a>
                                                                     <ul class="dropdown-menu" role="menu">
-                                                                        @if (is_group_administrator() && ! setting('multi_desa'))
+                                                                        @if (can('u') && is_group_administrator() && ! setting('multi_desa'))
                                                                             <li>
                                                                                 <a href="{{ route('database.exec_backup') }}{{ is_super_admin() ? '?force_all=1' : '' }}" class="btn btn-social btn-block btn-sm backup-link" @disabled(!$memory_limit) title="Unduh Database (.sql atau .sql.gz) - Perkiraan Ukuran: {{ $size_sql }}">
                                                                                     <i class="fa fa-download"></i> Backup Seluruh Database <b><code>{{ $size_sql }}</code></b>
                                                                                 </a>
                                                                             </li>
                                                                         @endif
-                                                                        @if (setting('multi_desa'))
+                                                                        @if (can('u') && setting('multi_desa'))
                                                                             <li>
                                                                                 <a href="{{ route('database.exec_backup') }}" class="btn btn-social btn-block btn-sm backup-link" @disabled(!$memory_limit) title="Backup database desa {{ identitas('nama_desa') }}">
                                                                                     <i class="fa fa-download"></i> Backup Database Desa Saat Ini
@@ -55,7 +55,7 @@
                                                                 </div>
                                                             </td>
                                                         </tr>
-                                                        @if (setting('multi_database'))
+                                                        @if (can('u') && setting('multi_database'))
                                                             <tr>
                                                                 <td class="col-sm-10"><b>Backup Seluruh Database SID <code>(.sid)</code></b></td>
                                                                 <td class="col-sm-2">
@@ -66,7 +66,9 @@
                                                         <tr>
                                                             <td class="col-sm-10"><b>Backup Seluruh Folder Desa SID <code>(.zip)</code></b> </td>
                                                             <td class="col-sm-2">
-                                                                <a href="{{ route('database.desa_backup') }}" class="btn btn-social btn-block btn-info btn-sm" title="Ukuran total folder desa sebelum dikompresi adalah {{ $size_folder }}"><i class="fa fa-download"></i> Unduh Folder Desa <b><code>(Ukuran Sebelum Kompresi: {{ $size_folder }})</code></b></a>
+                                                                @if (can('u'))
+                                                                    <a href="{{ route('database.desa_backup') }}" class="btn btn-social btn-block btn-info btn-sm" title="Ukuran total folder desa sebelum dikompresi adalah {{ $size_folder }}"><i class="fa fa-download"></i> Unduh Folder Desa <b><code>(Ukuran Sebelum Kompresi: {{ $size_folder }})</code></b></a>
+                                                                @endif
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -90,7 +92,7 @@
                                                                         @if (can('u') && ($inkremental == null || $inkremental?->status == '2' || $inkremental?->status == '-1'))
                                                                             <li><a href="#" id="buat-job">Buat Backup Inkremental</a></li>
                                                                         @endif
-                                                                        @if ($inkremental != null && $inkremental?->status == '1' && $inkremental?->ukuran != '0 Bytes')
+                                                                        @if (can('u') && $inkremental != null && $inkremental?->status == '1' && $inkremental?->ukuran != '0 Bytes')
                                                                             <li><a href="#" onclick="submitPostRequest('{{ route('database.inkremental_download') }}', 'POST'); return false;">Download Backup Inkremental</a></li>
                                                                         @endif
                                                                         <li><a href="{{ route('database.desa_inkremental') }}">Lihat Riwayat</a></li>

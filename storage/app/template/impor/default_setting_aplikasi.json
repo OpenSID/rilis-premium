@@ -1955,7 +1955,7 @@
         "keterangan": "Durasi waktu tunggu (cooldown) dalam detik sebelum pengguna dapat meminta kirim ulang kode OTP.",
         "jenis": "input-number",
         "option": null,
-        "attribute": "{\"required_if\": {\"field\": \"login_otp\", \"value\": \"1\"}, \"class\":\"required\"}",
+        "attribute": "{\"required_if\": {\"field\": \"login_otp\", \"value\": \"1\"}, \"class\":\"required\", \"min\":1, \"max\":3600, \"step\":1}",
         "kategori": "auth"
     },
     {
@@ -1966,7 +1966,7 @@
         "keterangan": "Jumlah maksimal percobaan memasukkan kode OTP sebelum diblokir sementara.",
         "jenis": "input-number",
         "option": null,
-        "attribute": "{\"required_if\": {\"field\": \"login_otp\", \"value\": \"1\"}, \"class\":\"required\"}",
+        "attribute": "{\"required_if\": {\"field\": \"login_otp\", \"value\": \"1\"}, \"class\":\"required\", \"min\":1, \"max\":10, \"step\":1}",
         "kategori": "auth"
     },
     {

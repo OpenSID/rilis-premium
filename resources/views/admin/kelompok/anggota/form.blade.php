@@ -74,8 +74,12 @@
                                 <select class="form-control input-sm" id="kelompok_penduduk" name="id_penduduk" data-kelompok="{{ $kelompok }}" data-tipe="{{ strtolower($tipe) }}" onchange="loadDataPenduduk(this)">
                                     <option value="">-- Silakan Masukan NIK / Nama --</option>
                                     @if ($pend && ! $isLuarDesa)
-                                        <option value="{{ $pend['id_penduduk'] }}" selected>NIK :
-                                            {{ $pend['nik'] . ' - ' . $pend['nama'] . ' - ' . $pend['alamat'] }}
+                                        <option value="{{ $pend['id_penduduk'] }}" selected>
+                                            @if (($pend['nama'] ?? null) === null)
+                                                Anggota tersimpan (data tidak dapat ditampilkan)
+                                            @else
+                                                NIK : {{ $pend['nik'] . ' - ' . $pend['nama'] . ' - ' . $pend['alamat'] }}
+                                            @endif
                                         </option>
                                     @endif
                                 </select>
@@ -280,7 +284,9 @@
         $(document).ready(function () {
             if (penduduk) {
                 var selectElement = document.getElementById("kelompok_penduduk");
-                loadDataPenduduk(selectElement);
+                @if (($pend['nama'] ?? null) !== null)
+                    loadDataPenduduk(selectElement);
+                @endif
                 $('#kelompok_penduduk').prop('disabled', true);
             }
         });

@@ -1,5 +1,3 @@
-<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-
 <div class="box">
     <div class="bg-green-600 flex items-center justify-center py-3 px-6 mb-1">
         <h3 class="text-md font-semibold text-white text-center">

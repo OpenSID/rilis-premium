@@ -261,7 +261,8 @@
                         name: 'tolak.keterangan',
                         render: function(data, type, row, meta) {
                             if (data && Array.isArray(data) && data.length > 0) {
-                                const timelineData = JSON.stringify(data);
+                                // The server already escapes every value, so keep those entities through attribute parsing.
+                                const timelineData = JSON.stringify(data).replace(/&/g, '&amp;').replace(/'/g, '&#39;');
                                 return `
                                     <button type="button" 
                                             class="btn btn-xs btn-info btn-timeline" 
@@ -324,12 +325,15 @@
                             html: `
                                 @if ($tte_demo)
                                     <div class="alert alert-warning alert-dismissible">
-                                        <h4><i class="icon fa fa-warning"></i> Info Penting!</h4>
-                                        Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config('opensid.nama_aplikasi') }} dan Hanya berlaku untuk Surat yang Menggunakan TinyMCE
+                                        <h4><i class="icon fa fa-warning"></i> Mode Demo - Bukan Tanda Tangan Sah</h4>
+                                        Modul TTE ini hanya sebuah simulasi untuk persiapan penerapan TTE di {{ config('opensid.nama_aplikasi') }}, bukan tanda tangan yang sah secara hukum, dan hanya berlaku untuk surat yang menggunakan TinyMCE.
                                     </div>
                                 @endif
                                 <object data='{{ url('keluar/unduh/tinymce') }}/${id}/true' style="width: 100%;min-height: 400px;" type="application/pdf"></object>
-                                <input type="password" id="passphrase" autocomplete="off" class="swal2-input" placeholder="Masukkan Passphrase">
+                                <input type="password" id="passphrase" autocomplete="off" class="swal2-input" placeholder="Masukkan Passphrase" @if ($tte_demo) value="demo" @endif>
+                                @if ($tte_demo)
+                                    <p class="text-muted small">Mode demo: passphrase apa pun diterima.</p>
+                                @endif
                             `,
                             showCancelButton: true,
                             confirmButtonText: 'Kirim',
@@ -389,6 +393,7 @@
                                     Swal.fire({
                                         icon: 'success',
                                         title: 'Dokumen berhasil tertanda tangani secara elektronik',
+                                        html: @js($tte_demo ? 'Mode demo - bukan tanda tangan sah.' : ''),
                                         showConfirmButton: true,
                                     }).then((result) => {
                                         window.location.replace("{{ route('keluar.masuk') }}");
@@ -494,7 +499,7 @@
                                     var dateString = item.created_at || item.tanggal_tolak;
                                     var timeOnly = dateString && moment(dateString).isValid() ? moment(dateString).format('HH:mm') : '--:--';
                                     var keterangan = item.keterangan || 'Tidak ada keterangan';
-                                    var penolak = item.user.nama || 'System';
+                                    var penolak = item.user?.nama || 'System';
                                     var fullDate = dateString && moment(dateString).isValid() ? moment(dateString).format('DD MMMM YYYY HH:mm') : 'Tanggal tidak tersedia';
 
                                     var timelineItem = `

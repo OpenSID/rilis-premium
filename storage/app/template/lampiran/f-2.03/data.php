@@ -37,8 +37,6 @@
 
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
-
 include STORAGEPATH.'app/template/lampiran/kode_pelapor_saksi.php';
 
 if (! empty($input['id_pend_pelapor'])) {

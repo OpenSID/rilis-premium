@@ -321,6 +321,25 @@
                             </select>
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label" for="jabatan_plt">Jabatan Sementara (PLT/PLH/PJ)</label>
+                        <div class="col-sm-3">
+                            <select class="form-control input-sm" id="jenis_jabatan_plt" name="jenis_jabatan_plt" aria-label="Jenis Jabatan Sementara">
+                                @foreach (\App\Enums\JenisJabatanSementaraEnum::all() as $key => $value)
+                                    <option value="{{ $key }}" @selected(old('jenis_jabatan_plt', $pamong?->jenis_jabatan_plt) === $key)>{{ $value }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <select class="form-control select2 input-sm" id="jabatan_plt" name="jabatan_plt_id">
+                                <option value="">Tidak Ada</option>
+                                @foreach ($jabatanPlt as $key => $value)
+                                    <option value="{{ $key }}" {{ selected(old('jabatan_plt_id', $pamong?->jabatan_plt_id), $key) }}>{{ $value }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
                     <div class="form-group" id="status_pejabat" style="display: none;">
                         <label class="col-xs-12 col-sm-4 col-lg-4 control-label" for="status">Status Pejabat ({{ setting('sebutan_pj_kepala_desa') }})</label>
                         <div class="btn-group col-xs-12 col-sm-8" data-toggle="buttons">

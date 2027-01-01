@@ -38,7 +38,6 @@
 use App\Models\LogPenduduk;
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 $individu['umur'] = str_pad($individu['umur'], 3, '0', STR_PAD_LEFT);
 

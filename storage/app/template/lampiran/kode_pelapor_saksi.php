@@ -37,7 +37,6 @@
 
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 if ($input['id_pend_pelapor'] ?? null) {
     $pelapor                        = (new PendudukSaja())->dataSurat($input['id_pend_pelapor']);

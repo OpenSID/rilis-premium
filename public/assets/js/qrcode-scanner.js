@@ -31,8 +31,6 @@ docReady(function () {
   }
 
   var resultContainer = document.getElementById("qr-reader-results");
-  var lastResult,
-    countResults = 0;
 
   function onScanSuccess(qrCodeMessage) {
     if (qrCodeMessage !== lastResult) {

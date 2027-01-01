@@ -1,4 +1,5 @@
 @include('admin.layouts.components.asset_validasi')
+@include('admin.layouts.components.pdf_error')
 @include('admin.layouts.components.asset_datatables')
 @include('admin.layouts.components.jquery_ui')
 
@@ -180,6 +181,7 @@
                 $.ajax({
                     url: `{{ route('surat_dinas.update', $suratDinas->id) }}`,
                     method: 'POST',
+                    xhr: capturePdfXhr,
                     xhrFields: {
                         responseType: 'blob'
                     },
@@ -223,12 +225,8 @@
                             alert(ex); // This is an error
                         }
                     }
-                }).fail(function(response, status, xhr) {
-                    Swal.fire({
-                        title: xhr.statusText,
-                        icon: 'error',
-                        text: response.statusText,
-                    })
+                }).fail(function() {
+                    showPdfError(this.nativeXhr, 'Pratinjau gagal dibuat');
                 })
             });
 

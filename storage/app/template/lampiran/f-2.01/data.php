@@ -38,7 +38,6 @@
 use App\Models\LogPenduduk;
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 $tampil_data_anak                           = false;
 $tampil_data_orang_tua                      = false;

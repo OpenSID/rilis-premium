@@ -69,7 +69,7 @@
                     </div>
                     @endif
                     <div class="form-group">
-                        <label class="control-label col-sm-3">Ganti Foto</label>
+                        <label class="control-label col-sm-3">{{ ($aksi ?? '') == 'Ubah' ? 'Ganti Foto' : 'Tambah Foto Garis' }}</label>
                         <div class="col-sm-7">
                             <div class="input-group input-group-sm">
                                 <input type="text" class="form-control" id="file_path">
@@ -78,7 +78,7 @@
                                     <button type="button" class="btn btn-info " id="file_browser"><i class="fa fa-search"></i> Browse</button>
                                 </span>
                             </div>
-                            <p class="help-block small text-red">Kosongkan jika tidak ingin mengubah foto.</p>
+                            <p class="help-block small text-red">{{ ($aksi ?? '') == 'Ubah' ? 'Kosongkan jika tidak ingin mengubah foto.' : 'Format: gif, jpg, jpeg, png, webp' }}</p>
                         </div>
                     </div>
                     <div class="form-group">

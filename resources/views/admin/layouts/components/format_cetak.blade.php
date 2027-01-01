@@ -57,11 +57,13 @@
                     @endif
                     <td colspan="{{ $letak_ttd[2] }}" @isset($ispdf) style="width: 700px" @else width={{ $width ? '"' . 0.4 * $width . 'mm;"' : '10%' }} @endisset>&nbsp;</td>
                     <td width={{ $width ? '"' . 0.2 * $width . 'mm;"' : '40%' }} nowrap>
-                        {{ strtoupper($desa['nama_desa'] . ', ' . tgl_indo($tgl_cetak ? date('Y m d', strtotime($tgl_cetak)) : date('Y m d'))) }}
-                        <br>{{ strtoupper($pamong_ttd['pamong_jabatan'] . ' ' . $desa['nama_desa']) }}
-                        <br><br><br><br>
-                        <br><u>{{ strtoupper($pamong_ttd['nama'] ?? $pamong_ttd['pamong_nama']) }}</u>
-                        <br>{{ setting('sebutan_nip_desa') }}/NIP : {{ $pamong_ttd['pamong_nip'] }}
+                        @if (!empty($pamong_ttd))
+                            {{ strtoupper($desa['nama_desa'] . ', ' . tgl_indo($tgl_cetak ? date('Y m d', strtotime($tgl_cetak)) : date('Y m d'))) }}
+                            <br>{{ strtoupper($pamong_ttd['pamong_jabatan'] . ' ' . $desa['nama_desa']) }}
+                            <br><br><br><br>
+                            <br><u>{{ strtoupper($pamong_ttd['nama'] ?? $pamong_ttd['pamong_nama']) }}</u>
+                            <br>{{ setting('sebutan_nip_desa') }}/NIP : {{ $pamong_ttd['pamong_nip'] }}
+                        @endif
                     </td>
                     <td width={{ $width ? '"' . 0.1 * $width . 'mm;"' : '5%' }}>&nbsp;</td>
                 </tr>

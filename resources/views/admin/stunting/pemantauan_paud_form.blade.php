@@ -39,7 +39,7 @@
                                 <option value="">-- Cari Nomor KIA --</option>
                                 @foreach ($kia as $data)
                                     <option value="{{ $data->id }}" @selected(old('id_kia', $paud->kia_id) == $data->id)>Nomor KIA :
-                                        {{ $data->no_kia . ' - ' . $data->anak->nama }}</option>
+                                        {{ $data->no_kia . ' - ' . $data->anak?->nama }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -47,7 +47,7 @@
                     <div class="form-group" style="display: {{ $paud->created_at ? 'none' : '' }}">
                         <label class="col-sm-3 control-label">Tanggal Periksa</label>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm tgl_sekarang required" name="tanggal_periksa" placeholder="Masukkan tanggal periksa" value="{{ old('tanggal_periksa', $paud->created_at) }}" />
+                            <input type="text" class="form-control input-sm tgl_sekarang required" name="tanggal_periksa" placeholder="Masukkan tanggal periksa" value="{{ old('tanggal_periksa', $paud->created_at ? date('d-m-Y', strtotime($paud->created_at)) : null) }}" />
                         </div>
                     </div>
                     <div class="form-group">

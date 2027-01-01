@@ -165,12 +165,14 @@
                     },
                     {
                         data: 'kia.ibu.nama',
+                        defaultContent: '',
                         name: 'kia.ibu.nama',
                         searchable: true,
                         orderable: true
                     },
                     {
                         data: 'kia.ibu.nik',
+                        defaultContent: '',
                         name: 'kia.ibu.nik',
                         searchable: true,
                         orderable: true

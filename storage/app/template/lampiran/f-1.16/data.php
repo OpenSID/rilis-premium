@@ -35,14 +35,14 @@
  *
  */
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 use App\Enums\StatusDasarEnum;
 
 defined('MAX_ANGGOTA_F116') || define('MAX_ANGGOTA_F116', 10);
 defined('MAX_ANGGOTA_F101') || define('MAX_ANGGOTA_F101', 10);
 
-$semuaAnggota = App\Models\PendudukSaja::where('id_kk', $individu['id_kk'])->hidup(StatusDasarEnum::HIDUP)->get();
+// An applicant without a family card must not be given the residents whose family card is also empty.
+$semuaAnggota = empty($individu['id_kk']) ? collect() : App\Models\PendudukSaja::where('id_kk', $individu['id_kk'])->hidup(StatusDasarEnum::HIDUP)->get();
 $anggota      = $semuaAnggota->toArray();
 $anggota_ikut = $semuaAnggota->filter(static fn($q) => !$q->isKepalaKeluarga())->values();
 

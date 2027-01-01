@@ -35,7 +35,6 @@
  *
  */
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 // include data pelapor dan saksi
 include STORAGEPATH . 'app/template/lampiran/kode_pelapor_saksi.php';

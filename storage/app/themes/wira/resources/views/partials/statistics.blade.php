@@ -5,7 +5,7 @@
     
     <div class="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 md:gap-4">
         
-        <a href="<?= site_url(); ?>data-wilayah" class="block">
+        <a href="{{ site_url() }}data-wilayah" class="block">
             <div class="border border-gray-200 rounded-lg p-3 md:p-4 hover:shadow-lg transition-shadow h-full">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2">
                     <div class="bg-green-100 p-2 rounded-full flex-shrink-0">
@@ -17,7 +17,7 @@
             </div>
         </a>
 
-        <a href="<?= site_url(); ?>data-statistik/pendidikan-dalam-kk" class="block">
+        <a href="{{ site_url() }}data-statistik/pendidikan-dalam-kk" class="block">
             <div class="border border-gray-200 rounded-lg p-3 md:p-4 hover:shadow-lg transition-shadow h-full">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2">
                     <div class="bg-green-100 p-2 rounded-full flex-shrink-0">
@@ -29,7 +29,7 @@
             </div>
         </a>
 
-        <a href="<?= site_url(); ?>data-statistik/pendidikan-sedang-ditempuh" class="block">
+        <a href="{{ site_url() }}data-statistik/pendidikan-sedang-ditempuh" class="block">
             <div class="border border-gray-200 rounded-lg p-3 md:p-4 hover:shadow-lg transition-shadow h-full">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2">
                     <div class="bg-green-100 p-2 rounded-full flex-shrink-0">
@@ -41,7 +41,7 @@
             </div>
         </a>
 
-        <a href="<?= site_url(); ?>data-statistik/pekerjaan" class="block">
+        <a href="{{ site_url() }}data-statistik/pekerjaan" class="block">
             <div class="border border-gray-200 rounded-lg p-3 md:p-4 hover:shadow-lg transition-shadow h-full">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2">
                     <div class="bg-green-100 p-2 rounded-full flex-shrink-0">
@@ -53,7 +53,7 @@
             </div>
         </a>
 
-        <a href="<?= site_url(); ?>data-statistik/rentang-umur" class="block">
+        <a href="{{ site_url() }}data-statistik/rentang-umur" class="block">
             <div class="border border-gray-200 rounded-lg p-3 md:p-4 hover:shadow-lg transition-shadow h-full">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2">
                     <div class="bg-green-100 p-2 rounded-full flex-shrink-0">
@@ -65,7 +65,7 @@
             </div>
         </a>
 
-        <a href="<?= site_url(); ?>data-statistik/pekerjaan" class="block">
+        <a href="{{ site_url() }}data-statistik/pekerjaan" class="block">
             <div class="border border-gray-200 rounded-lg p-3 md:p-4 hover:shadow-lg transition-shadow h-full">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 mb-2">
                     <div class="bg-green-100 p-2 rounded-full flex-shrink-0">

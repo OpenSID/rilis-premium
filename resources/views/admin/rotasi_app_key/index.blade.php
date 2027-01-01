@@ -30,7 +30,7 @@
                             <i class="fa fa-shield text-primary" style="margin-right: 5px;"></i> Apa yang Dilindungi?
                         </div>
                         <div style="font-size: 12px; color: #64748b; line-height: 1.5;">
-                            Kata sandi basis data, berkas dokumen yang diunggah, token sesi masuk pengguna, serta data sensitif desa lainnya.
+                            Kata sandi basis data, token sesi masuk pengguna, serta data sensitif desa lainnya. Nama berkas unggahan tidak diubah.
                         </div>
                     </div>
                 </div>

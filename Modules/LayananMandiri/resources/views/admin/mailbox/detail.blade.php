@@ -36,7 +36,7 @@
                         <div class="form-group">
                             <label class="control-label col-sm-2" for="penduduk_id">NIK</label>
                             <div class="col-sm-9">
-                                <input @disabled($readonly) class="form-control input-sm bilangan" type="text" value="{{ $pesan['penduduk']['nik'] }}" />
+                                <input @disabled($readonly) class="form-control input-sm bilangan" type="text" value="{{ $pesan['penduduk']['nik'] ?? '' }}" />
                                 <input name="penduduk_id" class="form-control input-sm " type="hidden" value="{{ $pesan['penduduk_id'] }}" />
                             </div>
                         </div>

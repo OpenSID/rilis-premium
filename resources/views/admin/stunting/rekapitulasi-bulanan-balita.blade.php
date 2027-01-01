@@ -157,7 +157,9 @@
                                 $laki = $dataFilter->filter(function($item) {
                                     return $item->kia && $item->kia->anak && $item->kia->anak->sex == 1;
                                 })->count();
-                                $perempuan = $totalAnak - $laki;
+                                $perempuan = $dataFilter->filter(function($item) {
+                                    return $item->kia && $item->kia->anak && $item->kia->anak->sex == 2;
+                                })->count();
                             @endphp
                             <div class="col-md-3 col-sm-6 col-xs-12">
                                 <div class="small-box bg-aqua">
@@ -247,8 +249,8 @@
                             <tr>
                                 <td class="text-center" style="vertical-align: middle;">{{ $loop->iteration }}</td>
                                 <td class="text-center" style="vertical-align: middle;">{{ $item->kia->no_kia }}</td>
-                                <td class="text-center" style="vertical-align: middle;">{{ $item->kia->anak->nama }}</td>
-                                <td class="text-center" style="vertical-align: middle;">{{ App\Enums\JenisKelaminEnum::valueOf($item->kia->anak->sex) }}</td>
+                                <td class="text-center" style="vertical-align: middle;">{{ $item->kia->anak?->nama }}</td>
+                                <td class="text-center" style="vertical-align: middle;">{{ App\Enums\JenisKelaminEnum::valueOf($item->kia->anak?->sex) }}</td>
                                 <td class="text-center" style="vertical-align: middle;">
                                     @if($item->kategori_usia == 1)
                                         <span class="label label-success">v</span>

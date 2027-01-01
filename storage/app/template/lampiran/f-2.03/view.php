@@ -1,5 +1,3 @@
-<?php defined('BASEPATH') || exit('No direct script access allowed'); ?>
-
 <?php
 $baris = static fn (string $label, $nilai): string => '<tr><td colspan="13">'.$label.'</td><td class="kanan">:</td><td colspan="34" class="isi">'.$nilai.'&nbsp;</td></tr>';
 $titik = static fn ($nilai, string $kosong = '........................') => $nilai === null || $nilai === '' ? $kosong : $nilai;
@@ -7,7 +5,7 @@ $tempatTanggal = static fn ($tempat, $tanggal): string => trim($tempat.', '.tgl_
 ?>
 
 <style type="text/css">
-    <?php include PUBLICPATH.'/assets/css/lampiran-surat.css'; ?>
+    <?php include public_path('assets/css/lampiran-surat.css'); ?>
     table.disdukcapil td.isi {
         border-bottom: 1px dotted #000000;
     }

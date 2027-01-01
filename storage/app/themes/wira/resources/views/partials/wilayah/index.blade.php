@@ -8,7 +8,7 @@
         <main class="lg:w-3/4 w-full space-y-1 bg-white rounded-lg px-4 py-2 lg:py-4 lg:px-5 shadow">
             <div class="breadcrumb">
                 <ol>
-                    <li><a href="<?= site_url() ?>">Beranda</a></li>
+                    <li><a href="{{ site_url() }}">Beranda</a></li>
                     <li>Data Statistik</li>
                 </ol>
             </div>

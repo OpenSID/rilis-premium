@@ -31,7 +31,6 @@
 /*.log.php                                 export-ignore
 /pint.json                                 export-ignore
 /.prettierrc.json                          export-ignore
-/umum_obfuscate.php                        export-ignore
 /package-lock.json                         export-ignore
 /package.json                              export-ignore
 /phpunit.xml                               export-ignore
@@ -39,9 +38,7 @@
 /playwright.config.ts                      export-ignore
 /rector.php                                export-ignore
 /tests                                     export-ignore
-/dev-seed                                  export-ignore
 /documents                                 export-ignore
-/tsconfig.json                             export-ignore
 /.e2e.env                                  export-ignore
 /.e2e.env.example                          export-ignore
 /.env                                      export-ignore
@@ -67,9 +64,6 @@
 /pipeline                                  export-ignore
 /dokumentasi                               export-ignore
 /rilis-premium                             export-ignore
-/playwright.*.config.ts                    export-ignore
-/rector-umum.php                           export-ignore
-/catatan_singkat_library_yang_digunakan.md export-ignore
 
 # Add-on berlisensi terpisah — tidak otomatis terpasang di rilis Premium.
 # Desa memasangnya sendiri dari Layanan jika berlangganan fitur tersebut.

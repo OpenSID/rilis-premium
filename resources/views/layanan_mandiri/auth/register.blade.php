@@ -19,12 +19,12 @@
         margin-left: 0 !important;
     }
 
-    @media (max-width: 768px) {
-        .login-form .row {
-            margin-left: 0;
-            margin-right: 0;
-        }
+    /* The login page turns rows into flex containers, which would squeeze full-width columns side by side. */
+    .login .login-form .row {
+        flex-wrap: wrap;
+    }
 
+    @media (max-width: 768px) {
         .login-form .input-group {
             width: 100%;
         }

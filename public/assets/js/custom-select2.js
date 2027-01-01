@@ -50,7 +50,7 @@ $(document).ready(function()
 			}
 			var _tmpPenduduk = penduduk.text.split('\n');
 			var $penduduk = $(
-			  '<div>'+_tmpPenduduk[0]+'</div><div>'+_tmpPenduduk[1]+'</div>'
+			  '<div>'+_tmpPenduduk[0]+'</div><div>'+(_tmpPenduduk[1] || '')+'</div>'
 			);
 			return $penduduk;
 		},
@@ -94,7 +94,7 @@ $(document).ready(function()
 			}
 			var _tmpPenduduk = penduduk.text.split('\n');
 			var $penduduk = $(
-			  '<div>'+_tmpPenduduk[0]+'</div><div>'+_tmpPenduduk[1]+'</div>'
+			  '<div>'+_tmpPenduduk[0]+'</div><div>'+(_tmpPenduduk[1] || '')+'</div>'
 			);
 			return $penduduk;
 		}

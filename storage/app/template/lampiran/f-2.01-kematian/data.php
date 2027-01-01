@@ -38,7 +38,6 @@
 use App\Models\LogPenduduk;
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 $format_f201           = 7;
 $tampil_data_kematian  = true;

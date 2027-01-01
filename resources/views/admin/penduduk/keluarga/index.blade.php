@@ -244,7 +244,7 @@
                 <h5 id="judul-statistik" class="box-title text-center"><b>{{ $judul_statistik }}</b></h5>
             @endif
             <div class="table-responsive">
-                <table class="table table-bordered table-hover tabel-daftar" id="tabeldata" data-statistikfilter='{!! json_encode($statistikFilter) !!}'>
+                <table class="table table-bordered table-hover tabel-daftar" id="tabeldata" data-statistikfilter="{{ json_encode($statistikFilter) }}">
                     <thead>
                         <tr>
                             <th nowrap><input type="checkbox" id="checkall"></th>

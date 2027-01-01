@@ -37,7 +37,6 @@
 
 use App\Models\PendudukSaja;
 
-defined('BASEPATH') || exit('No direct script access allowed');
 
 // Outside-village people come from penduduk_luar_desa.blade.php, which only sends the
 // fields enabled in the "sumber penduduk" setting and names some of them differently.

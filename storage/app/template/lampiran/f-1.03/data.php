@@ -35,7 +35,6 @@
  *
  */
 
-if (! defined('BASEPATH')) exit('No direct script access allowed');
 
 // include data kode
 include STORAGEPATH . 'app/template/lampiran/kode.php';

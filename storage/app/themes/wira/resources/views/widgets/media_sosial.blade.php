@@ -1,6 +1,4 @@
-<?php defined('BASEPATH') || exit('No direct script access allowed'); ?>
-
-<?php
+@php
 // Social media icon mapping
 $social_icons = [
     'facebook' => ['icon' => 'fa-brands fa-facebook-f', 'color' => 'bg-blue-600'],
@@ -16,27 +14,25 @@ $social_icons = [
     'website' => ['icon' => 'fa-solid fa-globe', 'color' => 'bg-primary-700'],
 ];
 
-function getSocialMediaInfo($name) {
-    global $social_icons;
-    
-    $name_lower = strtolower($name);
-    
+$getSocialMediaInfo = static function ($name) use ($social_icons) {
+    $name_lower = strtolower((string) $name);
+
     // Check for exact matches first
     if (isset($social_icons[$name_lower])) {
         return $social_icons[$name_lower];
     }
-    
+
     // Check for partial matches
     foreach ($social_icons as $key => $value) {
         if (strpos($name_lower, $key) !== false) {
             return $value;
         }
     }
-    
+
     // Default fallback
     return ['icon' => 'fa-solid fa-globe', 'color' => 'bg-primary-700'];
-}
-?>
+};
+@endphp
 
 <div class="box box-primary box-solid items-center">
     <div class="bg-green-600 flex items-center justify-center py-3 px-6 mb-1">
@@ -51,7 +47,7 @@ function getSocialMediaInfo($name) {
             @foreach ($sosmed as $data)
                 @if (!empty($data['link']))
                     @php
-                        $social_info = getSocialMediaInfo($data['nama']);
+                        $social_info = $getSocialMediaInfo($data['nama']);
                     @endphp
                     <a href="{{ $data['link'] }}" 
                        target="_blank" 

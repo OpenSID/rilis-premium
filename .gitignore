@@ -32,9 +32,9 @@ sftp-config.json
 # Berkas SQL untuk database tes Playwright wajib ikut ter-commit
 !tests/playwright/storage/database/schema.sql
 !tests/playwright/storage/database/seed.sql
-# dev-seed: data awal DEV — di-track ke branch, tapi dikecualikan dari arsip rilis
+# bin/dev-seed: data awal DEV — di-track ke branch, tapi dikecualikan dari arsip rilis
 # lewat `.gitattributes` (export-ignore).
-!/dev-seed/*.sql
+!/bin/dev-seed/*.sql
 mitra
 generate-route.php
 
@@ -122,6 +122,9 @@ phpunit.xml
 phpstan.neon
 
 
+# Ditimpa favicon desa, dibuat aplikasi saat instalasi atau unggah logo
+/public/favicon.ico
+
 # Node.js dependencies
 node_modules/
 
@@ -178,7 +181,6 @@ tests/e2e/.env
 # Cache Python dari hook dan skrip skill agent
 __pycache__/
 *.pyc
-!public/favicon.ico
 !public/assets/files/logo/favicon.ico
 !Modules/BukuTamu/Views/assets/images/favicon.ico
 

@@ -25,7 +25,7 @@
             </div>
             <div class="form-group" id="form_pelaksana" style="display: none;">
                 <label for="pamong_pelaksana">Pelaksana Kegiatan</label>
-                <select class="form-control input-sm required" name="pamong_pelaksana" id="pamong_pelaksana" style="width: 100%;">
+                <select class="form-control input-sm required" name="pamong_pelaksana" id="pamong_pelaksana" style="width: 100%;" disabled>
                     <option value="">Pilih Staf {{ ucwords(setting('sebutan_pemerintah_desa')) }}</option>
                     @foreach ($pamong as $data)
                         <option value="{{ $data['pamong_id'] }}">{{ $data['pamong_nama'] }} ({{ $data['pamong_jabatan'] }})</option>
@@ -66,7 +66,8 @@
             var format2 = $(this).val() === '2';
             $('#form_pelaksana').toggle(format2);
 
-            var $pelaksana = $('#pamong_pelaksana');
+            // validasi.js also validates hidden fields, so the field must be disabled outside format 2.
+            var $pelaksana = $('#pamong_pelaksana').prop('disabled', !format2);
             if (format2 && !$pelaksana.data('select2')) {
                 $pelaksana.select2({
                     dropdownParent: $('#modalBox')

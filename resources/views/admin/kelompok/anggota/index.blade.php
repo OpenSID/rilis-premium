@@ -112,7 +112,7 @@
                                     </td>
                                     <td>:</td>
                                     <td>
-                                        {{ strtoupper($kelompok['nama_ketua']) }}
+                                        {{ strtoupper($kelompok['nama_ketua'] ?? '-') }}
                                     </td>
                                 </tr>
                                 <tr>

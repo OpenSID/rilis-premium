@@ -18,6 +18,10 @@
                 accessibility: {
                     point: {
                         descriptionFormatter: function (point) {
+                            if (!point.toNode) {
+                                return `${point.index}. ${point.fromNode.name}.`;
+                            }
+
                             const nodeName = point.toNode.name;
                             const nodeId = point.toNode.id;
 
@@ -98,12 +102,44 @@
         var strukturPemerintah = [];
         var strukturSotk = [];
 
+        // Highcharts drops image sources whose prefix is not listed here.
+        Highcharts.AST.allowedReferences.push('data:image/png;base64,', 'data:image/webp;base64,');
+
+        /**
+         * Browsers do not load external files referenced by an SVG that is drawn as an image, which is how
+         * Highcharts builds the PNG and JPEG downloads, so the photo has to be part of the chart itself.
+         * The original address is kept when the photo cannot be read.
+         *
+         * Highcharts refuses to download an SVG longer than two million characters, so the photo is scaled down
+         * to the size of a node and stored as WebP. Browsers that cannot create WebP return a PNG instead.
+         */
+        function embedFoto(url) {
+            return new Promise(resolve => {
+                const foto = new Image();
+                foto.crossOrigin = 'anonymous';
+                foto.onerror = () => resolve(url);
+                foto.onload = () => {
+                    try {
+                        const skala = Math.min(1, 150 / Math.max(foto.naturalWidth, foto.naturalHeight));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(foto.naturalWidth * skala));
+                        canvas.height = Math.max(1, Math.round(foto.naturalHeight * skala));
+                        canvas.getContext('2d').drawImage(foto, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/webp', 0.85));
+                    } catch (error) {
+                        resolve(url);
+                    }
+                };
+                foto.src = url;
+            });
+        }
+
         function loadSotk() {
             const apiPemerintah = '{{ url('internal_api/pemerintah') }}';
             const $sotkList = $('#sotk-list');
             $sotkList.html('<p class="text-center">Memuat...</p>');
 
-            $.get(apiPemerintah, function(response) {
+            $.get(apiPemerintah, async function(response) {
                 const pemerintah = response.data;
 
                 if (!pemerintah.length) {
@@ -136,27 +172,42 @@
                 // An empty column makes Highcharts shrink every node to an unlabelled circle, so the levels in
                 // use are mapped onto consecutive columns. Column 0 stays reserved for BPD and LPM when they are drawn.
                 const firstColumn = {{ $ada_bpd ? 1 : 0 }};
+                const bawahan = id => pemerintah.filter(item => parseInt(item.attributes.atasan) === parseInt(id));
+
+                // Only officials with a superior or a subordinate are drawn, so only their levels may take up a column.
                 const tingkatList = [...new Set(
-                    pemerintah.map(item => parseInt(item.attributes.bagan_tingkat)).filter(tingkat => tingkat > 0)
+                    pemerintah.filter(item => item.attributes.atasan || bawahan(item.id).length)
+                        .map(item => parseInt(item.attributes.bagan_tingkat)).filter(tingkat => tingkat > 0)
                 )].sort((a, b) => a - b);
 
-                pemerintah.forEach(item => {
+                const daftarId = new Set(pemerintah.map(item => parseInt(item.id)));
+                const daftarFoto = await Promise.all(pemerintah.map(item => embedFoto(item.attributes.foto)));
+
+                pemerintah.forEach((item, index) => {
                     const tingkat = parseInt(item.attributes.bagan_tingkat);
+
+                    // Highcharts gives every hanging subordinate its own column and also counts the ones that have
+                    // a level, which leaves columns empty. Such a superior shows its subordinates side by side.
+                    const adaBawahanBertingkat = bawahan(item.id).some(staf => parseInt(staf.attributes.bagan_tingkat) > 0);
                     const data = {
                         id: parseInt(item.id),
                         title: item.attributes.nama_jabatan,
                         name: item.attributes.nama,
-                        image: item.attributes.foto,
+                        image: daftarFoto[index],
                         column: tingkat > 0 ? firstColumn + tingkatList.indexOf(tingkat) : undefined,
                         offset: item.attributes.bagan_offset || undefined,
-                        layout: item.attributes.bagan_layout || undefined,
+                        layout: adaBawahanBertingkat ? 'normal' : item.attributes.bagan_layout || undefined,
                         color: item.attributes.bagan_warna || undefined,
                     };
 
                     strukturPemerintah.push(data);
 
                     if (item.attributes.atasan) {
-                        strukturSotk.push([parseInt(item.attributes.atasan), data.id]);
+                        const atasan = parseInt(item.attributes.atasan);
+
+                        // Highcharts draws an unknown superior as a box labelled with its id. An official whose
+                        // superior is inactive or deleted is drawn without a connecting line instead.
+                        strukturSotk.push(daftarId.has(atasan) ? [atasan, data.id] : [data.id]);
                     }
                 });
 

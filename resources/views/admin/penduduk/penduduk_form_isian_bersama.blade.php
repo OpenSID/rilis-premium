@@ -533,7 +533,7 @@
                     <i class="fa fa-calendar"></i>
                 </div>
                 <input class="form-control input-sm pull-right" id="tgl_2" name="tanggal_akhir_paspor" type="text"
-                    value="{{ $penduduk['tanggal_akhir_paspor'] }}">
+                    value="{{ $penduduk['tanggal_akhir_paspor'] ? date('d-m-Y', strtotime($penduduk['tanggal_akhir_paspor'])) : '' }}">
             </div>
         </div>
     </div>

@@ -1,11 +1,10 @@
-<?php
-
+@php
     if ($yesterday > 0) {
         $percentageChange = (($statistik_pengunjung['hari_ini'] - $statistik_pengunjung['kemarin']) / $statistik_pengunjung['kemarin']) * 100;
     } else {
         $percentageChange = 0; // avoid division by zero
     }
-?>
+@endphp
 
 <div class="box box-primary box-solid items-center">
     <div class="bg-green-600 flex items-center justify-center py-3 px-6 mb-1">

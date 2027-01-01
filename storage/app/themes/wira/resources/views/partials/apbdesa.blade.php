@@ -1,5 +1,3 @@
-@php defined('BASEPATH') OR exit('No direct script access allowed'); @endphp
-
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 container px-3 lg:px-5">
     @foreach ($data_widget as $subdata_name => $subdatas)
         <div class="shadow bg-white rounded-md overflow-hidden">

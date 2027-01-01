@@ -127,7 +127,8 @@ $(document).ready(function()
 	{
 		format: 'DD-MM-YYYY',
 		locale:'id',
-		maxDate: moment(new Date())
+		// The end of today, so the picker's own "now" can never exceed it and overwrite the stored date.
+		maxDate: moment().endOf('day')
 	});
 	$('.jam').datetimepicker(
 	{

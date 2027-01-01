@@ -17,8 +17,11 @@
 @section('content')
     @include('admin.layouts.components.notifikasi')
     @php
-        $tipeTerpilih = (int) old('tipe', $teks?->tipe) ?: \App\Models\TeksBerjalan::TIPE_INTERNAL;
-        $adaTautan    = old('tautan_internal', old('tautan_eksternal', $teks?->tautan));
+        $tipeTersimpan   = (int) $teks?->tipe ?: \App\Models\TeksBerjalan::TIPE_INTERNAL;
+        $tipeTerpilih    = (int) old('tipe', $teks?->tipe) ?: \App\Models\TeksBerjalan::TIPE_INTERNAL;
+        $tautanInternal  = old('tautan_internal', $tipeTersimpan === \App\Models\TeksBerjalan::TIPE_INTERNAL ? $teks?->tautan : null);
+        $tautanEksternal = old('tautan_eksternal', $tipeTersimpan === \App\Models\TeksBerjalan::TIPE_EKSTERNAL ? $teks?->tautan : null);
+        $adaTautan       = $tipeTerpilih === \App\Models\TeksBerjalan::TIPE_INTERNAL ? $tautanInternal : $tautanEksternal;
     @endphp
 
     <form action="{{ $form_action }}" method="POST" accept-charset="utf-8" class="form-horizontal" id="validasi">
@@ -49,7 +52,7 @@
                     <select class="form-control select2 " id="tautan_internal" name="tautan_internal">
                         <option value="">-- Cari Judul Artikel --</option>
                         @foreach ($list_artikel as $artikel)
-                            <option value="{{ $artikel->id }}" @selected($artikel->id == old('tautan_internal', $teks?->tautan))>
+                            <option value="{{ $artikel->id }}" @selected($artikel->id == $tautanInternal)>
                                 {{ tgl_indo($artikel->tgl_upload) . ' | ' . $artikel->judul }}
                             </option>
                         @endforeach
@@ -59,7 +62,7 @@
             <div class="col-md-12" id="eksternal" style="display: {{ $tipeTerpilih == \App\Models\TeksBerjalan::TIPE_INTERNAL ? 'none' : '' }}">
                 <div class="form-group">
                     <label class="control-label">Tautan Luar</label>
-                    <input class="form-control input-sm url short_url" placeholder="Contoh: https://opendesa.id" id="tautan_eksternal" name="tautan_eksternal" value="{{ old('tautan_eksternal', $teks?->tautan) }}"></input>
+                    <input class="form-control input-sm url short_url" placeholder="Contoh: https://opendesa.id" id="tautan_eksternal" name="tautan_eksternal" value="{{ $tautanEksternal }}"></input>
                 </div>
             </div>
             <div class="col-md-12" id="box_judul_tautan" style="display: {{ $adaTautan ? '' : 'none' }}">

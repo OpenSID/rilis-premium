@@ -58,6 +58,10 @@
                                             {{ $data->nik . ' - ' . $data->nama }}</option>
                                     @endif
                                 @endforeach
+                                {{-- A stored child that cannot be read (for example outside the operator's area) must still be submitted, without showing the identity. --}}
+                                @if ($kia->anak_id && ! $anak->contains('id', $kia->anak_id))
+                                    <option value="{{ $kia->anak_id }}" @selected(old('id_anak', $kia->anak_id) == $kia->anak_id)>Anak tersimpan (data tidak dapat ditampilkan)</option>
+                                @endif
                             </select>
                         </div>
                     </div>

@@ -173,12 +173,14 @@
                     },
                     {
                         data: 'kia.anak.nama',
+                        defaultContent: '',
                         name: 'kia.anak.nama',
                         searchable: true,
                         orderable: true
                     },
                     {
                         data: 'kia.anak.nik',
+                        defaultContent: '',
                         name: 'kia.anak.nik',
                         searchable: true,
                         orderable: true
@@ -191,7 +193,7 @@
                     },
                     {
                         data: function(data) {
-                            return data.kia.anak.sex == 1 ? 'LAKI-LAKI' : 'PEREMPUAN'
+                            return data.kia.anak?.sex ? (data.kia.anak.sex == 1 ? 'LAKI-LAKI' : 'PEREMPUAN') : ''
                         },
                         name: 'kia.anak.sex',
                         searchable: true,
